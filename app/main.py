@@ -1,0 +1,294 @@
+"""Local negotiation session API; original input and model events remain append-only."""
+import asyncio
+import copy
+import io
+import json
+import os
+import re
+import uuid
+import zipfile
+from pathlib import Path
+from typing import Literal
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, ConfigDict
+from dotenv import load_dotenv
+load_dotenv()
+from .provider import Provider, PROMPT_VERSION
+from .store import Store, now
+
+class Point(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    id: str
+    description: str
+    speaker: str
+    status: Literal['unaddressed', 'partially_addressed', 'addressed']
+    evidence_ids: list[str] = Field(min_length=1)
+    response_ids: list[str] = []
+    needs_review: bool = False
+
+class Agreement(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    id: str
+    terms: str
+    evidence_ids: list[str] = Field(min_length=1)
+    status: Literal['current', 'withdrawn']
+    needs_review: bool = False
+
+class Prediction(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    points: list[Point]
+    agreements: list[Agreement]
+
+class SessionInput(BaseModel):
+    participants: list[str] = Field(min_length=2, max_length=2)
+    context: str = ''
+
+class UtteranceInput(BaseModel):
+    speaker: str
+    text: str = Field(min_length=1)
+    start_ms: int = Field(default=0, ge=0)
+    end_ms: int = Field(default=0, ge=0)
+
+class Correction(BaseModel):
+    target_type: Literal['point', 'agreement', 'utterance']
+    target_id: str
+    changes: dict
+
+class ReplayInput(BaseModel):
+    mode: Literal['transcript', 'audio'] = 'transcript'
+
+
+def validate_prediction(data, state):
+    output = Prediction.model_validate(data).model_dump()
+    utterances = {u['id'] for u in state['utterances']}
+    for collection in ('points', 'agreements'):
+        ids = [r['id'] for r in output[collection]]
+        if len(ids) != len(set(ids)):
+            raise ValueError('Duplicate record IDs in model output')
+        if not {r['id'] for r in state[collection]}.issubset(ids):
+            raise ValueError('Model dropped existing records; history must be preserved')
+        for record in output[collection]:
+            refs = record['evidence_ids'] + record.get('response_ids', [])
+            if not set(refs).issubset(utterances):
+                raise ValueError('Model cited unknown transcript evidence')
+            if collection == 'points' and record['speaker'] not in state['participants']:
+                raise ValueError('Model used an unknown speaker')
+            if collection == 'points' and record['status'] != 'unaddressed' and not record['response_ids']:
+                raise ValueError('Addressed statuses require response evidence')
+    return output
+
+
+def create_app(data_dir=None, provider=None):
+    app = FastAPI(title='Negotiation Memory Assistant')
+    store = Store(data_dir or os.getenv('DATA_DIR', 'sessions'))
+    model = provider or Provider()
+    locks = {}
+    app.state.store, app.state.provider = store, model
+    def lock(sid):
+        return locks.setdefault(sid, asyncio.Lock())
+    def read(sid):
+        try:
+            return store.read(sid)
+        except FileNotFoundError:
+            raise HTTPException(404, 'Unknown session') from None
+
+    async def analyze(state):
+        state.update(status='processing', last_error=None)
+        store.save(state)
+        raw = None
+        try:
+            raw = await model.analyze(copy.deepcopy(state))
+            output = validate_prediction(raw, state)
+            for collection in ('points', 'agreements'):
+                for record in output[collection]:
+                    overrides = state['overrides'].get(record['id'], {})
+                    if any(record.get(k) != v for k,v in overrides.items()):
+                        record['needs_review'] = True
+                    record.update(overrides)
+            # Manual overrides remain explicit and are not model-validated evidence.
+            Prediction.model_validate(output)
+            state.update(output)
+            state.update(status='idle', last_error=None, processed_through=state['utterances'][-1]['id'] if state['utterances'] else None)
+            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':True, 'model':model.model, 'prompt_version':PROMPT_VERSION})
+            store.log(state['id'], 'snapshots', {'state':copy.deepcopy(state), 'display_ready_at':now()})
+        except Exception as exc:
+            message = str(exc) if isinstance(exc, ValueError) else 'Processing failed. Saved input is safe; retry.'
+            state.update(status='error', last_error=message)
+            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':False, 'error':message})
+        store.save(state)
+        return state
+
+    def append_utterance(state, data, audio_file=None):
+        if data.speaker not in state['participants'] or data.end_ms < data.start_ms:
+            raise HTTPException(422, 'Unknown speaker or invalid time range')
+        item = dict(id=f"u{len(state['utterances'])+1}", **data.model_dump(), audio_file=audio_file)
+        state['utterances'].append(item)
+        store.log(state['id'], 'transcript', item)
+        store.save(state)
+        return item
+
+    @app.get('/api/config')
+    def config():
+        return {'mode':model.mode, 'model':model.model, 'prompt_version':PROMPT_VERSION, 'transcription_configured':model.mode=='live' and bool(os.getenv('HUIT_TRANSCRIPTION_MODEL'))}
+
+    @app.post('/api/sessions')
+    def create(data: SessionInput):
+        names = [s.strip() for s in data.participants]
+        if not all(names) or len(set(names)) != 2:
+            raise HTTPException(422, 'Enter two distinct participant names')
+        return store.create(names, data.context, model.mode, model.model)
+
+    @app.get('/api/sessions')
+    def listing():
+        return store.list()
+
+    @app.get('/api/sessions/{sid}')
+    def get(sid: str):
+        return read(sid)
+
+    @app.post('/api/sessions/{sid}/utterances')
+    async def utterance(sid: str, data: UtteranceInput):
+        read(sid)
+        async with lock(sid):
+            state = read(sid)
+            append_utterance(state, data)
+            return await analyze(state)
+
+    async def transcribe_segment(state, segment):
+        try:
+            text = await model.transcribe(store.directory(state['id'])/'audio'/segment['filename'])
+            append_utterance(state, UtteranceInput(speaker=segment['speaker'],text=text,start_ms=segment['start_ms'],end_ms=segment['end_ms']), segment['filename'])
+            segment['transcribed'] = True
+            store.save(state)
+            return True
+        except Exception as exc:
+            state.update(status='error', last_error=str(exc) if isinstance(exc,ValueError) else 'Transcription failed. Audio is saved; retry.')
+            store.log(state['id'], 'errors', {'error':state['last_error'], 'segment':segment['id']})
+            store.save(state)
+            return False
+
+    @app.post('/api/sessions/{sid}/audio')
+    async def audio(sid: str, file: UploadFile=File(...), speaker: str=Form(...), start_ms: int=Form(...), end_ms: int=Form(...), segment_id: str=Form(...)):
+        state = read(sid)
+        if speaker not in state['participants'] or start_ms < 0 or end_ms < start_ms or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', segment_id):
+            raise HTTPException(422, 'Invalid speaker, segment ID, or time range')
+        body = await file.read(25*1024*1024+1)
+        if len(body)>25*1024*1024 or body[:4]!=b'RIFF' or body[8:12]!=b'WAVE':
+            raise HTTPException(422, 'Upload an independently playable WAV under 25 MB')
+        # Persist bytes before waiting for earlier analysis; metadata updates are serialized.
+        filename = segment_id+'.wav'
+        destination = store.directory(sid)/'audio'/filename
+        if destination.exists() and destination.read_bytes()!=body:
+            raise HTTPException(409, 'Segment ID already belongs to different audio')
+        destination.write_bytes(body)
+        async with lock(sid):
+            state=read(sid)
+            existing=next((s for s in state['audio_segments'] if s['id']==segment_id),None)
+            if existing:
+                return state
+            segment=dict(id=segment_id, filename=filename, speaker=speaker,start_ms=start_ms,end_ms=end_ms,transcribed=False)
+            state['audio_segments'].append(segment)
+            store.log(sid,'speaker_events',segment)
+            store.save(state)
+            # Resolve older failed segments first so analysis does not skip history.
+            for pending in sorted(state['audio_segments'], key=lambda s: (s['start_ms'], s['end_ms'])):
+                if not pending['transcribed'] and not await transcribe_segment(state, pending):
+                    return state
+            state['utterances'].sort(key=lambda u: (u['start_ms'], u['end_ms']))
+            return await analyze(state)
+
+    @app.get('/api/sessions/{sid}/audio/{filename}')
+    def audio_file(sid: str, filename: str):
+        read(sid)
+        if not re.fullmatch(r'[A-Za-z0-9_-]+\.wav',filename):
+            raise HTTPException(404,'Unknown audio')
+        path=store.directory(sid)/'audio'/filename
+        if not path.is_file():
+            raise HTTPException(404,'Unknown audio')
+        return FileResponse(path,media_type='audio/wav')
+
+    @app.post('/api/sessions/{sid}/retry')
+    async def retry(sid: str):
+        read(sid)
+        async with lock(sid):
+            state=read(sid)
+            for segment in state['audio_segments']:
+                if not segment['transcribed'] and not await transcribe_segment(state,segment):
+                    return state
+            state['utterances'].sort(key=lambda u:(u['start_ms'],u['end_ms']))
+            return await analyze(state)
+
+    @app.post('/api/sessions/{sid}/corrections')
+    async def correct(sid: str, data: Correction):
+        read(sid)
+        async with lock(sid):
+            state=read(sid)
+            collection={'point':'points','agreement':'agreements','utterance':'utterances'}[data.target_type]
+            target=next((r for r in state[collection] if r['id']==data.target_id),None)
+            if target is None:
+                raise HTTPException(404,'Unknown correction target')
+            allowed={'point':{'description','status','needs_review'},'agreement':{'terms','status','needs_review'},'utterance':{'text','speaker'}}[data.target_type]
+            if not data.changes or not set(data.changes)<=allowed:
+                raise HTTPException(422,'Unsupported correction fields')
+            before=copy.deepcopy(target)
+            target.update(data.changes)
+            try:
+                if data.target_type=='utterance':
+                    UtteranceInput.model_validate(target)
+                    if target['speaker'] not in state['participants']: raise ValueError('Unknown speaker')
+                else:
+                    (Point if data.target_type=='point' else Agreement).model_validate(target)
+            except ValueError:
+                raise HTTPException(422,'Invalid correction value') from None
+            if data.target_type!='utterance':
+                state['overrides'].setdefault(target['id'],{}).update(data.changes)
+            store.log(sid,'corrections',{'target_type':data.target_type,'target_id':data.target_id,'before':before,'after':target})
+            store.save(state)
+            if data.target_type=='utterance':
+                return await analyze(state)
+            store.log(sid,'snapshots',{'state':state,'manual_correction':True})
+            return state
+
+    @app.post('/api/sessions/{sid}/replay')
+    async def replay(sid: str, data: ReplayInput):
+        original=read(sid)
+        state=store.create(original['participants'],original['context'],model.mode,model.model)
+        state['source_session']=sid
+        state['replay_mode']=data.mode
+        store.save(state)
+        if data.mode=='transcript':
+            for u in original['utterances']:
+                append_utterance(state,UtteranceInput.model_validate(u))
+                await analyze(state)
+                if state['status']=='error': break
+        else:
+            for s in original['audio_segments']:
+                segment={**s,'transcribed':False}
+                (store.directory(state['id'])/'audio'/s['filename']).write_bytes((store.directory(sid)/'audio'/s['filename']).read_bytes())
+                state['audio_segments'].append(segment)
+                store.save(state)
+                if not await transcribe_segment(state,segment): break
+                await analyze(state)
+                if state['status']=='error': break
+        return state
+
+    @app.get('/api/sessions/{sid}/export')
+    def export(sid: str):
+        state=read(sid)
+        stream=io.BytesIO()
+        with zipfile.ZipFile(stream,'w',zipfile.ZIP_DEFLATED) as archive:
+            for path in store.directory(sid).rglob('*'):
+                if path.is_file() and path.suffix!='.tmp':
+                    archive.write(path,str(path.relative_to(store.directory(sid))))
+            archive.writestr('transcript.txt','\n\n'.join(f"[{u['id']}] {u['speaker']} ({u['start_ms']/1000:.1f}s): {u['text']}" for u in state['utterances']))
+        stream.seek(0)
+        return StreamingResponse(stream,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="{sid}.zip"'})
+
+    static=Path(__file__).parent/'static'
+    if not static.exists(): static=Path(__file__).parent.parent/'static'
+    if static.exists(): app.mount('/',StaticFiles(directory=static,html=True),name='static')
+    return app
+
+app=create_app()

@@ -1,0 +1,103 @@
+import io
+import json
+import wave
+import pytest
+from fastapi.testclient import TestClient
+from app.main import create_app, validate_prediction
+
+class Fake:
+    mode='demo'
+    model='test'
+    fail=False
+    async def analyze(self,state):
+        if self.fail: raise ValueError('Test failure')
+        return {'points':[dict(id=f'p{i+1}',description=u['text'],speaker=u['speaker'],status='unaddressed',evidence_ids=[u['id']],response_ids=[],needs_review=False) for i,u in enumerate(state['utterances'])], 'agreements':[]}
+    async def transcribe(self,path):
+        if self.fail: raise ValueError('Test transcription failure')
+        return 'Can delivery happen Friday?'
+
+@pytest.fixture
+def setup(tmp_path):
+    fake=Fake()
+    client=TestClient(create_app(tmp_path,fake))
+    state=client.post('/api/sessions',json={'participants':['Alex','Jordan']}).json()
+    return client,state['id'],fake,tmp_path
+
+def add(client,sid,text='Friday?',speaker='Alex'):
+    return client.post(f'/api/sessions/{sid}/utterances',json={'speaker':speaker,'text':text,'start_ms':0,'end_ms':1000})
+
+def wav():
+    stream=io.BytesIO()
+    with wave.open(stream,'wb') as w:
+        w.setparams((1,2,16000,0,'NONE','not compressed'))
+        w.writeframes(b'\0\0'*160)
+    return stream.getvalue()
+
+def test_persistence_and_isolation(setup):
+    client,sid,fake,path=setup
+    result=add(client,sid).json()
+    assert result['points'][0]['evidence_ids']==['u1']
+    assert result['processed_through']=='u1'
+    other=client.post('/api/sessions',json={'participants':['A','B']}).json()
+    assert other['utterances']==[]
+    restored=TestClient(create_app(path,fake)).get('/api/sessions/'+sid).json()
+    assert restored['points']==result['points']
+    assert (path/sid/'snapshots.jsonl').exists()
+
+def test_failed_analysis_retry_preserves_input(setup):
+    client,sid,fake,path=setup
+    fake.fail=True
+    state=add(client,sid).json()
+    assert state['status']=='error' and len(state['utterances'])==1
+    fake.fail=False
+    state=client.post(f'/api/sessions/{sid}/retry').json()
+    assert state['status']=='idle' and len(state['utterances'])==1
+    assert len(state['points'])==1
+
+def test_correction_survives_and_logs_original(setup):
+    client,sid,fake,path=setup
+    add(client,sid)
+    corrected=client.post(f'/api/sessions/{sid}/corrections',json={'target_type':'point','target_id':'p1','changes':{'description':'Corrected'}}).json()
+    assert corrected['points'][0]['description']=='Corrected'
+    result=add(client,sid,'Price?').json()
+    assert result['points'][0]['description']=='Corrected'
+    assert result['points'][0]['needs_review']
+    log=json.loads((path/sid/'corrections.jsonl').read_text())
+    assert log['before']['description']=='Friday?'
+
+def test_bad_refs_and_dropped_ids_rejected(setup):
+    client,sid,_,_=setup
+    state=add(client,sid).json()
+    data={'points':state['points'],'agreements':[]}
+    data['points'][0]['evidence_ids']=['missing']
+    with pytest.raises(ValueError): validate_prediction(data,state)
+    with pytest.raises(ValueError): validate_prediction({'points':[],'agreements':[]},state)
+
+def test_audio_saved_on_failure_then_retry_and_idempotent(setup):
+    client,sid,fake,path=setup
+    fake.fail=True
+    fields={'speaker':'Alex','start_ms':'0','end_ms':'100','segment_id':'seg1'}
+    response=client.post(f'/api/sessions/{sid}/audio',data=fields,files={'file':('x.wav',wav(),'audio/wav')})
+    assert response.status_code==200
+    assert (path/sid/'audio'/'seg1.wav').exists()
+    assert not response.json()['audio_segments'][0]['transcribed']
+    fake.fail=False
+    state=client.post(f'/api/sessions/{sid}/retry').json()
+    assert len(state['utterances'])==1
+    state=client.post(f'/api/sessions/{sid}/audio',data=fields,files={'file':('x.wav',wav(),'audio/wav')}).json()
+    assert len(state['utterances'])==1
+
+def test_replay_separate_original_and_export(setup):
+    client,sid,_,_=setup
+    add(client,sid)
+    result=client.post(f'/api/sessions/{sid}/replay',json={'mode':'transcript'}).json()
+    assert result['id']!=sid and result['source_session']==sid
+    assert result['points'][0]['evidence_ids']==['u1']
+    assert client.get(f'/api/sessions/{sid}/export').content.startswith(b'PK')
+
+def test_invalid_speaker_and_correction(setup):
+    client,sid,_,_=setup
+    assert add(client,sid,speaker='Unknown').status_code==422
+    add(client,sid)
+    assert client.post(f'/api/sessions/{sid}/corrections',json={'target_type':'point','target_id':'p1','changes':{'id':'p2'}}).status_code==422
+    assert client.get('/api/sessions/not-valid').status_code==404
