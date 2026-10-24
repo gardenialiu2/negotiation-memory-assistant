@@ -24,7 +24,7 @@ class Provider:
             raise ValueError('Configure HUIT_API_KEY and HUIT_MODEL to use live analysis.')
         payload = {k: state[k] for k in ('context', 'participants', 'utterances', 'points', 'agreements')}
         async with httpx.AsyncClient(timeout=120) as client:
-            response = await client.post(os.getenv('HUIT_RESPONSES_URL', 'https://apis.huit.harvard.edu/ais-openai-direct/v2/responses'), headers={'X-Api-Key': key}, json={'model': self.model, 'store': False, 'instructions': PROMPT, 'input': json.dumps(payload), 'text': {'format': {'type': 'json_object'}}, 'max_output_tokens': 7000})
+            response = await client.post(os.getenv('HUIT_RESPONSES_URL', 'https://apis.huit.harvard.edu/ais-openai-direct/v2/responses'), headers={'X-Api-Key': key}, json={'model': self.model, 'store': False, 'instructions': PROMPT, 'input': 'Return the updated ledger as JSON. Conversation data follows:\n' + json.dumps(payload), 'text': {'format': {'type': 'json_object'}}, 'max_output_tokens': 7000})
         if not response.is_success:
             raise ValueError(f'HUIT analysis failed (HTTP {response.status_code}). Check access, quota, and configuration.')
         body = response.json()
@@ -43,7 +43,7 @@ class Provider:
             raise ValueError('Audio saved. Live transcription requires HUIT_TRANSCRIPTION_URL, HUIT_TRANSCRIPTION_MODEL, HUIT_API_KEY and APP_MODE=live. Use text input in demo mode.')
         async with httpx.AsyncClient(timeout=120) as client:
             with path.open('rb') as audio:
-                response = await client.post(url, headers={'X-Api-Key': key}, data={'model': model}, files={'file': (path.name, audio, 'audio/wav')})
+                response = await client.post(url, headers={'X-Api-Key': key}, data={'model': model, 'response_format': 'json'}, files={'file': (path.name, audio, 'audio/wav')})
         if not response.is_success:
             raise ValueError(f'Audio saved; transcription failed (HTTP {response.status_code}).')
         text = response.json().get('text')
