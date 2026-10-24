@@ -170,3 +170,12 @@ def test_failed_earlier_audio_blocks_later_transcription(setup):
     completed=client.post(f'/api/sessions/{sid}/retry').json()
     assert [u['text'] for u in completed['utterances']]==['s0','s1']
     assert attempted[-2:]==['s0.wav','s1.wav']
+
+def test_frontend_assets_resolve(setup):
+    client,_,_,_=setup
+    for filename in ('app.js','recorder-worklet.js'):
+        response=client.get('/static/'+filename)
+        assert response.status_code==200
+        assert 'javascript' in response.headers['content-type']
+    assert client.get('/static/style.css').status_code==200
+    assert client.get('/').status_code==200

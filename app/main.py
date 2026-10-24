@@ -355,7 +355,9 @@ def create_app(data_dir=None, provider=None):
 
     static=Path(__file__).parent/'static'
     if not static.exists(): static=Path(__file__).parent.parent/'static'
-    if static.exists(): app.mount('/',StaticFiles(directory=static,html=True),name='static')
+    if static.exists():
+        app.mount('/static',StaticFiles(directory=static),name='static')
+        app.mount('/',StaticFiles(directory=static,html=True),name='frontend')
     return app
 
 app=create_app()
