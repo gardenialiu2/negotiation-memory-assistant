@@ -118,3 +118,55 @@ def test_audio_combination_and_request_snapshot(setup):
     first=json.loads((path/sid/'model_updates.jsonl').read_text().splitlines()[0])
     assert len(first['input']['utterances'])==1
     assert first['prompt_version']=='ledger-v1'
+
+def test_failed_transcript_replay_resumes_full_queue_after_restart(setup):
+    client,sid,fake,path=setup
+    add(client,sid,'First')
+    add(client,sid,'Second')
+    add(client,sid,'Third')
+    original=client.get(f'/api/sessions/{sid}').json()
+    fake.fail=True
+    failed=client.post(f'/api/sessions/{sid}/replay',json={'mode':'transcript'}).json()
+    assert failed['status']=='error'
+    assert len(failed['replay_queue'])==3
+    assert len(failed['utterances'])==1
+    fake.fail=False
+    restarted=TestClient(create_app(path,fake))
+    completed=restarted.post(f"/api/sessions/{failed['id']}/retry").json()
+    assert [u['text'] for u in completed['utterances']]==['First','Second','Third']
+    assert completed['replay_cursor']==3
+    again=restarted.post(f"/api/sessions/{failed['id']}/retry").json()
+    assert again['utterances']==completed['utterances']
+    assert client.get(f'/api/sessions/{sid}').json()==original
+
+def test_failed_audio_replay_retains_tail_and_resumes(setup):
+    client,sid,fake,path=setup
+    for i in range(3):
+        client.post(f'/api/sessions/{sid}/audio',data={'speaker':'Alex','start_ms':str(i*100),'end_ms':str((i+1)*100),'segment_id':f's{i}'},files={'file':('x.wav',wav(),'audio/wav')})
+    original=client.get(f'/api/sessions/{sid}').json()
+    fake.fail=True
+    failed=client.post(f'/api/sessions/{sid}/replay',json={'mode':'audio'}).json()
+    assert len(failed['audio_segments'])==3 and len(failed['replay_queue'])==3
+    assert len(list((path/failed['id']/'audio').glob('*.wav')))==3
+    fake.fail=False
+    completed=client.post(f"/api/sessions/{failed['id']}/retry").json()
+    assert len(completed['utterances'])==3 and completed['replay_cursor']==3
+    assert client.post(f"/api/sessions/{failed['id']}/retry").json()['utterances']==completed['utterances']
+    assert client.get(f'/api/sessions/{sid}').json()==original
+
+def test_failed_earlier_audio_blocks_later_transcription(setup):
+    client,sid,fake,path=setup
+    attempted=[]
+    async def transcribe(path):
+        attempted.append(path.name)
+        if fake.fail: raise ValueError('Unavailable')
+        return path.stem
+    fake.transcribe=transcribe
+    fake.fail=True
+    for i in range(2):
+        client.post(f'/api/sessions/{sid}/audio',data={'speaker':'Alex','start_ms':str(i*100),'end_ms':str((i+1)*100),'segment_id':f's{i}'},files={'file':('x.wav',wav(),'audio/wav')})
+    assert attempted==['s0.wav','s0.wav']
+    fake.fail=False
+    completed=client.post(f'/api/sessions/{sid}/retry').json()
+    assert [u['text'] for u in completed['utterances']]==['s0','s1']
+    assert attempted[-2:]==['s0.wav','s1.wav']

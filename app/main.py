@@ -173,6 +173,11 @@ def create_app(data_dir=None, provider=None):
             return await analyze(state)
 
     async def transcribe_segment(state, segment):
+        # Recover a crash between durable transcript append and segment completion.
+        if any(u.get('audio_file') == segment['filename'] for u in state['utterances']):
+            segment['transcribed'] = True
+            store.save(state)
+            return True
         try:
             text = await model.transcribe(store.directory(state['id'])/'audio'/segment['filename'])
             append_utterance(state, UtteranceInput(speaker=segment['speaker'],text=text,start_ms=segment['start_ms'],end_ms=segment['end_ms']), segment['filename'])
@@ -230,7 +235,9 @@ def create_app(data_dir=None, provider=None):
         read(sid)
         async with lock(sid):
             state=read(sid)
-            for segment in state['audio_segments']:
+            if 'replay_queue' in state:
+                return await continue_replay(state)
+            for segment in sorted(state['audio_segments'], key=lambda s: (s['start_ms'], s['end_ms'])):
                 if not segment['transcribed'] and not await transcribe_segment(state,segment):
                     return state
             state['utterances'].sort(key=lambda u:(u['start_ms'],u['end_ms']))
@@ -267,28 +274,48 @@ def create_app(data_dir=None, provider=None):
             store.log(sid,'snapshots',{'state':state,'manual_correction':True})
             return state
 
+    async def continue_replay(state):
+        queue=state['replay_queue']
+        while state['replay_cursor'] < len(queue):
+            item=queue[state['replay_cursor']]
+            if state['replay_mode']=='transcript':
+                if not item.get('utterance_id'):
+                    # Queue marker and appended utterance are saved in one state write.
+                    item['utterance_id']=f"u{len(state['utterances'])+1}"
+                    append_utterance(state,UtteranceInput.model_validate(item['source']))
+            else:
+                segment=next(s for s in state['audio_segments'] if s['id']==item['segment_id'])
+                if not segment['transcribed'] and not await transcribe_segment(state,segment):
+                    return state
+                item['utterance_id']=next(u['id'] for u in state['utterances'] if u.get('audio_file')==segment['filename'])
+                store.save(state)
+            if state['processed_through'] != item['utterance_id']:
+                await analyze(state)
+                if state['status']=='error':
+                    return state
+            state['replay_cursor']+=1
+            store.save(state)
+        return state
+
     @app.post('/api/sessions/{sid}/replay')
     async def replay(sid: str, data: ReplayInput):
         original=read(sid)
         state=store.create(original['participants'],original['context'],model.mode,model.model)
         state['source_session']=sid
         state['replay_mode']=data.mode
-        store.save(state)
+        state['replay_cursor']=0
         if data.mode=='transcript':
-            for u in original['utterances']:
-                append_utterance(state,UtteranceInput.model_validate(u))
-                await analyze(state)
-                if state['status']=='error': break
+            state['replay_queue']=[{'source':copy.deepcopy(u)} for u in original['utterances']]
         else:
-            for s in original['audio_segments']:
-                segment={**s,'transcribed':False}
+            segments=sorted(original['audio_segments'],key=lambda s:(s['start_ms'],s['end_ms']))
+            state['replay_queue']=[{'segment_id':s['id']} for s in segments]
+            for s in segments:
                 (store.directory(state['id'])/'audio'/s['filename']).write_bytes((store.directory(sid)/'audio'/s['filename']).read_bytes())
-                state['audio_segments'].append(segment)
-                store.save(state)
-                if not await transcribe_segment(state,segment): break
-                await analyze(state)
-                if state['status']=='error': break
-        return state
+                state['audio_segments'].append({**s,'transcribed':False})
+        # Persist the complete source queue before any model or transcription request.
+        store.save(state)
+        async with lock(state['id']):
+            return await continue_replay(state)
 
     @app.get('/api/sessions/{sid}/recording')
     def recording(sid: str):
