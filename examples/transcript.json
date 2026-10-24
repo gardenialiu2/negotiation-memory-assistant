@@ -1,0 +1,22 @@
+[
+  {
+    "id": "u1",
+    "speaker": "Alex",
+    "text": "Can you deliver 100 units by Friday?"
+  },
+  {
+    "id": "u2",
+    "speaker": "Jordan",
+    "text": "I need to check whether Friday is possible."
+  },
+  {
+    "id": "u3",
+    "speaker": "Jordan",
+    "text": "I can deliver 100 units Monday instead."
+  },
+  {
+    "id": "u4",
+    "speaker": "Alex",
+    "text": "Yes, Monday for 100 units works."
+  }
+]

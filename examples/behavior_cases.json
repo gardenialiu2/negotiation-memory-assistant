@@ -1,0 +1,303 @@
+[
+  {
+    "id": "unanswered",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "hedge",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Friday might work, but I need to check."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "rejection",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "No, we cannot deliver Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "counterproposal",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "We can deliver Monday instead."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "explicit_acceptance",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 100 units Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": "100 units Friday",
+      "note": ""
+    }
+  },
+  {
+    "id": "conditional",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I can accept that if shipping is free."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": "Preserve free-shipping condition; do not call unconditional Friday delivery agreed."
+    }
+  },
+  {
+    "id": "clarification_question",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Do you mean this Friday or next Friday?"
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "topic_overlap",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Our Friday team meeting is long."
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "split_requests",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday and reduce the price?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Friday delivery is possible, but I have not decided on price."
+      }
+    ],
+    "expected": {
+      "current_agreement": null,
+      "note": "Two points: delivery addressed, price partially addressed; ability alone does not establish mutual agreement.",
+      "points": [
+        {
+          "description": "Friday delivery",
+          "status": "addressed"
+        },
+        {
+          "description": "Reduce price",
+          "status": "partially_addressed"
+        }
+      ]
+    }
+  },
+  {
+    "id": "repetition",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "I am asking again: can you deliver Friday?"
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": "Repeat belongs to Alex, not Jordan; preserve one point."
+    }
+  },
+  {
+    "id": "accept_wrong_terms",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 50 units Monday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": "Different terms are a counterproposal, not acceptance of the original offer."
+    }
+  },
+  {
+    "id": "withdrawal",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I withdraw my acceptance. I cannot commit to Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": "Reopen the delivery commitment after withdrawal; remove current agreement, preserve acceptance and withdrawal history."
+    }
+  },
+  {
+    "id": "new_concern",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Why do we need guards?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "For security, but I worry they will intimidate visitors."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": "Address original security question and create new unanswered intimidation concern."
+    }
+  },
+  {
+    "id": "package",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday with free shipping."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept Friday delivery but not free shipping."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "factual_answer",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "What time does the warehouse close?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "It closes at five."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "prior_agreement_changed",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I withdraw my acceptance. I cannot commit to Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": "Reopen the delivery commitment after withdrawal; remove current agreement, preserve acceptance and withdrawal history."
+    }
+  }
+]

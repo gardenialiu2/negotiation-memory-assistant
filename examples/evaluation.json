@@ -1,0 +1,162 @@
+{
+  "conversation_id": "synthetic-delivery",
+  "run_id": "illustrative-not-model-results",
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Alex",
+      "text": "Can you deliver 100 units by Friday?"
+    },
+    {
+      "id": "u2",
+      "speaker": "Jordan",
+      "text": "I need to check whether Friday is possible."
+    },
+    {
+      "id": "u3",
+      "speaker": "Jordan",
+      "text": "I can deliver 100 units Monday instead."
+    },
+    {
+      "id": "u4",
+      "speaker": "Alex",
+      "text": "Yes, Monday for 100 units works."
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "c1",
+      "through_utterance_id": "u2",
+      "points": [
+        {
+          "id": "g1",
+          "description": "Deliver 100 units Friday",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ]
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "c2",
+      "through_utterance_id": "u4",
+      "points": [
+        {
+          "id": "g1",
+          "description": "Deliver 100 units Friday",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u3"
+          ]
+        }
+      ],
+      "agreements": [
+        {
+          "id": "ga1",
+          "terms": "100 units delivered Monday",
+          "evidence_ids": [
+            "u3",
+            "u4"
+          ]
+        }
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "checkpoint_id": "c1",
+      "through_utterance_id": "u2",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Deliver 100 units Friday",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ]
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "c2",
+      "through_utterance_id": "u4",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Deliver 100 units Friday",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u3"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "Friday delivery",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u3"
+          ]
+        }
+      ],
+      "agreements": [
+        {
+          "id": "pa1",
+          "terms": "100 units delivered Monday",
+          "evidence_ids": [
+            "u3",
+            "u4"
+          ]
+        }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "checkpoint_id": "c1",
+      "reviewed": true,
+      "points": [
+        {
+          "gold_id": "g1",
+          "prediction_id": "p1",
+          "response_link_valid": true
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "c2",
+      "reviewed": true,
+      "points": [
+        {
+          "gold_id": "g1",
+          "prediction_id": "p1",
+          "response_link_valid": true
+        }
+      ],
+      "agreements": [
+        {
+          "gold_id": "ga1",
+          "prediction_id": "pa1"
+        }
+      ]
+    }
+  ]
+}
