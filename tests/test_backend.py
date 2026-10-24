@@ -101,3 +101,20 @@ def test_invalid_speaker_and_correction(setup):
     add(client,sid)
     assert client.post(f'/api/sessions/{sid}/corrections',json={'target_type':'point','target_id':'p1','changes':{'id':'p2'}}).status_code==422
     assert client.get('/api/sessions/not-valid').status_code==404
+
+def test_reject_remote_origin_and_host(setup):
+    client,sid,_,_=setup
+    assert client.post('/api/sessions',json={'participants':['A','B']},headers={'origin':'https://evil.example'}).status_code==403
+    assert client.get('/api/config',headers={'host':'evil.example'}).status_code==400
+
+def test_audio_combination_and_request_snapshot(setup):
+    client,sid,_,path=setup
+    for i in range(2):
+        result=client.post(f'/api/sessions/{sid}/audio',data={'speaker':'Alex','start_ms':str(i*100),'end_ms':str((i+1)*100),'segment_id':f's{i}'},files={'file':('x.wav',wav(),'audio/wav')})
+        assert result.status_code==200
+    response=client.get(f'/api/sessions/{sid}/recording')
+    with wave.open(io.BytesIO(response.content),'rb') as reader:
+        assert reader.getnframes()==320
+    first=json.loads((path/sid/'model_updates.jsonl').read_text().splitlines()[0])
+    assert len(first['input']['utterances'])==1
+    assert first['prompt_version']=='ledger-v1'

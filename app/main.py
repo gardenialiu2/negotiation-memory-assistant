@@ -7,10 +7,13 @@ import os
 import re
 import uuid
 import zipfile
+import wave
+from urllib.parse import urlparse
 from pathlib import Path
 from typing import Literal
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse, JSONResponse
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
 from dotenv import load_dotenv
@@ -82,10 +85,21 @@ def validate_prediction(data, state):
 
 def create_app(data_dir=None, provider=None):
     app = FastAPI(title='Negotiation Memory Assistant')
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1','[::1]','testserver'])
+    @app.middleware('http')
+    async def local_origin(request, call_next):
+        origin=request.headers.get('origin')
+        if request.method not in ('GET','HEAD','OPTIONS') and origin and urlparse(origin).hostname not in ('localhost','127.0.0.1','::1'):
+            return JSONResponse({'detail':'Only local browser requests are accepted'},status_code=403)
+        return await call_next(request)
     store = Store(data_dir or os.getenv('DATA_DIR', 'sessions'))
     model = provider or Provider()
     locks = {}
     app.state.store, app.state.provider = store, model
+    for interrupted in store.list():
+        if interrupted['status']=='processing':
+            interrupted.update(status='error',last_error='Processing was interrupted. Saved input is safe; retry.')
+            store.save(interrupted)
     def lock(sid):
         return locks.setdefault(sid, asyncio.Lock())
     def read(sid):
@@ -98,6 +112,8 @@ def create_app(data_dir=None, provider=None):
         state.update(status='processing', last_error=None)
         store.save(state)
         raw = None
+        request_snapshot={k:copy.deepcopy(state[k]) for k in ('context','participants','utterances','points','agreements','overrides')}
+        metadata={'model':model.model,'prompt_version':PROMPT_VERSION,'mode':model.mode}
         try:
             raw = await model.analyze(copy.deepcopy(state))
             output = validate_prediction(raw, state)
@@ -111,12 +127,12 @@ def create_app(data_dir=None, provider=None):
             Prediction.model_validate(output)
             state.update(output)
             state.update(status='idle', last_error=None, processed_through=state['utterances'][-1]['id'] if state['utterances'] else None)
-            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':True, 'model':model.model, 'prompt_version':PROMPT_VERSION})
-            store.log(state['id'], 'snapshots', {'state':copy.deepcopy(state), 'display_ready_at':now()})
+            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':True, 'input':request_snapshot, **metadata})
+            store.log(state['id'], 'snapshots', {'state':copy.deepcopy(state), 'display_ready_at':now(), **metadata})
         except Exception as exc:
             message = str(exc) if isinstance(exc, ValueError) else 'Processing failed. Saved input is safe; retry.'
             state.update(status='error', last_error=message)
-            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':False, 'error':message})
+            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':False, 'error':message, 'input':request_snapshot, **metadata})
         store.save(state)
         return state
 
@@ -273,6 +289,30 @@ def create_app(data_dir=None, provider=None):
                 await analyze(state)
                 if state['status']=='error': break
         return state
+
+    @app.get('/api/sessions/{sid}/recording')
+    def recording(sid: str):
+        state=read(sid)
+        segments=sorted(state['audio_segments'],key=lambda s:(s['start_ms'],s['end_ms']))
+        if not segments:
+            raise HTTPException(404,'No recorded audio')
+        output=io.BytesIO()
+        expected=None
+        try:
+            with wave.open(output,'wb') as writer:
+                for segment in segments:
+                    with wave.open(str(store.directory(sid)/'audio'/segment['filename']),'rb') as reader:
+                        params=(reader.getnchannels(),reader.getsampwidth(),reader.getframerate())
+                        if expected is None:
+                            expected=params
+                            writer.setnchannels(params[0]); writer.setsampwidth(params[1]); writer.setframerate(params[2])
+                        elif params!=expected:
+                            raise ValueError('Audio formats differ; use individual segments in export.')
+                        writer.writeframes(reader.readframes(reader.getnframes()))
+        except (wave.Error,ValueError):
+            raise HTTPException(422,'Cannot combine audio formats. Individual segments remain available in export.') from None
+        output.seek(0)
+        return StreamingResponse(output,media_type='audio/wav',headers={'Content-Disposition':f'attachment; filename="{sid}.wav"'})
 
     @app.get('/api/sessions/{sid}/export')
     def export(sid: str):
