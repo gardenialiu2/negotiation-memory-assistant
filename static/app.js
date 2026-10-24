@@ -46,7 +46,7 @@ $('recover').onclick=guard(async()=>{await writeChain;const all=await dbOp('chun
 $('retry').onclick=guard(async()=>{await api(`/api/sessions/${session.id}/retry`,{method:'POST'});await refresh();});$('downloadAudio').onclick=()=>{window.location.href=`/api/sessions/${session.id}/recording`;};$('export').onclick=()=>{window.location.href=`/api/sessions/${session.id}/export`;};
 async function replay(mode){if(recording)throw Error('Pause recording before starting a separate replay.');if(!confirm('Create a new processing run? This may use API quota.'))return;const r=await api(`/api/sessions/${session.id}/replay`,{method:'POST',body:JSON.stringify({mode})});await load(r.id||r.session_id);}
 $('replayTranscript').onclick=guard(()=>replay('transcript'));$('replayAudio').onclick=guard(()=>replay('audio'));
-async function refresh(){if(!session)return;const id=session.id;const result=await api(`/api/sessions/${id}`);if(session?.id===id){session=result;render();}}
+async function refresh(){if(!session)return;const id=session.id;const result=await api(`/api/sessions/${id}`);if(session?.id===id&&JSON.stringify(session)!==JSON.stringify(result)){session=result;render();}}
 async function listSessions(){const result=await api('/api/sessions');const rows=Array.isArray(result)?result:(result.sessions||[]);$('existingSessions').innerHTML=rows.length?'<p class="muted">Resume a saved conversation</p>'+rows.slice().reverse().slice(0,8).map(s=>`<button data-load="${esc(s.id)}">${esc((s.participants||[]).join(' & ')||s.id)}</button>`).join(''):'';}
 $('existingSessions').onclick=guard(async e=>{const b=e.target.closest('[data-load]');if(b)await load(b.dataset.load);});
 window.addEventListener('beforeunload',e=>{if(recording){e.preventDefault();e.returnValue='';}});
