@@ -25,3 +25,18 @@ test('worklet flush emits partial audio before boundary acknowledgement',()=>{
  assert.equal(messages[1].type,'flushed');assert.equal(messages[1].token,7);
  recorder.port.onmessage({data:{type:'flush',token:8}});assert.equal(messages.length,3);
 });
+test('successful refreshed state clears previous processing error',()=>{
+ const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',innerHTML:''});return nodes.get(id);};
+ const session={participants:['A','B'],points:[],agreements:[],utterances:[],status:'error',last_error:'Missing response evidence'};
+ const renderSource=src.slice(src.indexOf('function render('),src.indexOf('function reviewHTML('));
+ const render=vm.runInNewContext(renderSource+';render',{$,session,controls(){},pointHTML(){},utteranceHTML(){},esc:x=>x});
+ render();assert.equal($('error').hidden,false);assert.equal($('retry').hidden,false);
+ session.last_error=null;session.status='idle';render();
+ assert.equal($('error').hidden,true);assert.equal($('error').textContent,'');assert.equal($('retry').hidden,true);
+});
+test('reconnection restores status even when saved state is unchanged',async()=>{
+ const session={id:'test',status:'idle'};let renders=0;
+ const refreshSource=src.slice(src.indexOf('async function refresh('),src.indexOf('async function listSessions('));
+ const refresh=vm.runInNewContext(refreshSource+';refresh',{session,api:async()=>({...session}),$:()=>({textContent:'Connection interrupted · Failed to fetch'}),render:()=>renders++});
+ await refresh();assert.equal(renders,1);
+});

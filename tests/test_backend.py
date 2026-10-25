@@ -117,7 +117,8 @@ def test_audio_combination_and_request_snapshot(setup):
         assert reader.getnframes()==320
     first=json.loads((path/sid/'model_updates.jsonl').read_text().splitlines()[0])
     assert len(first['input']['utterances'])==1
-    assert first['prompt_version']=='ledger-v1'
+    from app.provider import PROMPT_VERSION
+    assert first['prompt_version']==PROMPT_VERSION
 
 def test_failed_transcript_replay_resumes_full_queue_after_restart(setup):
     client,sid,fake,path=setup
@@ -179,3 +180,53 @@ def test_frontend_assets_resolve(setup):
         assert 'javascript' in response.headers['content-type']
     assert client.get('/static/style.css').status_code==200
     assert client.get('/').status_code==200
+
+
+def test_invalid_model_evidence_gets_one_logged_repair(setup):
+    client,sid,fake,path=setup
+    calls=[]
+    original=fake.analyze
+    async def malformed_then_fixed(state):
+        calls.append(state)
+        out=await original(state)
+        if len(calls)==1: out['points'][0]['status']='addressed'
+        return out
+    fake.analyze=malformed_then_fixed
+    result=add(client,sid).json()
+    assert result['status']=='idle'
+    assert len(calls)==2 and 'validation_feedback' in calls[1]
+    assert result['points'][0]['status']=='unaddressed'
+    logs=[json.loads(s) for s in (path/sid/'model_updates.jsonl').read_text().splitlines()]
+    assert logs[0]['valid'] is False and logs[0]['repair_pending']
+    assert logs[1]['valid'] is True
+
+
+def test_invalid_model_repair_is_bounded_and_preserves_input(setup):
+    client,sid,fake,path=setup
+    calls=[]
+    original=fake.analyze
+    async def always_bad(state):
+        calls.append(state)
+        out=await original(state)
+        out['points'][0]['status']='addressed'
+        return out
+    fake.analyze=always_bad
+    result=add(client,sid).json()
+    assert len(calls)==2 and result['status']=='error'
+    assert len(result['utterances'])==1 and result['points']==[]
+
+
+def test_empty_transcription_does_not_block_next_turn_or_audio_replay(setup):
+    client,sid,fake,path=setup
+    async def transcribe(path):
+        return '' if path.name=='silent.wav' else 'Can delivery happen Friday?'
+    fake.transcribe=transcribe
+    for i,name in enumerate(['silent','speech']):
+        result=client.post(f'/api/sessions/{sid}/audio',data={'speaker':'Alex','start_ms':i*100,'end_ms':(i+1)*100,'segment_id':name},files={'file':('x.wav',wav(),'audio/wav')}).json()
+        assert result['status']=='idle'
+    assert len(result['utterances'])==1
+    assert result['audio_segments'][0]['no_speech']
+    assert (path/sid/'audio'/'silent.wav').exists()
+    replay=client.post(f'/api/sessions/{sid}/replay',json={'mode':'audio'}).json()
+    assert replay['status']=='idle' and replay['replay_cursor']==2
+    assert len(replay['utterances'])==1

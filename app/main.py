@@ -118,7 +118,15 @@ def create_app(data_dir=None, provider=None):
         metadata={'model':model.model,'prompt_version':PROMPT_VERSION,'mode':model.mode}
         try:
             raw = await model.analyze(copy.deepcopy(state))
-            output = validate_prediction(raw, state)
+            try:
+                output = validate_prediction(raw, state)
+            except ValueError as invalid:
+                # Preserve rejected output, then allow one model repair. Never invent evidence.
+                store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':False, 'error':str(invalid), 'input':request_snapshot, 'repair_pending':True, **metadata})
+                repair_state = copy.deepcopy(state)
+                repair_state['validation_feedback'] = {'error':str(invalid), 'rejected_output':raw, 'instruction':'Return a complete corrected ledger. Use only actual supporting utterances; keep unsupported points unaddressed.'}
+                raw = await model.analyze(repair_state)
+                output = validate_prediction(raw, state)
             for collection in ('points', 'agreements'):
                 for record in output[collection]:
                     overrides = state['overrides'].get(record['id'], {})
@@ -182,7 +190,11 @@ def create_app(data_dir=None, provider=None):
             return True
         try:
             text = await model.transcribe(store.directory(state['id'])/'audio'/segment['filename'])
-            append_utterance(state, UtteranceInput(speaker=segment['speaker'],text=text,start_ms=segment['start_ms'],end_ms=segment['end_ms']), segment['filename'])
+            if text.strip():
+                append_utterance(state, UtteranceInput(speaker=segment['speaker'],text=text,start_ms=segment['start_ms'],end_ms=segment['end_ms']), segment['filename'])
+            else:
+                segment['no_speech'] = True
+                store.log(state['id'], 'speaker_events', {'segment_id':segment['id'], 'no_speech':True})
             segment['transcribed'] = True
             store.save(state)
             return True
@@ -289,6 +301,10 @@ def create_app(data_dir=None, provider=None):
                 segment=next(s for s in state['audio_segments'] if s['id']==item['segment_id'])
                 if not segment['transcribed'] and not await transcribe_segment(state,segment):
                     return state
+                if segment.get('no_speech'):
+                    state['replay_cursor'] += 1
+                    store.save(state)
+                    continue
                 item['utterance_id']=next(u['id'] for u in state['utterances'] if u.get('audio_file')==segment['filename'])
                 store.save(state)
             if state['processed_through'] != item['utterance_id']:
