@@ -201,7 +201,7 @@ def test_invalid_model_evidence_gets_one_logged_repair(setup):
     assert logs[1]['valid'] is True
 
 
-def test_invalid_model_repair_is_bounded_and_preserves_input(setup):
+def test_unsupported_closure_stays_open_after_bounded_repair(setup):
     client,sid,fake,path=setup
     calls=[]
     original=fake.analyze
@@ -212,8 +212,14 @@ def test_invalid_model_repair_is_bounded_and_preserves_input(setup):
         return out
     fake.analyze=always_bad
     result=add(client,sid).json()
-    assert len(calls)==2 and result['status']=='error'
-    assert len(result['utterances'])==1 and result['points']==[]
+    assert len(calls)==2 and result['status']=='idle'
+    assert len(result['utterances'])==1
+    assert result['points'][0]['status']=='unaddressed'
+    assert result['points'][0]['needs_review'] is True
+    logged=json.loads((path/sid/'model_updates.jsonl').read_text().splitlines()[-1])
+    assert logged['valid'] is False and logged['applied_valid'] is True
+    assert logged['output']['points'][0]['status']=='addressed'
+    assert logged['applied_output']['points'][0]['status']=='unaddressed'
 
 
 def test_empty_transcription_does_not_block_next_turn_or_audio_replay(setup):
@@ -230,3 +236,14 @@ def test_empty_transcription_does_not_block_next_turn_or_audio_replay(setup):
     replay=client.post(f'/api/sessions/{sid}/replay',json={'mode':'audio'}).json()
     assert replay['status']=='idle' and replay['replay_cursor']==2
     assert len(replay['utterances'])==1
+
+
+def test_one_sided_proposal_cannot_be_current_agreement(setup):
+    client,sid,_,_=setup
+    state=add(client,sid,'Three firewood for me. Is that a deal?').json()
+    agreement={'id':'a1','terms':'Three firewood','evidence_ids':['u1'],'status':'current','needs_review':False}
+    with pytest.raises(ValueError,match='both participants'):
+        validate_prediction({'points':state['points'],'agreements':[agreement]},state)
+    state=add(client,sid,'Yes, agreed.',speaker='Jordan').json()
+    agreement['evidence_ids']=['u1','u2']
+    assert validate_prediction({'points':state['points'],'agreements':[agreement]},state)['agreements']

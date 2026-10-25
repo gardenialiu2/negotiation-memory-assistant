@@ -76,6 +76,10 @@ def validate_prediction(data, state):
             refs = record['evidence_ids'] + record.get('response_ids', [])
             if not set(refs).issubset(utterances):
                 raise ValueError('Model cited unknown transcript evidence')
+            if collection == 'agreements' and record['status'] == 'current':
+                speakers = {u['speaker'] for u in state['utterances'] if u['id'] in record['evidence_ids']}
+                if len(speakers) < 2:
+                    raise ValueError('Current agreements require proposal and acceptance evidence from both participants')
             if collection == 'points' and record['speaker'] not in state['participants']:
                 raise ValueError('Model used an unknown speaker')
             if collection == 'points' and record['status'] != 'unaddressed' and not record['response_ids']:
@@ -114,6 +118,7 @@ def create_app(data_dir=None, provider=None):
         state.update(status='processing', last_error=None)
         store.save(state)
         raw = None
+        model_output_valid = True
         request_snapshot={k:copy.deepcopy(state[k]) for k in ('context','participants','utterances','points','agreements','overrides')}
         metadata={'model':model.model,'prompt_version':PROMPT_VERSION,'mode':model.mode}
         try:
@@ -126,7 +131,15 @@ def create_app(data_dir=None, provider=None):
                 repair_state = copy.deepcopy(state)
                 repair_state['validation_feedback'] = {'error':str(invalid), 'rejected_output':raw, 'instruction':'Return a complete corrected ledger. Use only actual supporting utterances; keep unsupported points unaddressed.'}
                 raw = await model.analyze(repair_state)
-                output = validate_prediction(raw, state)
+                # Unsupported closure must never hide an outstanding point. Keep it
+                # open and explicitly flagged, while retaining the raw model output.
+                conservative = copy.deepcopy(raw)
+                if isinstance(conservative, dict):
+                    for point in conservative.get('points', []):
+                        if isinstance(point, dict) and point.get('status') in ('addressed', 'partially_addressed') and not point.get('response_ids'):
+                            point.update(status='unaddressed', needs_review=True)
+                output = validate_prediction(conservative, state)
+                model_output_valid = conservative == raw
             for collection in ('points', 'agreements'):
                 for record in output[collection]:
                     overrides = state['overrides'].get(record['id'], {})
@@ -137,7 +150,7 @@ def create_app(data_dir=None, provider=None):
             Prediction.model_validate(output)
             state.update(output)
             state.update(status='idle', last_error=None, processed_through=state['utterances'][-1]['id'] if state['utterances'] else None)
-            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':True, 'input':request_snapshot, **metadata})
+            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'applied_output':output, 'valid':model_output_valid, 'applied_valid':True, 'input':request_snapshot, **metadata})
             store.log(state['id'], 'snapshots', {'state':copy.deepcopy(state), 'display_ready_at':now(), **metadata})
         except Exception as exc:
             message = str(exc) if isinstance(exc, ValueError) else 'Processing failed. Saved input is safe; retry.'
