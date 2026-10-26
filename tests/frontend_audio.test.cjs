@@ -26,7 +26,7 @@ test('worklet flush emits partial audio before boundary acknowledgement',()=>{
  recorder.port.onmessage({data:{type:'flush',token:8}});assert.equal(messages.length,3);
 });
 test('successful refreshed state clears previous processing error',()=>{
- const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',innerHTML:''});return nodes.get(id);};
+ const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',innerHTML:'',dataset:{}});return nodes.get(id);};
  const session={participants:['A','B'],points:[],agreements:[],utterances:[],status:'error',last_error:'Missing response evidence'};
  const renderSource=src.slice(src.indexOf('function render('),src.indexOf('function reviewHTML('));
  const render=vm.runInNewContext(renderSource+';render',{$,session,controls(){},pointHTML(){},utteranceHTML(){},esc:x=>x});
