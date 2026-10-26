@@ -85,11 +85,13 @@ def validate_prediction(data, state):
 
 def create_app(data_dir=None, provider=None):
     app = FastAPI(title='Negotiation Memory Assistant')
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1','[::1]','testserver'])
+    # Optional extra hostnames (comma-separated), e.g. a Cloudflare Tunnel hostname.
+    extra_hosts=[h.strip() for h in os.getenv('ALLOWED_HOSTS','').split(',') if h.strip()]
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1','[::1]','testserver',*extra_hosts])
     @app.middleware('http')
     async def local_origin(request, call_next):
         origin=request.headers.get('origin')
-        if request.method not in ('GET','HEAD','OPTIONS') and origin and urlparse(origin).hostname not in ('localhost','127.0.0.1','::1'):
+        if request.method not in ('GET','HEAD','OPTIONS') and origin and urlparse(origin).hostname not in ('localhost','127.0.0.1','::1',*extra_hosts):
             return JSONResponse({'detail':'Only local browser requests are accepted'},status_code=403)
         return await call_next(request)
     store = Store(data_dir or os.getenv('DATA_DIR', 'sessions'))

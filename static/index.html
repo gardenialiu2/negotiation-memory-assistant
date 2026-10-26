@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Common Ground · Negotiation memory</title><link rel="stylesheet" href="/static/style.css"></head>
 <body>
-<header><a class="brand" href="/">◈ <span>Common Ground<small>NEGOTIATION MEMORY</small></span></a><div class="header-actions"><span class="local">● Local session</span><button id="newSession" class="secondary">New session</button></div></header>
+<header><a class="brand" href="/">◈ <span>Common Ground<small>NEGOTIATION MEMORY</small></span></a><div class="header-actions"><button id="newSession" class="secondary">New session</button></div></header>
 <main>
 <section id="setup" class="setup card"><div class="eyebrow">A SHARED RECORD, ONE CONVERSATION</div><h1>Keep the conversation<br>in view.</h1><p class="intro">Track the points you raise, the responses they receive, and the commitments you make—together.</p><form id="setupForm"><div class="two-col"><label>First participant<input id="person1" required maxlength="80" placeholder="e.g. Alex"></label><label>Second participant<input id="person2" required maxlength="80" placeholder="e.g. Jordan"></label></div><label>Shared context <span class="muted">optional</span><textarea id="context" rows="3" placeholder="Shared background and terminology. Keep private role information out."></textarea></label><button class="primary" type="submit">Create conversation <span>→</span></button></form><div id="existingSessions"></div></section>
 <section id="workspace" hidden>
