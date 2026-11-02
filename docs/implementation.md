@@ -11,7 +11,7 @@ The default **demo** provider creates provisional unresolved points from entered
 1. Install Python 3.12+ and obtain the repository.
 2. Run `./launch.command` and open http://127.0.0.1:8000 in a modern browser with microphone support.
 3. For live mode, copy `.env.example` to `.env`, set `APP_MODE=live`, and enter your authorized HUIT key and model IDs. Restart the server after changes.
-4. Test with a short permitted conversation before class. Audio/text are transmitted to HUIT. No account or network deployment is needed; the server binds to 127.0.0.1.
+4. Test with a short permitted conversation before class. Audio/text are transmitted to HUIT. No account or network deployment is needed; the server binds to 127.0.0.1. For optional access from other laptops, see `docs/remote-access.md`.
 5. Repeat the actual microphone and two-speaker check on every laptop.
 
 `requirements-lock.txt` records the tested Python environment. Install it instead of requirements.txt when reproducing that environment exactly. Use `node --test tests/frontend_audio.test.cjs` for audio-encoding tests and `.venv/bin/python -m pytest` for backend/evaluation tests.
