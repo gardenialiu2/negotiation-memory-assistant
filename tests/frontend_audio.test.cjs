@@ -29,7 +29,7 @@ test('successful refreshed state clears previous processing error',()=>{
  const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',innerHTML:'',dataset:{}});return nodes.get(id);};
  const session={participants:['A','B'],points:[],agreements:[],utterances:[],status:'error',last_error:'Missing response evidence'};
  const renderSource=src.slice(src.indexOf('function render('),src.indexOf('function reviewHTML('));
- const render=vm.runInNewContext(renderSource+';render',{$,session,controls(){},pointHTML(){},utteranceHTML(){},esc:x=>x});
+ const render=vm.runInNewContext(renderSource+';render',{$,session,controls(){},pointHTML(){},agreementHTML(){},utteranceHTML(){},renderAnalysis(){},document:{querySelector:()=>({dataset:{}})},esc:x=>x});
  render();assert.equal($('error').hidden,false);assert.equal($('retry').hidden,false);
  session.last_error=null;session.status='idle';render();
  assert.equal($('error').hidden,true);assert.equal($('error').textContent,'');assert.equal($('retry').hidden,true);

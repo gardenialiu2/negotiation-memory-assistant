@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>Common Ground</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css?v=9">
 </head>
 <body>
 <!-- Icon set: drawn for this app, 20px grid, 1.6px stroke -->
@@ -43,41 +44,44 @@
     <h1>Every point, every answer, every agreement.</h1>
     <p class="intro">A live, shared record for two-party negotiations.</p>
     <figure class="hero-art" aria-hidden="true">
+      <!-- Two fans of hairlines, one per party, converging on a single agreement point -->
       <svg viewBox="0 0 560 300">
         <defs>
-          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E3E8EE" stroke-width="1"/></pattern>
-          <pattern id="hatchA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E9EFFC"/><path d="M0 0V6" stroke="#2B59C3" stroke-width="1.2" opacity=".35"/></pattern>
-          <pattern id="hatchB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#FCF2E1"/><path d="M0 0V6" stroke="#A15C07" stroke-width="1.2" opacity=".35"/></pattern>
+          <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="iris-1"/><stop offset=".5" class="iris-2"/><stop offset="1" class="iris-3"/></linearGradient>
+          <radialGradient id="halo"><stop offset="0" class="halo-in"/><stop offset="1" class="halo-out"/></radialGradient>
         </defs>
-        <rect width="560" height="300" fill="url(#grid)"/>
-        <!-- table -->
-        <rect x="150" y="214" width="260" height="10" fill="#172230"/>
-        <path d="M170 224v58M390 224v58" stroke="#172230" stroke-width="6"/>
-        <!-- party A figure -->
-        <rect x="58" y="148" width="64" height="76" fill="#2B59C3"/>
-        <rect x="72" y="104" width="36" height="36" fill="#2B59C3"/>
-        <rect x="46" y="224" width="88" height="8" fill="#172230"/>
-        <!-- party B figure -->
-        <rect x="438" y="148" width="64" height="76" fill="#A15C07"/>
-        <rect x="452" y="104" width="36" height="36" fill="#A15C07"/>
-        <rect x="426" y="224" width="88" height="8" fill="#172230"/>
-        <!-- speech A -->
-        <path d="M40 22h170v62H96l-18 18V84H40z" fill="url(#hatchA)" stroke="#2B59C3" stroke-width="2"/>
-        <path d="M56 42h120M56 58h86" stroke="#2B59C3" stroke-width="5"/>
-        <!-- speech B -->
-        <path d="M350 40h170v62h-38v18l-18-18H350z" fill="url(#hatchB)" stroke="#A15C07" stroke-width="2"/>
-        <path d="M366 60h120M366 76h70" stroke="#A15C07" stroke-width="5"/>
-        <!-- ledger sheet on table -->
-        <g transform="translate(222 120)">
-          <rect width="116" height="94" fill="#fff" stroke="#172230" stroke-width="2"/>
-          <rect width="116" height="16" fill="#172230"/>
-          <circle cx="16" cy="34" r="6" fill="#2B59C3"/><path d="M30 34h70" stroke="#172230" stroke-width="3"/>
-          <circle cx="16" cy="54" r="6" fill="none" stroke="#A15C07" stroke-width="2.5"/><path d="M16 48a6 6 0 0 1 0 12z" fill="#A15C07"/><path d="M30 54h56" stroke="#172230" stroke-width="3"/>
-          <path d="M10 74l6 6 6-6-6-6z" fill="#1F7A4D"/><path d="M30 74h64" stroke="#1F7A4D" stroke-width="3"/>
-        </g>
-        <!-- threads from speech into ledger -->
-        <path d="M120 102C170 130 190 150 222 154" fill="none" stroke="#2B59C3" stroke-width="2" stroke-dasharray="4 4"/>
-        <path d="M440 120C400 140 370 168 338 174" fill="none" stroke="#A15C07" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="280" cy="150" r="70" fill="url(#halo)"/>
+        <line class="fan-a" x1="0" y1="12.0" x2="280" y2="150" opacity="0.35"/>
+        <line class="fan-b" x1="560" y1="12.0" x2="280" y2="150" opacity="0.35"/>
+        <line class="fan-a" x1="0" y1="31.7" x2="280" y2="150" opacity="0.44"/>
+        <line class="fan-b" x1="560" y1="31.7" x2="280" y2="150" opacity="0.44"/>
+        <line class="fan-a" x1="0" y1="51.4" x2="280" y2="150" opacity="0.54"/>
+        <line class="fan-b" x1="560" y1="51.4" x2="280" y2="150" opacity="0.54"/>
+        <line class="fan-a" x1="0" y1="71.1" x2="280" y2="150" opacity="0.63"/>
+        <line class="fan-b" x1="560" y1="71.1" x2="280" y2="150" opacity="0.63"/>
+        <line class="fan-a" x1="0" y1="90.9" x2="280" y2="150" opacity="0.72"/>
+        <line class="fan-b" x1="560" y1="90.9" x2="280" y2="150" opacity="0.72"/>
+        <line class="fan-a" x1="0" y1="110.6" x2="280" y2="150" opacity="0.81"/>
+        <line class="fan-b" x1="560" y1="110.6" x2="280" y2="150" opacity="0.81"/>
+        <line class="fan-a" x1="0" y1="130.3" x2="280" y2="150" opacity="0.91"/>
+        <line class="fan-b" x1="560" y1="130.3" x2="280" y2="150" opacity="0.91"/>
+        <line class="fan-a" x1="0" y1="150.0" x2="280" y2="150" opacity="1.00"/>
+        <line class="fan-b" x1="560" y1="150.0" x2="280" y2="150" opacity="1.00"/>
+        <line class="fan-a" x1="0" y1="169.7" x2="280" y2="150" opacity="0.91"/>
+        <line class="fan-b" x1="560" y1="169.7" x2="280" y2="150" opacity="0.91"/>
+        <line class="fan-a" x1="0" y1="189.4" x2="280" y2="150" opacity="0.81"/>
+        <line class="fan-b" x1="560" y1="189.4" x2="280" y2="150" opacity="0.81"/>
+        <line class="fan-a" x1="0" y1="209.1" x2="280" y2="150" opacity="0.72"/>
+        <line class="fan-b" x1="560" y1="209.1" x2="280" y2="150" opacity="0.72"/>
+        <line class="fan-a" x1="0" y1="228.9" x2="280" y2="150" opacity="0.63"/>
+        <line class="fan-b" x1="560" y1="228.9" x2="280" y2="150" opacity="0.63"/>
+        <line class="fan-a" x1="0" y1="248.6" x2="280" y2="150" opacity="0.54"/>
+        <line class="fan-b" x1="560" y1="248.6" x2="280" y2="150" opacity="0.54"/>
+        <line class="fan-a" x1="0" y1="268.3" x2="280" y2="150" opacity="0.44"/>
+        <line class="fan-b" x1="560" y1="268.3" x2="280" y2="150" opacity="0.44"/>
+        <line class="fan-a" x1="0" y1="288.0" x2="280" y2="150" opacity="0.35"/>
+        <line class="fan-b" x1="560" y1="288.0" x2="280" y2="150" opacity="0.35"/>
+        <path d="M280 136l14 14-14 14-14-14z" fill="url(#iris)"/>
       </svg>
     </figure>
   </div>
@@ -120,22 +124,27 @@
   <div id="error" role="alert" hidden></div>
   <div id="recovery" class="notice" hidden><span>Audio from an interrupted recording is saved in this browser.</span><button id="recover">Recover and upload</button></div>
 
+  <!-- Live view: what is still open, the conversation, and what is settled. Each list shows at most
+       four items at a glance (working memory holds about four chunks); the rest wait in a fold. -->
   <div class="negotiation-layout" id="ledgerView" role="tabpanel">
-    <section class="ledger panel" aria-labelledby="ledgerHeading">
-      <div class="panel-head"><svg class="ico"><use href="#i-points"/></svg><h2 id="ledgerHeading">Points on the table</h2><span id="pointCount" class="count">0</span></div>
+    <section class="open panel" aria-labelledby="openHeading">
+      <div class="panel-head"><h2 id="openHeading">Still open</h2><span class="panel-note">Oldest first</span><span id="unresolvedCount" class="count">0</span></div>
       <div class="panel-body">
-        <div id="openPoints"></div>
-        <details id="addressedDetails" class="fold"><summary id="addressedSummary">Addressed (0)</summary><div id="addressedPoints"></div></details>
-        <details class="fold agreement-section" open><summary><svg class="ico"><use href="#i-hand"/></svg>Agreed terms</summary><div id="agreements"></div></details>
+        <div id="unresolvedPoints"></div>
+        <details id="moreOpen" class="fold" hidden><summary id="moreOpenSummary"></summary><div id="moreOpenPoints"></div></details>
       </div>
     </section>
     <section class="transcript panel" aria-labelledby="transcriptHeading">
-      <div class="panel-head"><svg class="ico"><use href="#i-chat"/></svg><h2 id="transcriptHeading">Transcript</h2></div>
+      <div class="panel-head"><h2 id="transcriptHeading">Transcript</h2></div>
       <div id="transcriptBody"><div id="utterances" role="log" aria-label="Conversation transcript"></div></div>
     </section>
-    <aside class="unresolved panel" aria-labelledby="followHeading">
-      <div class="panel-head"><svg class="ico"><use href="#i-flag"/></svg><h2 id="followHeading">Still to address</h2><span id="unresolvedCount" class="count">0</span></div>
-      <div id="unresolvedPoints" class="panel-body"></div>
+    <aside class="settled panel" aria-labelledby="agreedHeading">
+      <div class="panel-head"><h2 id="agreedHeading">Agreed</h2><span id="agreementCount" class="count">0</span></div>
+      <div class="panel-body">
+        <div id="agreements"></div>
+        <details id="moreAgreements" class="fold" hidden><summary id="moreAgreementsSummary"></summary><div id="moreAgreementsPoints"></div></details>
+        <details id="addressedDetails" class="fold" hidden><summary id="addressedSummary">Addressed (0)</summary><div id="addressedPoints"></div></details>
+      </div>
     </aside>
   </div>
 
@@ -239,6 +248,6 @@
   </form>
 </dialog>
 <footer><span>Common Ground</span><span>Live mode sends audio and text to HUIT.</span></footer>
-<script src="/static/app.js?v=8" defer></script>
+<script src="/static/app.js?v=9" defer></script>
 </body>
 </html>
