@@ -13,13 +13,64 @@ function clearError(){$('error').hidden=true;$('globalError').hidden=true;}
 const guard = fn => async(...args)=>{try{await fn(...args);}catch(e){fail(e);}};
 function speakerName(){return session.participants[selected];}
 function lastEnd(){return Math.max(0,...(session?.utterances||[]).map(u=>u.end_ms||0));}
-function setSpeakerButtons(){for(let i=0;i<2;i++){const b=$(`speaker${i}`);b.innerHTML=`<kbd>${i+1}</kbd>${esc(session.participants[i])}`;b.classList.toggle('selected',selected===i);b.setAttribute('aria-pressed',String(selected===i));b.disabled=busy;}}
-function controls(){setSpeakerButtons();$('record').hidden=recording;$('pause').hidden=!recording;$('end').hidden=!recording;$('microphone').disabled=recording;$('record').disabled=busy;$('pause').disabled=busy;$('end').disabled=busy;$('captureStatus').textContent=recording?`Recording · ${speakerName()}`:'Recording stopped';$('recordDot').classList.toggle('recording',recording);}
-async function load(id){if(recording)await stop();session=await api(`/api/sessions/${encodeURIComponent(id)}`);localStorage.setItem('common-ground-session',session.id);$('setup').hidden=true;$('workspace').hidden=false;selected=0;render();await checkRecovery();}
-function render(){if(!session)return;$('sessionTitle').textContent=session.participants.join(' & ');controls();const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),raisedAt=p=>Math.min(...(p.evidence_ids||[]).map(id=>order.get(id)??Infinity));const points=(session.points||[]).slice().sort((a,b)=>raisedAt(a)-raisedAt(b));const open=points.filter(p=>p.status!=='addressed');const addressed=points.filter(p=>p.status==='addressed');const agreements=(session.agreements||[]).filter(a=>a.status!=='withdrawn');$('unresolvedCount').textContent=open.length;$('unresolvedPoints').innerHTML=open.slice(0,FOCUS).map(pointHTML).join('')||(points.length?'<div class="empty">Nothing open. Every point so far has been addressed.</div>':'<div class="empty">No points yet. Start recording, or add a turn under Session tools.</div>');fold('moreOpen',open.slice(FOCUS),pointHTML,n=>`${n} more open`);$('agreementCount').textContent=agreements.length;$('agreements').innerHTML=agreements.slice(0,FOCUS).map(agreementHTML).join('')||'<div class="empty">Terms both sides explicitly accept appear here.</div>';fold('moreAgreements',agreements.slice(FOCUS),agreementHTML,n=>`${n} more agreed`);$('addressedDetails').hidden=!addressed.length;$('addressedSummary').textContent=`Addressed points (${addressed.length})`;$('addressedPoints').innerHTML=addressed.map(pointHTML).join('');renderTranscript();renderAnalysis();const st=session.status||'idle';document.querySelector('.pulse').dataset.state=session.last_error?'error':st;$('analysisStatus').textContent=`${st==='idle'?'Up to date':st[0].toUpperCase()+st.slice(1)}${session.processed_through?`, analyzed through turn ${String(session.processed_through).replace(/^u/,'')}`:', no analysis yet'}`;$('retry').hidden=!session.last_error;if(session.last_error){$('error').textContent=session.last_error;$('error').hidden=false;}else{$('error').textContent='';$('error').hidden=true;}}
-// Working memory holds about four chunks, so each live list shows four items and folds the rest.
-const FOCUS=4;
-function fold(id,items,html,label){$(id).hidden=!items.length;$(`${id}Summary`).textContent=label(items.length);$(`${id}Points`).innerHTML=items.map(html).join('');}
+function setSpeakerButtons(){for(let i=0;i<2;i++){const b=$(`speaker${i}`);b.title=`Tap when ${personName(session.participants[i])} starts speaking (or press ${i+1})`;b.classList.toggle('selected',selected===i);b.setAttribute('aria-pressed',String(selected===i));b.disabled=busy;}}
+// Where a session is: 'entrance' before recording starts, 'live' during the negotiation, 'ended' after End recording.
+// Kept in this browser; a session reopened without one counts as ended if it has turns, so its map and analysis show.
+const stageKey=id=>`common-ground-stage:${id}`;
+function stage(){if(!session)return 'entrance';let s;try{s=localStorage.getItem(stageKey(session.id));}catch{}const turns=(session.utterances||[]).length;if(!s)return turns?'ended':'entrance';return s==='entrance'&&turns?'live':s;}
+function setStage(s){try{localStorage.setItem(stageKey(session.id),s);}catch{}}
+function controls(){setSpeakerButtons();const st=stage();document.body.dataset.speaker=selected;document.body.dataset.stage=st;document.body.toggleAttribute('data-recording',recording);if(st!=='ended'&&view!=='ledger')setView('ledger');$('record').hidden=recording;$('record').textContent=st==='live'?'Resume recording':'Start recording';$('pause').hidden=!recording;$('end').hidden=!(recording||st==='live');$('microphone').disabled=recording;$('record').disabled=busy;$('pause').disabled=busy;$('end').disabled=busy;$('captureStatus').textContent=recording?'Recording':{live:'Paused',ended:'Session ended'}[st]||'Not recording yet';$('recordDot').classList.toggle('recording',recording);}
+async function load(id){if(recording)await stop();stopTest();$('entrance').classList.remove('tested');session=await api(`/api/sessions/${encodeURIComponent(id)}`);localStorage.setItem('common-ground-session',session.id);$('setup').hidden=true;$('workspace').hidden=false;selected=0;render();await checkRecovery();}
+function render(){if(!session)return;$('sessionTitle').textContent=session.participants.join(' & ');controls();const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),raisedAt=p=>Math.min(...(p.evidence_ids||[]).map(id=>order.get(id)??Infinity)),settledAt=a=>Math.max(-1,...(a.evidence_ids||[]).map(id=>order.get(id)??-1));const points=(session.points||[]).slice().sort((a,b)=>raisedAt(a)-raisedAt(b));const agreements=(session.agreements||[]).filter(a=>a.status!=='withdrawn').sort((a,b)=>settledAt(b)-settledAt(a));renderIssues(points,agreements);$('agreementCount').textContent=agreements.length;$('agreementCount').dataset.n=agreements.length;$('agreements').innerHTML=agreements.map(agreementHTML).join('')||'<div class="empty">Terms you both explicitly accept appear here.</div>';renderTranscript();renderAnalysis();if($('recap').open)renderRecap();const st=session.status||'idle';document.querySelector('.pulse').dataset.state=session.last_error?'error':st;$('analysisStatus').textContent=`${st==='idle'?'Up to date':st[0].toUpperCase()+st.slice(1)}${session.processed_through?`, analyzed through turn ${String(session.processed_through).replace(/^u/,'')}`:', no analysis yet'}`;$('retry').hidden=!session.last_error;if(session.last_error){$('error').textContent=session.last_error;$('error').hidden=false;}else{$('error').textContent='';$('error').hidden=true;}}
+const personName=s=>String(s).replace(/\s*\(.*\)\s*$/,'')||String(s);
+const ISSUE={partially_addressed:'Partly answered',addressed:'Answered',contested:'Contested',agreed:'Agreed'};
+// One column per person, newest issue first, numbered down the column as shown. Issues that contest each other
+// share a row, placed by the newer one; agreed issues are struck through at the bottom.
+// Links come from the model (contests on points, point_ids on agreements) when it gives them. Until then they are
+// read from the turns the model cites: when a point's reply turn is the turn where the other person raised a point,
+// the two are linked; an agreement settles the one point raised in its proposal turn, plus that point's direct
+// replies. Deliberately strict: when it is unclear, a point stays open rather than being struck through wrongly.
+function issueLinks(points,agreements){
+  const P=session.participants,side=p=>p.speaker===P[1]?1:0,order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),at=id=>order.get(id)??Infinity;
+  const replies=[];
+  if(points.some(p=>Array.isArray(p.contests)))for(const p of points)for(const id of p.contests||[])replies.push([p.id,id]);
+  else for(const a of points)for(const b of points)if(side(a)!==side(b)&&(a.response_ids||[]).some(id=>(b.evidence_ids||[]).includes(id)))replies.push([a.id,b.id]);
+  const settles=new Map(agreements.map(a=>{
+    if(Array.isArray(a.point_ids))return [a.id,a.point_ids];
+    const ev=a.evidence_ids||[];if(!ev.length)return [a.id,[]];
+    const first=ev.reduce((m,id)=>at(id)<at(m)?id:m),base=points.filter(p=>(p.evidence_ids||[]).includes(first));
+    if(base.length!==1)return [a.id,[]];
+    const ids=new Set([base[0].id]);for(const [x,y] of replies){if(x===base[0].id)ids.add(y);if(y===base[0].id)ids.add(x);}
+    return [a.id,[...ids]];
+  }));
+  return {replies,settles};
+}
+function renderIssues(points,agreements){
+  const P=session.participants,side=p=>p.speaker===P[1]?1:0;
+  const {replies,settles}=issueLinks(points,agreements);
+  const agreed=new Set([...settles.values()].flat()),open=p=>!agreed.has(p.id)&&p.status!=='addressed',byId=new Map(points.map(p=>[p.id,p]));
+  const group=new Map(),join=(a,b)=>{const g=new Set([...(group.get(a)||[a]),...(group.get(b)||[b])]);for(const x of g)group.set(x,g);};
+  for(const [a,b] of replies){const p=byId.get(a),q=byId.get(b);if(p&&q&&side(p)!==side(q)&&open(p)&&open(q))join(a,b);}
+  const rows=[],settled=[[],[]],shown=new Set();let seg=[[],[]];
+  const flush=()=>{if(seg[0].length||seg[1].length)rows.push({cols:seg});seg=[[],[]];};
+  for(const p of points.slice().reverse()){
+    if(agreed.has(p.id)){settled[side(p)].push(p);continue;}
+    const g=group.get(p.id);
+    if(!g){seg[side(p)].push(p);continue;}
+    if(shown.has(g))continue;shown.add(g);flush();
+    const members=points.filter(x=>g.has(x.id)).reverse();rows.push({pair:true,cols:[members.filter(x=>!side(x)),members.filter(x=>side(x))]});
+  }
+  flush();if(settled[0].length||settled[1].length)rows.push({settled:true,cols:settled});
+  const state=p=>agreed.has(p.id)?'agreed':group.has(p.id)?'contested':p.status;
+  const count=[0,0],cell=(items,i)=>`<div class="stack">${items.map(p=>issueHTML(p,++count[i],state(p))).join('')}</div>`;
+  $('issues').innerHTML=rows.map(r=>`<div class="row${r.pair?' contested':''}${r.settled?' settled':''}">${cell(r.cols[0],0)}${r.pair?'<span class="tie" aria-hidden="true"></span>':''}${cell(r.cols[1],1)}</div>`).join('')||'<div class="empty">Points appear under each name as they’re raised.</div>';
+  [0,1].forEach(i=>{const id='AB'[i],[,name,role]=String(P[i]).match(/^(.*?)\s*(?:\((.*)\))?\s*$/);
+    $(`name${id}`).textContent=name;$(`role${id}`).textContent=role||'';$(`count${id}`).textContent=points.filter(p=>side(p)===i&&open(p)).length;});
+}
+function issueHTML(p,n,state){const label=ISSUE[state],flags=reviewHTML(p);return `<article class="issue is-${esc(state)}"><span class="num">${n}</span><div class="issue-body"><button class="point-text" data-evidence="point:${esc(p.id)}" title="View evidence">${esc(p.description)}</button>${label||flags?`<div class="point-meta">${label?`<span class="status">${label}</span>`:''}${flags}</div>`:''}</div>${rowMenu('point',p.id)}</article>`;}
+// One hairline per turn, running from the speaker's side to where the sides meet. Golden-ratio spacing keeps
+// earlier threads exactly where they were as new turns arrive, so nothing on screen moves.
+function threadsSVG(lines){const seen=[0,0];return lines.map(({side,kind})=>{const s=(++seen[side]*.618034%1)*920,x=s<600?0:s-600,y=s<600?600-s:0;return `<line x1="${(side?1000-x:x).toFixed(1)}" y1="${y.toFixed(1)}" x2="500" y2="600" class="thread ${side?'t-b':'t-a'} ${kind||''}"/>`;}).join('');}
 function renderTranscript(){
   const list=$('utterances'),all=session.utterances||[];
   const key=JSON.stringify([session.id,all]);
@@ -31,11 +82,13 @@ function renderTranscript(){
   // Mark turns the ledger has not caught up with by class only, so playing audio is not re-rendered.
   const analyzed=all.findIndex(u=>u.id===session.processed_through);
   if(all.length)[...list.children].forEach((turn,i)=>turn.classList.toggle('pending',i>analyzed));
+  // The collapsed bar shows only a count; the transcript itself opens on tap
+  const waiting=all.length-1-analyzed;
+  $('transcriptCount').textContent=`${all.length} turn${all.length===1?'':'s'}${all.length&&waiting>0?` · ${waiting} waiting for analysis`:''}`;
 }
-function reviewHTML(record){return `${record.needs_review?'<div class="review" title="The model’s interpretation is provisional. Check the evidence.">Needs review</div>':''}${record.manual_override||record.corrected||session?.overrides?.[record.id]?'<div class="review corrected">Manually corrected</div>':''}`;}
-const party=name=>name===session?.participants?.[1]?'party-b':'party-a';
-function pointHTML(p){const status={unaddressed:'Unaddressed',partially_addressed:'Partial',addressed:'Addressed'}[p.status]||p.status;const turn=String(p.evidence_ids?.[0]||'').replace(/^u/,'');return `<article class="point ${party(p.speaker)} st-${esc(p.status)}"><span class="point-glyph" aria-hidden="true"></span><div class="point-body"><button class="point-text" data-evidence="point:${esc(p.id)}" title="View evidence">${esc(p.description)}</button><div class="point-meta"><span class="speaker-label">${esc(shortName(p.speaker))}</span><span class="status ${esc(p.status)}">${esc(status)}</span>${turn?`<span>turn ${esc(turn)}</span>`:''}</div>${reviewHTML(p)}</div><button class="row-action" data-correct="point:${esc(p.id)}" title="Correct this point">Correct</button></article>`;}
-function agreementHTML(a){return `<article class="agreement"><span class="agree-glyph" aria-hidden="true"></span><div class="point-body"><button class="point-text" data-evidence="agreement:${esc(a.id)}" title="View evidence">${esc(a.terms)}</button>${reviewHTML(a)}</div><button class="row-action" data-correct="agreement:${esc(a.id)}" title="Correct these terms">Correct</button></article>`;}
+function reviewHTML(record){return `${record.needs_review?'<span class="review" title="The model’s interpretation is provisional. Check the evidence.">Needs review</span>':''}${record.manual_override||record.corrected||session?.overrides?.[record.id]?'<span class="review corrected">Corrected by hand</span>':''}`;}
+function rowMenu(type,id){return `<details class="row-menu"><summary aria-label="More options" title="More options"><svg class="ico"><use href="#i-more"/></svg></summary><div class="menu"><button data-evidence="${type}:${esc(id)}">View evidence</button><button data-correct="${type}:${esc(id)}">${type==='point'?'Correct this point':'Correct these terms'}</button></div></details>`;}
+function agreementHTML(a){const flags=reviewHTML(a);return `<article class="agreement"><span class="num" aria-hidden="true">✓</span><div class="issue-body"><button class="point-text" data-evidence="agreement:${esc(a.id)}" title="View evidence">${esc(a.terms)}</button>${flags?`<div class="point-meta">${flags}</div>`:''}</div>${rowMenu('agreement',a.id)}</article>`;}
 function utteranceHTML(u,continued=false){const side=u.speaker===session.participants[1]?'right':'left';return `<article class="utterance message-${side}${continued?' continued':''}"><div class="meta"><strong>${esc(shortName(u.speaker))}</strong><span>${time(u.start_ms)}</span></div><div class="message-bubble"><p>${esc(u.text)}</p></div><details class="message-details"><summary>Details</summary><div class="meta">${esc(u.id)} · ${time(u.start_ms)}–${time(u.end_ms)}</div>${u.audio_file?`<audio controls preload="none" src="/api/sessions/${encodeURIComponent(session.id)}/audio/${encodeURIComponent(u.audio_file)}"></audio>`:''}<button class="link" data-correct="utterance:${esc(u.id)}">Edit text or speaker</button></details></article>`;}
 
 function findRecord(type,id){return (type==='point'?session.points:type==='agreement'?session.agreements:session.utterances)?.find(x=>x.id===id);}
@@ -45,17 +98,19 @@ function wav(parts,rate){const samples=parts.reduce((n,p)=>n+p.length,0);const b
 function newGroup(start){group={id:uid(),sessionId:session.id,speaker:speakerName(),start_ms:start,rate:audioContext.sampleRate,samples:0};chunkIndex=0;}
 async function pendingFromChunks(chunks){if(!chunks.length)return;chunks.sort((a,b)=>a.index-b.index);const first=chunks[0];const count=chunks.reduce((n,c)=>n+c.pcm.length,0);const pending={id:first.groupId,sessionId:first.sessionId,speaker:first.speaker,start_ms:first.start_ms,end_ms:first.start_ms+Math.round(count*1000/first.rate),blob:wav(chunks.map(c=>c.pcm),first.rate)};await dbOp('pending','put',pending);for(const c of chunks)await dbOp('chunks','delete',c.id);return pending;}
 async function rotate(nextSpeaker=selected){if(!worklet)return;const oldGroup={...group};const token=++flushToken;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{flushWaiters.delete(token);reject(Error('Audio capture did not acknowledge a segment boundary. Pause recording and retry.'));},4000);flushWaiters.set(token,()=>{clearTimeout(timer);const next=group.start_ms+Math.round(group.samples*1000/group.rate);selected=nextSpeaker;newGroup(next);resolve();});worklet.port.postMessage({type:'flush',token});});await writeChain;const chunks=(await dbOp('chunks','getAll')).filter(c=>c.groupId===oldGroup.id);await pendingFromChunks(chunks);void uploadPending();}
-async function uploadPending(){if(sending||!session)return;const targetSession=session.id;sending=true;try{while(true){const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>a.start_ms-b.start_ms);if(!pending.length)break;const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));form.append('segment_id',item.id);await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio`,{method:'POST',body:form});await dbOp('pending','delete',item.id);}$('savedStatus').textContent='Saved audio uploaded to this laptop’s backend.';}catch(e){$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}finally{sending=false;await checkRecovery();}}
+async function uploadPending(){if(sending||!session)return;const targetSession=session.id;sending=true;try{while(true){const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>a.start_ms-b.start_ms);if(!pending.length)break;const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));form.append('segment_id',item.id);await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio`,{method:'POST',body:form});await dbOp('pending','delete',item.id);}$('savedStatus').textContent='Saved';}catch(e){$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}finally{sending=false;await checkRecovery();}}
 async function checkRecovery(){const chunks=await dbOp('chunks','getAll'),pending=await dbOp('pending','getAll');const has=chunks.some(c=>c.sessionId===session?.id&&c.groupId!==group?.id)||pending.some(p=>p.sessionId===session?.id);$('recovery').hidden=!has;}
-async function devices(){if(!navigator.mediaDevices){throw Error('Microphone capture requires localhost or a secure browser connection.');}const existing=$('microphone').value;const list=await navigator.mediaDevices.enumerateDevices();$('microphone').innerHTML='<option value="">Default microphone</option>'+list.filter(d=>d.kind==='audioinput').map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||`Microphone ${i+1}`)}</option>`).join('');$('microphone').value=existing;}
-async function start(){if(recording||busy)return;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=(session.audio_segments||[]).map(a=>a.end_ms||0);const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;interval=setInterval(guard(async()=>{if(!busy&&recording){busy=true;controls();try{await rotate();}finally{busy=false;controls();}}}),15000);await devices();}catch(e){stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{busy=false;controls();}}
+async function devices(){if(!navigator.mediaDevices){throw Error('Microphone capture requires localhost or a secure browser connection.');}const existing=$('microphone').value;const list=await navigator.mediaDevices.enumerateDevices();$('microphone').innerHTML='<option value="">Default microphone</option>'+list.filter(d=>d.kind==='audioinput').map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||`Microphone ${i+1}`)}</option>`).join('');$('microphone').value=existing;$('entranceMic').innerHTML=$('microphone').innerHTML;$('entranceMic').value=$('microphone').value;}
+async function start(){if(recording||busy)return;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=(session.audio_segments||[]).map(a=>a.end_ms||0);const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;setStage('live');interval=setInterval(guard(async()=>{if(!busy&&recording){busy=true;controls();try{await rotate();}finally{busy=false;controls();}}}),15000);await devices();}catch(e){stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{busy=false;controls();}}
 async function stop(){if(!recording||busy)return;busy=true;clearInterval(interval);controls();try{source?.disconnect();await rotate();}finally{stream?.getTracks().forEach(t=>t.stop());source?.disconnect();worklet?.disconnect();await audioContext?.close();recording=false;busy=false;worklet=null;group=null;controls();await checkRecovery();}}
 async function switchSpeaker(index){if(index===selected||busy)return;if(recording){busy=true;controls();try{await rotate(index);}finally{busy=false;controls();}}else{selected=index;controls();}}
-$('setupForm').onsubmit=guard(async e=>{e.preventDefault();clearError();const participants=[$('person1').value.trim(),$('person2').value.trim()];if(!participants.every(Boolean)||participants[0]===participants[1])throw Error('Enter two different participant names.');const created=await api('/api/sessions',{method:'POST',body:JSON.stringify({participants,context:$('context').value.trim()})});await load(created.id||created.session_id);});
-$('newSession').onclick=guard(async()=>{if(recording){if(!confirm('Stop recording and open a new session?'))return;await stop();}session=null;localStorage.removeItem('common-ground-session');$('setup').hidden=false;$('workspace').hidden=true;await listSessions();});
-$('record').onclick=guard(start);$('pause').onclick=guard(stop);$('end').onclick=guard(stop);$('refreshDevices').onclick=guard(devices);for(let i=0;i<2;i++)$(`speaker${i}`).onclick=guard(()=>switchSpeaker(i));
+$('setupForm').onsubmit=guard(async e=>{e.preventDefault();clearError();const who=i=>{const name=$(`person${i}`).value.trim(),role=$(`role${i}`).value.trim();return name&&role?`${name} (${role})`:name;};const participants=[who(1),who(2)];if(!participants.every(Boolean)||participants[0]===participants[1])throw Error('Enter two different participant names.');const created=await api('/api/sessions',{method:'POST',body:JSON.stringify({participants,context:''})});await load(created.id||created.session_id);});
+const startOver=guard(async()=>{if(recording){if(!confirm('Stop recording and open a new session?'))return;await stop();}stopTest();session=null;delete document.body.dataset.stage;localStorage.removeItem('common-ground-session');$('setup').hidden=false;$('workspace').hidden=true;});
+$('record').onclick=guard(start);$('pause').onclick=guard(stop);$('end').onclick=guard(async()=>{await stop();if(!recording){setStage('ended');controls();openRecap(0);}});$('refreshDevices').onclick=guard(devices);for(let i=0;i<2;i++)$(`speaker${i}`).onclick=guard(()=>switchSpeaker(i));
 document.addEventListener('keydown',guard(async e=>{if(!session||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;if(e.key==='1'||e.key==='2'){e.preventDefault();await switchSpeaker(Number(e.key)-1);}}));
 document.addEventListener('click',e=>{const evidenceButton=e.target.closest('[data-evidence]'),correctionButton=e.target.closest('[data-correct]');if(evidenceButton){const [t,...ids]=evidenceButton.dataset.evidence.split(':');evidence(t,ids.join(':'));}if(correctionButton){const [t,...ids]=correctionButton.dataset.correct.split(':');correct(t,ids.join(':'));}});
+// A row menu closes once one of its actions runs or the click lands elsewhere
+document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.row-menu[open]'))if(!m.contains(e.target)||e.target.closest('.menu button'))m.open=false;});
 $('closeEvidence').onclick=()=>$('evidenceDialog').close();$('closeCorrection').onclick=()=>$('correctionDialog').close();$('expandContext').onclick=()=>{const all=session.utterances||[];const indexes=new Set();all.forEach((u,i)=>{if(evidenceIds.includes(u.id))for(let j=Math.max(0,i-1);j<=Math.min(all.length-1,i+1);j++)indexes.add(j);});$('evidenceContent').innerHTML=all.filter((_,i)=>indexes.has(i)).map(u=>utteranceHTML(u)).join('');};
 $('correctionForm').onsubmit=guard(async e=>{e.preventDefault();const {type,id}=correctionTarget;const changes={[type==='point'?'description':type==='agreement'?'terms':'text']:$('correctionText').value.trim()};if(type==='utterance')changes.speaker=$('correctionSpeaker').value;else changes.status=$('correctionStatus').value;await api(`/api/sessions/${session.id}/corrections`,{method:'POST',body:JSON.stringify({target_type:type,target_id:id,changes})});$('correctionDialog').close();await refresh();});
 $('textForm').onsubmit=guard(async e=>{e.preventDefault();const text=$('turnText').value.trim();if(!text)return;if(recording)throw Error('Pause recording before adding a text turn.');const start=lastEnd();await api(`/api/sessions/${session.id}/utterances`,{method:'POST',body:JSON.stringify({speaker:speakerName(),text,start_ms:start,end_ms:start+1000})});$('turnText').value='';await refresh();});
@@ -64,15 +119,13 @@ $('retry').onclick=guard(async()=>{await api(`/api/sessions/${session.id}/retry`
 async function replay(mode){if(recording)throw Error('Pause recording before starting a separate replay.');if(!confirm('Create a new processing run? This may use API quota.'))return;const r=await api(`/api/sessions/${session.id}/replay`,{method:'POST',body:JSON.stringify({mode})});await load(r.id||r.session_id);}
 $('replayTranscript').onclick=guard(()=>replay('transcript'));$('replayAudio').onclick=guard(()=>replay('audio'));
 async function refresh(){if(!session)return;const id=session.id;const result=await api(`/api/sessions/${id}`);if(session?.id===id&&(JSON.stringify(session)!==JSON.stringify(result)||$('analysisStatus').textContent.startsWith('Connection interrupted'))){session=result;render();}}
-async function listSessions(){const result=await api('/api/sessions');const rows=Array.isArray(result)?result:(result.sessions||[]);$('existingSessions').innerHTML=rows.length?'<p>Resume a saved conversation</p>'+rows.slice().reverse().slice(0,8).map(s=>`<button data-load="${esc(s.id)}">${esc((s.participants||[]).join(' & ')||s.id)}</button>`).join(''):'';}
-$('existingSessions').onclick=guard(async e=>{const b=e.target.closest('[data-load]');if(b)await load(b.dataset.load);});
 window.addEventListener('beforeunload',e=>{if(recording){e.preventDefault();e.returnValue='';}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording)$('savedStatus').textContent='Keep this tab active while recording; background capture may be interrupted.';});
 setInterval(()=>{if(session)refresh().catch(e=>{ $('analysisStatus').textContent=`Connection interrupted · ${e.message}`; });},2500);
-guard(async()=>{await dbReady;const config=await api('/api/config');const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent=config.mode==='live'?`Live (${config.model||'HUIT'})`:'Demo mode';pill.hidden=false;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}await listSessions();const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
+guard(async()=>{await dbReady;const config=await api('/api/config');const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent='Demo mode';pill.hidden=config.mode==='live';$('modelInfo').textContent=config.mode==='live'?`Live: audio and text go to HUIT for transcription and analysis (${config.model||'model not set'}, prompt ${config.prompt_version}).`:'Demo mode: nothing leaves this laptop, and the analysis is placeholder text.';$('transcriptionNote').hidden=!!config.transcription_configured;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
 
 /* ---------- Home link ---------- */
-document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();if(session)$('newSession').click();});
+document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();if(session)startOver();});
 
 
 /* ---------- Views ---------- */
@@ -250,3 +303,89 @@ map.addEventListener('mouseover',e=>show(e.target));map.addEventListener('mousel
 map.addEventListener('keydown',e=>{const t=e.target.closest?.('[data-evidence]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
 let w=0;new ResizeObserver(([entry])=>{const nw=Math.round(entry.contentRect.width);if(nw&&nw!==w){w=nw;renderAnalysis();}}).observe(scroll);})();
 setView(view);
+
+/* ---------- Entrance: check the microphone before recording ---------- */
+let test=null;
+async function testAudio(){if(test){stopTest();return;}const input=$('microphone').value;const stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});const ctx=new AudioContext(),meter=ctx.createAnalyser(),buf=new Float32Array(1024);meter.fftSize=1024;ctx.createMediaStreamSource(stream).connect(meter);test={stream,ctx,heard:0,t0:performance.now()};$('testAudio').textContent='Stop test';await devices();
+  const tick=()=>{if(!test)return;meter.getFloatTimeDomainData(buf);const level=Math.min(1,Math.sqrt(Math.sqrt(buf.reduce((n,x)=>n+x*x,0)/buf.length))*2.2);$('meterLevel').style.transform=`scaleX(${level})`;if(level>.35&&++test.heard>8)$('entrance').classList.add('tested');$('testStatus').textContent=test.heard>8?'Your microphone is picking you up.':performance.now()-test.t0>4000?'Nothing heard yet. Try another microphone or move closer.':'Say something…';test.raf=requestAnimationFrame(tick);};tick();}
+function stopTest(){if(!test)return;cancelAnimationFrame(test.raf);test.stream.getTracks().forEach(t=>t.stop());test.ctx.close();test=null;$('testAudio').textContent=$('entrance').classList.contains('tested')?'Test again':'Test your audio';$('meterLevel').style.transform='scaleX(0)';}
+$('testAudio').onclick=guard(testAudio);
+$('entranceRecord').onclick=guard(async()=>{stopTest();await start();});
+$('entranceMic').onchange=()=>{$('microphone').value=$('entranceMic').value;stopTest();};
+$('microphone').addEventListener('change',()=>{$('entranceMic').value=$('microphone').value;});
+
+/* ---------- Transcript drawer ---------- */
+function showTranscript(open){$('transcript').classList.toggle('open',open);$('transcriptToggle').setAttribute('aria-expanded',String(open));if(open){const list=$('utterances');list.scrollTop=list.scrollHeight;}}
+$('transcriptToggle').onclick=()=>showTranscript(!$('transcript').classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))showTranscript(false);});
+
+/* ---------- Theme: the viewer's choice is kept in this browser; until then the page follows the system ---------- */
+function themeLabel(){const dark=document.documentElement.dataset.theme==='dark';$('themeToggle').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');$('themeToggle').title=dark?'Light theme':'Dark theme';}
+$('themeToggle').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('common-ground-theme',next);}catch{}themeLabel();};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let saved;try{saved=localStorage.getItem('common-ground-theme');}catch{}if(!saved){document.documentElement.dataset.theme=e.matches?'dark':'light';themeLabel();}});
+themeLabel();
+$('heroThreads').innerHTML=threadsSVG(Array.from({length:150},(_,i)=>({side:i%2,kind:i%9?'':'raised'})));
+
+// ---------- End of session: a three-step recap ----------
+// 1. What you agreed. 2. What is still on the table (copyable to send on). 3. The map and analysis, now unlocked.
+// It re-renders with each refresh, so turns still being analyzed when recording ends appear as they land.
+let recapStep=0;
+const nameRole=s=>{const [,n,r]=String(s).match(/^(.*?)\s*(?:\((.*)\))?\s*$/);return [n||String(s),r||''];};
+function recapData(){
+  const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),at=id=>order.get(id)??Infinity;
+  const raised=p=>Math.min(...(p.evidence_ids||[]).map(at)),settled=a=>Math.max(-1,...(a.evidence_ids||[]).map(id=>order.get(id)??-1));
+  const points=(session.points||[]).slice().sort((a,b)=>raised(a)-raised(b));
+  const agreements=(session.agreements||[]).filter(a=>a.status!=='withdrawn').sort((a,b)=>settled(a)-settled(b));
+  const {replies,settles}=issueLinks(points,agreements),agreed=new Set([...settles.values()].flat());
+  const P=session.participants,side=p=>p.speaker===P[1]?1:0,byId=new Map(points.map(p=>[p.id,p]));
+  const open=points.filter(p=>!agreed.has(p.id)&&p.status!=='addressed'),openIds=new Set(open.map(p=>p.id));
+  const contested=new Set(replies.flatMap(([a,b])=>openIds.has(a)&&openIds.has(b)&&side(byId.get(a))!==side(byId.get(b))?[a,b]:[]));
+  return {agreements,open,contested,sides:[0,1].map(i=>open.filter(p=>side(p)===i))};
+}
+function renderRecap(){
+  const d=recapData(),all=session.utterances||[],n=d.agreements.length,o=d.open.length,last=all[all.length-1];
+  const min=Math.round(Math.max(0,...all.map(u=>u.end_ms||0))/60000);
+  $('recapKicker').textContent=`Session ended · ${all.length} turn${all.length===1?'':'s'} · ${min<1?'under a minute':`${min} min`}`;
+  document.querySelectorAll('.recap-steps span').forEach((el,i)=>el.classList.toggle('on',i<=recapStep));
+  const pending=(session.status&&session.status!=='idle')||(last&&session.processed_through!==last.id);
+  const note=pending?'<p class="recap-note">Still analyzing the last few turns. This updates on its own.</p>':'';
+  const next=(label,act='next')=>`<button type="button" class="recap-next" data-recap="${act}">${label}</button>`,back='<button type="button" class="link" data-recap="back">← Back</button>';
+  let body,foot;
+  if(recapStep===0){
+    body=`<h2 id="recapHeading">${n?`You agreed on <span class="recap-n">${n}</span> ${n===1?'thing':'things'}`:'No agreements this time'}</h2>${note}`+
+      (n?`<ol class="recap-list recap-agreed">${d.agreements.map((a,i)=>`<li style="--i:${i}"><span class="tick" aria-hidden="true">✓</span><span>${esc(a.terms)}</span></li>`).join('')}</ol>`:'<p class="recap-lede">Everything each of you raised is on the next page.</p>');
+    foot=`<button type="button" class="link" data-recap="resume">Ended by mistake? Resume recording</button>${next('Still on the table <span aria-hidden="true">→</span>')}`;
+  }else if(recapStep===1){
+    const col=(items,i)=>{const [name,role]=nameRole(session.participants[i]);return `<section class="recap-side"><h3>${esc(name)}${role?` <span class="side-role">${esc(role)}</span>`:''}</h3>`+
+      (items.length?`<ul class="recap-list">${items.map((p,j)=>{const c=d.contested.has(p.id);return `<li style="--i:${j}"${c?' class="is-contested"':''}><span class="mark" aria-hidden="true"></span><span>${esc(p.description)}${c?' <span class="status">Contested</span>':''}</span></li>`;}).join('')}</ul>`:'<p class="recap-none">Nothing open</p>')+'</section>';};
+    body=`<h2 id="recapHeading">${o?`<span class="recap-n open">${o}</span> ${o===1?'point is':'points are'} still on the table`:'Nothing left on the table'}</h2>${note}`+
+      (o?`<div class="recap-sides">${col(d.sides[0],0)}${col(d.sides[1],1)}</div>`:'<p class="recap-lede">Every point was either answered or agreed.</p>');
+    foot=`${back}<div class="recap-actions"><button type="button" class="secondary" data-recap="copy">Copy summary</button>${next('Go deeper <span aria-hidden="true">→</span>')}</div>`;
+  }else{
+    body=`<h2 id="recapHeading">Go deeper</h2><p class="recap-lede">The argument map and analysis are now open for this session.</p><div class="recap-cards">`+
+      `<button type="button" class="recap-card" data-recap="map" style="--i:0"><svg class="ico"><use href="#i-map"/></svg><strong>Argument map</strong><span>How each point was answered, countered or settled.</span></button>`+
+      `<button type="button" class="recap-card" data-recap="analysis" style="--i:1"><svg class="ico"><use href="#i-chart"/></svg><strong>Analysis</strong><span>Which points stayed open longest, and how the two of you compare.</span></button></div>`;
+    foot=`${back}${next('Back to the board','close')}`;
+  }
+  // Only redraw when something changed, so the entrance animation does not replay on every refresh
+  if($('recapBody').dataset.html!==body+recapStep){$('recapBody').dataset.html=body+recapStep;$('recapBody').innerHTML=body;$('recapFoot').innerHTML=foot;}
+}
+function recapText(){
+  const d=recapData(),out=[`Common Ground · ${session.participants.join(' & ')}`,'','Agreed',...(d.agreements.length?d.agreements.map(a=>`- ${a.terms}`):['- Nothing yet']),'','Still on the table'];
+  [0,1].forEach(i=>{if(d.sides[i].length)out.push(nameRole(session.participants[i])[0],...d.sides[i].map(p=>`- ${p.description}${d.contested.has(p.id)?' (contested)':''}`));});
+  if(!d.open.length)out.push('- Nothing');
+  return out.join('\n');
+}
+function openRecap(step=0){if(!session)return;recapStep=step;$('recapBody').dataset.html='';renderRecap();if(!$('recap').open)$('recap').showModal();$('recapFoot').querySelector('.recap-next')?.focus();}
+$('openRecap').onclick=()=>openRecap(0);
+$('closeRecap').onclick=()=>$('recap').close();
+$('recap').addEventListener('click',guard(async e=>{
+  if(e.target===$('recap')){$('recap').close();return;}
+  const b=e.target.closest('[data-recap]');if(!b)return;const act=b.dataset.recap;
+  if(act==='next'||act==='back'){recapStep=Math.max(0,Math.min(2,recapStep+(act==='next'?1:-1)));renderRecap();$('recapFoot').querySelector('.recap-next')?.focus();}
+  else if(act==='close')$('recap').close();
+  else if(act==='map'||act==='analysis'){$('recap').close();setView(act);}
+  else if(act==='copy'){await navigator.clipboard.writeText(recapText());b.textContent='Copied';setTimeout(()=>{b.textContent='Copy summary';},1800);}
+  else if(act==='resume'){$('recap').close();await start();}
+}));
+

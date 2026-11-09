@@ -34,9 +34,41 @@ test('successful refreshed state clears previous processing error',()=>{
  session.last_error=null;session.status='idle';render();
  assert.equal($('error').hidden,true);assert.equal($('error').textContent,'');assert.equal($('retry').hidden,true);
 });
+test('issue links are read from cited turns when the model gives none',()=>{
+ const linksSource=src.slice(src.indexOf('function issueLinks('),src.indexOf('function renderIssues('));
+ const session={participants:['G (Buyer)','M (Supplier)'],utterances:Array.from({length:9},(_,i)=>({id:`u${i}`}))};
+ const issueLinks=vm.runInNewContext(linksSource+';issueLinks',{session});
+ const points=[
+  {id:'p1',speaker:'G (Buyer)',status:'unaddressed',evidence_ids:['u0'],response_ids:[]},
+  {id:'p2',speaker:'M (Supplier)',status:'partially_addressed',evidence_ids:['u3'],response_ids:['u4','u6']},
+  {id:'p3',speaker:'G (Buyer)',status:'unaddressed',evidence_ids:['u4'],response_ids:[]}];
+ const plain=x=>JSON.parse(JSON.stringify(x));
+ // p3 was raised in the turn that answered p2, so they are linked; the agreement proposed in that turn settles both
+ let {replies,settles}=issueLinks(points,[{id:'a1',evidence_ids:['u8','u4']}]);
+ assert.deepEqual(plain(replies),[['p2','p3']]);
+ assert.deepEqual(plain(settles.get('a1')).sort(),['p2','p3']);
+ // two points raised in the proposal turn: unclear which one is settled, so none is
+ ({settles}=issueLinks([...points,{id:'p4',speaker:'G (Buyer)',status:'unaddressed',evidence_ids:['u4'],response_ids:[]}],[{id:'a1',evidence_ids:['u8','u4']}]));
+ assert.deepEqual(plain(settles.get('a1')),[]);
+ // explicit model links win over inferred ones
+ ({replies,settles}=issueLinks(points.map(p=>({...p,contests:p.id==='p1'?['p2']:[]})),[{id:'a1',evidence_ids:['u4'],point_ids:['p1']}]));
+ assert.deepEqual(plain(replies),[['p1','p2']]);
+ assert.deepEqual(plain(settles.get('a1')),['p1']);
+});
+test('recap summary lists agreements, then open points by person',()=>{
+ const part=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b));
+ const code=part('function issueLinks(','function renderIssues(')+part('const nameRole=','function renderRecap(')+part('function recapText(','function openRecap(');
+ const G='Georgia (Buyer)',M='Marnie (Supplier)',P=(id,speaker,description,status,ev,rs)=>({id,speaker,description,status,evidence_ids:ev,response_ids:rs});
+ const session={participants:[G,M],utterances:Array.from({length:6},(_,i)=>({id:`u${i+1}`})),agreements:[{id:'a1',terms:'Three fifty a month.',evidence_ids:['u5','u6'],status:'current'}],
+  points:[P('p1',G,'Five trucks.','unaddressed',['u1'],[]),P('p2',M,'Full payment upfront.','partially_addressed',['u2'],['u3']),P('p3',G,'Half upfront.','unaddressed',['u3'],[]),
+   P('p4',M,'Four hundred a month.','partially_addressed',['u4'],['u5']),P('p5',G,'Three fifty a month.','unaddressed',['u5'],[])]};
+ const recapText=vm.runInNewContext(code+';recapText',{session});
+ assert.equal(recapText(),['Common Ground · Georgia (Buyer) & Marnie (Supplier)','','Agreed','- Three fifty a month.','','Still on the table',
+  'Georgia','- Five trucks.','- Half upfront. (contested)','Marnie','- Full payment upfront. (contested)'].join('\n'));
+});
 test('reconnection restores status even when saved state is unchanged',async()=>{
  const session={id:'test',status:'idle'};let renders=0;
- const refreshSource=src.slice(src.indexOf('async function refresh('),src.indexOf('async function listSessions('));
+ const refreshSource=src.slice(src.indexOf('async function refresh('),src.indexOf("window.addEventListener('beforeunload'"));
  const refresh=vm.runInNewContext(refreshSource+';refresh',{session,api:async()=>({...session}),$:()=>({textContent:'Connection interrupted · Failed to fetch'}),render:()=>renders++});
  await refresh();assert.equal(renders,1);
 });
