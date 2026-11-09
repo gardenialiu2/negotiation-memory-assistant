@@ -28,6 +28,8 @@ A complete recording can be downloaded by concatenating compatible WAV segments.
 
 Successful model responses must have valid record types, known speakers, stable existing record IDs, and references to available utterances. Evidence shown to users is fetched from those exact transcript records rather than trusting generated quotation text. This verifies the citation target, not whether its content logically supports the conclusion.
 
+From prompt `ledger-v5`, each point has `contests` (the other person's points it directly counters or answers) and each agreement has `point_ids` (the points it settles). Both must name points in the same output, and a point may only contest the other person's points. The screen uses them to pair contested points in one row and strike through settled ones. Sessions saved earlier have neither field, so the screen infers links from cited turns until the next analysis. If a link is still invalid after the one repair request, only that link is dropped; the raw output stays in the log.
+
 The first implementation sends the complete available transcript prefix plus the current ledger for reliability; bounded-context optimization is deferred. API calls are serialized within a session. Later audio waits for earlier failed transcription to recover. A replay saves its remaining queue and can resume with Retry after failure. No later transcript turns are provided to earlier evaluation checkpoints.
 
 Manual overrides remain separate from original outputs. They can influence live processing and are visibly marked. For model-only evaluation, replay without record overrides. Transcript replay uses the selected saved transcript including any text/speaker corrections; explicitly state that choice when comparing results.

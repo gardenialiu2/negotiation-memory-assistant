@@ -247,3 +247,104 @@ def test_one_sided_proposal_cannot_be_current_agreement(setup):
     state=add(client,sid,'Yes, agreed.',speaker='Jordan').json()
     agreement['evidence_ids']=['u1','u2']
     assert validate_prediction({'points':state['points'],'agreements':[agreement]},state)['agreements']
+
+
+def three_turns(client,sid):
+    add(client,sid,'Delivery Friday?')
+    add(client,sid,'Monday instead.',speaker='Jordan')
+    return add(client,sid,'And the price?').json()
+
+
+def test_link_fields_default_empty_and_old_sessions_load(setup):
+    client,sid,_,_=setup
+    from app.main import Point, Agreement
+    assert Point.model_validate({'id':'p1','description':'Friday','speaker':'Alex','status':'unaddressed','evidence_ids':['u1']}).contests==[]
+    assert Agreement.model_validate({'id':'a1','terms':'Monday','evidence_ids':['u1','u2'],'status':'current'}).point_ids==[]
+    state=three_turns(client,sid)
+    assert all(p['contests']==[] for p in state['points'])
+    # A session saved before ledger-v5 has no link fields at all.
+    store=client.app.state.store
+    saved=store.read(sid)
+    for p in saved['points']: p.pop('contests')
+    saved['agreements']=[{'id':'a1','terms':'Monday delivery','evidence_ids':['u1','u2'],'status':'current','needs_review':False}]
+    store.save(saved)
+    assert 'contests' not in client.get(f'/api/sessions/{sid}').json()['points'][0]
+    corrected=client.post(f'/api/sessions/{sid}/corrections',json={'target_type':'agreement','target_id':'a1','changes':{'terms':'Monday'}})
+    assert corrected.status_code==200
+    old=client.get(f'/api/sessions/{sid}').json()
+    assert validate_prediction({'points':old['points'],'agreements':old['agreements']},old)['agreements'][0]['point_ids']==[]
+
+
+def test_valid_links_pass_validation(setup):
+    client,sid,_,_=setup
+    state=three_turns(client,sid)
+    points=state['points']
+    points[1]['contests']=['p1']
+    agreement={'id':'a1','terms':'Monday delivery','evidence_ids':['u1','u2'],'status':'current','point_ids':['p1','p2'],'needs_review':False}
+    output=validate_prediction({'points':points,'agreements':[agreement]},state)
+    assert output['points'][1]['contests']==['p1']
+    assert output['agreements'][0]['point_ids']==['p1','p2']
+
+
+@pytest.mark.parametrize('point,contests,point_ids,message',[
+    (0,['p1'],[],'p1 cannot contest itself'),
+    (1,['p9'],[],'p2 contests unknown point p9'),
+    (2,['p1'],[],'p3 contests p1, a point by the same speaker'),
+    (1,[],['p1','p9'],'a1 settles unknown point p9'),
+])
+def test_invalid_links_rejected(setup,point,contests,point_ids,message):
+    client,sid,_,_=setup
+    state=three_turns(client,sid)
+    points=state['points']
+    points[point]['contests']=contests
+    agreement={'id':'a1','terms':'Monday delivery','evidence_ids':['u1','u2'],'status':'current','point_ids':point_ids,'needs_review':False}
+    with pytest.raises(ValueError,match=message):
+        validate_prediction({'points':points,'agreements':[agreement]},state)
+
+
+def test_bad_links_are_dropped_after_bounded_repair(setup):
+    client,sid,fake,path=setup
+    calls=[]
+    original=fake.analyze
+    async def bad_links(state):
+        calls.append(state)
+        out=await original(state)
+        if len(out['points'])==2:
+            out['points'][1]['contests']=['p2','p1','p9']
+            out['agreements']=[{'id':'a1','terms':'Monday','evidence_ids':['u1','u2'],'status':'current','point_ids':['p1','p9'],'needs_review':False}]
+        return out
+    fake.analyze=bad_links
+    add(client,sid)
+    result=add(client,sid,'Monday instead.',speaker='Jordan').json()
+    assert len(calls)==3 and 'cannot contest itself' in calls[2]['validation_feedback']['error']
+    assert result['status']=='idle' and result['last_error'] is None
+    assert result['points'][1]['contests']==['p1']
+    assert result['agreements'][0]['point_ids']==['p1']
+    logged=json.loads((path/sid/'model_updates.jsonl').read_text().splitlines()[-1])
+    assert logged['valid'] is False and logged['applied_valid'] is True
+    assert logged['output']['points'][1]['contests']==['p2','p1','p9']
+
+
+def test_prompt_version_and_link_instructions(setup):
+    client,_,_,_=setup
+    from app.provider import PROMPT, PROMPT_VERSION
+    assert PROMPT_VERSION=='ledger-v5'
+    assert client.get('/api/config').json()['prompt_version']=='ledger-v5'
+    for phrase in ('contests lists the IDs of points raised by the OTHER participant','point_ids lists the IDs of the points an agreement settles',
+                   'Never attribute it to whoever raised it','A question asking whether a proposed deal is acceptable is NOT acceptance'):
+        assert phrase in PROMPT
+
+
+def test_demo_provider_output_has_empty_links_and_validates(monkeypatch):
+    monkeypatch.setenv('APP_MODE','demo')
+    import asyncio
+    from app.provider import Provider
+    provider=Provider()
+    assert provider.mode=='demo'
+    state={'participants':['Alex','Jordan'],'context':'','utterances':[{'id':'u1','speaker':'Alex','text':'Friday?'},{'id':'u2','speaker':'Jordan','text':'Monday.'}],
+           'points':[{'id':'p1','description':'Friday?','speaker':'Alex','status':'unaddressed','evidence_ids':['u1'],'response_ids':[],'needs_review':True}],
+           'agreements':[{'id':'a1','terms':'Monday','evidence_ids':['u1','u2'],'status':'current','needs_review':False}]}
+    raw=asyncio.run(provider.analyze(state))
+    assert [p['contests'] for p in raw['points']]==[[],[]]
+    assert raw['agreements'][0]['point_ids']==[]
+    assert validate_prediction(raw,state)['points'][1]['speaker']=='Jordan'

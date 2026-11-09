@@ -70,6 +70,37 @@ class EvaluationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     evaluate(data)
 
+    def add_links(self, data):
+        """Jordan's Monday counteroffer contests Alex's Friday request; the agreement settles both."""
+        data["predictions"][1]["points"].append({"id": "p3", "description": "Monday delivery", "status": "unaddressed",
+                                                 "evidence_ids": ["u3"], "response_evidence_ids": [], "contests": ["p1"]})
+        data["predictions"][1]["agreements"][0]["point_ids"] = ["p1", "p3"]
+        data["gold"][1]["agreements"][0]["point_ids"] = ["g1"]
+        return data
+
+    def test_valid_issue_links_are_accepted(self):
+        evaluate(self.add_links(self.data))
+        self.data["predictions"][1]["points"][2]["speaker"] = "Jordan"
+        evaluate(self.data)
+
+    def test_rejects_invalid_issue_links(self):
+        mutations = [
+            lambda d: d["predictions"][1]["points"][2].update(contests=["p9"]),
+            lambda d: d["predictions"][1]["points"][2].update(contests=["p3"]),
+            lambda d: d["predictions"][1]["points"][1].update(contests=["p1"]),
+            lambda d: d["predictions"][1]["points"][2].update(speaker="Alex"),
+            lambda d: d["predictions"][1]["points"][2].update(evidence_ids=["u3", "u4"]),
+            lambda d: d["predictions"][1]["points"][2].update(contests="p1"),
+            lambda d: d["predictions"][1]["agreements"][0].update(point_ids=["p1", "p9"]),
+            lambda d: d["gold"][1]["agreements"][0].update(point_ids=["p1"]),
+        ]
+        for mutate in mutations:
+            with self.subTest(mutation=mutate):
+                data = self.add_links(copy.deepcopy(self.data))
+                mutate(data)
+                with self.assertRaises(ValueError):
+                    evaluate(data)
+
     def test_no_automatic_wording_match(self):
         self.data["matches"][0]["points"] = []
         self.assertEqual(evaluate(self.data)["checkpoints"][0]["metrics"]["point_recall"]["value"], 0)

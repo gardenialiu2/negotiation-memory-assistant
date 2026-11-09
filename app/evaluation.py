@@ -25,7 +25,41 @@ def _checkpoints(items, label):
     return _index([dict(item, id=item.get("checkpoint_id")) for item in items], label)
 
 
-def _validate_snapshot(snapshot, allowed, label):
+def _id_list(item, field, label):
+    refs = item.get(field, [])
+    if not isinstance(refs, list) or any(not isinstance(ref, str) for ref in refs):
+        raise ValueError(f"Invalid {field} list in {label}: {refs}")
+    return refs
+
+
+def _speaker(point, transcript):
+    """The point's speaker field, or else the one speaker of its evidence turns (None if unclear)."""
+    if isinstance(point.get("speaker"), str):
+        return point["speaker"]
+    speakers = {transcript[ref].get("speaker") for ref in point.get("evidence_ids", [])}
+    return speakers.pop() if len(speakers) == 1 else None
+
+
+def _validate_links(points, agreements, transcript, label):
+    """Optional issue links: contests on points, point_ids on agreements. Checks references only."""
+    for point in points.values():
+        for ref in _id_list(point, "contests", label):
+            if ref == point["id"]:
+                raise ValueError(f"Point {ref} contests itself in {label}")
+            if ref not in points:
+                raise ValueError(f"Point {point['id']} contests unknown point {ref} in {label}")
+            speaker, other = _speaker(point, transcript), _speaker(points[ref], transcript)
+            if speaker is None or other is None:
+                raise ValueError(f"Contested points need a known speaker in {label}: {point['id']}, {ref}")
+            if speaker == other:
+                raise ValueError(f"Point {point['id']} contests {ref} by the same speaker in {label}")
+    for agreement in agreements.values():
+        for ref in _id_list(agreement, "point_ids", label):
+            if ref not in points:
+                raise ValueError(f"Agreement {agreement['id']} settles unknown point {ref} in {label}")
+
+
+def _validate_snapshot(snapshot, allowed, label, transcript):
     points = _index(snapshot.get("points", []), f"{label} points")
     agreements = _index(snapshot.get("agreements", []), f"{label} agreements")
     for collection, is_point in ((points, True), (agreements, False)):
@@ -42,6 +76,7 @@ def _validate_snapshot(snapshot, allowed, label):
                     raise ValueError(f"Invalid evidence list in {label}")
                 if len(set(refs)) != len(refs) or not set(refs) <= allowed:
                     raise ValueError(f"Duplicate, unknown, or future evidence in {label}: {refs}")
+    _validate_links(points, agreements, transcript, label)
     return points, agreements
 
 
@@ -84,8 +119,8 @@ def evaluate(data):
         if boundary not in positions or actual.get("through_utterance_id") != boundary:
             raise ValueError("Checkpoint prefixes must match a known utterance")
         allowed = {key for key, pos in positions.items() if pos <= positions[boundary]}
-        gp, ga = _validate_snapshot(expected, allowed, "gold")
-        pp, pa = _validate_snapshot(actual, allowed, "prediction")
+        gp, ga = _validate_snapshot(expected, allowed, "gold", transcript)
+        pp, pa = _validate_snapshot(actual, allowed, "prediction", transcript)
         point_pairs = _pairs(reviewed.get("points", []), gp, pp, "point")
         agreement_pairs = _pairs(reviewed.get("agreements", []), ga, pa, "agreement")
         status_correct = sum(g["status"] == p["status"] for g, p in point_pairs)

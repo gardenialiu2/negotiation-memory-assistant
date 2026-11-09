@@ -29,6 +29,9 @@ class Point(BaseModel):
     status: Literal['unaddressed', 'partially_addressed', 'addressed']
     evidence_ids: list[str] = Field(min_length=1)
     response_ids: list[str] = []
+    # IDs of the other participant's points that this point directly counters or answers.
+    # Empty defaults let sessions saved before ledger-v5 load.
+    contests: list[str] = []
     needs_review: bool = False
 
 class Agreement(BaseModel):
@@ -37,6 +40,8 @@ class Agreement(BaseModel):
     terms: str
     evidence_ids: list[str] = Field(min_length=1)
     status: Literal['current', 'withdrawn']
+    # IDs of the points this agreement settles.
+    point_ids: list[str] = []
     needs_review: bool = False
 
 class Prediction(BaseModel):
@@ -84,7 +89,40 @@ def validate_prediction(data, state):
                 raise ValueError('Model used an unknown speaker')
             if collection == 'points' and record['status'] != 'unaddressed' and not record['response_ids']:
                 raise ValueError('Addressed statuses require response evidence')
+    # Issue links must name points in this same output; a point only contests the other participant's points.
+    speakers = {p['id']: p['speaker'] for p in output['points']}
+    for point in output['points']:
+        for ref in point['contests']:
+            if ref == point['id']:
+                raise ValueError(f"Point {point['id']} cannot contest itself")
+            if ref not in speakers:
+                raise ValueError(f"Point {point['id']} contests unknown point {ref}")
+            if speakers[ref] == point['speaker']:
+                raise ValueError(f"Point {point['id']} contests {ref}, a point by the same speaker; contests must name the other participant's points")
+    for agreement in output['agreements']:
+        for ref in agreement['point_ids']:
+            if ref not in speakers:
+                raise ValueError(f"Agreement {agreement['id']} settles unknown point {ref}")
     return output
+
+
+def drop_invalid_links(ledger):
+    """Remove the issue links validate_prediction would reject, in place.
+
+    Links only group points on screen; they are never evidence. After the one repair,
+    a bad link costs only that link instead of failing the whole update.
+    """
+    if not isinstance(ledger, dict):
+        return
+    points = [p for p in ledger.get('points') or [] if isinstance(p, dict)]
+    speakers = {p['id']: p.get('speaker') for p in points if isinstance(p.get('id'), str)}
+    for point in points:
+        if isinstance(point.get('contests'), list):
+            point['contests'] = [ref for ref in point['contests'] if isinstance(ref, str) and ref in speakers
+                                 and ref != point.get('id') and speakers[ref] != point.get('speaker')]
+    for agreement in ledger.get('agreements') or []:
+        if isinstance(agreement, dict) and isinstance(agreement.get('point_ids'), list):
+            agreement['point_ids'] = [ref for ref in agreement['point_ids'] if isinstance(ref, str) and ref in speakers]
 
 
 def create_app(data_dir=None, provider=None):
@@ -133,11 +171,13 @@ def create_app(data_dir=None, provider=None):
                 raw = await model.analyze(repair_state)
                 # Unsupported closure must never hide an outstanding point. Keep it
                 # open and explicitly flagged, while retaining the raw model output.
+                # A link to a missing, same-speaker or self point is simply dropped.
                 conservative = copy.deepcopy(raw)
                 if isinstance(conservative, dict):
                     for point in conservative.get('points', []):
                         if isinstance(point, dict) and point.get('status') in ('addressed', 'partially_addressed') and not point.get('response_ids'):
                             point.update(status='unaddressed', needs_review=True)
+                drop_invalid_links(conservative)
                 output = validate_prediction(conservative, state)
                 model_output_valid = conservative == raw
             for collection in ('points', 'agreements'):
