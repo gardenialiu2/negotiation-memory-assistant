@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Common Ground</title>
+<!-- Theme before first paint: the viewer's saved choice, otherwise the system setting -->
+<script>(()=>{let t;try{t=localStorage.getItem('common-ground-theme');}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/static/style.css?v=20">
 </head>
 <body>
 <!-- Icon set: drawn for this app, 20px grid, 1.6px stroke -->
@@ -26,117 +29,125 @@
   <symbol id="i-mic" viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 9.5a6 6 0 0 0 12 0M10 15.5v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-tools" viewBox="0 0 20 20"><path d="M3 6h9M15 6h2M3 14h2M8 14h9" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="4" width="3" height="4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="12" width="3" height="4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.5" fill="currentColor"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="appbar">
-  <a class="brand" href="/" aria-label="Common Ground, back to start">
+  <a class="brand" href="/" aria-label="Common Ground, start a new session" title="Start a new session">
     <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="7" width="14" height="14" class="mark-a"/><rect x="12" y="7" width="14" height="14" class="mark-b"/></svg>
     <span>Common Ground</span>
   </a>
   <span id="modePill" class="mode-pill" hidden></span>
-  <div class="header-actions"><button id="newSession" class="ghost-dark"><svg class="ico"><use href="#i-plus"/></svg><span>New session</span></button></div>
-</header>
-
-<main>
-<section id="setup" class="setup">
-  <div class="setup-intro">
-    <h1>Every point, every answer, every agreement.</h1>
-    <p class="intro">A live, shared record for two-party negotiations.</p>
-    <figure class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 560 300">
-        <defs>
-          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E3E8EE" stroke-width="1"/></pattern>
-          <pattern id="hatchA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E9EFFC"/><path d="M0 0V6" stroke="#2B59C3" stroke-width="1.2" opacity=".35"/></pattern>
-          <pattern id="hatchB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#FCF2E1"/><path d="M0 0V6" stroke="#A15C07" stroke-width="1.2" opacity=".35"/></pattern>
-        </defs>
-        <rect width="560" height="300" fill="url(#grid)"/>
-        <!-- table -->
-        <rect x="150" y="214" width="260" height="10" fill="#172230"/>
-        <path d="M170 224v58M390 224v58" stroke="#172230" stroke-width="6"/>
-        <!-- party A figure -->
-        <rect x="58" y="148" width="64" height="76" fill="#2B59C3"/>
-        <rect x="72" y="104" width="36" height="36" fill="#2B59C3"/>
-        <rect x="46" y="224" width="88" height="8" fill="#172230"/>
-        <!-- party B figure -->
-        <rect x="438" y="148" width="64" height="76" fill="#A15C07"/>
-        <rect x="452" y="104" width="36" height="36" fill="#A15C07"/>
-        <rect x="426" y="224" width="88" height="8" fill="#172230"/>
-        <!-- speech A -->
-        <path d="M40 22h170v62H96l-18 18V84H40z" fill="url(#hatchA)" stroke="#2B59C3" stroke-width="2"/>
-        <path d="M56 42h120M56 58h86" stroke="#2B59C3" stroke-width="5"/>
-        <!-- speech B -->
-        <path d="M350 40h170v62h-38v18l-18-18H350z" fill="url(#hatchB)" stroke="#A15C07" stroke-width="2"/>
-        <path d="M366 60h120M366 76h70" stroke="#A15C07" stroke-width="5"/>
-        <!-- ledger sheet on table -->
-        <g transform="translate(222 120)">
-          <rect width="116" height="94" fill="#fff" stroke="#172230" stroke-width="2"/>
-          <rect width="116" height="16" fill="#172230"/>
-          <circle cx="16" cy="34" r="6" fill="#2B59C3"/><path d="M30 34h70" stroke="#172230" stroke-width="3"/>
-          <circle cx="16" cy="54" r="6" fill="none" stroke="#A15C07" stroke-width="2.5"/><path d="M16 48a6 6 0 0 1 0 12z" fill="#A15C07"/><path d="M30 54h56" stroke="#172230" stroke-width="3"/>
-          <path d="M10 74l6 6 6-6-6-6z" fill="#1F7A4D"/><path d="M30 74h64" stroke="#1F7A4D" stroke-width="3"/>
-        </g>
-        <!-- threads from speech into ledger -->
-        <path d="M120 102C170 130 190 150 222 154" fill="none" stroke="#2B59C3" stroke-width="2" stroke-dasharray="4 4"/>
-        <path d="M440 120C400 140 370 168 338 174" fill="none" stroke="#A15C07" stroke-width="2" stroke-dasharray="4 4"/>
-      </svg>
-    </figure>
-  </div>
-  <div class="setup-panel">
-    <form id="setupForm">
-      <h2>New conversation</h2>
-      <div class="two-col">
-        <label class="party-field party-a-field"><span class="who-chip a">1</span>First participant<input id="person1" required maxlength="80" placeholder="Name or role" autocomplete="off"></label>
-        <label class="party-field party-b-field"><span class="who-chip b">2</span>Second participant<input id="person2" required maxlength="80" placeholder="Name or role" autocomplete="off"></label>
-      </div>
-      <label>Shared context <span class="optional">Optional</span><textarea id="context" rows="3" placeholder="Background both parties already know"></textarea></label>
-      <button class="primary wide" type="submit">Create conversation</button>
-    </form>
-    <ul class="feature-row" aria-label="What is tracked">
-      <li><svg class="ico"><use href="#i-points"/></svg>Points</li>
-      <li><svg class="ico"><use href="#i-chat"/></svg>Responses</li>
-      <li><svg class="ico"><use href="#i-hand"/></svg>Agreements</li>
-      <li><svg class="ico"><use href="#i-chart"/></svg>Analysis</li>
-    </ul>
-    <div id="existingSessions"></div>
-  </div>
-</section>
-
-<section id="workspace" hidden>
   <div class="session-bar">
     <div class="session-id">
       <h1 id="sessionTitle"></h1>
       <div class="analysis-line"><span class="pulse" aria-hidden="true"></span><span id="analysisStatus">Waiting for the first turn</span><button id="retry" class="link" hidden>Retry processing</button></div>
     </div>
+    <!-- Map and analysis are for after the conversation, so they appear once recording has ended -->
+    <div class="view-tabs after-only" role="tablist" aria-label="View">
+      <button type="button" role="tab" data-view="ledger" aria-controls="ledgerView">Ledger</button>
+      <button type="button" role="tab" data-view="map" aria-controls="mapView">Argument map</button>
+      <button type="button" role="tab" data-view="analysis" aria-controls="analysisView">Analysis</button>
+    </div>
     <div class="session-actions">
-      <div class="view-tabs" role="tablist" aria-label="View">
-        <button type="button" role="tab" data-view="ledger" aria-controls="ledgerView"><svg class="ico"><use href="#i-ledger"/></svg>Ledger</button>
-        <button type="button" role="tab" data-view="map" aria-controls="mapView"><svg class="ico"><use href="#i-map"/></svg>Argument map</button>
-        <button type="button" role="tab" data-view="analysis" aria-controls="analysisView"><svg class="ico"><use href="#i-chart"/></svg>Analysis</button>
-      </div>
-      <button id="downloadAudio" class="secondary" title="Download recording"><svg class="ico"><use href="#i-download"/></svg><span>Recording</span></button>
-      <button id="export" class="secondary" title="Export session"><svg class="ico"><use href="#i-export"/></svg><span>Export</span></button>
+      <button id="openRecap" class="secondary after-only" title="What you agreed and what is still open"><svg class="ico"><use href="#i-flag"/></svg><span>Recap</span></button>
+      <button id="export" class="secondary after-only" title="Download transcript, analysis and audio as a zip"><svg class="ico"><use href="#i-download"/></svg><span>Download</span></button>
+      <details class="session-tools">
+        <summary title="Session tools"><svg class="ico"><use href="#i-tools"/></svg><span>Tools</span></summary>
+        <div class="tools-grid">
+          <section class="tool mic-tool">
+            <h3>Microphone</h3>
+            <div class="mic-row"><label class="mic-select"><svg class="ico"><use href="#i-mic"/></svg><span class="sr-only">Microphone</span><select id="microphone"><option value="">Default microphone</option></select></label><button id="refreshDevices" class="icon" type="button" aria-label="Refresh microphone list" title="Refresh microphone list"><svg class="ico"><use href="#i-refresh"/></svg></button></div>
+          </section>
+          <form id="textForm" class="tool">
+            <h3>Add a turn by hand</h3>
+            <label for="turnText" class="sr-only">Transcript turn for selected speaker</label>
+            <textarea id="turnText" rows="2" required placeholder="What the selected speaker said"></textarea>
+            <button class="secondary" type="submit">Add turn</button>
+          </form>
+          <section class="tool reruns after-only">
+            <h3>Replay conversation</h3>
+            <p class="muted">Saved as a separate run. May use API quota.</p>
+            <div class="tool-buttons"><button id="replayTranscript" class="secondary">Rerun transcript</button><button id="replayAudio" class="secondary">Retranscribe audio</button></div>
+            <button id="downloadAudio" class="link after-only" type="button">Download the audio as one file</button>
+          </section>
+          <p id="modelInfo" class="tool-foot"></p>
+        </div>
+      </details>
     </div>
   </div>
+  <div class="header-actions">
+    <button id="themeToggle" class="icon ghost" type="button"><svg class="ico theme-dark"><use href="#i-sun"/></svg><svg class="ico theme-light"><use href="#i-moon"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section id="setup" class="setup">
+  <svg id="heroThreads" class="threads hero-threads" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="setup-panel">
+    <form id="setupForm">
+      <h2>Who's at the table?</h2>
+      <fieldset class="party-field party-a-field">
+        <legend><span class="who-chip">1</span>You</legend>
+        <div class="two-col">
+          <label>Name<input id="person1" required maxlength="60" autocomplete="off"></label>
+          <label>Role<input id="role1" maxlength="40" placeholder="e.g. Buyer" autocomplete="off"></label>
+        </div>
+      </fieldset>
+      <fieldset class="party-field party-b-field">
+        <legend><span class="who-chip b">2</span>Counterparty</legend>
+        <div class="two-col">
+          <label>Name<input id="person2" required maxlength="60" autocomplete="off"></label>
+          <label>Role<input id="role2" maxlength="40" placeholder="e.g. Supplier" autocomplete="off"></label>
+        </div>
+      </fieldset>
+      <button class="primary wide" type="submit">Start session</button>
+    </form>
+  </div>
+</section>
+
+<section id="workspace" hidden>
   <div id="error" role="alert" hidden></div>
   <div id="recovery" class="notice" hidden><span>Audio from an interrupted recording is saved in this browser.</span><button id="recover">Recover and upload</button></div>
 
+  <!-- Entrance: what the tool does, an audio check, then recording -->
+  <section id="entrance" class="entrance" aria-labelledby="entranceHeading">
+    <h2 id="entranceHeading">Common Ground keeps a running list of every point each of you raises,<br class="wide-only"> so nothing gets lost on the way to an agreement.</h2>
+    <!-- Testing audio is the first step, so it is the main button until the microphone has been heard -->
+    <div class="audio-test">
+      <button id="testAudio" type="button" class="cta">Test your audio</button>
+      <div class="meter" aria-hidden="true"><span id="meterLevel"></span></div>
+      <p id="testStatus" class="test-status" role="status">Speak normally from where you’ll sit.</p>
+      <label class="mic-pick"><svg class="ico"><use href="#i-mic"/></svg><span class="sr-only">Microphone</span><select id="entranceMic"><option value="">Default microphone</option></select></label>
+    </div>
+    <p id="transcriptionNote" class="notice" hidden>This laptop isn’t set up to transcribe (demo mode or missing HUIT settings). Recording will save audio but no text will appear.</p>
+    <button id="entranceRecord" type="button" class="record big">Start recording</button>
+    <p class="entrance-hint">While recording, tap a name at the top of its column when that person starts speaking, or press 1 or 2.</p>
+  </section>
+
+  <!-- Live view: one column of numbered issues per person, newest first, and the agreed terms beside them.
+       Contested issues share a row; agreed issues are struck through at the bottom of their column. -->
   <div class="negotiation-layout" id="ledgerView" role="tabpanel">
-    <section class="ledger panel" aria-labelledby="ledgerHeading">
-      <div class="panel-head"><svg class="ico"><use href="#i-points"/></svg><h2 id="ledgerHeading">Points on the table</h2><span id="pointCount" class="count">0</span></div>
-      <div class="panel-body">
-        <div id="openPoints"></div>
-        <details id="addressedDetails" class="fold"><summary id="addressedSummary">Addressed (0)</summary><div id="addressedPoints"></div></details>
-        <details class="fold agreement-section" open><summary><svg class="ico"><use href="#i-hand"/></svg>Agreed terms</summary><div id="agreements"></div></details>
+    <section class="board" aria-label="Issues">
+      <div class="board-head">
+        <header class="side-head side-a"><h2><button id="speaker0" class="who" type="button" aria-pressed="true"><span id="nameA" class="who-name"></span><span id="roleA" class="side-role"></span></button></h2><span class="speaking">Speaking</span><span class="side-count"><span id="countA">0</span> open</span></header>
+        <header class="side-head side-b"><h2><button id="speaker1" class="who" type="button" aria-pressed="false"><span id="nameB" class="who-name"></span><span id="roleB" class="side-role"></span></button></h2><span class="speaking">Speaking</span><span class="side-count"><span id="countB">0</span> open</span></header>
       </div>
+      <div id="issues" class="issues"></div>
     </section>
-    <section class="transcript panel" aria-labelledby="transcriptHeading">
-      <div class="panel-head"><svg class="ico"><use href="#i-chat"/></svg><h2 id="transcriptHeading">Transcript</h2></div>
+    <aside class="agreed" aria-labelledby="agreedHeading">
+      <header class="agreed-head"><h2 id="agreedHeading">Agreed</h2><span id="agreementCount" class="agreed-count" data-n="0">0</span></header>
+      <div id="agreements"></div>
+    </aside>
+    <section id="transcript" class="transcript" aria-labelledby="transcriptHeading">
+      <button id="transcriptToggle" class="transcript-bar" type="button" aria-expanded="false" aria-controls="transcriptBody">
+        <span id="transcriptHeading" class="transcript-label">Transcript</span>
+        <span id="transcriptCount" class="transcript-count"></span>
+      </button>
       <div id="transcriptBody"><div id="utterances" role="log" aria-label="Conversation transcript"></div></div>
     </section>
-    <aside class="unresolved panel" aria-labelledby="followHeading">
-      <div class="panel-head"><svg class="ico"><use href="#i-flag"/></svg><h2 id="followHeading">Still to address</h2><span id="unresolvedCount" class="count">0</span></div>
-      <div id="unresolvedPoints" class="panel-body"></div>
-    </aside>
   </div>
 
   <section id="mapView" class="analysis" role="tabpanel" hidden>
@@ -185,44 +196,30 @@
     </details>
   </section>
 
-  <details class="session-tools">
-    <summary><svg class="ico"><use href="#i-tools"/></svg>Session tools</summary>
-    <div class="tools-grid">
-      <form id="textForm" class="tool">
-        <h3>Add a turn by hand</h3>
-        <label for="turnText" class="sr-only">Transcript turn for selected speaker</label>
-        <textarea id="turnText" rows="2" required placeholder="What the selected speaker said"></textarea>
-        <button class="secondary" type="submit">Add turn</button>
-      </form>
-      <section class="tool reruns">
-        <h3>Replay conversation</h3>
-        <p class="muted">Saved as a separate run. May use API quota.</p>
-        <div class="tool-buttons"><button id="replayTranscript" class="secondary">Rerun transcript</button><button id="replayAudio" class="secondary">Retranscribe audio</button></div>
-      </section>
-    </div>
-  </details>
-
   <section class="capture" aria-label="Recording controls">
-    <div class="capture-state">
-      <span id="recordDot" class="dot"></span>
-      <div><strong id="captureStatus">Recording stopped</strong><span id="elapsed" class="muted"></span><span id="savedStatus" class="saved">Saved on this laptop</span></div>
-    </div>
-    <div class="speakers" role="group" aria-label="Who is speaking">
-      <button id="speaker0" class="speaker selected" type="button" aria-pressed="true"></button>
-      <button id="speaker1" class="speaker" type="button" aria-pressed="false"></button>
-    </div>
-    <div class="record-controls">
-      <label class="mic-select"><svg class="ico"><use href="#i-mic"/></svg><span class="sr-only">Microphone</span><select id="microphone"><option value="">Default microphone</option></select></label>
-      <button id="refreshDevices" class="icon" aria-label="Refresh microphone list" title="Refresh microphone list"><svg class="ico"><use href="#i-refresh"/></svg></button>
-      <button id="record" class="record">Start recording</button>
-      <button id="pause" class="secondary" hidden>Pause</button>
-      <button id="end" class="stop" hidden>End recording</button>
+    <div class="capture-center">
+      <div class="capture-state"><span id="recordDot" class="dot"></span><strong id="captureStatus">Not recording yet</strong><span id="elapsed" class="muted"></span><span id="savedStatus" class="saved"></span></div>
+      <div class="record-controls">
+        <button id="record" class="record">Start recording</button>
+        <button id="pause" class="secondary" hidden>Pause</button>
+        <button id="end" class="stop" hidden>End recording</button>
+      </div>
     </div>
   </section>
 </section>
 <div id="globalError" role="alert" hidden></div>
 </main>
 
+<!-- End of session: what you agreed, what is still open, then the map and analysis. Filled in by renderRecap() -->
+<dialog id="recap" class="recap" aria-labelledby="recapHeading">
+  <div class="recap-top">
+    <div class="recap-steps" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p id="recapKicker" class="recap-kicker"></p>
+    <button type="button" id="closeRecap" class="icon ghost" aria-label="Close recap">✕</button>
+  </div>
+  <div id="recapBody" class="recap-body"></div>
+  <div id="recapFoot" class="recap-foot"></div>
+</dialog>
 <dialog id="evidenceDialog">
   <div class="dialog-header"><div><p class="dialog-kicker">Supporting transcript</p><h2 id="evidenceTitle">Evidence</h2></div><button class="icon" id="closeEvidence" aria-label="Close evidence">✕</button></div>
   <div id="evidenceContent"></div>
@@ -238,7 +235,6 @@
     <button class="primary">Save correction</button>
   </form>
 </dialog>
-<footer><span>Common Ground</span><span>Live mode sends audio and text to HUIT.</span></footer>
-<script src="/static/app.js?v=8" defer></script>
+<script src="/static/app.js?v=18" defer></script>
 </body>
 </html>
