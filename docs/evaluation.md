@@ -37,6 +37,11 @@ affected commitment. Apply the same definitions to both approaches.
 - Points have `id`, `status`, `evidence_ids`, `response_evidence_ids`; description
   is recommended for annotation. Agreements have `id`, specific `terms`, and
   `evidence_ids`. IDs need only be unique within their collection and snapshot.
+- Optional issue links: a point's `contests` lists the other speaker's points in
+  the same snapshot that it directly counters or answers; an agreement's
+  `point_ids` lists the points in the same snapshot that it settles. A point's
+  speaker is its `speaker` field, or else the one speaker of its evidence turns.
+  Links are checked for validity only and are not scored yet.
 - `matches`: one record per checkpoint with `reviewed: true` and explicit
   `points` and `agreements` lists of `{gold_id, prediction_id}` pairs. Point
   matches with a gold response also require reviewer boolean `response_link_valid`.
@@ -49,8 +54,9 @@ specific terms and material conditions match. Empty reviewed lists are valid whe
 nothing matches. Do not set `reviewed` automatically from a string-matching script.
 
 The scorer rejects duplicate IDs, unknown match IDs, many-to-one matches, unequal
-checkpoint sets, different visible prefixes, invalid statuses, and evidence beyond
-the checkpoint. Referential validity does not prove semantic evidence quality.
+checkpoint sets, different visible prefixes, invalid statuses, evidence beyond
+the checkpoint, and issue links to unknown points, to the point itself, or to a
+point by the same speaker. Referential validity does not prove semantic evidence quality.
 Reviewers must inspect quotations in the transcript.
 
 ## Metrics and denominators
