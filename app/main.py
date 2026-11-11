@@ -20,6 +20,8 @@ from dotenv import load_dotenv
 load_dotenv()
 from .provider import Provider, PROMPT_VERSION
 from .store import Store, now
+from .audio_pipeline import AudioPipelines, PIPELINES, readiness, read_wav
+from .transcript_import import parse_transcript
 
 class Point(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -52,6 +54,7 @@ class Prediction(BaseModel):
 class SessionInput(BaseModel):
     participants: list[str] = Field(min_length=2, max_length=2)
     context: str = ''
+    audio_pipeline: Literal['manual', 'local_huit'] | None = None
 
 class UtteranceInput(BaseModel):
     speaker: str
@@ -66,6 +69,9 @@ class Correction(BaseModel):
 
 class ReplayInput(BaseModel):
     mode: Literal['transcript', 'audio'] = 'transcript'
+
+class TranscriptInput(BaseModel):
+    content: str = Field(min_length=1, max_length=1024*1024)
 
 
 def validate_prediction(data, state):
@@ -125,19 +131,23 @@ def drop_invalid_links(ledger):
             agreement['point_ids'] = [ref for ref in agreement['point_ids'] if isinstance(ref, str) and ref in speakers]
 
 
-def create_app(data_dir=None, provider=None):
+def create_app(data_dir=None, provider=None, audio_pipelines=None):
     app = FastAPI(title='Negotiation Memory Assistant')
-    # Optional extra hostnames (comma-separated), e.g. a Cloudflare Tunnel hostname.
-    extra_hosts=[h.strip() for h in os.getenv('ALLOWED_HOSTS','').split(',') if h.strip()]
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1','[::1]','testserver',*extra_hosts])
+    local_hosts = ['localhost','127.0.0.1','[::1]','testserver']
+    public_hosts = [h.strip().lower() for h in os.getenv('ALLOWED_HOSTS', '').split(',') if h.strip()]
+    if any(not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', h) or '..' in h for h in public_hosts):
+        raise ValueError('ALLOWED_HOSTS must contain exact hostnames without schemes, ports or wildcards')
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=local_hosts + public_hosts)
+    public_origins = {'https://' + h for h in public_hosts}
     @app.middleware('http')
     async def local_origin(request, call_next):
         origin=request.headers.get('origin')
-        if request.method not in ('GET','HEAD','OPTIONS') and origin and urlparse(origin).hostname not in ('localhost','127.0.0.1','::1',*extra_hosts):
-            return JSONResponse({'detail':'Only local browser requests are accepted'},status_code=403)
+        if request.method not in ('GET','HEAD','OPTIONS') and origin and urlparse(origin).hostname not in ('localhost','127.0.0.1','::1') and origin not in public_origins:
+            return JSONResponse({'detail':'Browser origin is not allowed'},status_code=403)
         return await call_next(request)
     store = Store(data_dir or os.getenv('DATA_DIR', 'sessions'))
     model = provider or Provider()
+    audio_engine = audio_pipelines or AudioPipelines(model)
     locks = {}
     app.state.store, app.state.provider = store, model
     for interrupted in store.list():
@@ -210,14 +220,54 @@ def create_app(data_dir=None, provider=None):
 
     @app.get('/api/config')
     def config():
-        return {'mode':model.mode, 'model':model.model, 'prompt_version':PROMPT_VERSION, 'transcription_configured':model.mode=='live' and bool(os.getenv('HUIT_TRANSCRIPTION_MODEL'))}
+        return {'mode':model.mode, 'model':model.model, 'prompt_version':PROMPT_VERSION, 'transcription_configured':model.mode=='live' and bool(os.getenv('HUIT_TRANSCRIPTION_MODEL')),
+                'default_audio_pipeline': os.getenv('AUDIO_PIPELINE', 'local_huit'),
+                'audio_pipelines': {kind: {'ready': readiness(kind) is None, 'problem': readiness(kind)} for kind in PIPELINES}}
 
     @app.post('/api/sessions')
     def create(data: SessionInput):
         names = [s.strip() for s in data.participants]
         if not all(names) or len(set(names)) != 2:
             raise HTTPException(422, 'Enter two distinct participant names')
-        return store.create(names, data.context, model.mode, model.model)
+        # Legacy API clients omit this field; the browser sends its configured choice.
+        kind = data.audio_pipeline or 'manual'
+        if kind not in PIPELINES:
+            raise HTTPException(422, 'Unknown audio pipeline')
+        state = store.create(names, data.context, model.mode, model.model)
+        state.update(audio_pipeline=kind, voices_ready=False)
+        store.save(state)
+        return state
+
+    @app.post('/api/sessions/{sid}/voices/{index}')
+    async def voice_reference(sid: str, index: int, file: UploadFile=File(...)):
+        read(sid)
+        if index not in (0, 1):
+            raise HTTPException(422, 'Unknown participant')
+        body = await file.read(2*1024*1024+1)
+        if len(body) > 2*1024*1024:
+            raise HTTPException(422, 'Voice reference is too large')
+        folder = store.directory(sid)
+        async with lock(sid):
+            state = read(sid)
+            if state['audio_segments']:
+                raise HTTPException(409, 'Start a new session to replace voice samples after recording.')
+            (folder/'voices').mkdir(exist_ok=True)
+            candidate = folder/'voices'/f'{index}.pending'
+            candidate.write_bytes(body)
+            try:
+                rate, pcm = read_wav(candidate)
+                if not 3 <= len(pcm)/(2*rate) <= 10:
+                    raise ValueError('Speak for 3–10 seconds in each voice sample.')
+                if not any(pcm):
+                    raise ValueError('Voice sample is silent. Check microphone and retry.')
+            except ValueError as exc:
+                raise HTTPException(422, str(exc)) from None
+            finally:
+                candidate.unlink(missing_ok=True)
+            (folder/'voices'/f'{index}.wav').write_bytes(body)
+            state['voices_ready'] = all((folder/'voices'/f'{i}.wav').exists() for i in range(2))
+            store.save(state)
+            return state
 
     @app.get('/api/sessions')
     def listing():
@@ -235,7 +285,73 @@ def create_app(data_dir=None, provider=None):
             append_utterance(state, data)
             return await analyze(state)
 
+    def imported_turns(state, data):
+        try:
+            return parse_transcript(data.content, state['participants'])
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+
+    @app.post('/api/sessions/{sid}/transcript/preview')
+    def preview_transcript(sid: str, data: TranscriptInput):
+        return {'utterances': imported_turns(read(sid), data)}
+
+    @app.post('/api/sessions/{sid}/transcript')
+    async def import_transcript(sid: str, data: TranscriptInput):
+        read(sid)
+        async with lock(sid):
+            state = read(sid)
+            if state['utterances'] or state['audio_segments'] or state.get('transcript_imported'):
+                raise HTTPException(409, 'Import into a new, empty conversation to avoid mixing or duplicating transcripts.')
+            turns = imported_turns(state, data)
+            # Validate the entire source before writing; persist all turns before analysis.
+            state['utterances'] = [dict(id=f'u{i}', **turn, audio_file=None, speaker_source='imported')
+                                   for i, turn in enumerate(turns, 1)]
+            (store.directory(sid)/'imported-transcript.txt').write_text(data.content, encoding='utf-8')
+            state['transcript_imported'] = True
+            store.save(state)
+            for item in state['utterances']:
+                store.log(sid, 'transcript', item)
+            return await analyze(state)
+
     async def transcribe_segment(state, segment):
+        if segment.get('pipeline', state.get('audio_pipeline', 'manual')) != 'manual':
+            try:
+                if 'resolved_turns' not in segment:
+                    segment['resolved_turns'] = await audio_engine.transcribe(
+                        segment.get('pipeline', state['audio_pipeline']), store.directory(state['id']),
+                        store.directory(state['id'])/'audio'/segment['filename'])
+                    # Validate all turns before applying any; cache to make crash recovery idempotent.
+                    for turn in segment['resolved_turns']:
+                        if type(turn.get('speaker')) is not int or turn['speaker'] not in (0, 1):
+                            raise ValueError('Invalid automatic speaker label')
+                        if not isinstance(turn.get('text'), str) or not turn['text'].strip():
+                            raise ValueError('Invalid automatic transcript text')
+                        duration = (segment['end_ms']-segment['start_ms'])/1000
+                        if not 0 <= turn['start'] < turn['end'] <= duration + 0.1:
+                            raise ValueError('Invalid automatic transcript timestamps')
+                    store.save(state)
+                for index, turn in enumerate(segment['resolved_turns']):
+                    if any(u.get('audio_file') == segment['filename'] and u.get('audio_turn_index') == index for u in state['utterances']):
+                        continue
+                    data = UtteranceInput(speaker=state['participants'][turn['speaker']], text=turn['text'],
+                        start_ms=segment['start_ms']+round(turn['start']*1000),
+                        end_ms=min(segment['end_ms'], segment['start_ms']+round(turn['end']*1000)))
+                    item = dict(id=f"u{len(state['utterances'])+1}", **data.model_dump(),
+                                audio_file=segment['filename'], audio_turn_index=index, speaker_source='automatic')
+                    state['utterances'].append(item)
+                    store.save(state)
+                    store.log(state['id'], 'transcript', item)
+                segment.update(transcribed=True, no_speech=not segment['resolved_turns'])
+                store.save(state)
+                return True
+            except Exception as exc:
+                # Do not cache invalid results or silently fall back to a guessed speaker.
+                if not any(u.get('audio_file') == segment['filename'] for u in state['utterances']):
+                    segment.pop('resolved_turns', None)
+                state.update(status='error', last_error=str(exc) if isinstance(exc,ValueError) else 'Automatic transcription failed. Audio is saved; retry.')
+                store.log(state['id'], 'errors', {'error':state['last_error'], 'segment':segment['id']})
+                store.save(state)
+                return False
         # Recover a crash between durable transcript append and segment completion.
         if any(u.get('audio_file') == segment['filename'] for u in state['utterances']):
             segment['transcribed'] = True
@@ -258,9 +374,10 @@ def create_app(data_dir=None, provider=None):
             return False
 
     @app.post('/api/sessions/{sid}/audio')
-    async def audio(sid: str, file: UploadFile=File(...), speaker: str=Form(...), start_ms: int=Form(...), end_ms: int=Form(...), segment_id: str=Form(...)):
+    async def audio(sid: str, file: UploadFile=File(...), speaker: str=Form(''), start_ms: int=Form(...), end_ms: int=Form(...), segment_id: str=Form(...)):
         state = read(sid)
-        if speaker not in state['participants'] or start_ms < 0 or end_ms < start_ms or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', segment_id):
+        kind = state.get('audio_pipeline', 'manual')
+        if (kind == 'manual' and speaker not in state['participants']) or start_ms < 0 or end_ms < start_ms or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', segment_id):
             raise HTTPException(422, 'Invalid speaker, segment ID, or time range')
         body = await file.read(25*1024*1024+1)
         if len(body)>25*1024*1024 or body[:4]!=b'RIFF' or body[8:12]!=b'WAVE':
@@ -276,7 +393,7 @@ def create_app(data_dir=None, provider=None):
             existing=next((s for s in state['audio_segments'] if s['id']==segment_id),None)
             if existing:
                 return state
-            segment=dict(id=segment_id, filename=filename, speaker=speaker,start_ms=start_ms,end_ms=end_ms,transcribed=False)
+            segment=dict(id=segment_id, filename=filename, speaker=speaker if kind == 'manual' else None, pipeline=kind,start_ms=start_ms,end_ms=end_ms,transcribed=False)
             state['audio_segments'].append(segment)
             store.log(sid,'speaker_events',segment)
             store.save(state)
@@ -358,7 +475,7 @@ def create_app(data_dir=None, provider=None):
                     state['replay_cursor'] += 1
                     store.save(state)
                     continue
-                item['utterance_id']=next(u['id'] for u in state['utterances'] if u.get('audio_file')==segment['filename'])
+                item['utterance_id']=[u['id'] for u in state['utterances'] if u.get('audio_file')==segment['filename']][-1]
                 store.save(state)
             if state['processed_through'] != item['utterance_id']:
                 await analyze(state)
@@ -372,6 +489,11 @@ def create_app(data_dir=None, provider=None):
     async def replay(sid: str, data: ReplayInput):
         original=read(sid)
         state=store.create(original['participants'],original['context'],model.mode,model.model)
+        state['audio_pipeline']=original.get('audio_pipeline', 'manual')
+        state['voices_ready']=original.get('voices_ready', False)
+        import shutil
+        if (store.directory(sid)/'voices').exists():
+            shutil.copytree(store.directory(sid)/'voices', store.directory(state['id'])/'voices')
         state['source_session']=sid
         state['replay_mode']=data.mode
         state['replay_cursor']=0
@@ -382,7 +504,7 @@ def create_app(data_dir=None, provider=None):
             state['replay_queue']=[{'segment_id':s['id']} for s in segments]
             for s in segments:
                 (store.directory(state['id'])/'audio'/s['filename']).write_bytes((store.directory(sid)/'audio'/s['filename']).read_bytes())
-                state['audio_segments'].append({**s,'transcribed':False})
+                state['audio_segments'].append({k:v for k,v in {**s,'transcribed':False}.items() if k not in ('resolved_turns', 'no_speech')})
         # Persist the complete source queue before any model or transcription request.
         store.save(state)
         async with lock(state['id']):

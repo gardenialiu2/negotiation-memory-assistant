@@ -3,6 +3,8 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const time = ms => { const sec=Math.floor((ms||0)/1000);return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; };
 const uid = () => crypto.randomUUID();
+let pipelineConfig={};
+let openingIndex=null, openingPrompt='';
 let session=null, selected=0, recording=false, busy=false, stream, audioContext, worklet, source, silentGain, interval;
 let group=null, chunkIndex=0, writeChain=Promise.resolve(), flushToken=0, flushWaiters=new Map(), sending=false, correctionTarget, evidenceIds=[];
 const dbReady = new Promise((resolve,reject)=>{const r=indexedDB.open('common-ground-audio',1);r.onupgradeneeded=()=>{r.result.createObjectStore('chunks',{keyPath:'id'});r.result.createObjectStore('pending',{keyPath:'id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
@@ -12,15 +14,23 @@ function fail(error){const box=session?$('error'):$('globalError');box.textConte
 function clearError(){$('error').hidden=true;$('globalError').hidden=true;}
 const guard = fn => async(...args)=>{try{await fn(...args);}catch(e){fail(e);}};
 function speakerName(){return session.participants[selected];}
+function automaticAudio(){return session && session.audio_pipeline && session.audio_pipeline!=='manual';}
+function configureVoiceControls(){
+  const auto=automaticAudio();$('automaticVoices').hidden=!auto;document.querySelector('.entrance-hint').textContent=auto?'Start with each person saying their name and role. The conversation then continues without selecting speakers.':'Tap a name at the top of its column when that person starts speaking, or press 1 or 2.';
+  const problem=pipelineConfig[session.audio_pipeline]?.problem;
+  $('voiceStatus').textContent=problem||openingPrompt||(session.voices_ready?'Speakers detected automatically':recording?'Saving opening introductions · continue recording':'Start recording. Each person will introduce their name and role in turn.');
+  if(auto)$('record').disabled=busy||!!problem;$('entranceRecord').disabled=busy||(auto&&!!problem);
+}
+
 function lastEnd(){return Math.max(0,...(session?.utterances||[]).map(u=>u.end_ms||0));}
-function setSpeakerButtons(){for(let i=0;i<2;i++){const b=$(`speaker${i}`);b.title=`Tap when ${personName(session.participants[i])} starts speaking (or press ${i+1})`;b.classList.toggle('selected',selected===i);b.setAttribute('aria-pressed',String(selected===i));b.disabled=busy;}}
+function setSpeakerButtons(){for(let i=0;i<2;i++){const b=$(`speaker${i}`);b.title=automaticAudio()?'Speakers detected automatically':`Tap when ${personName(session.participants[i])} starts speaking (or press ${i+1})`;b.classList.toggle('selected',!automaticAudio()&&selected===i);b.setAttribute('aria-pressed',String(!automaticAudio()&&selected===i));b.disabled=busy||automaticAudio();}}
 // Where a session is: 'entrance' before recording starts, 'live' during the negotiation, 'ended' after End recording.
 // Kept in this browser; a session reopened without one counts as ended if it has turns, so its map and analysis show.
 const stageKey=id=>`common-ground-stage:${id}`;
 function stage(){if(!session)return 'entrance';let s;try{s=localStorage.getItem(stageKey(session.id));}catch{}const turns=(session.utterances||[]).length;if(!s)return turns?'ended':'entrance';return s==='entrance'&&turns?'live':s;}
 function setStage(s){try{localStorage.setItem(stageKey(session.id),s);}catch{}}
-function controls(){setSpeakerButtons();const st=stage();document.body.dataset.speaker=selected;document.body.dataset.stage=st;document.body.toggleAttribute('data-recording',recording);if(st!=='ended'&&view!=='ledger')setView('ledger');$('record').hidden=recording;$('record').textContent=st==='live'?'Resume recording':'Start recording';$('pause').hidden=!recording;$('end').hidden=!(recording||st==='live');$('microphone').disabled=recording;$('record').disabled=busy;$('pause').disabled=busy;$('end').disabled=busy;$('captureStatus').textContent=recording?'Recording':{live:'Paused',ended:'Session ended'}[st]||'Not recording yet';$('recordDot').classList.toggle('recording',recording);}
-async function load(id){if(recording)await stop();stopTest();$('entrance').classList.remove('tested');session=await api(`/api/sessions/${encodeURIComponent(id)}`);localStorage.setItem('common-ground-session',session.id);$('setup').hidden=true;$('workspace').hidden=false;selected=0;render();await checkRecovery();}
+function controls(){setSpeakerButtons();const st=stage();if(automaticAudio())delete document.body.dataset.speaker;else document.body.dataset.speaker=selected;document.body.dataset.stage=st;document.body.toggleAttribute('data-recording',recording);if(st!=='ended'&&view!=='ledger')setView('ledger');$('record').hidden=recording;$('record').textContent=st==='live'?'Resume recording':'Start recording';$('pause').hidden=!recording;$('end').hidden=!(recording||st==='live');$('microphone').disabled=recording;$('record').disabled=busy;$('pause').disabled=busy;$('end').disabled=busy;$('captureStatus').textContent=recording?'Recording':{live:'Paused',ended:'Session ended'}[st]||'Not recording yet';$('recordDot').classList.toggle('recording',recording);configureVoiceControls();}
+async function load(id){if(recording)await stop();stopTest();$('entrance').classList.remove('tested');session=await api(`/api/sessions/${encodeURIComponent(id)}`);localStorage.setItem('common-ground-session',session.id);$('setup').hidden=true;$('workspace').hidden=false;selected=0;$('textSpeaker').innerHTML=session.participants.map(name=>`<option>${esc(name)}</option>`).join('');resetTranscriptPreview();render();await checkRecovery();}
 function render(){if(!session)return;$('sessionTitle').textContent=session.participants.join(' & ');controls();const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),raisedAt=p=>Math.min(...(p.evidence_ids||[]).map(id=>order.get(id)??Infinity)),settledAt=a=>Math.max(-1,...(a.evidence_ids||[]).map(id=>order.get(id)??-1));const points=(session.points||[]).slice().sort((a,b)=>raisedAt(a)-raisedAt(b));const agreements=(session.agreements||[]).filter(a=>a.status!=='withdrawn').sort((a,b)=>settledAt(b)-settledAt(a));renderIssues(points,agreements);$('agreementCount').textContent=agreements.length;$('agreementCount').dataset.n=agreements.length;$('agreements').innerHTML=agreements.map(agreementHTML).join('')||'<div class="empty">Terms you both explicitly accept appear here.</div>';renderTranscript();renderAnalysis();if($('recap').open)renderRecap();const st=session.status||'idle';document.querySelector('.pulse').dataset.state=session.last_error?'error':st;$('analysisStatus').textContent=`${st==='idle'?'Up to date':st[0].toUpperCase()+st.slice(1)}${session.processed_through?`, analyzed through turn ${String(session.processed_through).replace(/^u/,'')}`:', no analysis yet'}`;$('retry').hidden=!session.last_error;if(session.last_error){$('error').textContent=session.last_error;$('error').hidden=false;}else{$('error').textContent='';$('error').hidden=true;}}
 const personName=s=>String(s).replace(/\s*\(.*\)\s*$/,'')||String(s);
 const ISSUE={partially_addressed:'Partly answered',addressed:'Answered',contested:'Contested',agreed:'Agreed'};
@@ -75,7 +85,7 @@ function renderTranscript(){
   const list=$('utterances'),all=session.utterances||[];
   const key=JSON.stringify([session.id,all]);
   if(list.dataset.transcriptKey!==key){
-    list.innerHTML=all.map((u,i)=>utteranceHTML(u,all[i-1]?.speaker===u.speaker)).join('')||'<div class="conversation-empty">Your conversation will appear here.<br><span>Choose a speaker and start recording.</span></div>';
+    list.innerHTML=all.map((u,i)=>utteranceHTML(u,all[i-1]?.speaker===u.speaker)).join('')||'<div class="conversation-empty">Your conversation will appear here.<br><span>Start recording or import a transcript under Tools.</span></div>';
     list.dataset.transcriptKey=key;
     list.scrollTop=list.scrollHeight;
   }
@@ -95,25 +105,91 @@ function findRecord(type,id){return (type==='point'?session.points:type==='agree
 function evidence(type,id){const record=findRecord(type,id);if(!record)return;evidenceIds=[...new Set([...(record.evidence_ids||[]),...(record.response_ids||[])])];$('evidenceTitle').textContent=record.description||record.terms||'Evidence';const rows=(session.utterances||[]).filter(u=>evidenceIds.includes(u.id));$('evidenceContent').innerHTML=rows.map(u=>utteranceHTML(u)).join('')||'<p>No supporting transcript evidence has been attached.</p>';if(type==='point'&&record.status==='unaddressed')$('evidenceContent').insertAdjacentHTML('beforeend',`<p class="muted">No addressing response identified through ${esc(session.processed_through||'the current analyzed transcript')}.</p>`);$('evidenceDialog').showModal();}
 function correct(type,id){const r=findRecord(type,id);if(!r)return;correctionTarget={type,id};$('correctionText').value=r.description||r.terms||r.text||'';$('correctionStatusLabel').hidden=type==='utterance';$('correctionSpeakerLabel').hidden=type!=='utterance';const statuses=type==='point'?['unaddressed','partially_addressed','addressed']:['current','withdrawn'];$('correctionStatus').innerHTML=statuses.map(s=>`<option value="${s}">${s.replaceAll('_',' ')}</option>`).join('');$('correctionStatus').value=r.status;$('correctionSpeaker').innerHTML=session.participants.map(s=>`<option>${esc(s)}</option>`).join('');$('correctionSpeaker').value=r.speaker;$('correctionDialog').showModal();}
 function wav(parts,rate){const samples=parts.reduce((n,p)=>n+p.length,0);const buffer=new ArrayBuffer(44+samples*2),view=new DataView(buffer);const str=(at,s)=>{for(let i=0;i<s.length;i++)view.setUint8(at+i,s.charCodeAt(i));};str(0,'RIFF');view.setUint32(4,36+samples*2,true);str(8,'WAVE');str(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);str(36,'data');view.setUint32(40,samples*2,true);let at=44;for(const part of parts)for(const sample of part){const x=Math.max(-1,Math.min(1,sample));view.setInt16(at,x<0?x*32768:x*32767,true);at+=2;}return new Blob([buffer],{type:'audio/wav'});}
-function newGroup(start){group={id:uid(),sessionId:session.id,speaker:speakerName(),start_ms:start,rate:audioContext.sampleRate,samples:0};chunkIndex=0;}
-async function pendingFromChunks(chunks){if(!chunks.length)return;chunks.sort((a,b)=>a.index-b.index);const first=chunks[0];const count=chunks.reduce((n,c)=>n+c.pcm.length,0);const pending={id:first.groupId,sessionId:first.sessionId,speaker:first.speaker,start_ms:first.start_ms,end_ms:first.start_ms+Math.round(count*1000/first.rate),blob:wav(chunks.map(c=>c.pcm),first.rate)};await dbOp('pending','put',pending);for(const c of chunks)await dbOp('chunks','delete',c.id);return pending;}
-async function rotate(nextSpeaker=selected){if(!worklet)return;const oldGroup={...group};const token=++flushToken;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{flushWaiters.delete(token);reject(Error('Audio capture did not acknowledge a segment boundary. Pause recording and retry.'));},4000);flushWaiters.set(token,()=>{clearTimeout(timer);const next=group.start_ms+Math.round(group.samples*1000/group.rate);selected=nextSpeaker;newGroup(next);resolve();});worklet.port.postMessage({type:'flush',token});});await writeChain;const chunks=(await dbOp('chunks','getAll')).filter(c=>c.groupId===oldGroup.id);await pendingFromChunks(chunks);void uploadPending();}
-async function uploadPending(){if(sending||!session)return;const targetSession=session.id;sending=true;try{while(true){const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>a.start_ms-b.start_ms);if(!pending.length)break;const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));form.append('segment_id',item.id);await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio`,{method:'POST',body:form});await dbOp('pending','delete',item.id);}$('savedStatus').textContent='Saved';}catch(e){$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}finally{sending=false;await checkRecovery();}}
+function newGroup(start){group={id:uid(),sessionId:session.id,speaker:automaticAudio()?'':speakerName(),intro_index:openingIndex,start_ms:start,rate:audioContext.sampleRate,samples:0};chunkIndex=0;}
+async function pendingFromChunks(chunks){if(!chunks.length)return;chunks.sort((a,b)=>a.index-b.index);const first=chunks[0];const count=chunks.reduce((n,c)=>n+c.pcm.length,0);const pending={id:first.groupId,sessionId:first.sessionId,speaker:first.speaker,start_ms:first.start_ms,end_ms:first.start_ms+Math.round(count*1000/first.rate),intro_index:first.intro_index,blob:wav(chunks.map(c=>c.pcm),first.rate)};await dbOp('pending','put',pending);for(const c of chunks)await dbOp('chunks','delete',c.id);return pending;}
+async function rotate(nextSpeaker=selected){if(!worklet)return;const oldGroup={...group};const token=++flushToken;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{flushWaiters.delete(token);reject(Error('Audio capture did not acknowledge a segment boundary. Pause recording and retry.'));},4000);flushWaiters.set(token,()=>{clearTimeout(timer);const next=group.start_ms+Math.round(group.samples*1000/group.rate);selected=nextSpeaker;newGroup(next);resolve();});worklet.port.postMessage({type:'flush',token});});await writeChain;const chunks=(await dbOp('chunks','getAll')).filter(c=>c.groupId===oldGroup.id);const pending=await pendingFromChunks(chunks);void uploadPending();return pending;}
+async function prepareOpeningVoices(targetSession){
+  if(!automaticAudio()||session.voices_ready)return true;
+  const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>b.start_ms-a.start_ms);
+  const intros=[0,1].map(index=>pending.find(p=>p.intro_index===index));
+  if(intros.some(p=>!p))return false;
+  for(let index=0;index<2;index++){
+    const form=new FormData();form.append('file',intros[index].blob,`${index}.wav`);
+    const result=await api(`/api/sessions/${encodeURIComponent(targetSession)}/voices/${index}`,{method:'POST',body:form});
+    if(session?.id!==targetSession)throw Error('Session changed while saving introductions. Reopen the original session.');
+    session=result;
+  }
+  controls();return true;
+}
+async function uploadPending(){
+  if(sending||!session)return;
+  const targetSession=session.id;sending=true;
+  try{
+    if(!await prepareOpeningVoices(targetSession)){
+      $('savedStatus').textContent='Opening audio saved in this browser · waiting for both introductions';return;
+    }
+    while(true){
+      const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>a.start_ms-b.start_ms);
+      if(!pending.length)break;
+      const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);
+      for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));
+      form.append('segment_id',item.id);
+      await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio`,{method:'POST',body:form});
+      await dbOp('pending','delete',item.id);
+    }
+    $('savedStatus').textContent='Saved audio uploaded to the server.';
+  }catch(e){$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}
+  finally{sending=false;await checkRecovery();}
+}
 async function checkRecovery(){const chunks=await dbOp('chunks','getAll'),pending=await dbOp('pending','getAll');const has=chunks.some(c=>c.sessionId===session?.id&&c.groupId!==group?.id)||pending.some(p=>p.sessionId===session?.id);$('recovery').hidden=!has;}
 async function devices(){if(!navigator.mediaDevices){throw Error('Microphone capture requires localhost or a secure browser connection.');}const existing=$('microphone').value;const list=await navigator.mediaDevices.enumerateDevices();$('microphone').innerHTML='<option value="">Default microphone</option>'+list.filter(d=>d.kind==='audioinput').map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||`Microphone ${i+1}`)}</option>`).join('');$('microphone').value=existing;$('entranceMic').innerHTML=$('microphone').innerHTML;$('entranceMic').value=$('microphone').value;}
-async function start(){if(recording||busy)return;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=(session.audio_segments||[]).map(a=>a.end_ms||0);const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;setStage('live');interval=setInterval(guard(async()=>{if(!busy&&recording){busy=true;controls();try{await rotate();}finally{busy=false;controls();}}}),15000);await devices();}catch(e){stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{busy=false;controls();}}
+async function start(){if(recording||busy)return;const problem=pipelineConfig[session.audio_pipeline]?.problem;if(automaticAudio()&&problem)throw Error(problem);openingIndex=automaticAudio()&&!session.voices_ready?0:null;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=(session.audio_segments||[]).map(a=>a.end_ms||0);const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,intro_index:g.intro_index,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;setStage('live');controls();interval=setInterval(guard(async()=>{if(!busy&&recording){busy=true;controls();try{await rotate();}finally{busy=false;controls();}}}),15000);await devices();if(openingIndex!==null)await recordOpeningIntroductions();}catch(e){clearInterval(interval);recording=false;stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{openingIndex=null;openingPrompt='';busy=false;controls();}}
 async function stop(){if(!recording||busy)return;busy=true;clearInterval(interval);controls();try{source?.disconnect();await rotate();}finally{stream?.getTracks().forEach(t=>t.stop());source?.disconnect();worklet?.disconnect();await audioContext?.close();recording=false;busy=false;worklet=null;group=null;controls();await checkRecovery();}}
-async function switchSpeaker(index){if(index===selected||busy)return;if(recording){busy=true;controls();try{await rotate(index);}finally{busy=false;controls();}}else{selected=index;controls();}}
-$('setupForm').onsubmit=guard(async e=>{e.preventDefault();clearError();const who=i=>{const name=$(`person${i}`).value.trim(),role=$(`role${i}`).value.trim();return name&&role?`${name} (${role})`:name;};const participants=[who(1),who(2)];if(!participants.every(Boolean)||participants[0]===participants[1])throw Error('Enter two different participant names.');const created=await api('/api/sessions',{method:'POST',body:JSON.stringify({participants,context:''})});await load(created.id||created.session_id);});
-const startOver=guard(async()=>{if(recording){if(!confirm('Stop recording and open a new session?'))return;await stop();}stopTest();session=null;delete document.body.dataset.stage;localStorage.removeItem('common-ground-session');$('setup').hidden=false;$('workspace').hidden=true;});
-$('record').onclick=guard(start);$('pause').onclick=guard(stop);$('end').onclick=guard(async()=>{await stop();if(!recording){setStage('ended');controls();openRecap(0);}});$('refreshDevices').onclick=guard(devices);for(let i=0;i<2;i++)$(`speaker${i}`).onclick=guard(()=>switchSpeaker(i));
-document.addEventListener('keydown',guard(async e=>{if(!session||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;if(e.key==='1'||e.key==='2'){e.preventDefault();await switchSpeaker(Number(e.key)-1);}}));
+async function switchSpeaker(index){if(automaticAudio()||index===selected||busy)return;if(recording){busy=true;controls();try{await rotate(index);}finally{busy=false;controls();}}else{selected=index;controls();}}
+$('setupForm').onsubmit=guard(async e=>{e.preventDefault();clearError();const who=i=>{const name=$(`person${i}`).value.trim(),role=$(`role${i}`).value.trim();return name&&role?`${name} (${role})`:name;};const participants=[who(1),who(2)];if(!participants.every(Boolean)||participants[0]===participants[1])throw Error('Enter two different participant names.');const created=await api('/api/sessions',{method:'POST',body:JSON.stringify({participants,context:'',audio_pipeline:$('audioPipeline').value})});await load(created.id||created.session_id);});
+const startOver=guard(async()=>{if(busy)throw Error('Finish the current operation before changing sessions.');if(recording){if(!confirm('Stop recording and open a new session?'))return;await stop();}stopTest();session=null;delete document.body.dataset.stage;localStorage.removeItem('common-ground-session');$('setup').hidden=false;$('workspace').hidden=true;});
+$('record').onclick=guard(start);$('pause').onclick=guard(stop);$('end').onclick=guard(async()=>{if(busy)return;await stop();if(!recording){setStage('ended');controls();openRecap(0);}});$('refreshDevices').onclick=guard(devices);for(let i=0;i<2;i++)$(`speaker${i}`).onclick=guard(()=>switchSpeaker(i));
+document.addEventListener('keydown',guard(async e=>{if(!session||automaticAudio()||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;if(e.key==='1'||e.key==='2'){e.preventDefault();await switchSpeaker(Number(e.key)-1);}}));
 document.addEventListener('click',e=>{const evidenceButton=e.target.closest('[data-evidence]'),correctionButton=e.target.closest('[data-correct]');if(evidenceButton){const [t,...ids]=evidenceButton.dataset.evidence.split(':');evidence(t,ids.join(':'));}if(correctionButton){const [t,...ids]=correctionButton.dataset.correct.split(':');correct(t,ids.join(':'));}});
 // A row menu closes once one of its actions runs or the click lands elsewhere
 document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.row-menu[open]'))if(!m.contains(e.target)||e.target.closest('.menu button'))m.open=false;});
 $('closeEvidence').onclick=()=>$('evidenceDialog').close();$('closeCorrection').onclick=()=>$('correctionDialog').close();$('expandContext').onclick=()=>{const all=session.utterances||[];const indexes=new Set();all.forEach((u,i)=>{if(evidenceIds.includes(u.id))for(let j=Math.max(0,i-1);j<=Math.min(all.length-1,i+1);j++)indexes.add(j);});$('evidenceContent').innerHTML=all.filter((_,i)=>indexes.has(i)).map(u=>utteranceHTML(u)).join('');};
 $('correctionForm').onsubmit=guard(async e=>{e.preventDefault();const {type,id}=correctionTarget;const changes={[type==='point'?'description':type==='agreement'?'terms':'text']:$('correctionText').value.trim()};if(type==='utterance')changes.speaker=$('correctionSpeaker').value;else changes.status=$('correctionStatus').value;await api(`/api/sessions/${session.id}/corrections`,{method:'POST',body:JSON.stringify({target_type:type,target_id:id,changes})});$('correctionDialog').close();await refresh();});
-$('textForm').onsubmit=guard(async e=>{e.preventDefault();const text=$('turnText').value.trim();if(!text)return;if(recording)throw Error('Pause recording before adding a text turn.');const start=lastEnd();await api(`/api/sessions/${session.id}/utterances`,{method:'POST',body:JSON.stringify({speaker:speakerName(),text,start_ms:start,end_ms:start+1000})});$('turnText').value='';await refresh();});
+$('textForm').onsubmit=guard(async e=>{e.preventDefault();const text=$('turnText').value.trim();if(!text)return;if(recording)throw Error('Pause recording before adding a text turn.');const start=lastEnd();await api(`/api/sessions/${session.id}/utterances`,{method:'POST',body:JSON.stringify({speaker:$('textSpeaker').value||speakerName(),text,start_ms:start,end_ms:start+1000})});$('turnText').value='';await refresh();});
+let transcriptPreview=null;
+function resetTranscriptPreview(){transcriptPreview=null;$('importPreview').hidden=true;$('importTranscript').disabled=true;}
+$('transcriptText').addEventListener('input',resetTranscriptPreview);
+$('transcriptFile').onchange=guard(async()=>{
+  resetTranscriptPreview();
+  const file=$('transcriptFile').files[0];if(!file)return;
+  if(file.size>1024*1024)throw Error('Transcript must be under 1 MB.');
+  $('transcriptText').value=await file.text();
+});
+async function checkTranscriptDestination(){
+  if(recording||busy||sending)throw Error('Finish recording and audio uploads before importing.');
+  if(session.utterances.length||session.audio_segments.length)throw Error('Create a new, empty conversation for transcript import.');
+  const saved=await dbOp('chunks','getAll'),pending=await dbOp('pending','getAll');
+  if([...saved,...pending].some(x=>x.sessionId===session.id))throw Error('This conversation has saved browser audio. Create a new conversation for transcript import.');
+}
+$('previewTranscript').onclick=guard(async()=>{
+  resetTranscriptPreview();await checkTranscriptDestination();
+  const id=session.id,content=$('transcriptText').value;
+  const result=await api(`/api/sessions/${id}/transcript/preview`,{method:'POST',body:JSON.stringify({content})});
+  if(session?.id!==id||$('transcriptText').value!==content)return;
+  transcriptPreview={id,content};
+  $('importPreview').textContent=`${result.utterances.length} turns ready to import. Review speakers and text:\n\n`+result.utterances.map(u=>`${u.speaker}: ${u.text}`).join('\n\n');
+  $('importPreview').hidden=false;$('importTranscript').disabled=false;
+});
+$('importForm').onsubmit=guard(async e=>{
+  e.preventDefault();await checkTranscriptDestination();
+  if(!transcriptPreview||transcriptPreview.id!==session.id||transcriptPreview.content!==$('transcriptText').value)throw Error('Preview this transcript before importing.');
+  const {id,content}=transcriptPreview;
+  busy=true;controls();$('importTranscript').disabled=true;$('previewTranscript').disabled=true;
+  try{
+    await api(`/api/sessions/${id}/transcript`,{method:'POST',body:JSON.stringify({content})});
+    setStage('ended');resetTranscriptPreview();$('transcriptText').value='';$('transcriptFile').value='';await refresh();
+  }finally{busy=false;$('previewTranscript').disabled=false;controls();}
+});
 $('recover').onclick=guard(async()=>{await writeChain;const all=await dbOp('chunks','getAll');const groups=new Map();for(const c of all){if(c.sessionId!==session.id||c.groupId===group?.id)continue;if(!groups.has(c.groupId))groups.set(c.groupId,[]);groups.get(c.groupId).push(c);}for(const chunks of groups.values())await pendingFromChunks(chunks);await uploadPending();});
 $('retry').onclick=guard(async()=>{await api(`/api/sessions/${session.id}/retry`,{method:'POST'});await refresh();});$('downloadAudio').onclick=()=>{window.location.href=`/api/sessions/${session.id}/recording`;};$('export').onclick=()=>{window.location.href=`/api/sessions/${session.id}/export`;};
 async function replay(mode){if(recording)throw Error('Pause recording before starting a separate replay.');if(!confirm('Create a new processing run? This may use API quota.'))return;const r=await api(`/api/sessions/${session.id}/replay`,{method:'POST',body:JSON.stringify({mode})});await load(r.id||r.session_id);}
@@ -122,7 +198,7 @@ async function refresh(){if(!session)return;const id=session.id;const result=awa
 window.addEventListener('beforeunload',e=>{if(recording){e.preventDefault();e.returnValue='';}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording)$('savedStatus').textContent='Keep this tab active while recording; background capture may be interrupted.';});
 setInterval(()=>{if(session)refresh().catch(e=>{ $('analysisStatus').textContent=`Connection interrupted · ${e.message}`; });},2500);
-guard(async()=>{await dbReady;const config=await api('/api/config');const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent='Demo mode';pill.hidden=config.mode==='live';$('modelInfo').textContent=config.mode==='live'?`Live: audio and text go to HUIT for transcription and analysis (${config.model||'model not set'}, prompt ${config.prompt_version}).`:'Demo mode: nothing leaves this laptop, and the analysis is placeholder text.';$('transcriptionNote').hidden=!!config.transcription_configured;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
+guard(async()=>{await dbReady;const config=await api('/api/config');pipelineConfig=config.audio_pipelines||{};$('audioPipeline').value=config.default_audio_pipeline||'local_huit';showPipelineInfo();const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent='Demo mode';pill.hidden=config.mode==='live';$('modelInfo').textContent=config.mode==='live'?`Live: audio and text go to HUIT for transcription and analysis (${config.model||'model not set'}, prompt ${config.prompt_version}).`:'Demo mode: nothing leaves this laptop, and the analysis is placeholder text.';$('transcriptionNote').hidden=!!config.transcription_configured;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
 
 /* ---------- Home link ---------- */
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();if(session)startOver();});
@@ -389,3 +465,25 @@ $('recap').addEventListener('click',guard(async e=>{
   else if(act==='resume'){$('recap').close();await start();}
 }));
 
+
+
+/* Opening introductions are part of the same durable conversation recording. */
+function showPipelineInfo(){const kind=$('audioPipeline').value;$('audioPipelineInfo').textContent=pipelineConfig[kind]?.problem||(kind==='manual'?'Select speakers during recording.':'Start with each person saying their name and role, then continue without speaker buttons.');}
+$('audioPipeline').onchange=showPipelineInfo;
+async function recordOpeningIntroductions(){
+  const targetId=session.id,names=[...session.participants];
+  for(let index=0;index<2;index++){
+    for(let seconds=6;seconds>0;seconds--){
+      if(!recording||session?.id!==targetId)throw Error('Recording changed during introductions. Audio is retained in this browser.');
+      openingPrompt=`${names[index]}: say your name and role now (${seconds}s). The other person stays silent.`;
+      $('voiceStatus').textContent=openingPrompt;
+      await new Promise(resolve=>setTimeout(resolve,1000));
+    }
+    // Rotate the existing recorder, never stop it or create a separate recording.
+    openingIndex=index===0?1:null;
+    await rotate();
+  }
+  openingPrompt='Introductions recorded. Continue your conversation naturally.';
+  $('voiceStatus').textContent=openingPrompt;
+  void uploadPending();
+}

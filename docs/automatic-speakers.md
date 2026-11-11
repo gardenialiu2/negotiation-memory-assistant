@@ -1,0 +1,206 @@
+# Automatic speakers: Pyannote + HUIT
+
+HUIT can serve multiple groups through the same backend API key, subject to the
+account's access, quota and rate limits. Hosting a website does not require a
+separate speech provider. The missing function is automatic speaker labeling,
+which is implemented separately from the HUIT negotiation ledger.
+
+## Audio modes
+
+| Setting | Speaker detection | English transcription | Negotiation analysis |
+| --- | --- | --- | --- |
+| `local_huit` | Pyannote on the backend | Existing HUIT audio endpoint | Existing HUIT responses endpoint |
+| `manual` | Original speaker controls | Existing HUIT audio endpoint | Existing HUIT responses endpoint |
+
+The browser shows the server's configured default (`AUDIO_PIPELINE`, default
+`local_huit`). Each new session explicitly selects a pipeline and retains it.
+Existing sessions and API clients omitting the new field retain manual behavior.
+No failure switches providers, changes billing destinations, or guesses a speaker.
+The mode cannot be changed halfway through a recorded session; create a new one.
+
+## Local HUIT setup
+
+1. Install optional dependencies into the backend environment:
+   `.venv/bin/python -m pip install -r requirements-diarization.txt`.
+2. Open https://huggingface.co/pyannote/speaker-diarization-community-1 and accept
+   its access conditions using your own Hugging Face account. Create a read token.
+3. Add `HF_TOKEN=...` to the server's ignored `.env`. Keep `APP_MODE=live` and the
+   existing HUIT credentials. Set `AUDIO_PIPELINE=local_huit`.
+4. Restart the backend, create an automatic local session, and start with the guided introductions.
+
+Alternatively, download the model beforehand and set `PYANNOTE_MODEL_PATH` to
+its directory. No Hugging Face token is needed for a completely local model.
+The model runs on the server, never in visitors' browsers. It has no per-minute
+hosted diarization charge, but uses server compute. HUIT charges/quota still apply.
+Dependency detection in `/api/config` is a preliminary setup check, not proof that
+the model can load, that credentials have access, or that voices will be accurate.
+The first inference can require model downloads and be much slower than later ones.
+
+## Recording flow and identity
+
+Enter two participant names and click **Start recording** once. At the beginning
+of that same recording, follow the opening prompts: first participant says their
+name and role alone for six seconds, then the second does the same. Keep the other
+person silent during each introduction. Continue the conversation immediately
+afterwards; the microphone never stops between introductions and conversation.
+The opening turns stay in the original audio and are transcribed like later turns,
+so negotiation analysis sees the names and roles. The voice-to-name mapping uses
+the entered participant order, not an unverified inference from spoken names.
+Automatic modes hide the recurring speaker buttons and disable their shortcuts.
+Manual text entry has its own speaker dropdown; speaker corrections remain available.
+
+Each original WAV is saved. Both voice samples are prepended to each processing
+request, which anchors that request's otherwise arbitrary speaker numbers to the
+same two participant names. The prepended reference copies are excluded from the negotiation transcript;
+the original opening turns are included once through normal audio processing. Local processing crops detected turns before sending them to HUIT.
+References and crops are included
+in the session ZIP, but not in the combined conversation WAV.
+
+Indistinguishable reference voices and missing labels fail visibly. Original audio remains available for retry. Opening segments and their participant
+indices are retained in browser IndexedDB until both references have been saved
+and the original segments have been uploaded. A page reload needs the same browser
+and origin to recover unsent introductions. This is an identity-anchoring heuristic, not a voice
+recognition guarantee. It assumes exactly two participants; overlapping speech,
+background voices and similar voices can still be misassigned. Verify with real
+speech and retain corrections. To replace introductions after any conversation audio has reached the server,
+create a new session.
+Changing microphones/sample rates also requires new references in a new session.
+
+## Deployment and simultaneous groups
+
+Both modes work on a backend serving a deployed website. Keep keys on that server
+and use HTTPS for browser microphone access. Each session has its own references,
+audio and transcript; per-session processing is serialized. Local model inference
+runs outside the event loop and one job at a time across groups, so other requests
+remain responsive but several groups can create a backlog. HUIT network calls may
+run concurrently across sessions. This does not establish a tested capacity or
+account-specific HUIT concurrency allowance.
+
+The existing file store and in-process locks require **one backend worker** and a
+persistent disk for `DATA_DIR`. Multiple replicas/workers require shared durable
+storage, distributed locks and a processing queue; do not scale this version just
+by adding Uvicorn workers. Cloud hosting also needs the optional model dependencies
+and sufficient CPU/memory for the local pipeline. There is currently no per-group
+login/access control: separate processing state is not an access-control boundary.
+
+Before classroom use, measure end-to-end delay and processing backlog with the
+expected number of groups, check HUIT quota, and rehearse microphones, introductions,
+voice swaps, silence, reconnect/retry, export and restart. Automatic mocks verify
+routing and persistence, not transcription accuracy, voice accuracy or throughput.
+
+## Validation status
+
+The Pyannote adapter and app integration have automated coverage with simulated
+model outputs. Actual Pyannote inference and HUIT live calls need separate smoke
+tests; see the test commands below. No paid
+provider credentials are included or required for unit tests.
+
+Primary references:
+- https://huggingface.co/pyannote/speaker-diarization-community-1
+- https://portal.apis.huit.harvard.edu/docs/ais-openai-direct/1/routes/audio/transcriptions/post
+
+## Tests
+
+Run the dependency-free integration suite and browser audio/control checks:
+
+```sh
+.venv/bin/python -m pytest -q
+node --test tests/frontend_audio.test.cjs
+```
+
+These tests cover reference exclusion, speaker-label swaps between requests,
+silence, invalid references, sample-rate changes, retries, persistence, audio replay,
+simultaneous groups, bounded model concurrency, model invocation/caching, and
+one continuous recording with opening introductions. They use mocked inference;
+they do not measure actual speaker recognition.
+
+After installing `requirements-diarization.txt` and configuring `HF_TOKEN` or
+`PYANNOTE_MODEL_PATH`, run the real model test. On macOS, first generate a clearly
+labeled synthetic fixture using two system voices:
+
+```sh
+.venv/bin/python scripts/prepare_speaker_fixture.py
+PYANNOTE_RUN_MODEL_TESTS=1 PYANNOTE_TEST_AUDIO_DIR=sessions/pyannote-smoke \
+  .venv/bin/python -m pytest tests/test_pyannote_model.py -q -s
+```
+
+The generator uses Samantha and Daniel by default; `--voice-a` and `--voice-b`
+select other installed voices. It refuses to overwrite an existing fixture; use
+`--output sessions/pyannote-smoke-2` for another run and update the test directory.
+On other systems, supply a fixture directory with `voices/0.wav`, `voices/1.wav`,
+`conversation.wav`, and a `fixture.json` containing `turns` with `speaker` (0 or 1),
+`start`/`end` (seconds), and optional `text`. Use mono, 16-bit PCM WAV files at the
+same sample rate. Include the original introductions in the conversation WAV.
+
+The opt-in test uses real model inference, prints per-turn correctly assigned
+voiced-frame fractions and elapsed time including model loading, and requires
+at least 75% correct frames on every labeled turn. This is a smoke check on the
+supplied fixture, not standard diarization error rate or a claim about classroom
+accuracy. It does not call HUIT or assess transcription quality. Real human speech,
+noise, similar voices and overlapping speech need separate labeled recordings.
+The test is skipped in the default suite; explicitly enabling it makes missing
+packages, model access or fixture files fail instead of silently skipping.
+
+Current development results: the model is downloaded and loads successfully with
+an authorized personal account. Actual Pyannote inference passed on an 18.1-second
+assembled fixture of four clean, non-overlapping turns from the project's public
+tutorial audio and RTTM speaker annotations. Correctly labeled voiced-frame
+fractions were 1.0 for each of four turns. The measured run took 46.93 seconds
+including model loading; this is a routing smoke test, not a real-time capacity
+or classroom accuracy claim. Files/results are retained under ignored
+`sessions/pyannote-public-icmzqi_t/`. Mac system speech synthesis produced empty
+files in this environment, so labeled public speech was used instead.
+
+## One-command setup on the Mac
+
+Run `./setup-speakers.command` from the repository in your normal Terminal (or
+double-click it in Finder). It installs dependencies, verifies/downloads the model
+using the explicit token in the ignored `.env`, runs unit/integration
+tests, generates synthetic speech (or falls back to labeled public tutorial speech if
+system synthesis is unavailable), and runs actual speaker detection without HUIT calls. It stops on any failure and saves smoke-test fixtures/results in ignored
+`sessions/speaker-check.*` directories. It does not start or restart the app.
+If the model requires account approval, accept its conditions on Hugging Face and
+rerun the launcher. A passing synthetic test still needs a real two-person rehearsal.
+
+The configured personal token now authenticates as `gardenial` and model access
+is confirmed. Credentials remain in ignored `.env`; the installer does not fall
+back to an unrelated cached account login.
+
+To explicitly use the public annotated speech fixture instead of system synthesis:
+
+```sh
+.venv/bin/python scripts/prepare_public_speaker_fixture.py --output sessions/public-speaker-check
+PYANNOTE_RUN_MODEL_TESTS=1 PYANNOTE_TEST_AUDIO_DIR=sessions/public-speaker-check/fixture \
+  .venv/bin/python -m pytest tests/test_pyannote_model.py -q -s
+```
+
+The builder selects clean, non-overlapping turns from the Pyannote tutorial's
+`sample.wav` and `sample.rttm`, records source URLs and SHA-256 hashes, and preserves
+original speaker annotations. It is an assembled routing check and does not test
+noise, overlapping speech, spontaneous name/role introductions, or unseen classroom
+recordings. See the fixture manifest for exact provenance and selected intervals.
+
+## Live validation completed
+
+The personal Hugging Face token successfully downloaded and loaded the full model.
+Actual model smoke tests passed on four clean assembled public-speech turns: all
+scored voiced frames were assigned to the expected source speaker in this fixture.
+The complete Pyannote-to-HUIT transcription adapter also succeeded and returned four
+English turns with the expected speaker order. The retained public-speech result is
+`sessions/pyannote-public-icmzqi_t/huit-pipeline-result.json`; model test reports are
+in that same ignored directory.
+
+Timing in this CPU-only runtime: the initial model smoke inference took 46.93s
+including model loading, the full Pyannote + HUIT transcription run took 89.15s,
+and a subsequent warm diarization call took 52.06s. Input conversation duration was
+18.1s plus 8.3s of reference prefixes. A single-thread experiment also passed the
+speaker check but was slower; no single-thread setting was adopted. GPU acceleration
+was not available to this runtime. These runs were diagnostic, not a controlled
+load benchmark, and show that this environment is too slow for several live groups
+without further performance work or a faster inference server. No classroom capacity
+claim follows from passing the smoke test.
+
+The ordinary suite passes separately from opt-in model tests. A writable Matplotlib
+cache is configured in ignored `.env` to avoid repeated slow system font discovery
+when the audio dependencies first import. Hugging Face model/cache paths are also
+local ignored configuration and must be set appropriately on a deployed server.

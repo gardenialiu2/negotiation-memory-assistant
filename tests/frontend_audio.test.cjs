@@ -29,10 +29,11 @@ test('successful refreshed state clears previous processing error',()=>{
  const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',innerHTML:'',dataset:{}});return nodes.get(id);};
  const session={participants:['A','B'],points:[],agreements:[],utterances:[],status:'error',last_error:'Missing response evidence'};
  const renderSource=src.slice(src.indexOf('function render('),src.indexOf('function reviewHTML('));
- const render=vm.runInNewContext(renderSource+';render',{$,session,controls(){},pointHTML(){},agreementHTML(){},utteranceHTML(){},renderAnalysis(){},document:{querySelector:()=>({dataset:{}})},esc:x=>x});
- render();assert.equal($('error').hidden,false);assert.equal($('retry').hidden,false);
+ const pulse={dataset:{}};
+ const render=vm.runInNewContext(renderSource+';render',{$,session,controls(){},pointHTML(){},agreementHTML(){},utteranceHTML(){},renderAnalysis(){},document:{querySelector:()=>pulse},esc:x=>x});
+ render();assert.equal($('error').hidden,false);assert.equal($('retry').hidden,false);assert.equal(pulse.dataset.state,'error');
  session.last_error=null;session.status='idle';render();
- assert.equal($('error').hidden,true);assert.equal($('error').textContent,'');assert.equal($('retry').hidden,true);
+ assert.equal($('error').hidden,true);assert.equal($('error').textContent,'');assert.equal($('retry').hidden,true);assert.equal(pulse.dataset.state,'idle');
 });
 test('issue links are read from cited turns when the model gives none',()=>{
  const linksSource=src.slice(src.indexOf('function issueLinks('),src.indexOf('function renderIssues('));
@@ -71,4 +72,69 @@ test('reconnection restores status even when saved state is unchanged',async()=>
  const refreshSource=src.slice(src.indexOf('async function refresh('),src.indexOf("window.addEventListener('beforeunload'"));
  const refresh=vm.runInNewContext(refreshSource+';refresh',{session,api:async()=>({...session}),$:()=>({textContent:'Connection interrupted · Failed to fetch'}),render:()=>renders++});
  await refresh();assert.equal(renders,1);
+});
+test('automatic mode starts with introductions instead of a separate voice-setup step',()=>{
+ const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,disabled:false,textContent:''});return nodes.get(id);};
+ const session={audio_pipeline:'local_huit',voices_ready:false,audio_segments:[]};
+ const code=src.slice(src.indexOf('function automaticAudio('),src.indexOf('function lastEnd('));
+ const configure=vm.runInNewContext(code+';configureVoiceControls',{$,document:{querySelector:()=>$('hint')},session,busy:false,recording:false,openingPrompt:'',pipelineConfig:{local_huit:{problem:null}}});
+ configure();assert.match($('hint').textContent,/without selecting speakers/);assert.equal($('automaticVoices').hidden,false);assert.equal($('record').disabled,false);assert.match($('voiceStatus').textContent,/introduce their name and role/);
+ session.voices_ready=true;configure();assert.equal($('record').disabled,false);
+ session.audio_pipeline='manual';configure();assert.match($('hint').textContent,/Tap a name/);assert.equal($('automaticVoices').hidden,true);
+});
+test('one recording guides both opening introductions and then continues without stopping',async()=>{
+ const messages=[],rotations=[];let uploads=0;
+ const code=src.slice(src.indexOf('async function recordOpeningIntroductions('));
+ const context=vm.createContext({session:{id:'pair',participants:['Alex','Jordan']},recording:true,openingIndex:0,openingPrompt:'',
+   $:()=>({set textContent(value){messages.push(value);}}),setTimeout:fn=>fn(),
+   rotate:async()=>rotations.push(context.openingIndex),uploadPending:async()=>uploads++});
+ await vm.runInContext(code+';recordOpeningIntroductions()',context);
+ assert.deepEqual(rotations,[1,null]);assert.equal(uploads,1);assert.equal(context.recording,true);
+ assert.match(messages[0],/Alex: say your name and role/);assert.match(messages[6],/Jordan: say your name and role/);
+ assert.match(messages.at(-1),/Continue your conversation/);
+});
+test('pending opening audio saves both references before uploading the original introductions',async()=>{
+ let pending=[{id:'intro0',sessionId:'pair',intro_index:0,start_ms:0,end_ms:6000,speaker:'',blob:new Blob(['first'])},
+              {id:'intro1',sessionId:'pair',intro_index:1,start_ms:6000,end_ms:12000,speaker:'',blob:new Blob(['second'])}];
+ const calls=[];const session={id:'pair',audio_pipeline:'local_huit',voices_ready:false};
+ const code=src.slice(src.indexOf('async function prepareOpeningVoices('),src.indexOf('async function checkRecovery('));
+ const context=vm.createContext({session,sending:false,FormData,Blob,encodeURIComponent,automaticAudio:()=>true,
+   dbOp:async(store,action,value)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==value);},
+   api:async url=>{calls.push(url);return {...session,voices_ready:url.endsWith('/voices/1')};},
+   controls(){},checkRecovery:async()=>{},$:()=>({textContent:''}),fail:error=>{throw error;}});
+ await vm.runInContext(code+';uploadPending()',context);
+ assert.deepEqual(calls,['/api/sessions/pair/voices/0','/api/sessions/pair/voices/1','/api/sessions/pair/audio','/api/sessions/pair/audio']);
+ assert.equal(pending.length,0);assert.equal(context.session.voices_ready,true);
+});
+test('automatic speaker switching ignores clicks without rotating or changing selection',async()=>{
+ const code=src.slice(src.indexOf('async function switchSpeaker('),src.indexOf("$('setupForm').onsubmit"));
+ let rotations=0,updates=0;
+ const context=vm.createContext({automaticAudio:()=>true,selected:0,busy:false,recording:true,
+   rotate:async()=>rotations++,controls:()=>updates++});
+ await vm.runInContext(code+';switchSpeaker(1)',context);
+ assert.equal(context.selected,0);assert.equal(rotations,0);assert.equal(updates,0);
+});
+test('literal UI controls referenced by the script exist in the combined page',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../static/index.html'),'utf8');
+ const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));
+ // The remote UI keeps an unused renderSummary helper after removing its panel.
+ const active=src.slice(0,src.indexOf('function renderSummary('))+src.slice(src.indexOf('function renderMetrics('));
+ for(const [,id] of active.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.has(id),`Missing control: ${id}`);
+});
+test('transcript preview and import use the same reviewed source and unlock the recap',async()=>{
+ const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',addEventListener(){}});return nodes.get(id);};
+ const calls=[],stages=[];let refreshed=0;
+ const session={id:'pair',utterances:[],audio_segments:[]};
+ const code=src.slice(src.indexOf('let transcriptPreview='),src.indexOf("$('recover').onclick"));
+ const context=vm.createContext({$,session,recording:false,busy:false,sending:false,guard:fn=>fn,
+  dbOp:async()=>[],api:async(url,options)=>{calls.push([url,JSON.parse(options.body)]);return {utterances:[{speaker:'Alex',text:'Friday?'}]};},
+  controls(){},setStage:s=>stages.push(s),refresh:async()=>refreshed++});
+ vm.runInContext(code,context);
+ $('transcriptText').value='Alex: Friday?';
+ await $('previewTranscript').onclick();assert.equal(calls.length,1);assert.equal($('importTranscript').disabled,false);
+ assert.match($('importPreview').textContent,/Alex: Friday/);
+ await $('importForm').onsubmit({preventDefault(){}});
+ assert.equal(calls[1][0],'/api/sessions/pair/transcript');assert.deepEqual(calls[1][1],calls[0][1]);
+ assert.deepEqual(stages,['ended']);assert.equal(refreshed,1);assert.equal(context.busy,false);
+ assert.equal($('transcriptText').value,'');assert.equal($('importTranscript').disabled,true);
 });

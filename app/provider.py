@@ -47,10 +47,19 @@ class Provider:
             raise ValueError('Audio saved. Live transcription requires HUIT_TRANSCRIPTION_URL, HUIT_TRANSCRIPTION_MODEL, HUIT_API_KEY and APP_MODE=live. Use text input in demo mode.')
         async with httpx.AsyncClient(timeout=120) as client:
             with path.open('rb') as audio:
-                response = await client.post(url, headers={'X-Api-Key': key}, data={'model': model, 'response_format': 'json'}, files={'file': (path.name, audio, 'audio/wav')})
+                # These sessions are spoken in English. Do not guess the language
+                # independently for every short chunk, especially around pauses.
+                response = await client.post(url, headers={'X-Api-Key': key}, data={
+                    'model': model, 'response_format': 'json', 'language': 'en',
+                    'prompt': 'An English conversation between two people. Preserve the spoken wording, including questions, negations, numbers and conditions.',
+                }, files={'file': (path.name, audio, 'audio/wav')})
         if not response.is_success:
             raise ValueError(f'Audio saved; transcription failed (HTTP {response.status_code}).')
-        text = response.json().get('text')
+        try:
+            body = response.json()
+        except ValueError:
+            raise ValueError('Audio saved; transcription returned invalid JSON. Retry saved audio.') from None
+        text = body.get('text') if isinstance(body, dict) else None
         if not isinstance(text, str):
             raise ValueError('Audio saved; transcription response was missing text.')
         return text.strip()

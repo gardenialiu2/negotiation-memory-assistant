@@ -107,6 +107,32 @@ def test_reject_remote_origin_and_host(setup):
     assert client.post('/api/sessions',json={'participants':['A','B']},headers={'origin':'https://evil.example'}).status_code==403
     assert client.get('/api/config',headers={'host':'evil.example'}).status_code==400
 
+def test_tunnel_audio_persistence_export_and_origin(tmp_path, monkeypatch):
+    monkeypatch.setenv('ALLOWED_HOSTS', 'pilot-test.trycloudflare.com')
+    root = tmp_path / 'tunnel-pilot'
+    client = TestClient(create_app(root, Fake()), base_url='https://pilot-test.trycloudflare.com')
+    headers = {'origin': 'https://pilot-test.trycloudflare.com'}
+    created = client.post('/api/sessions', json={'participants':['Alex','Jordan']}, headers=headers)
+    assert created.status_code == 200
+    sid = created.json()['id']
+    response = client.post(f'/api/sessions/{sid}/audio', headers=headers,
+        data={'speaker':'Alex','start_ms':'0','end_ms':'10','segment_id':'remote1'},
+        files={'file':('x.wav',wav(),'audio/wav')})
+    assert response.status_code == 200 and response.json()['processed_through'] == 'u1'
+    assert (root/sid/'audio'/'remote1.wav').read_bytes() == wav()
+    restored = TestClient(create_app(root, Fake()), base_url='https://pilot-test.trycloudflare.com')
+    assert len(restored.get(f'/api/sessions/{sid}').json()['utterances']) == 1
+    assert restored.get(f'/api/sessions/{sid}/recording').content[:4] == b'RIFF'
+    assert restored.get(f'/api/sessions/{sid}/export').content[:2] == b'PK'
+    for origin in ['https://other.trycloudflare.com', 'http://pilot-test.trycloudflare.com', 'https://pilot-test.trycloudflare.com.evil.example']:
+        assert client.post('/api/sessions', json={'participants':['A','B']}, headers={'origin':origin}).status_code == 403
+    assert client.get('/api/config',headers={'host':'other.trycloudflare.com'}).status_code == 400
+
+def test_tunnel_hosts_reject_wildcards(tmp_path, monkeypatch):
+    monkeypatch.setenv('ALLOWED_HOSTS', '*.trycloudflare.com')
+    with pytest.raises(ValueError, match='exact hostnames'):
+        create_app(tmp_path, Fake())
+
 def test_audio_combination_and_request_snapshot(setup):
     client,sid,_,path=setup
     for i in range(2):
@@ -348,3 +374,15 @@ def test_demo_provider_output_has_empty_links_and_validates(monkeypatch):
     assert [p['contests'] for p in raw['points']]==[[],[]]
     assert raw['agreements'][0]['point_ids']==[]
     assert validate_prediction(raw,state)['points'][1]['speaker']=='Jordan'
+
+
+def test_legacy_api_stays_manual_when_browser_default_is_automatic(tmp_path, monkeypatch):
+    monkeypatch.setenv('AUDIO_PIPELINE', 'local_huit')
+    client = TestClient(create_app(tmp_path, Fake()))
+    assert client.get('/api/config').json()['default_audio_pipeline'] == 'local_huit'
+    sid = client.post('/api/sessions', json={'participants':['A','B']}).json()['id']
+    result = client.post(f'/api/sessions/{sid}/audio',
+        data={'speaker':'A','start_ms':0,'end_ms':10,'segment_id':'legacy'},
+        files={'file':('x.wav',wav(),'audio/wav')}).json()
+    assert result['audio_pipeline'] == 'manual'
+    assert result['status'] == 'idle' and len(result['utterances']) == 1

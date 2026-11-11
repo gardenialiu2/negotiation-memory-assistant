@@ -619,3 +619,8 @@ dialog>*:not(.dialog-header),#correctionForm>*:not(.dialog-header){margin-left:2
 @media (prefers-reduced-transparency:reduce){
   .setup-panel,.transcript.open #transcriptBody{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg-solid)}
 }
+
+/* Transcript import and automatic speaker prompts. */
+.tools-grid{max-height:calc(100dvh - 100px);overflow-y:auto}
+#importForm{grid-column:1 / -1}
+#automaticVoices{font:500 var(--t-label)/1.4 var(--font);color:var(--ink-2);text-align:center}
