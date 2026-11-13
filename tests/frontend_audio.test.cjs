@@ -72,3 +72,39 @@ test('reconnection restores status even when saved state is unchanged',async()=>
  const refresh=vm.runInNewContext(refreshSource+';refresh',{session,api:async()=>({...session}),$:()=>({textContent:'Connection interrupted · Failed to fetch'}),render:()=>renders++});
  await refresh();assert.equal(renders,1);
 });
+test('convergence reads figures and measures the gap closed and who moved',()=>{
+ const code=src.slice(src.indexOf('const MONTHS='),src.indexOf('function renderConvergence('));
+ const {parseValues,convergence}=vm.runInNewContext(code+';({parseValues,convergence})',{});
+ const plain=x=>JSON.parse(JSON.stringify(x));
+ assert.deepEqual(plain(parseValues('Delivery by September 11th').map(v=>[v.kind,v.label])),[['date','Sep 11']]);
+ assert.deepEqual(plain(parseValues('Supply in increments of 300 (300 or 600)').map(v=>v.v)),[300,300,600]);
+ assert.deepEqual(plain(parseValues('Pay $3,500 upfront').map(v=>[v.kind,v.v])),[['money',3500]]);
+ const P=(id,side,origin,description,settledBy=null)=>({id,side,origin,description,settledBy,closed:!!settledBy});
+ const pts=[P('p1',0,0,'Delivery by September 11th','a1'),P('p2',1,1,'Delivery by September 15th','a1'),P('p3',0,2,'Delivery by September 12th','a1'),P('p4',1,3,'Free returns')];
+ const issues=convergence(pts,[[pts[0],pts[1]],[pts[1],pts[2]]],[{id:'a1',terms:'300 burgers, delivery by September 12th',origin:4}]);
+ assert.equal(issues.length,2);
+ const [date,other]=issues;
+ assert.equal(date.outcome,'agreed');assert.equal(date.title,'Delivery');assert.equal(date.settled.label,'Sep 12');
+ assert.equal(date.gap0,4);assert.equal(date.gapT,0);assert.equal(date.closed,1);
+ assert.deepEqual(plain(date.share),[0.25,0.75]);
+ assert.equal(other.numeric,false);assert.equal(other.outcome,'waiting');
+ // still apart: buyer 500, supplier 300, buyer moves to 400
+ const q=[P('q1',0,0,'500 units'),P('q2',1,1,'300 units'),P('q3',0,2,'400 units')];
+ const [open]=convergence(q,[[q[0],q[1]],[q[1],q[2]]],[]);
+ assert.equal(open.outcome,'contested');assert.equal(open.closed,0.5);assert.deepEqual(plain(open.share),[1,0]);
+});
+test('figures spoken as words are read, and a revised count is one issue',()=>{
+ const code=src.slice(src.indexOf('const MONTHS='),src.indexOf('function renderConvergence('));
+ const {parseValues,wordsToDigits,convergence}=vm.runInNewContext(code+';({parseValues,wordsToDigits,convergence})',{});
+ const plain=x=>JSON.parse(JSON.stringify(x));
+ assert.equal(wordsToDigits('three hundred and fifty burgers, twenty-five crates, a thousand units'),'350 burgers, 25 crates, 1000 units');
+ assert.equal(wordsToDigits('Delivery on September twelfth or May the twenty-first'),'Delivery on September 12th or May the 21th');
+ assert.equal(wordsToDigits('five and three'),'5 and 3');
+ assert.deepEqual(plain(parseValues('Price for three burgers is eleven dollars').map(v=>[v.kind,v.v])),[['num',3],['money',11]]);
+ const P=(id,side,origin,description,settledBy=null)=>({id,side,origin,description,settledBy,closed:!!settledBy});
+ const pts=[P('p1',0,1,'Order of five burgers'),P('p2',0,3,'Purchase of three burgers','a1'),P('p3',1,4,'Price for three burgers is twelve dollars','a1'),P('p4',0,5,'Price for three burgers is ten dollars','a1'),P('p5',1,6,'Price for three burgers is eleven dollars','a1')];
+ const [qty,price]=convergence(pts,[[pts[2],pts[3]],[pts[3],pts[4]]],[{id:'a1',terms:'Three burgers for eleven dollars',origin:8}]);
+ assert.deepEqual(plain(qty.points.map(p=>p.id)),['p1','p2']);assert.equal(qty.numeric,true);assert.equal(qty.gap0,null);assert.equal(qty.settled.v,3);
+ assert.equal(price.kind,'money');assert.deepEqual(plain(price.offers.map(o=>o.v)),[12,10,11]);
+ assert.equal(price.settled.v,11);assert.equal(price.gap0,2);assert.equal(price.closed,1);assert.deepEqual(plain(price.share),[0.5,0.5]);
+});
