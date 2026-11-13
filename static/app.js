@@ -89,19 +89,23 @@ function renderTranscript(){
 function reviewHTML(record){return `${record.needs_review?'<span class="review" title="The model’s interpretation is provisional. Check the evidence.">Needs review</span>':''}${record.manual_override||record.corrected||session?.overrides?.[record.id]?'<span class="review corrected">Corrected by hand</span>':''}`;}
 function rowMenu(type,id){return `<details class="row-menu"><summary aria-label="More options" title="More options"><svg class="ico"><use href="#i-more"/></svg></summary><div class="menu"><button data-evidence="${type}:${esc(id)}">View evidence</button><button data-correct="${type}:${esc(id)}">${type==='point'?'Correct this point':'Correct these terms'}</button></div></details>`;}
 function agreementHTML(a){const flags=reviewHTML(a);return `<article class="agreement"><span class="num" aria-hidden="true">✓</span><div class="issue-body"><button class="point-text" data-evidence="agreement:${esc(a.id)}" title="View evidence">${esc(a.terms)}</button>${flags?`<div class="point-meta">${flags}</div>`:''}</div>${rowMenu('agreement',a.id)}</article>`;}
-function utteranceHTML(u,continued=false){const side=u.speaker===session.participants[1]?'right':'left';return `<article class="utterance message-${side}${continued?' continued':''}"><div class="meta"><strong>${esc(shortName(u.speaker))}</strong><span>${time(u.start_ms)}</span></div><div class="message-bubble"><p>${esc(u.text)}</p></div><details class="message-details"><summary>Details</summary><div class="meta">${esc(u.id)} · ${time(u.start_ms)}–${time(u.end_ms)}</div>${u.audio_file?`<audio controls preload="none" src="/api/sessions/${encodeURIComponent(session.id)}/audio/${encodeURIComponent(u.audio_file)}"></audio>`:''}<button class="link" data-correct="utterance:${esc(u.id)}">Edit text or speaker</button></details></article>`;}
+function utteranceHTML(u,continued=false,role=''){const side=u.speaker===session.participants[1]?'right':'left';const auto=u.speaker_source==='content'?'<span class="auto" title="Speaker worked out from what was said, not from the speaker button. Use Details to change it.">auto</span>':'';return `<article class="utterance message-${side}${continued?' continued':''}">${role?`<div class="turn-role">${role}</div>`:''}<div class="meta"><strong>${esc(shortName(u.speaker))}</strong><span>${time(u.start_ms)}</span>${auto}</div><div class="message-bubble"><p>${esc(u.text)}</p></div><details class="message-details"><summary>Details</summary><div class="meta">${esc(u.id)} · ${time(u.start_ms)}–${time(u.end_ms)}</div>${u.audio_file?`<audio controls preload="none" src="/api/sessions/${encodeURIComponent(session.id)}/audio/${encodeURIComponent(u.audio_file)}"></audio>`:''}<button class="link" data-correct="utterance:${esc(u.id)}">Edit text or speaker</button></details></article>`;}
 
 function findRecord(type,id){return (type==='point'?session.points:type==='agreement'?session.agreements:session.utterances)?.find(x=>x.id===id);}
-function evidence(type,id){const record=findRecord(type,id);if(!record)return;evidenceIds=[...new Set([...(record.evidence_ids||[]),...(record.response_ids||[])])];$('evidenceTitle').textContent=record.description||record.terms||'Evidence';const rows=(session.utterances||[]).filter(u=>evidenceIds.includes(u.id));$('evidenceContent').innerHTML=rows.map(u=>utteranceHTML(u)).join('')||'<p>No supporting transcript evidence has been attached.</p>';if(type==='point'&&record.status==='unaddressed')$('evidenceContent').insertAdjacentHTML('beforeend',`<p class="muted">No addressing response identified through ${esc(session.processed_through||'the current analyzed transcript')}.</p>`);$('evidenceDialog').showModal();}
+function evidence(type,id){const record=findRecord(type,id);if(!record)return;evidenceIds=[...new Set([...(record.evidence_ids||[]),...(record.response_ids||[])])];$('evidenceTitle').textContent=record.description||record.terms||'Evidence';const rows=(session.utterances||[]).filter(u=>evidenceIds.includes(u.id));const roleOf=u=>type==='agreement'?'':(record.evidence_ids||[]).includes(u.id)?'Point raised':'Reply';$('evidenceContent').innerHTML=rows.map(u=>utteranceHTML(u,false,roleOf(u))).join('')||'<p>No supporting transcript evidence has been attached.</p>';if(type==='point'&&record.status==='unaddressed')$('evidenceContent').insertAdjacentHTML('beforeend',`<p class="muted">No addressing response identified through ${esc(session.processed_through||'the current analyzed transcript')}.</p>`);$('evidenceDialog').showModal();}
 function correct(type,id){const r=findRecord(type,id);if(!r)return;correctionTarget={type,id};$('correctionText').value=r.description||r.terms||r.text||'';$('correctionStatusLabel').hidden=type==='utterance';$('correctionSpeakerLabel').hidden=type!=='utterance';const statuses=type==='point'?['unaddressed','partially_addressed','addressed']:['current','withdrawn'];$('correctionStatus').innerHTML=statuses.map(s=>`<option value="${s}">${s.replaceAll('_',' ')}</option>`).join('');$('correctionStatus').value=r.status;$('correctionSpeaker').innerHTML=session.participants.map(s=>`<option>${esc(s)}</option>`).join('');$('correctionSpeaker').value=r.speaker;$('correctionDialog').showModal();}
 function wav(parts,rate){const samples=parts.reduce((n,p)=>n+p.length,0);const buffer=new ArrayBuffer(44+samples*2),view=new DataView(buffer);const str=(at,s)=>{for(let i=0;i<s.length;i++)view.setUint8(at+i,s.charCodeAt(i));};str(0,'RIFF');view.setUint32(4,36+samples*2,true);str(8,'WAVE');str(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);str(36,'data');view.setUint32(40,samples*2,true);let at=44;for(const part of parts)for(const sample of part){const x=Math.max(-1,Math.min(1,sample));view.setInt16(at,x<0?x*32768:x*32767,true);at+=2;}return new Blob([buffer],{type:'audio/wav'});}
 function newGroup(start){group={id:uid(),sessionId:session.id,speaker:speakerName(),start_ms:start,rate:audioContext.sampleRate,samples:0};chunkIndex=0;}
 async function pendingFromChunks(chunks){if(!chunks.length)return;chunks.sort((a,b)=>a.index-b.index);const first=chunks[0];const count=chunks.reduce((n,c)=>n+c.pcm.length,0);const pending={id:first.groupId,sessionId:first.sessionId,speaker:first.speaker,start_ms:first.start_ms,end_ms:first.start_ms+Math.round(count*1000/first.rate),blob:wav(chunks.map(c=>c.pcm),first.rate)};await dbOp('pending','put',pending);for(const c of chunks)await dbOp('chunks','delete',c.id);return pending;}
 async function rotate(nextSpeaker=selected){if(!worklet)return;const oldGroup={...group};const token=++flushToken;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{flushWaiters.delete(token);reject(Error('Audio capture did not acknowledge a segment boundary. Pause recording and retry.'));},4000);flushWaiters.set(token,()=>{clearTimeout(timer);const next=group.start_ms+Math.round(group.samples*1000/group.rate);selected=nextSpeaker;newGroup(next);resolve();});worklet.port.postMessage({type:'flush',token});});await writeChain;const chunks=(await dbOp('chunks','getAll')).filter(c=>c.groupId===oldGroup.id);await pendingFromChunks(chunks);void uploadPending();}
-async function uploadPending(){if(sending||!session)return;const targetSession=session.id;sending=true;try{while(true){const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>a.start_ms-b.start_ms);if(!pending.length)break;const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));form.append('segment_id',item.id);await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio`,{method:'POST',body:form});await dbOp('pending','delete',item.id);}$('savedStatus').textContent='Saved';}catch(e){$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}finally{sending=false;await checkRecovery();}}
+async function uploadPending(){if(sending||!session)return;const targetSession=session.id;sending=true;if($('recap').open)renderRecap();try{while(true){const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>a.start_ms-b.start_ms);if(!pending.length)break;const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));form.append('segment_id',item.id);await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio`,{method:'POST',body:form});await dbOp('pending','delete',item.id);}$('savedStatus').textContent='Saved';}catch(e){$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}finally{sending=false;await checkRecovery();if($('recap').open)renderRecap();}}
 async function checkRecovery(){const chunks=await dbOp('chunks','getAll'),pending=await dbOp('pending','getAll');const has=chunks.some(c=>c.sessionId===session?.id&&c.groupId!==group?.id)||pending.some(p=>p.sessionId===session?.id);$('recovery').hidden=!has;}
 async function devices(){if(!navigator.mediaDevices){throw Error('Microphone capture requires localhost or a secure browser connection.');}const existing=$('microphone').value;const list=await navigator.mediaDevices.enumerateDevices();$('microphone').innerHTML='<option value="">Default microphone</option>'+list.filter(d=>d.kind==='audioinput').map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||`Microphone ${i+1}`)}</option>`).join('');$('microphone').value=existing;$('entranceMic').innerHTML=$('microphone').innerHTML;$('entranceMic').value=$('microphone').value;}
-async function start(){if(recording||busy)return;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=(session.audio_segments||[]).map(a=>a.end_ms||0);const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;setStage('live');interval=setInterval(guard(async()=>{if(!busy&&recording){busy=true;controls();try{await rotate();}finally{busy=false;controls();}}}),15000);await devices();}catch(e){stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{busy=false;controls();}}
+async function start(){if(recording||busy)return;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=(session.audio_segments||[]).map(a=>a.end_ms||0);const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='pause'){void cutSegment(MIN_SEGMENT_S);return;}if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;setStage('live');interval=setInterval(()=>void cutSegment(MAX_SEGMENT_S),1000);await devices();}catch(e){stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{busy=false;controls();}}
+// A segment ends at the first pause after MIN_SEGMENT_S of audio, so sentences are not cut in half, and at
+// MAX_SEGMENT_S at the latest so the screen keeps up when nobody pauses. The worklet reports the pauses.
+const MIN_SEGMENT_S=6,MAX_SEGMENT_S=22;
+const cutSegment=guard(async atLeast=>{if(busy||!recording||!group||group.samples/group.rate<atLeast)return;busy=true;controls();try{await rotate();}finally{busy=false;controls();}});
 async function stop(){if(!recording||busy)return;busy=true;clearInterval(interval);controls();try{source?.disconnect();await rotate();}finally{stream?.getTracks().forEach(t=>t.stop());source?.disconnect();worklet?.disconnect();await audioContext?.close();recording=false;busy=false;worklet=null;group=null;controls();await checkRecovery();}}
 async function switchSpeaker(index){if(index===selected||busy)return;if(recording){busy=true;controls();try{await rotate(index);}finally{busy=false;controls();}}else{selected=index;controls();}}
 $('setupForm').onsubmit=guard(async e=>{e.preventDefault();clearError();const who=i=>{const name=$(`person${i}`).value.trim(),role=$(`role${i}`).value.trim();return name&&role?`${name} (${role})`:name;};const participants=[who(1),who(2)];if(!participants.every(Boolean)||participants[0]===participants[1])throw Error('Enter two different participant names.');const created=await api('/api/sessions',{method:'POST',body:JSON.stringify({participants,context:''})});await load(created.id||created.session_id);});
@@ -111,7 +115,7 @@ document.addEventListener('keydown',guard(async e=>{if(!session||e.repeat||e.ctr
 document.addEventListener('click',e=>{const evidenceButton=e.target.closest('[data-evidence]'),correctionButton=e.target.closest('[data-correct]');if(evidenceButton){const [t,...ids]=evidenceButton.dataset.evidence.split(':');evidence(t,ids.join(':'));}if(correctionButton){const [t,...ids]=correctionButton.dataset.correct.split(':');correct(t,ids.join(':'));}});
 // A row menu closes once one of its actions runs or the click lands elsewhere
 document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.row-menu[open]'))if(!m.contains(e.target)||e.target.closest('.menu button'))m.open=false;});
-$('closeEvidence').onclick=()=>$('evidenceDialog').close();$('closeCorrection').onclick=()=>$('correctionDialog').close();$('expandContext').onclick=()=>{const all=session.utterances||[];const indexes=new Set();all.forEach((u,i)=>{if(evidenceIds.includes(u.id))for(let j=Math.max(0,i-1);j<=Math.min(all.length-1,i+1);j++)indexes.add(j);});$('evidenceContent').innerHTML=all.filter((_,i)=>indexes.has(i)).map(u=>utteranceHTML(u)).join('');};
+$('closeEvidence').onclick=()=>$('evidenceDialog').close();$('closeCorrection').onclick=()=>$('correctionDialog').close();$('expandContext').onclick=()=>{const all=session.utterances||[];const indexes=new Set();all.forEach((u,i)=>{if(evidenceIds.includes(u.id))for(let j=Math.max(0,i-1);j<=Math.min(all.length-1,i+1);j++)indexes.add(j);});$('evidenceContent').innerHTML=all.filter((_,i)=>indexes.has(i)).map(u=>`<div class="ctx${evidenceIds.includes(u.id)?' cited':''}">${utteranceHTML(u)}</div>`).join('');};
 $('correctionForm').onsubmit=guard(async e=>{e.preventDefault();const {type,id}=correctionTarget;const changes={[type==='point'?'description':type==='agreement'?'terms':'text']:$('correctionText').value.trim()};if(type==='utterance')changes.speaker=$('correctionSpeaker').value;else changes.status=$('correctionStatus').value;await api(`/api/sessions/${session.id}/corrections`,{method:'POST',body:JSON.stringify({target_type:type,target_id:id,changes})});$('correctionDialog').close();await refresh();});
 $('textForm').onsubmit=guard(async e=>{e.preventDefault();const text=$('turnText').value.trim();if(!text)return;if(recording)throw Error('Pause recording before adding a text turn.');const start=lastEnd();await api(`/api/sessions/${session.id}/utterances`,{method:'POST',body:JSON.stringify({speaker:speakerName(),text,start_ms:start,end_ms:start+1000})});$('turnText').value='';await refresh();});
 $('recover').onclick=guard(async()=>{await writeChain;const all=await dbOp('chunks','getAll');const groups=new Map();for(const c of all){if(c.sessionId!==session.id||c.groupId===group?.id)continue;if(!groups.has(c.groupId))groups.set(c.groupId,[]);groups.get(c.groupId).push(c);}for(const chunks of groups.values())await pendingFromChunks(chunks);await uploadPending();});
@@ -129,9 +133,9 @@ document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault()
 
 
 /* ---------- Views ---------- */
-const VIEWS=['ledger','map','analysis'];let view='ledger';try{const v=localStorage.getItem('common-ground-view');if(VIEWS.includes(v))view=v;}catch{}
+const VIEWS=['ledger','analysis'];let view='ledger';try{const v=localStorage.getItem('common-ground-view');if(v==='map')view='analysis';else if(VIEWS.includes(v))view=v;}catch{}
 const SVGNS='http://www.w3.org/2000/svg';
-function setView(v){view=VIEWS.includes(v)?v:'ledger';try{localStorage.setItem('common-ground-view',view);}catch{}document.querySelectorAll('[data-view]').forEach(b=>{const on=b.dataset.view===view;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});$('ledgerView').hidden=view!=='ledger';$('mapView').hidden=view!=='map';$('analysisView').hidden=view!=='analysis';if(view==='ledger'){const list=$('utterances');list.scrollTop=list.scrollHeight;}renderAnalysis();}
+function setView(v){view=VIEWS.includes(v)?v:'ledger';try{localStorage.setItem('common-ground-view',view);}catch{}document.querySelectorAll('[data-view]').forEach(b=>{const on=b.dataset.view===view;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});$('ledgerView').hidden=view!=='ledger';$('analysisView').hidden=view!=='analysis';if(view==='ledger'){const list=$('utterances');list.scrollTop=list.scrollHeight;}renderAnalysis();}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 
 /* ---------- Measures ---------- */
@@ -139,7 +143,9 @@ const median=a=>{if(!a.length)return null;const x=[...a].sort((p,q)=>p-q),m=x.le
 const num=x=>x==null?'–':Number.isInteger(x)?String(x):x.toFixed(1);
 const pct=(a,b)=>b?Math.round(100*a/b):null;
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
-const shortName=s=>String(s).replace(/\s*\(.*\)\s*$/,'')||String(s);
+const shortName=s=>{const f=x=>String(x).replace(/\s*\(.*\)\s*$/,'')||String(x);const P=typeof session!=='undefined'&&session?.participants||[];
+  // Two people with the same first name are told apart by their role instead
+  if(P.length===2&&f(P[0])===f(P[1])){const r=String(s).match(/\((.*)\)\s*$/);return r?r[1].replace(/^./,c=>c.toUpperCase()):String(s);}return f(s);};
 const STATUS={unaddressed:'Unaddressed',partially_addressed:'Partially addressed',addressed:'Addressed'};
 function analysisData(){
   const u=session.utterances||[],P=session.participants,n=u.length,idx=new Map(u.map((x,i)=>[x.id,i]));
@@ -147,6 +153,8 @@ function analysisData(){
   const processed=session.processed_through&&idx.has(session.processed_through)?idx.get(session.processed_through)+1:0;
   const last=Math.max(0,(processed||n)-1);
   const sideOf=name=>name===P[1]?1:0;
+  const live=(session.agreements||[]).filter(a=>a.status!=='withdrawn'),links=issueLinks(session.points||[],live),settledBy=new Map();
+  for(const a of live)for(const id of links.settles.get(a.id)||[])settledBy.set(id,a.id);
   const pts=(session.points||[]).map(p=>{
     const ev=at(p.evidence_ids),rs=at(p.response_ids),origin=ev.length?ev[0]:0;
     const later=rs.filter(i=>i>origin),resp=later.length?later:rs;
@@ -154,154 +162,221 @@ function analysisData(){
     const answeredAt=resp.length?Math.max(origin,resp[0]):(p.status!=='unaddressed'?Math.max(origin,last):null);
     const addressedAt=p.status==='addressed'?Math.max(origin,resp.length?resp[resp.length-1]:last):null;
     const byOther=resp.filter(i=>sideOf(u[i].speaker)!==side);
-    return {...p,ev,rs,origin,resp,side,answeredAt,addressedAt,lag:resp.length?Math.max(0,resp[0]-origin):null,otherLag:byOther.length?Math.max(0,byOther[0]-origin):null,answeredByOther:byOther.length>0,age:p.status==='addressed'?null:Math.max(0,n-1-origin)};
+    return {...p,ev,rs,origin,resp,side,answeredAt,addressedAt,lag:resp.length?Math.max(0,resp[0]-origin):null,otherLag:byOther.length?Math.max(0,byOther[0]-origin):null,answeredByOther:byOther.length>0,settledBy:settledBy.get(p.id)||null,closed:p.status==='addressed'||settledBy.has(p.id),waiting:Math.max(0,n-1-origin)};
   });
   const ags=(session.agreements||[]).filter(a=>a.status!=='withdrawn').map(a=>{const ev=at(a.evidence_ids);return {...a,ev,origin:ev.length?ev[ev.length-1]:last};}).sort((a,b)=>a.origin-b.origin);
-  const raised=[],answered=[],addressed=[];
-  for(let i=0;i<n;i++){raised.push(pts.filter(p=>p.origin<=i).length);answered.push(pts.filter(p=>p.answeredAt!=null&&p.answeredAt<=i).length);addressed.push(pts.filter(p=>p.addressedAt!=null&&p.addressedAt<=i).length);}
-  const backlog=raised.map((r,i)=>r-addressed[i]);
-  let peak=0,peakAt=0;backlog.forEach((b,i)=>{if(b>peak){peak=b;peakAt=i;}});
   const talk=[0,0];u.forEach(x=>{talk[sideOf(x.speaker)]+=Math.max(1000,(x.end_ms||0)-(x.start_ms||0));});
-  const sides=[0,1].map(s=>{const own=pts.filter(p=>p.side===s),other=pts.filter(p=>p.side!==s);const lags=other.filter(p=>p.otherLag!=null).map(p=>p.otherLag);return {name:P[s],short:shortName(P[s]),raised:own.length,addressed:own.filter(p=>p.status==='addressed').length,respondedTo:other.filter(p=>p.answeredByOther).length,otherTotal:other.length,lag:median(lags),talk:talk[s]};});
-  return {u,P,n,idx,pts,ags,processed,raised,answered,addressed,backlog,peak,peakAt,talk,sides};
+  const sides=[0,1].map(s=>{const own=pts.filter(p=>p.side===s),other=pts.filter(p=>p.side!==s);const lags=other.filter(p=>p.otherLag!=null).map(p=>p.otherLag);return {name:P[s],short:shortName(P[s]),raised:own.length,addressed:own.filter(p=>p.closed).length,respondedTo:other.filter(p=>p.answeredByOther).length,otherTotal:other.length,lag:median(lags),talk:talk[s]};});
+  // Competing positions that are both still open: [earlier point, the point that counters it]
+  const byId=new Map(pts.map(p=>[p.id,p]));
+  const contests=links.replies.map(([a,b])=>[byId.get(b),byId.get(a)]).filter(([x,y])=>x&&y&&x.side!==y.side);
+  return {u,P,n,idx,pts,ags,processed,talk,sides,contests};
 }
-function renderAnalysis(){if(!session||view==='ledger')return;const d=analysisData();if(view==='map'){renderMap(d);return;}renderMetrics(d);renderBacklog(d);renderBalance(d);renderAgeTable(d);}
+function renderAnalysis(){if(!session||view==='ledger')return;const d=analysisData();renderMetrics(d);renderConvergence(d);renderIsland(d);renderBalance(d);}
 
-function renderSummary(d){
-  const box=$('analysisSummary');
-  if(!d.n){box.innerHTML='Nothing has been said yet. Once the first turns are transcribed and analyzed, this page tracks how many issues are open, how quickly each side responds, and where the conversation is converging.';return;}
-  if(!d.pts.length){box.innerHTML=`${plural(d.n,'turn')} recorded, but the model has not identified any points yet${d.processed<d.n?`; ${d.n-d.processed} turn${d.n-d.processed===1?' is':'s are'} still waiting for analysis`:''}.`;return;}
-  const [A,B]=d.sides,done=d.pts.filter(p=>p.status==='addressed').length,part=d.pts.filter(p=>p.status==='partially_addressed').length,silent=d.pts.filter(p=>p.answeredAt==null).length,open=d.backlog[d.n-1];
-  const pa=`<span class="pa">${esc(A.short)}</span>`,pb=`<span class="pb">${esc(B.short)}</span>`;
-  const out=[];
-  out.push(`Across ${plural(d.n,'turn')}, the parties put <b>${plural(d.pts.length,'point')}</b> on the table: ${done} addressed${part?`, ${part} partly answered`:''}${silent?`, and ${silent} not yet answered at all`:''}.`);
-  if(d.peak>0)out.push(`The open backlog peaked at <b>${d.peak}</b> around turn ${d.peakAt+1} (${time(d.u[d.peakAt].start_ms)})${open===0?' and has since cleared':open<d.peak?` and has narrowed to ${open}`:', and has not come down since'}.`);
-  const ra=pct(A.respondedTo,A.otherTotal),rb=pct(B.respondedTo,B.otherTotal);
-  if(ra!=null&&rb!=null){const gap=Math.abs(ra-rb);out.push(`${pa} responded to ${ra}% of ${pb}’s points; ${pb} responded to ${rb}% of ${pa}’s${gap>=25?`, a ${gap}-point gap in responsiveness`:''}.`);}
-  out.push(d.ags.length?`${d.ags.length===1?'One agreement was':`${d.ags.length} agreements were`} recorded, ${d.ags.length===1?'at turn':'at turns'} ${d.ags.map(a=>a.origin+1).join(d.ags.length===2?' and ':', ')}.`:'No agreement has been accepted by both sides yet.');
-  box.innerHTML=out.join(' ');
-}
 function renderMetrics(d){
-  const done=d.pts.filter(p=>p.status==='addressed').length,lags=d.pts.map(p=>p.lag).filter(x=>x!=null),open=d.pts.filter(p=>p.status!=='addressed'),unans=d.pts.filter(p=>p.answeredAt==null).length;
+  const closed=d.pts.filter(p=>p.closed).length,lags=d.pts.map(p=>p.lag).filter(x=>x!=null),open=d.pts.filter(p=>!p.closed),unans=open.filter(p=>p.answeredAt==null).length;
   const lagMed=median(lags);
-  // Four headline figures; peak backlog is annotated on the chart and speaking time is in Balance.
   const m=[
-    ['Open now',open.length,open.length?`${unans} unanswered, ${open.length-unans} in discussion`:'Nothing outstanding'],
-    ['Addressed',d.pts.length?`${pct(done,d.pts.length)}<small>%</small>`:'–',d.pts.length?`${done} of ${plural(d.pts.length,'point')}`:'No points yet'],
+    ['Still open',open.length,open.length?`${unans} with no answer yet, ${open.length-unans} being discussed`:'Nothing outstanding'],
+    ['Resolved',d.pts.length?`${pct(closed,d.pts.length)}<small>%</small>`:'–',d.pts.length?`${closed} of ${plural(d.pts.length,'point')} answered or agreed`:'No points yet'],
     ['Agreements',d.ags.length,d.ags.length?'accepted by both sides':'none recorded'],
-    ['Median response lag',lagMed==null?'–':`${num(lagMed)}<small>${lagMed===1?'turn':'turns'}</small>`,lags.length?`over ${plural(lags.length,'answered point')}`:'No responses yet']];
+    ['Typical time to a reply',lagMed==null?'–':`${num(lagMed)}<small>${lagMed===1?'turn':'turns'}</small>`,lags.length?`median over ${plural(lags.length,'answered point')}`:'No replies yet']];
   $('metrics').innerHTML=m.map(([k,v,note])=>`<div class="metric"><dt>${k}</dt><dd><span class="metric-value">${v}</span><span class="metric-note">${note}</span></dd></div>`).join('');
 }
 
-/* ---------- Figure 1: backlog ---------- */
 function el(tag,attrs={},parent){const e=document.createElementNS(SVGNS,tag);for(const [k,v] of Object.entries(attrs))if(v!=null)e.setAttribute(k,v);parent?.appendChild(e);return e;}
-let chartState=null;
-function renderBacklog(d){
-  const box=$('backlogChart');box.replaceChildren();chartState=null;
-  const W=Math.max(320,box.clientWidth||900),H=W<600?240:300;
-  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img','aria-label':'Cumulative points raised, answered and addressed by turn'},box);const defs=el('defs',{},svg),pat=el('pattern',{id:'hatch',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);el('rect',{width:6,height:6,class:'c-hatch-bg'},pat);el('line',{x1:0,y1:0,x2:0,y2:6,class:'c-hatch-line'},pat);
-  if(!d.n||!d.pts.length){const t=el('text',{x:0,y:40,class:'c-empty'},svg);t.textContent=d.n?'No points identified yet.':'No turns recorded yet.';svg.setAttribute('height',80);svg.setAttribute('viewBox',`0 0 ${W} 80`);return;}
-  const m={l:36,r:W<600?96:104,t:18,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b,n=d.n;
-  const ymax=Math.max(2,d.raised[n-1]);const step=Math.max(1,Math.ceil(ymax/4));const ytop=Math.ceil(ymax/step)*step;
-  const X=i=>m.l+(n===1?iw/2:iw*i/(n-1)),Y=v=>m.t+ih-ih*v/ytop;
-  for(let v=0;v<=ytop;v+=step){el('line',{x1:m.l,x2:m.l+iw,y1:Y(v),y2:Y(v),class:v?'c-grid':'c-axis'},svg);const t=el('text',{x:m.l-10,y:Y(v)+4,'text-anchor':'end',class:'c-tick'},svg);t.textContent=v;}
-  const every=Math.max(1,Math.ceil(n/(iw/56)));
-  for(let i=0;i<n;i+=every){el('line',{x1:X(i),x2:X(i),y1:m.t+ih,y2:m.t+ih+5,class:'c-axis'},svg);const t=el('text',{x:X(i),y:m.t+ih+20,'text-anchor':'middle',class:'c-tick'},svg);t.textContent=i+1;}
-  const xt=el('text',{x:m.l,y:H-4,class:'c-axis-title'},svg);xt.textContent=`Turn (${time(d.u[0].start_ms)} to ${time(d.u[n-1].end_ms||d.u[n-1].start_ms)})`;
-  if(d.processed<n){const fx=d.processed?X(d.processed-1):m.l;el('rect',{x:fx,y:m.t,width:m.l+iw-fx,height:ih,class:'c-unanalyzed'},svg);const t=el('text',{x:m.l+iw-6,y:m.t+ih-8,'text-anchor':'end',class:'c-unanalyzed-label'},svg);t.textContent='Not yet analyzed';}
-  const stepPath=arr=>arr.map((v,i)=>i?`H${X(i)}V${Y(v)}`:`M${X(0)},${Y(v)}`).join('');
-  let back=`L${X(n-1)},${Y(d.addressed[n-1])}`;for(let i=n-1;i>=1;i--)back+=`V${Y(d.addressed[i-1])}H${X(i-1)}`;const area=stepPath(d.raised)+back+'Z';
-  el('path',{d:area,class:'c-backlog'},svg);
-  const lines=[['raised','Raised',d.raised],['answered','Answered',d.answered],['addressed','Addressed',d.addressed]];
-  for(const [k,,arr] of lines){const p=el('path',{d:stepPath(arr),class:`c-line ${k}`},svg);const len=p.getTotalLength?.();if(len&&!matchMedia('(prefers-reduced-motion: reduce)').matches){p.style.strokeDasharray=k==='answered'?'':`${len}`;if(k!=='answered'){p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1)';p.style.strokeDashoffset='0';}}}
-  // direct end labels with collision nudging
-  const ends=lines.map(([k,label,arr])=>({k,label:`${label} ${arr[n-1]}`,y:Y(arr[n-1])})).sort((a,b)=>a.y-b.y);
-  for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
-  ends.forEach(e=>{const t=el('text',{x:m.l+iw+10,y:e.y+4,class:`c-end ${e.k}`},svg);t.textContent=e.label;});
-  // peak annotation
-  if(d.peak>0){const px=X(d.peakAt),py1=Y(d.raised[d.peakAt]),py2=Y(d.addressed[d.peakAt]);el('line',{x1:px,x2:px,y1:py1,y2:py2,class:'c-peak'},svg);el('line',{x1:px-4,x2:px+4,y1:py1,y2:py1,class:'c-peak'},svg);el('line',{x1:px-4,x2:px+4,y1:py2,y2:py2,class:'c-peak'},svg);const t=el('text',{x:px-8,y:py1-8,'text-anchor':'end',class:'c-peak-label'},svg);t.textContent=`Peak backlog ${d.peak}`;}
-  // agreements on baseline
-  let lastX=-1e9,lvl=0;d.ags.forEach((a,k)=>{const ax=X(a.origin),ay=m.t+ih,label=W<600?`A${k+1}`:`Agreement ${k+1}`,need=W<600?28:78;lvl=ax-lastX<need?lvl+1:0;lastX=ax;el('path',{d:`M${ax},${ay-7} l7,7 l-7,7 l-7,-7z`,class:'c-agree'},svg);if(lvl)el('line',{x1:ax,x2:ax,y1:ay-10,y2:ay-12-lvl*15,class:'c-grid'},svg);const t=el('text',{x:ax,y:ay-12-lvl*15,'text-anchor':'middle',class:'c-agree-label'},svg);t.textContent=label;});
-  // hover layer
-  const cross=el('line',{y1:m.t,y2:m.t+ih,class:'c-cross',visibility:'hidden'},svg);
-  const dots=lines.map(([k])=>el('circle',{r:4,class:`c-dot ${k}`,visibility:'hidden'},svg));
-  const hit=el('rect',{x:m.l,y:m.t,width:iw,height:ih,fill:'transparent',tabindex:0,'aria-label':'Explore turns; use left and right arrow keys'},svg);
-  chartState={d,X,Y,cross,dots,lines,hit,m,iw,ih,i:null};
-  const tip=$('chartTip'),fig=box.parentElement;
-  const show=i=>{i=Math.max(0,Math.min(n-1,i));chartState.i=i;const x=X(i);cross.setAttribute('x1',x);cross.setAttribute('x2',x);cross.setAttribute('visibility','visible');lines.forEach(([,,arr],k)=>{dots[k].setAttribute('cx',x);dots[k].setAttribute('cy',Y(arr[i]));dots[k].setAttribute('visibility','visible');});
-    const ut=d.u[i],side=ut.speaker===d.P[1]?'pb':'pa',raisedHere=d.pts.filter(p=>p.origin===i),ag=d.ags.filter(a=>a.origin===i);
-    tip.innerHTML=`<div class="tip-turn">Turn ${i+1} at ${time(ut.start_ms)}</div><div class="tip-text"><span class="tip-who ${side}">${esc(shortName(ut.speaker))}:</span> ${esc(ut.text.length>160?ut.text.slice(0,157)+'…':ut.text)}</div>${raisedHere.length?`<div class="tip-event">Raised ${raisedHere.map(p=>p.id.toUpperCase()).join(', ')}</div>`:''}${ag.length?`<div class="tip-event">Agreement reached</div>`:''}<dl><dt>Raised</dt><dd>${d.raised[i]}</dd><dt>Answered</dt><dd>${d.answered[i]}</dd><dt>Addressed</dt><dd>${d.addressed[i]}</dd><dt>Open backlog</dt><dd>${d.backlog[i]}</dd></dl>`;
-    tip.hidden=false;const br=box.getBoundingClientRect(),fr=fig.getBoundingClientRect();let left=br.left-fr.left+x+16;if(left+tip.offsetWidth>fr.width)left=br.left-fr.left+x-16-tip.offsetWidth;tip.style.left=Math.max(0,left)+'px';tip.style.top=(br.top-fr.top+m.t)+'px';};
-  const hide=()=>{tip.hidden=true;cross.setAttribute('visibility','hidden');dots.forEach(c=>c.setAttribute('visibility','hidden'));};
-  hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width;show(n===1?0:Math.round((x-m.l)/iw*(n-1)));});
-  hit.addEventListener('mouseleave',hide);hit.addEventListener('blur',hide);
-  hit.addEventListener('focus',()=>show(chartState.i??n-1));
-  hit.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show((chartState.i??n-1)+(e.key==='ArrowRight'?1:-1));}if(e.key==='Escape')hide();});
-}
 
-/* ---------- Figure 2: balance ---------- */
+/* ---------- Balance ---------- */
 function renderBalance(d){
   const [A,B]=d.sides,t=A.talk+B.talk,tp=d.pts.length;
   const rows=[
     ['Share of points raised',pct(A.raised,tp),pct(B.raised,tp),`${A.raised}`,`${B.raised}`],
     ['Share of speaking time',t?Math.round(100*A.talk/t):null,t?100-Math.round(100*A.talk/t):null,time(A.talk),time(B.talk)],
     ['Responded to the other side’s points',pct(A.respondedTo,A.otherTotal),pct(B.respondedTo,B.otherTotal),`${A.respondedTo} of ${A.otherTotal}`,`${B.respondedTo} of ${B.otherTotal}`],
-    ['Own points addressed',pct(A.addressed,A.raised),pct(B.addressed,B.raised),`${A.addressed} of ${A.raised}`,`${B.addressed} of ${B.raised}`]];
+    ['Own points resolved',pct(A.addressed,A.raised),pct(B.addressed,B.raised),`${A.addressed} of ${A.raised}`,`${B.addressed} of ${B.raised}`]];
   const cell=(v,raw,side)=>v==null?`<div class="cell side-${side}"><span class="bar-value na">–</span></div>`:`<div class="cell side-${side}" title="${esc(raw)}">${side==='a'?`<span class="bar-value">${v}%</span>`:''}<span class="bar" style="--w:${v}"></span>${side==='b'?`<span class="bar-value">${v}%</span>`:''}</div>`;
-  $('balanceChart').innerHTML=`<div class="balance-head pa">${esc(A.name)}</div><div class="balance-head mid"></div><div class="balance-head pb">${esc(B.name)}</div>`+rows.map(([label,a,b,ra,rb])=>`${cell(a,ra,'a')}<div class="cell label">${label}</div>${cell(b,rb,'b')}`).join('')+`<div class="cell side-a lag"><span class="bar-value">${A.lag==null?'–':`${num(A.lag)} turn${A.lag===1?'':'s'}`}</span></div><div class="cell label">Median lag when responding</div><div class="cell side-b lag"><span class="bar-value">${B.lag==null?'–':`${num(B.lag)} turn${B.lag===1?'':'s'}`}</span></div>`;
+  $('balanceChart').innerHTML=`<div class="balance-head pa">${esc(A.name)}</div><div class="balance-head mid"></div><div class="balance-head pb">${esc(B.name)}</div>`+rows.map(([label,a,b,ra,rb])=>`${cell(a,ra,'a')}<div class="cell label">${label}</div>${cell(b,rb,'b')}`).join('')+`<div class="cell side-a lag"><span class="bar-value">${A.lag==null?'–':`${num(A.lag)} turn${A.lag===1?'':'s'}`}</span></div><div class="cell label">Typical turns before replying</div><div class="cell side-b lag"><span class="bar-value">${B.lag==null?'–':`${num(B.lag)} turn${B.lag===1?'':'s'}`}</span></div>`;
 }
 
-/* ---------- Table: open points by age ---------- */
-function renderAgeTable(d){
-  const open=d.pts.filter(p=>p.status!=='addressed').sort((a,b)=>b.age-a.age);
-  $('ageTable').innerHTML=open.length?'<thead><tr><th scope="col">Point</th><th scope="col">Raised by</th><th scope="col" class="n">Turn</th><th scope="col" class="n">Age</th><th scope="col">Status</th></tr></thead><tbody>'+open.map(p=>`<tr class="clickable party-${p.side?'b':'a'}" data-evidence="point:${esc(p.id)}" tabindex="0"><td class="desc">${esc(p.description)}${p.needs_review?'<br><span class="review">Needs review</span>':''}</td><td class="who"><span class="swatch"></span>${esc(shortName(p.speaker))}</td><td class="n">${p.origin+1}</td><td class="n"><span class="age"><span class="age-bar" style="--w:${Math.min(100,Math.round(100*p.age/Math.max(1,d.n)))}%"></span>${p.age}</span></td><td><span class="status ${esc(p.status)}">${STATUS[p.status]||esc(p.status)}</span></td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="table-empty">Every point raised so far has been addressed.</td></tr></tbody>';
+/* ---------- Where things stand: an Island of Agreement ----------
+   The template frontline negotiators use to sort a conversation (Ma et al. 2025): what both sides accept,
+   where their positions conflict, and what has been raised but not answered. It only sorts what was said;
+   it does not recommend a move. Every entry opens its transcript evidence. */
+function renderIsland(d){
+  const who=p=>`<span class="isle-who party-${p.side?'b':'a'}">${esc(shortName(p.speaker))}</span>`;
+  const tag=p=>`<span class="isle-id">${esc(p.id.toUpperCase())}</span>`;
+  const review=r=>r.needs_review?' <span class="review">Needs review</span>':'';
+  const settled=a=>d.pts.filter(p=>p.settledBy===a.id);
+  const agreed=d.ags.map(a=>{const s=settled(a);return `<li><button class="isle-item" data-evidence="agreement:${esc(a.id)}"><span class="isle-text">${esc(a.terms)}${review(a)}</span><span class="isle-meta">Accepted at turn ${a.origin+1}${s.length?` · settles ${s.map(p=>p.id.toUpperCase()).join(', ')}`:''}</span></button></li>`;});
+  const open=d.pts.filter(p=>!p.closed),paired=new Set();
+  const contested=d.contests.filter(([x,y])=>!x.closed&&!y.closed).map(([x,y])=>{paired.add(x.id);paired.add(y.id);const [l,r]=x.side?[y,x]:[x,y];
+    const half=p=>`<button class="isle-item" data-evidence="point:${esc(p.id)}">${who(p)}<span class="isle-text">${tag(p)}${esc(p.description)}${review(p)}</span></button>`;
+    return `<li class="isle-pair">${half(l)}<span class="isle-vs" aria-hidden="true">vs</span>${half(r)}</li>`;});
+  const waiting=open.filter(p=>!paired.has(p.id)).sort((a,b)=>a.origin-b.origin).map(p=>{
+    const state=p.answeredAt==null?`No reply for ${plural(p.waiting,'turn')}`:`Reply at turn ${p.answeredAt+1}, still open`;
+    return `<li><button class="isle-item" data-evidence="point:${esc(p.id)}">${who(p)}<span class="isle-text">${tag(p)}${esc(p.description)}${review(p)}</span><span class="isle-meta">Raised at turn ${p.origin+1} · ${state}</span></button></li>`;});
+  const col=(cls,title,note,items,empty)=>`<section class="isle-col ${cls}"><header><h3>${title}<span class="isle-n">${items.length}</span></h3><p>${note}</p></header>${items.length?`<ul>${items.join('')}</ul>`:`<p class="isle-empty">${empty}</p>`}</section>`;
+  $('island').innerHTML=
+    col('is-agreed','Agreed','Terms both of you explicitly accepted.',agreed,'Nothing accepted by both sides yet.')+
+    col('is-contested','Contested','Positions that directly conflict and are still open.',contested,'No open conflict between your positions.')+
+    col('is-waiting','Waiting for an answer','Raised by one side and not yet settled, oldest first.',waiting,'Every point raised has been answered or agreed.');
 }
-$('ageTable').addEventListener('keydown',e=>{const t=e.target.closest?.('[data-evidence]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click();}});
-{let w=0;new ResizeObserver(([entry])=>{const nw=Math.round(entry.contentRect.width);if(nw&&nw!==w){w=nw;renderAnalysis();}}).observe($('backlogChart'));}
 
-/* ---------- Argument map ---------- */
-function renderMap(d){
-  const svg=$('argMap'),scroll=$('mapScroll');svg.replaceChildren();
-  const n=d.u.length;
-  if(!n){svg.setAttribute('viewBox','0 0 800 160');svg.style.width='100%';svg.style.height='160px';const t=el('text',{x:400,y:84,'text-anchor':'middle',class:'map-empty'},svg);t.textContent='The map fills in as the conversation is analyzed.';return;}
-  const box=Math.max(scroll.clientWidth,600),padL=150,padR=84,step=Math.max(58,(box-padL-padR)/Math.max(n-1,1)),W=Math.max(box,Math.round(padL+padR+step*(n-1)));
-  const X=i=>padL+i*step,row=24;
-  const level=side=>{const rows=[];for(const p of d.pts.filter(p=>p.side===side).sort((a,b)=>a.origin-b.origin)){const end=p.status==='addressed'?p.origin+0.6:n+1;let lv=rows.findIndex(r=>r<=p.origin);if(lv<0){lv=rows.length;rows.push(0);}rows[lv]=end;p.level=lv;}return rows.length;};
-  const LA=level(0),LB=level(1);
-  const top=34,bandA=46+Math.max(1,LA)*row,laneA=top+bandA,mid=130,laneB=laneA+mid,bandB=46+Math.max(1,LB)*row,axisY=laneB+bandB+14,H=axisY+40;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.width=W+'px';svg.style.height=H+'px';
-  const pointY=p=>p.side===0?laneA-42-p.level*row:laneB+42+p.level*row;
-  const laneY=s=>s===0?laneA:laneB;
-  const uSide=i=>d.u[i].speaker===d.P[1]?1:0;
-  const g=el('g',{},svg),grid=el('g',{class:'m-grid'},g);
-  const every=Math.max(1,Math.round(110/step));
-  d.u.forEach((x,i)=>{el('line',{x1:X(i),x2:X(i),y1:top-10,y2:axisY,class:'m-gridline'},grid);const t=el('text',{x:X(i),y:axisY+16,'text-anchor':'middle',class:'m-axis'},grid);t.textContent=i+1;if(i%every===0||i===n-1){const tt=el('text',{x:X(i),y:axisY+31,'text-anchor':'middle',class:'m-axis-time'},grid);tt.textContent=time(x.start_ms);}});
-  const ax=el('text',{x:padL-28,y:axisY+16,'text-anchor':'end',class:'m-axis-label'},grid);ax.textContent='Turn';
-  const axt=el('text',{x:padL-28,y:axisY+31,'text-anchor':'end',class:'m-axis-label'},grid);axt.textContent='Time';
-  if(d.processed<n){const fx=d.processed>0?X(d.processed-1)+step/2:padL-step/2;el('rect',{x:fx,y:top-10,width:W-fx,height:axisY-top+10,class:'m-unanalyzed'},g);el('line',{x1:fx,x2:fx,y1:top-10,y2:axisY,class:'m-frontier'},g);const ft=el('text',{x:fx+8,y:axisY-8,class:'m-frontier-label'},g);ft.textContent='Not yet analyzed';}
-  [0,1].forEach(s=>{el('line',{x1:12,x2:W-padR+30,y1:laneY(s),y2:laneY(s),class:`m-lane party-${s?'b':'a'}`},g);const lab=el('text',{x:12,y:laneY(s)-8,class:`m-lane-label party-${s?'b':'a'}`},g);lab.textContent=d.P[s].length>20?d.P[s].slice(0,19)+'…':d.P[s];const full=el('title',{},lab);full.textContent=d.P[s];});
-  const edges=el('g',{},g),nodes=el('g',{},g);
-  const curve=(x1,y1,x2,y2)=>{const my=(y1+y2)/2;return `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;};
-  for(const a of d.ags){const ax2=X(a.origin)+step*0.4,ay=(laneA+laneB)/2;for(const i of a.ev)el('path',{d:curve(X(i),laneY(uSide(i)),ax2,ay),class:'m-edge agree'},edges);const ag=el('g',{class:'m-node m-agree','data-evidence':`agreement:${a.id}`,'data-tip':`Agreement, turn ${a.origin+1}\n${a.terms}`,tabindex:0,role:'button','aria-label':`Agreement: ${a.terms}`,transform:`translate(${ax2},${ay})`},nodes);el('path',{d:'M0,-9 L9,0 L0,9 L-9,0 Z'},ag);const t=el('text',{x:14,y:4,class:'m-node-label'},ag);t.textContent=a.id.toUpperCase();}
-  for(const p of d.pts){
-    const px=X(p.origin),py=pointY(p),cls=`party-${p.side?'b':'a'}`;
-    for(const i of p.ev)el('line',{x1:X(i),y1:laneY(uSide(i)),x2:px,y2:py,class:`m-stem ${cls}`},edges);
-    for(const i of p.rs)el('path',{d:curve(px,py,X(i),laneY(uSide(i))),class:`m-edge ${p.status}`},edges);
-    if(p.status!=='addressed'){const endX=X(n-1)+step*0.55;if(endX>px+14){el('line',{x1:px+12,y1:py,x2:endX,y2:py,class:`m-thread ${p.status}`},edges);el('path',{d:`M${endX},${py-4} L${endX+7},${py} L${endX},${py+4}`,class:'m-thread-head'},edges);}}
-    const label=`${p.speaker}, turn ${p.origin+1}. ${STATUS[p.status]||p.status}${p.lag!=null?`, first response after ${p.lag} turn${p.lag===1?'':'s'}`:''}`;
-    const ng=el('g',{class:`m-node m-point ${cls} ${p.status}`,'data-evidence':`point:${p.id}`,'data-tip':`${label}\n${p.description}`,tabindex:0,role:'button','aria-label':`${label}: ${p.description}`,transform:`translate(${px},${py})`},nodes);
-    el('circle',{r:8.5,class:'m-ring'},ng);
-    if(p.status==='partially_addressed')el('path',{d:'M0,-8.5 A8.5,8.5 0 0 1 0,8.5 Z',class:'m-fill'},ng);
-    if(p.needs_review)el('circle',{cx:7.5,cy:-7.5,r:3.2,class:'m-review'},ng);
-    const lt=el('text',{x:-14,y:4,'text-anchor':'end',class:'m-node-label'},ng);lt.textContent=p.id.toUpperCase();
-  }
-  d.u.forEach((x,i)=>{const s=uSide(i);const ug=el('g',{class:`m-node m-turn party-${s?'b':'a'}`,'data-tip':`${x.speaker}, turn ${i+1} at ${time(x.start_ms)}\n${x.text}`,transform:`translate(${X(i)},${laneY(s)})`},nodes);el('rect',{x:-4.5,y:-4.5,width:9,height:9},ug);});
+/* ---------- Convergence: how each side's position moved, issue by issue ----------
+   Points that counter each other form one issue. When the positions are numbers or dates, each side's
+   offers are plotted on that scale, so the two lines closing in on each other is the concession path.
+     gap closed       = 1 - |a_T - b_T| / |a_0 - b_0|     (a, b: each side's position; 0: first offer; T: latest)
+     concession share = |x_T - x_0| / (|a_T - a_0| + |b_T - b_0|)   for side x
+   Values are read from the point wording, so a point whose figure cannot be read is left off the scale. */
+const MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+// Spoken figures often reach the record as words ("eleven dollars", "September twelfth"); turn them into digits first
+const SMALL='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90},SCALE={hundred:100,thousand:1e3,million:1e6};
+const ORD={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10,eleventh:11,twelfth:12,thirteenth:13,fourteenth:14,fifteenth:15,sixteenth:16,seventeenth:17,eighteenth:18,nineteenth:19,twentieth:20,thirtieth:30};
+const NUMWORD=[...SMALL,...Object.keys(TENS),...Object.keys(SCALE)].join('|');
+function wordsToDigits(text){
+  let t=String(text||'');
+  // Month + ordinal word: "September twelfth", "May the twenty-first"
+  t=t.replace(new RegExp(`\\b((?:${MONTHS.join('|')})[a-z]*\\.?\\s+(?:the\\s+)?)(?:(twenty|thirty)[\\s-])?(${Object.keys(ORD).join('|')})\\b`,'gi'),(m,pre,tens,ord)=>pre+((tens?TENS[tens.toLowerCase()]:0)+ORD[ord.toLowerCase()])+'th');
+  // Cardinals: "three hundred and fifty", "twenty-five", "a thousand"
+  return t.replace(new RegExp(`\\b(?:an?\\s+(?=hundred|thousand|million))?(?:${NUMWORD})(?:(?:(?<=hundred|thousand|million)\\s+and\\s+|[\\s-]+)(?:${NUMWORD}))*\\b`,'gi'),m=>{
+    let total=0,cur=0;
+    for(const w of m.toLowerCase().split(/[\s-]+/)){
+      if(w==='a'||w==='an'||w==='and')continue;
+      const small=SMALL.indexOf(w);
+      if(small>=0)cur+=small;else if(TENS[w])cur+=TENS[w];else if(w==='hundred')cur=(cur||1)*100;else if(SCALE[w]){total+=(cur||1)*SCALE[w];cur=0;}
+    }
+    return String(total+cur);});
 }
-(()=>{const tip=$('mapTip'),scroll=$('mapScroll'),sheet=scroll.parentElement,map=$('argMap');
-const show=t=>{const node=t.closest?.('[data-tip]');if(!node){tip.hidden=true;return;}const [head,...rest]=node.dataset.tip.split('\n');tip.innerHTML=`<strong>${esc(head)}</strong>${rest.length?`<span>${esc(rest.join(' '))}</span>`:''}`;tip.hidden=false;const r=node.getBoundingClientRect(),sr=sheet.getBoundingClientRect();let x=r.left-sr.left+r.width/2-tip.offsetWidth/2;x=Math.max(8,Math.min(x,sr.width-tip.offsetWidth-8));let y=r.top-sr.top-tip.offsetHeight-10;if(y<8)y=r.bottom-sr.top+10;tip.style.left=x+'px';tip.style.top=y+'px';};
-map.addEventListener('mouseover',e=>show(e.target));map.addEventListener('mouseleave',()=>{tip.hidden=true;});map.addEventListener('focusin',e=>show(e.target));map.addEventListener('focusout',()=>{tip.hidden=true;});scroll.addEventListener('scroll',()=>{tip.hidden=true;});
-map.addEventListener('keydown',e=>{const t=e.target.closest?.('[data-evidence]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
-let w=0;new ResizeObserver(([entry])=>{const nw=Math.round(entry.contentRect.width);if(nw&&nw!==w){w=nw;renderAnalysis();}}).observe(scroll);})();
+function parseValues(text){
+  const out=[],t=wordsToDigits(text),taken=[];
+  const date=/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b|\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/gi;
+  for(const m of t.matchAll(date)){const mon=MONTHS.indexOf((m[1]||m[4]).toLowerCase()),day=+(m[2]||m[3]);
+    out.push({kind:'date',v:Date.UTC(2001,mon,day)/864e5,label:`${MONTHS[mon][0].toUpperCase()+MONTHS[mon].slice(1)} ${day}`,at:m.index});taken.push([m.index,m.index+m[0].length]);}
+  for(const m of t.matchAll(/([$€£])?\s?(\d[\d,]*(?:\.\d+)?)(?:\s?(%|percent\b|k\b|m\b))?(?:\s+(dollars?|bucks|usd|euros?|pounds?)\b)?(?:\s+([a-z]+))?/gi)){
+    if(taken.some(([a,b])=>m.index<b&&m.index+m[0].length>a))continue;
+    let v=parseFloat(m[2].replace(/,/g,''));if(!isFinite(v))continue;const unit=(m[3]||'').toLowerCase();if(unit==='k')v*=1e3;if(unit==='m')v*=1e6;
+    const money=!!(m[1]||m[4]),percent=unit==='%'||unit==='percent';
+    out.push({kind:money?'money':percent?'percent':'num',v,unit:money||percent?'':(m[5]||'').toLowerCase(),label:`${m[1]||(money?'$':'')}${v.toLocaleString('en-US')}${percent?'%':''}`,at:m.index});}
+  return out.sort((a,b)=>a.at-b.at);
+}
+// Which kind of figure an issue is about: the kind most of its points carry; money, then percent, then date, then count
+const KIND_ORDER=['money','percent','date','num'];
+const issueKind=list=>{const n=new Map();for(const p of list)for(const k of new Set(parseValues(p.description).map(v=>v.kind)))n.set(k,(n.get(k)||0)+1);
+  return [...n].sort((a,b)=>b[1]-a[1]||KIND_ORDER.indexOf(a[0])-KIND_ORDER.indexOf(b[0]))[0]?.[0]||null;};
+function convergence(pts,contests,ags){
+  // Issues: points joined by "counters" links. Counts of the same thing ("5 burgers", later "3 burgers")
+  // are one issue even without a link, since a participant revising their own number is not a counter.
+  const root=new Map(pts.map(p=>[p.id,p.id])),find=id=>{while(root.get(id)!==id)id=root.get(id);return id;},join=(a,b)=>root.set(find(a),find(b));
+  for(const [x,y] of contests)join(x.id,y.id);
+  const groupsOf=()=>{const g=new Map();for(const p of pts){const r=find(p.id);if(!g.has(r))g.set(r,[]);g.get(r).push(p);}return [...g.values()];};
+  const byUnit=new Map();
+  for(const list of groupsOf()){if(issueKind(list)!=='num')continue;
+    const units=list.flatMap(p=>parseValues(p.description).filter(v=>v.kind==='num'&&v.unit).map(v=>v.unit));if(!units.length)continue;
+    const unit=units.sort((a,b)=>units.filter(u=>u===b).length-units.filter(u=>u===a).length)[0];
+    if(byUnit.has(unit))join(list[0].id,byUnit.get(unit));else byUnit.set(unit,list[0].id);}
+  const STOP=new Set(['the','a','an','of','by','on','in','for','to','and','or','at','with','per','is','be','as','from','dollars','dollar']);
+  const words=p=>wordsToDigits(p.description).toLowerCase().replace(/\d[\d,.]*(st|nd|rd|th)?\b/g,' ').replace(/[^a-z\s]/g,' ').split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)&&!MONTHS.includes(w.slice(0,3)));
+  return groupsOf().map(list=>{
+    list.sort((a,b)=>a.origin-b.origin);
+    const agreement=ags.find(a=>list.some(p=>p.settledBy===a.id))||null,sides=new Set(list.map(p=>p.side));
+    const open=list.filter(p=>!p.closed);
+    const outcome=agreement?'agreed':!open.length?'resolved':sides.size>1?'contested':'waiting';
+    // Title: a count is "Quantity of burgers"; otherwise the words every point shares, minus the counted things
+    const kind=issueKind(list),counted=new Set(list.flatMap(p=>parseValues(p.description).filter(v=>v.kind==='num'&&v.unit).map(v=>v.unit)));
+    const shared=words(list[0]).filter(w=>list.every(p=>words(p).includes(w))&&(kind==='num'||!counted.has(w)));
+    const title=kind==='num'&&counted.size===1?`Quantity of ${[...counted][0]}`:list.length>1&&shared.length?shared.join(' ').replace(/^./,c=>c.toUpperCase()):list[0].description;
+    const issue={points:list,agreement,outcome,title,numeric:false};
+    if(!kind)return issue;
+    const offers=list.map(p=>({p,val:parseValues(p.description).find(v=>v.kind===kind)})).filter(x=>x.val).map(({p,val})=>({p,side:p.side,turn:p.origin,v:val.v,label:val.label}));
+    let settled=null;
+    if(agreement&&offers.length){const cands=parseValues(agreement.terms).filter(v=>v.kind===kind),last=offers[offers.length-1];
+      settled=cands.find(c=>offers.some(o=>o.v===c.v))||cands.sort((x,y)=>Math.abs(x.v-last.v)-Math.abs(y.v-last.v))[0]||null;}
+    // Worth a chart when a figure changed hands or moved: two sides, two different figures, or an agreed figure
+    const twoSides=new Set(offers.map(o=>o.side)).size>1;
+    if(!offers.length||!(twoSides||new Set(offers.map(o=>o.v)).size>1||settled))return issue;
+    const has=s=>offers.some(o=>o.side===s),first=s=>offers.find(o=>o.side===s).v,latest=s=>settled?settled.v:[...offers].reverse().find(o=>o.side===s).v;
+    const move=[0,1].map(s=>has(s)?Math.abs(latest(s)-first(s)):0),total=move[0]+move[1];
+    if(!twoSides)return {...issue,numeric:true,kind,offers,settled,gap0:null,gapT:null,closed:null,share:null,move,mover:offers[0].side};
+    const gap0=Math.abs(first(0)-first(1)),gapT=Math.abs(latest(0)-latest(1));
+    return {...issue,numeric:true,kind,offers,settled,gap0,gapT,closed:gap0?Math.max(0,Math.min(1,1-gapT/gap0)):null,share:total?move.map(m=>m/total):null,move};
+  }).sort((a,b)=>a.points[0].origin-b.points[0].origin);
+}
+function renderConvergence(d){
+  const issues=convergence(d.pts,d.contests,d.ags),names=d.P.map(shortName),host=$('convergence');
+  const OUT={agreed:'Agreed',contested:'Contested',waiting:'Waiting for an answer',resolved:'Resolved'};
+  const chip=i=>`<span class="conv-chip is-${i.outcome}">${OUT[i.outcome]}</span>`;
+  $('legendA').textContent=names[0];$('legendB').textContent=names[1];
+  if(!issues.length){host.innerHTML='<p class="conv-empty">Positions appear here once someone makes a proposal.</p>';return;}
+  const unit=(i,x)=>i.kind==='date'?plural(Math.round(x),'day'):i.kind==='money'?'$'+x.toLocaleString('en-US'):i.kind==='percent'?`${num(x)} pts`:x.toLocaleString('en-US');
+  const summary=i=>{
+    if(i.gap0==null){const o=i.offers,s=i.mover,from=o[0].label,to=i.settled?i.settled.label:o[o.length-1].label;
+      return `Only <span class="conv-who party-${s?'b':'a'}">${esc(names[s])}</span> named a figure${from!==to?`, moving from <strong>${esc(from)}</strong> to <strong>${esc(to)}</strong>`:''}. The other side's position was not stated as a number.`;}
+    if(!i.gap0)return 'Both sides started from the same figure.';
+    const gap=`Gap closed <strong>${Math.round(i.closed*100)}%</strong> <span class="conv-dim">(${unit(i,i.gap0)} apart at first, ${i.gapT?unit(i,i.gapT):'none'} now)</span>`;
+    if(!i.share)return gap+'. Neither side has moved.';
+    if(Math.abs(i.share[0]-i.share[1])<0.01)return `${gap}. You each made <strong>half</strong> of the movement.`;
+    const lead=i.share[0]>=i.share[1]?0:1;
+    return `${gap}. <span class="conv-who party-${lead?'b':'a'}">${esc(names[lead])}</span> made <strong>${Math.round(i.share[lead]*100)}%</strong> of the movement.`;};
+  const numeric=issues.filter(i=>i.numeric),other=issues.filter(i=>!i.numeric);
+  host.innerHTML=
+    (numeric.length?`<div class="conv-grid">${numeric.map((i,k)=>`<article class="conv-panel"><header><h3>${esc(i.title)}</h3>${chip(i)}</header><svg class="conv-svg" data-issue="${k}" viewBox="0 0 520 200" role="img" aria-label="${esc(i.title)}: positions over time"></svg><p class="conv-summary">${summary(i)}</p></article>`).join('')}</div>`:'')+
+    (other.length?`<div class="conv-other"><h3>Not on a numeric scale</h3><ul>${other.map(i=>`<li><div class="conv-steps">${i.points.map(p=>`<button class="conv-step party-${p.side?'b':'a'}${p.closed?' closed':''}" data-evidence="point:${esc(p.id)}"><span class="conv-dot"></span>${esc(p.description)}<span class="conv-dim">turn ${p.origin+1}</span></button>`).join('<span class="conv-arrow" aria-hidden="true">→</span>')}</div>${chip(i)}</li>`).join('')}</ul></div>`:'');
+  // Draw each scale: turns left to right, the value up the side, one stepped line per person
+  host.insertAdjacentHTML('beforeend','<div class="conv-tip" role="tooltip" hidden></div>');
+  host.querySelectorAll('.conv-svg').forEach(svg=>{
+    const i=numeric[+svg.dataset.issue],W=520,H=206,L=64,R=92,T=26,B=36;
+    // The whole conversation runs along the bottom, turn 1 to the last turn, so every chart shares one time scale
+    const last=Math.max(1,d.n-1,...i.offers.map(o=>o.turn),i.agreement?.origin??0),X=t=>L+t/last*(W-L-R);
+    const end=i.agreement?Math.max(i.agreement.origin,i.offers[i.offers.length-1].turn):last;
+    const vals=[...i.offers.map(o=>o.v),...(i.settled?[i.settled.v]:[])],lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo||1)*0.16,Y=v=>T+(hi+pad-v)/((hi-lo||1)+2*pad)*(H-T-B);
+    // Value gridlines, labeled with the wording used in the conversation
+    const ticks=new Map();for(const o of i.offers)ticks.set(o.v,o.label);if(i.settled)ticks.set(i.settled.v,i.settled.label);
+    let lastY=-99;for(const [v,label] of [...ticks].sort((a,b)=>b[0]-a[0])){const y=Y(v);el('line',{x1:L,x2:W-R,y1:y,y2:y,class:'cv-grid'},svg);if(y-lastY>=13){el('text',{x:L-10,y:y+4,'text-anchor':'end',class:'cv-tick'},svg).textContent=label;lastY=y;}}
+    // Turn axis: a tick for every turn, numbered as often as there is room
+    const axisY=H-B+8,every=Math.max(1,Math.ceil(22/((W-L-R)/last)));
+    el('line',{x1:L,x2:W-R,y1:axisY,y2:axisY,class:'cv-axis'},svg);
+    for(let t=0;t<=last;t++){const x=X(t),labeled=t%every===0||t===last;el('line',{x1:x,x2:x,y1:axisY,y2:axisY+(labeled?5:3),class:'cv-axis'},svg);
+      if(labeled&&!(t!==last&&last-t<every))el('text',{x,y:axisY+18,'text-anchor':'middle',class:'cv-tick'},svg).textContent=t+1;}
+    el('text',{x:L-10,y:axisY+18,'text-anchor':'end',class:'cv-tick cv-axis-name'},svg).textContent='Turn';
+    const turns=[...new Set([...i.offers.map(o=>o.turn),end])].sort((a,b)=>a-b);
+    const pos=(s,t)=>{let v=null;for(const o of i.offers)if(o.side===s&&o.turn<=t)v=o.v;return v;};
+    // The gap between the two positions, shaded from the moment both have spoken
+    const both=turns.filter(t=>pos(0,t)!=null&&pos(1,t)!=null);
+    if(both.length){const top=[],bot=[];both.forEach((t,k)=>{const nx=k<both.length-1?X(both[k+1]):X(end);top.push(`${X(t)},${Y(pos(0,t))}`,`${nx},${Y(pos(0,t))}`);bot.push(`${X(t)},${Y(pos(1,t))}`,`${nx},${Y(pos(1,t))}`);});
+      el('polygon',{points:[...top,...bot.reverse()].join(' '),class:`cv-gap is-${i.outcome}`},svg);}
+    for(const s of [0,1]){const mine=i.offers.filter(o=>o.side===s);if(!mine.length)continue;
+      let path=`M${X(mine[0].turn)},${Y(mine[0].v)}`;for(let k=1;k<mine.length;k++)path+=`H${X(mine[k].turn)}V${Y(mine[k].v)}`;
+      path+=`H${X(end)}`;if(i.settled)path+=`V${Y(i.settled.v)}`;
+      el('path',{d:path,class:`cv-line party-${s?'b':'a'}`},svg);
+      if(!i.settled){const lastOffer=mine[mine.length-1];el('text',{x:X(end)+10,y:Y(lastOffer.v)+4,class:`cv-name party-${s?'b':'a'}`},svg).textContent=names[s];}}
+    for(const o of i.offers){const g=el('g',{class:`cv-offer party-${o.side?'b':'a'}${o.p.needs_review?' unsure':''}`,transform:`translate(${X(o.turn)},${Y(o.v)})`,tabindex:0,role:'button','data-evidence':`point:${o.p.id}`,'data-tip':`point:${o.p.id}`,'aria-label':`${names[o.side]}, turn ${o.turn+1}: ${o.p.description}`},svg);
+      el('circle',{r:6},g);if(o.p.needs_review)el('text',{y:-11,'text-anchor':'middle',class:'cv-value'},g).textContent=o.label+' ?';}
+    if(i.settled){const g=el('g',{class:'cv-agreed',transform:`translate(${X(end)},${Y(i.settled.v)})`,tabindex:0,role:'button','data-evidence':`agreement:${i.agreement.id}`,'data-tip':`agreement:${i.agreement.id}`,'aria-label':`Agreed at turn ${i.agreement.origin+1}: ${i.agreement.terms}`},svg);
+      el('path',{d:'M0,-8 L8,0 L0,8 L-8,0 Z'},g);el('text',{x:14,y:4,class:'cv-value'},g).textContent=`Agreed · ${i.settled.label}`;}
+  });
+}
+// Hovering or focusing a dot shows what was actually said there; clicking still opens the full evidence
+function convTip(target){
+  const host=$('convergence'),tip=host.querySelector('.conv-tip');if(!tip)return;
+  if(!target){tip.hidden=true;return;}
+  const [type,id]=target.dataset.tip.split(':'),rec=(type==='point'?session.points:session.agreements).find(r=>r.id===id);if(!rec){tip.hidden=true;return;}
+  const u=session.utterances||[],turn=new Map(u.map((x,k)=>[x.id,k]));
+  const said=u.filter(x=>(rec.evidence_ids||[]).includes(x.id));
+  const head=type==='point'?`${esc(shortName(rec.speaker))} · ${esc(rec.description)}`:`Agreed · ${esc(rec.terms)}`;
+  tip.innerHTML=`<p class="conv-tip-head">${head}</p>`+said.map(x=>`<blockquote class="party-${x.speaker===session.participants[1]?'b':'a'}"><span class="conv-tip-who">${esc(shortName(x.speaker))} · turn ${turn.get(x.id)+1}</span>“${esc(x.text)}”</blockquote>`).join('')+`<p class="conv-tip-foot">Click for the conversation around it</p>`;
+  tip.hidden=false;
+  const hb=host.getBoundingClientRect(),tb=target.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  let left=tb.left+tb.width/2-hb.left-w/2,top=tb.top-hb.top-h-12;
+  left=Math.max(4,Math.min(left,hb.width-w-4));if(top<4)top=tb.bottom-hb.top+12;
+  tip.style.left=`${left}px`;tip.style.top=`${top}px`;
+}
+$('convergence').addEventListener('pointerover',e=>convTip(e.target.closest?.('[data-tip]')));
+$('convergence').addEventListener('pointerleave',()=>convTip(null));
+$('convergence').addEventListener('focusin',e=>convTip(e.target.closest?.('[data-tip]')));
+$('convergence').addEventListener('focusout',()=>convTip(null));
+$('convergence').addEventListener('click',()=>convTip(null));$('convergence').addEventListener('keydown',e=>{const t=e.target.closest?.('[data-evidence]');if(t&&t.tagName!=='BUTTON'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
 setView(view);
 
 /* ---------- Entrance: check the microphone before recording ---------- */
@@ -347,11 +422,20 @@ function renderRecap(){
   const min=Math.round(Math.max(0,...all.map(u=>u.end_ms||0))/60000);
   $('recapKicker').textContent=`Session ended · ${all.length} turn${all.length===1?'':'s'} · ${min<1?'under a minute':`${min} min`}`;
   document.querySelectorAll('.recap-steps span').forEach((el,i)=>el.classList.toggle('on',i<=recapStep));
-  const pending=(session.status&&session.status!=='idle')||(last&&session.processed_through!==last.id);
-  const note=pending?'<p class="recap-note">Still analyzing the last few turns. This updates on its own.</p>':'';
+  // Ending a recording leaves the last segment to upload, transcribe and analyze (often 10-20 s). Until that is
+  // done the recap would show "No agreements" and an empty table, so it shows what is happening instead.
+  const untranscribed=(session.audio_segments||[]).some(s=>!s.transcribed),analyzing=session.status==='processing'||(last&&session.processed_through!==last.id);
+  const stage=sending||untranscribed?0:analyzing?1:null,pending=stage!=null&&session.status!=='error';
+  const note='';
   const next=(label,act='next')=>`<button type="button" class="recap-next" data-recap="${act}">${label}</button>`,back='<button type="button" class="link" data-recap="back">← Back</button>';
   let body,foot;
-  if(recapStep===0){
+  if(pending&&recapStep<2){
+    const steps=['Sending the end of the recording','Transcribing and updating the ledger','Writing your recap'];
+    body=`<div class="recap-wait" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><h2 id="recapHeading">Finishing up…</h2>`+
+      `<p class="recap-lede">Hold on while the last part of the conversation is processed. This usually takes 10 to 20 seconds, and the recap appears here on its own.</p>`+
+      `<ol class="recap-progress">${steps.map((t,k)=>`<li class="${k<stage?'done':k===stage?'now':''}"><span class="step-mark" aria-hidden="true"></span>${t}${k===stage?'<span class="sr-only"> (in progress)</span>':k<stage?'<span class="sr-only"> (done)</span>':''}</li>`).join('')}</ol></div>`;
+    foot=`<button type="button" class="link" data-recap="resume">Ended by mistake? Resume recording</button><button type="button" class="recap-next" disabled>Please wait…</button>`;
+  }else if(recapStep===0){
     body=`<h2 id="recapHeading">${n?`You agreed on <span class="recap-n">${n}</span> ${n===1?'thing':'things'}`:'No agreements this time'}</h2>${note}`+
       (n?`<ol class="recap-list recap-agreed">${d.agreements.map((a,i)=>`<li style="--i:${i}"><span class="tick" aria-hidden="true">✓</span><span>${esc(a.terms)}</span></li>`).join('')}</ol>`:'<p class="recap-lede">Everything each of you raised is on the next page.</p>');
     foot=`<button type="button" class="link" data-recap="resume">Ended by mistake? Resume recording</button>${next('Still on the table <span aria-hidden="true">→</span>')}`;
@@ -362,9 +446,8 @@ function renderRecap(){
       (o?`<div class="recap-sides">${col(d.sides[0],0)}${col(d.sides[1],1)}</div>`:'<p class="recap-lede">Every point was either answered or agreed.</p>');
     foot=`${back}<div class="recap-actions"><button type="button" class="secondary" data-recap="copy">Copy summary</button>${next('Go deeper <span aria-hidden="true">→</span>')}</div>`;
   }else{
-    body=`<h2 id="recapHeading">Go deeper</h2><p class="recap-lede">The argument map and analysis are now open for this session.</p><div class="recap-cards">`+
-      `<button type="button" class="recap-card" data-recap="map" style="--i:0"><svg class="ico"><use href="#i-map"/></svg><strong>Argument map</strong><span>How each point was answered, countered or settled.</span></button>`+
-      `<button type="button" class="recap-card" data-recap="analysis" style="--i:1"><svg class="ico"><use href="#i-chart"/></svg><strong>Analysis</strong><span>Which points stayed open longest, and how the two of you compare.</span></button></div>`;
+    body=`<h2 id="recapHeading">Go deeper</h2><p class="recap-lede">The analysis is now open for this session.</p><div class="recap-cards">`+
+      `<button type="button" class="recap-card" data-recap="analysis" style="--i:0"><svg class="ico"><use href="#i-map"/></svg><strong>Analysis</strong><span>How your positions converged, where things stand, and how the two of you compare.</span></button></div>`;
     foot=`${back}${next('Back to the board','close')}`;
   }
   // Only redraw when something changed, so the entrance animation does not replay on every refresh
@@ -384,7 +467,7 @@ $('recap').addEventListener('click',guard(async e=>{
   const b=e.target.closest('[data-recap]');if(!b)return;const act=b.dataset.recap;
   if(act==='next'||act==='back'){recapStep=Math.max(0,Math.min(2,recapStep+(act==='next'?1:-1)));renderRecap();$('recapFoot').querySelector('.recap-next')?.focus();}
   else if(act==='close')$('recap').close();
-  else if(act==='map'||act==='analysis'){$('recap').close();setView(act);}
+  else if(act==='analysis'){$('recap').close();setView('analysis');}
   else if(act==='copy'){await navigator.clipboard.writeText(recapText());b.textContent='Copied';setTimeout(()=>{b.textContent='Copy summary';},1800);}
   else if(act==='resume'){$('recap').close();await start();}
 }));
