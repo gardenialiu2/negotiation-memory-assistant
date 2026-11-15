@@ -58,8 +58,9 @@ do not establish live tunnel connectivity, microphone quality, or LLM accuracy.
 
 ## Automatic speaker detection
 
-New sessions use **Pyannote speaker detection + HUIT**. Start recording once: each participant says their name and role during a guided
-opening turn, then the conversation continues without switching speaker buttons.
+New sessions use **Pyannote speaker detection + HUIT**. On the audio setup screen, click **Test person 1 audio**, then **Test person 2 audio**. Each participant reads a
+personalized name-and-role line in turn; after both voices save, the three-column
+conversation opens automatically without switching speaker buttons.
 Those opening turns stay in the recording and transcript, labeled Voice setup,
 but are excluded from points, agreements and analysis charts. The local option needs
 optional Pyannote dependencies and model access.

@@ -38,11 +38,13 @@ The first inference can require model downloads and be much slower than later on
 
 ## Recording flow and identity
 
-Enter two participant names and click **Start recording** once. At the beginning
-of that same recording, follow the opening prompts: first participant says their
-name and role alone for six seconds, then the second does the same. Keep the other
-person silent during each introduction. Continue the conversation immediately
-afterwards; the microphone never stops between introductions and conversation.
+Enter two participant names and roles, then click **Test person 1 audio** on the
+audio setup screen. Each person reads “My name is [name], and my role is [role]”
+using their setup values, first participant then second, for six seconds each. After the first sample,
+click **Test person 2 audio** when the second person is ready.
+The other person stays quiet. Both voices must save before the three-column
+conversation opens automatically. There is no introduction banner on the board.
+The microphone stays on between the voice check and conversation.
 The opening turns stay in the original audio and transcript, with a Voice setup
 label. They are excluded from the argument model, points, agreements and analysis
 charts. Participant names and roles still come from the session setup fields. The voice-to-name mapping uses
@@ -257,3 +259,12 @@ exports use `Name (0.0s) [voice introduction]: ...`, which transcript import als
 understands. Older recordings without an explicit marker are not reclassified by
 guessing which speech was an introduction; start a fresh automatic session for
 this behavior.
+
+### Backpressure
+
+At four pending chunks, capture uses 8–15 second chunks instead of 3–8 seconds
+to amortize repeated speaker-reference inference. The 32-job server limit remains.
+A full inbox returns HTTP 429; the browser retains the original audio and retries
+in order with a 1–15 second backoff. Older backends returning the same queue-full
+message with HTTP 409 are supported too. This reduces request overhead and manual
+recovery, but does not guarantee real-time CPU inference.

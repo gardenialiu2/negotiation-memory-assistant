@@ -527,7 +527,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         try:
             await live_queue.enqueue(sid, segment, body)
         except ValueError as exc:
-            raise HTTPException(409, str(exc)) from None
+            raise HTTPException(429 if 'queue is full' in str(exc) else 409, str(exc)) from None
         return live_queue.view(read(sid))
 
     @app.post('/api/sessions/{sid}/audio')

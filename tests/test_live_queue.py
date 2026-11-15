@@ -211,3 +211,29 @@ def test_retry_during_failed_worker_cleanup_is_honored(tmp_path):
                 assert state['status']=='idle' and state['live_audio']['pending']==0
                 assert [u['text'] for u in state['utterances']]==['chunk1','chunk2']
     asyncio.run(run())
+
+
+def test_full_queue_backpressure_retries_same_chunk_without_loss(tmp_path):
+    async def run():
+        release = asyncio.Event()
+        class Voices:
+            async def transcribe(self, kind, folder, path):
+                await release.wait()
+                return [dict(speaker=0, start=0, end=1, text=path.stem)]
+        app = create_app(tmp_path, Ledger(), Voices())
+        async with app.router.lifespan_context(app):
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://testserver') as client:
+                sid = await create_pair(client)
+                for i in range(1, 33):
+                    assert (await upload(client, sid, i)).status_code == 202
+                assert (await upload(client, sid, 33)).status_code == 429
+                assert not (tmp_path/sid/'audio'/'chunk33.wav').exists()
+                release.set()
+                await finish(app, sid)
+                assert (await upload(client, sid, 33)).status_code == 202
+                await finish(app, sid)
+                state = (await client.get('/api/sessions/'+sid)).json()
+                assert [u['text'] for u in state['utterances']] == [f'chunk{i}' for i in range(1,34)]
+                assert len(state['audio_segments']) == 33
+                assert state['live_audio']['pending'] == 0
+    asyncio.run(run())

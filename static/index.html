@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=27">
+<link rel="stylesheet" href="/static/style.css?v=29">
 </head>
 <body>
 <!-- Icon set: drawn for this app, 20px grid, 1.6px stroke -->
@@ -143,17 +143,17 @@
   <div id="error" role="alert" hidden></div>
   <div id="recovery" class="notice" hidden><span>Audio from an interrupted recording is saved in this browser.</span><button id="recover">Recover and upload</button></div>
 
-  <section id="automaticVoices" class="voice-setup" hidden aria-labelledby="voiceSetupHeading">
-    <h2 id="voiceSetupHeading">Before recording: introduce each voice</h2>
-    <p id="voiceStatus" role="status" aria-live="polite" aria-atomic="true"></p>
-    <p class="voice-setup-help">When recording starts, each person gets a six-second turn to say their name and role. Follow the name on screen; the other person stays quiet. These introductions stay in the transcript but are excluded from points and agreements.</p>
-  </section>
-
   <!-- Entrance: what the tool does, an audio check, then recording -->
   <section id="entrance" class="entrance" aria-labelledby="entranceHeading">
     <h2 id="entranceHeading">Common Ground keeps a running list of every point each of you raises,<br class="wide-only"> so nothing gets lost on the way to an agreement.</h2>
     <!-- Testing audio is the first step, so it is the main button until the microphone has been heard -->
     <div class="audio-test">
+      <section id="automaticVoices" class="voice-test" hidden aria-labelledby="voiceSetupHeading">
+        <h3 id="voiceSetupHeading">Test each speaker</h3>
+        <p id="voiceStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p id="voiceScript" class="voice-script"></p>
+        <p class="voice-test-help">Each person reads their line aloud while the other stays quiet. Voice samples stay in the transcript and are excluded from points and agreements.</p>
+      </section>
       <button id="testAudio" type="button" class="cta">Test your audio</button>
       <div class="meter" aria-hidden="true"><span id="meterLevel"></span></div>
       <p id="testStatus" class="test-status" role="status">Speak normally from where you’ll sit.</p>
@@ -260,6 +260,6 @@
     <button class="primary">Save correction</button>
   </form>
 </dialog>
-<script src="/static/app.js?v=27" defer></script>
+<script src="/static/app.js?v=29" defer></script>
 </body>
 </html>

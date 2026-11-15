@@ -4,23 +4,33 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 const time = ms => { const sec=Math.floor((ms||0)/1000);return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; };
 const uid = () => crypto.randomUUID();
 let pipelineConfig={};
-let openingIndex=null, openingPrompt='';
+let openingIndex=null, openingPrompt='', openingContinue=null;
 let session=null, selected=0, recording=false, busy=false, stream, audioContext, worklet, source, silentGain, interval;
 let group=null, chunkIndex=0, writeChain=Promise.resolve(), flushToken=0, flushWaiters=new Map(), sending=false, correctionTarget, evidenceIds=[];
 const dbReady = new Promise((resolve,reject)=>{const r=indexedDB.open('common-ground-audio',1);r.onupgradeneeded=()=>{r.result.createObjectStore('chunks',{keyPath:'id'});r.result.createObjectStore('pending',{keyPath:'id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
 async function dbOp(store,action,value){const db=await dbReady;return new Promise((resolve,reject)=>{const tx=db.transaction(store,action==='getAll'?'readonly':'readwrite');const req=tx.objectStore(store)[action](...(value===undefined?[]:[value]));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);});}
-async function api(path,options={}){const res=await fetch(path,{...options,headers:options.body instanceof FormData?{}:{'Content-Type':'application/json',...options.headers}});if(!res.ok){let message=await res.text();try{const v=JSON.parse(message);message=typeof v.detail==='string'?v.detail:JSON.stringify(v.detail||v);}catch{}throw Error(message||`Request failed (${res.status})`);}return res.status===204?null:res.json();}
+async function api(path,options={}){const res=await fetch(path,{...options,headers:options.body instanceof FormData?{}:{'Content-Type':'application/json',...options.headers}});if(!res.ok){let message=await res.text();try{const v=JSON.parse(message);message=typeof v.detail==='string'?v.detail:JSON.stringify(v.detail||v);}catch{}const error=Error(message||`Request failed (${res.status})`);error.status=res.status;throw error;}return res.status===204?null:res.json();}
 function fail(error){const box=session?$('error'):$('globalError');box.textContent=error.message||String(error);box.hidden=false;console.error(error);}
 function clearError(){$('error').hidden=true;$('globalError').hidden=true;}
 const guard = fn => async(...args)=>{try{await fn(...args);}catch(e){fail(e);}};
 function speakerName(){return session.participants[selected];}
 function automaticAudio(){return session && session.audio_pipeline && session.audio_pipeline!=='manual';}
+function voiceIntroduction(participant){const [name,role]=nameRole(participant);return `My name is ${name}${role?`, and my role is ${role}`:''}.`;}
 function configureVoiceControls(){
-  const auto=automaticAudio();$('automaticVoices').hidden=!auto||(session.voices_ready&&!openingPrompt);$('speakerMode').textContent=auto?'Automatic speakers':'Manual speakers';document.querySelector('.entrance-hint').textContent=auto?'Start with each person saying their name and role. The conversation then continues without selecting speakers.':'This session uses manual speaker selection. Tap a name when that person starts speaking, or press 1 or 2. Voice introductions are available in a new automatic-speaker session.';
-  const problem=pipelineConfig[session.audio_pipeline]?.problem;
-  $('voiceSetupHeading').textContent=problem?'Speaker recognition needs setup':recording?'Introduce your voices':'Before recording: introduce each voice';
-  $('voiceStatus').textContent=problem||openingPrompt||(session.voices_ready?'Speakers detected automatically':recording?'Saving opening introductions · continue recording':'Start recording. Each person will introduce their name and role in turn.');
-  if(auto)$('record').disabled=busy||!!problem;$('entranceRecord').disabled=busy||(auto&&!!problem);
+  const auto=automaticAudio(),needsVoices=auto&&!session.voices_ready,problem=pipelineConfig[session.audio_pipeline]?.problem;
+  $('automaticVoices').hidden=!needsVoices&&!openingPrompt;
+  $('speakerMode').textContent=auto?'Automatic speakers':'Manual speakers';
+  document.querySelector('.entrance-hint').textContent=auto?'Test both speakers first. Your conversation opens automatically after the voice check.':'Tap a name when that person starts speaking, or press 1 or 2.';
+  $('voiceSetupHeading').textContent=problem?'Speaker recognition needs setup':openingPrompt?'Testing speakers':'Test each speaker';
+  $('voiceStatus').textContent=problem||openingPrompt||`First: ${personName(session.participants[0])}. Read this line aloud when the test starts.`;
+  $('voiceScript').textContent=needsVoices?`“${voiceIntroduction(session.participants[openingIndex??0])}”`:'';
+  $('entrance').toggleAttribute('data-voice-test',needsVoices||!!openingPrompt);
+  $('testAudio').textContent=needsVoices?`Test person ${(openingIndex??0)+1} audio`:'Test your audio';
+  $('testAudio').disabled=(!openingContinue&&(busy||recording))||!!(auto&&problem);
+  $('entranceMic').disabled=busy||recording;
+  $('entranceRecord').hidden=needsVoices||!!openingPrompt;
+  if(auto)$('record').disabled=busy||!!problem;
+  $('entranceRecord').disabled=busy||(auto&&!!problem);
 }
 
 function lastEnd(){return Math.max(0,...(session?.utterances||[]).map(u=>u.end_ms||0));}
@@ -28,7 +38,7 @@ function setSpeakerButtons(){for(let i=0;i<2;i++){const b=$(`speaker${i}`);b.tit
 // Where a session is: 'entrance' before recording starts, 'live' during the negotiation, 'ended' after End recording.
 // Kept in this browser; a session reopened without one counts as ended if it has turns, so its map and analysis show.
 const stageKey=id=>`common-ground-stage:${id}`;
-function stage(){if(!session)return 'entrance';let s;try{s=localStorage.getItem(stageKey(session.id));}catch{}const turns=(session.utterances||[]).length;if(!s)return turns?'ended':'entrance';return s==='entrance'&&turns?'live':s;}
+function stage(){if(!session||openingPrompt)return 'entrance';let s;try{s=localStorage.getItem(stageKey(session.id));}catch{}const turns=(session.utterances||[]).length;if(!s)return turns?'ended':'entrance';return s==='entrance'&&turns&&(!automaticAudio()||session.voices_ready)?'live':s;}
 function setStage(s){try{localStorage.setItem(stageKey(session.id),s);}catch{}}
 function controls(){setSpeakerButtons();const st=stage();if(automaticAudio())delete document.body.dataset.speaker;else document.body.dataset.speaker=selected;document.body.dataset.stage=st;document.body.toggleAttribute('data-recording',recording);if(st!=='ended'&&view!=='ledger')setView('ledger');$('record').hidden=recording;$('record').textContent=st==='live'?'Resume recording':'Start recording';$('pause').hidden=!recording;$('end').hidden=!(recording||st==='live');$('microphone').disabled=recording;$('record').disabled=busy;$('pause').disabled=busy;$('end').disabled=busy;$('captureStatus').textContent=recording?'Recording':{live:'Paused',ended:'Session ended'}[st]||'Not recording yet';$('recordDot').classList.toggle('recording',recording);configureVoiceControls();}
 async function load(id){if(recording)await stop();stopTest();$('entrance').classList.remove('tested');session=await api(`/api/sessions/${encodeURIComponent(id)}`);localStorage.setItem('common-ground-session',session.id);$('setup').hidden=true;$('workspace').hidden=false;selected=0;$('textSpeaker').innerHTML=session.participants.map(name=>`<option>${esc(name)}</option>`).join('');resetTranscriptPreview();render();await checkRecovery();}
@@ -109,6 +119,7 @@ function wav(parts,rate){const samples=parts.reduce((n,p)=>n+p.length,0);const b
 function newGroup(start){group={id:uid(),sessionId:session.id,speaker:automaticAudio()?'':speakerName(),intro_index:openingIndex,start_ms:start,rate:audioContext.sampleRate,samples:0};chunkIndex=0;}
 async function pendingFromChunks(chunks){if(!chunks.length)return;chunks.sort((a,b)=>a.index-b.index);const first=chunks[0];const count=chunks.reduce((n,c)=>n+c.pcm.length,0);const pending={id:first.groupId,sessionId:first.sessionId,speaker:first.speaker,start_ms:first.start_ms,end_ms:first.start_ms+Math.round(count*1000/first.rate),intro_index:first.intro_index,blob:wav(chunks.map(c=>c.pcm),first.rate)};await dbOp('pending','put',pending);for(const c of chunks)await dbOp('chunks','delete',c.id);return pending;}
 async function rotate(nextSpeaker=selected){if(!worklet)return;const oldGroup={...group};const token=++flushToken;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{flushWaiters.delete(token);reject(Error('Audio capture did not acknowledge a segment boundary. Pause recording and retry.'));},4000);flushWaiters.set(token,()=>{clearTimeout(timer);const next=group.start_ms+Math.round(group.samples*1000/group.rate);selected=nextSpeaker;newGroup(next);resolve();});worklet.port.postMessage({type:'flush',token});});await writeChain;const chunks=(await dbOp('chunks','getAll')).filter(c=>c.groupId===oldGroup.id);const pending=await pendingFromChunks(chunks);void uploadPending();return pending;}
+let uploadRetry=null,uploadRetryDelay=1000;
 async function prepareOpeningVoices(targetSession){
   if(!automaticAudio()||session.voices_ready)return true;
   const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>b.start_ms-a.start_ms);
@@ -124,7 +135,7 @@ async function prepareOpeningVoices(targetSession){
 }
 async function uploadPending(){
   if(sending||!session)return;
-  const targetSession=session.id,queued=automaticAudio();sending=true;if($('recap').open)renderRecap();
+  const targetSession=session.id,queued=automaticAudio();clearTimeout(uploadRetry);uploadRetry=null;sending=true;if($('recap').open)renderRecap();
   try{
     if(!await prepareOpeningVoices(targetSession)){
       $('savedStatus').textContent='Opening audio saved in this browser · waiting for both introductions';return;
@@ -138,18 +149,30 @@ async function uploadPending(){
       if(item.intro_index!=null)form.append('intro_index',String(item.intro_index));
       const result=await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio${queued?'/queue':''}`,{method:'POST',body:form});
       if(session?.id===item.sessionId){session=result;render();}
-      await dbOp('pending','delete',item.id);
+      await dbOp('pending','delete',item.id);uploadRetryDelay=1000;
     }
     $('savedStatus').textContent='Saved audio uploaded to the server.';
-  }catch(e){$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}
+  }catch(e){
+    const backpressure=e.status===429||(e.status===409&&e.message.includes('queue is full'));
+    if(backpressure){
+      $('savedStatus').textContent='Processing is catching up · audio saved here · uploads retry automatically';
+      uploadRetry=setTimeout(()=>{uploadRetry=null;if(session?.id===targetSession)void uploadPending();},uploadRetryDelay);
+      uploadRetryDelay=Math.min(15000,uploadRetryDelay*2);
+    }else{$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}
+  }
   finally{sending=false;await checkRecovery();if($('recap').open)renderRecap();}
 }
 async function checkRecovery(){const chunks=await dbOp('chunks','getAll'),pending=await dbOp('pending','getAll');const has=chunks.some(c=>c.sessionId===session?.id&&c.groupId!==group?.id)||pending.some(p=>p.sessionId===session?.id);$('recovery').hidden=!has;}
 async function devices(){if(!navigator.mediaDevices){throw Error('Microphone capture requires localhost or a secure browser connection.');}const existing=$('microphone').value;const list=await navigator.mediaDevices.enumerateDevices();$('microphone').innerHTML='<option value="">Default microphone</option>'+list.filter(d=>d.kind==='audioinput').map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||`Microphone ${i+1}`)}</option>`).join('');$('microphone').value=existing;$('entranceMic').innerHTML=$('microphone').innerHTML;$('entranceMic').value=$('microphone').value;}
-async function start(){if(recording||busy)return;const problem=pipelineConfig[session.audio_pipeline]?.problem;if(automaticAudio()&&problem)throw Error(problem);openingIndex=automaticAudio()&&!session.voices_ready?0:null;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=[session.live_audio?.end_ms||0,...(session.audio_segments||[]).map(a=>a.end_ms||0)];const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='pause'){void cutSegment(MIN_SEGMENT_S);return;}if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,intro_index:g.intro_index,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;setStage('live');controls();interval=setInterval(()=>void cutSegment(MAX_SEGMENT_S),1000);await devices();if(openingIndex!==null)await recordOpeningIntroductions();}catch(e){clearInterval(interval);recording=false;stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{openingIndex=null;openingPrompt='';busy=false;controls();}}
+async function start(){if(recording||busy)return;const problem=pipelineConfig[session.audio_pipeline]?.problem;if(automaticAudio()&&problem)throw Error(problem);openingIndex=automaticAudio()&&!session.voices_ready?0:null;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=[session.live_audio?.end_ms||0,...(session.audio_segments||[]).map(a=>a.end_ms||0)];const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='pause'){void cutSegment(segmentLimits()[0]);return;}if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,intro_index:g.intro_index,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;if(openingIndex===null)setStage('live');else setStage('entrance');controls();interval=setInterval(()=>void cutSegment(segmentLimits()[1]),1000);await devices();if(openingIndex!==null){await recordOpeningIntroductions();setStage('live');}}catch(e){clearInterval(interval);recording=false;stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{openingIndex=null;openingPrompt='';openingContinue=null;busy=false;controls();}}
 // A segment ends at the first pause after MIN_SEGMENT_S of audio, so sentences are not cut in half, and at
 // MAX_SEGMENT_S at the latest so the screen keeps up when nobody pauses. The worklet reports the pauses.
 const MIN_SEGMENT_S=3,MAX_SEGMENT_S=8;
+function segmentLimits(){
+  // Avoid repeating the 12-second speaker references for many tiny chunks when behind.
+  const behind=automaticAudio()&&((session.live_audio?.pending||0)>=4||uploadRetry!==null);
+  return behind?[8,15]:[MIN_SEGMENT_S,MAX_SEGMENT_S];
+}
 const cutSegment=guard(async atLeast=>{if(busy||!recording||!group||group.samples/group.rate<atLeast)return;busy=true;controls();try{await rotate();}finally{busy=false;controls();}});
 async function stop(){if(!recording||busy)return;busy=true;clearInterval(interval);controls();try{source?.disconnect();await rotate();}finally{stream?.getTracks().forEach(t=>t.stop());source?.disconnect();worklet?.disconnect();await audioContext?.close();recording=false;busy=false;worklet=null;group=null;controls();await checkRecovery();}}
 async function switchSpeaker(index){if(automaticAudio()||index===selected||busy)return;if(recording){busy=true;controls();try{await rotate(index);}finally{busy=false;controls();}}else{selected=index;controls();}}
@@ -479,7 +502,7 @@ setView(view);
 
 /* ---------- Entrance: check the microphone before recording ---------- */
 let test=null;
-async function testAudio(){if(test){stopTest();return;}const input=$('microphone').value;const stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});const ctx=new AudioContext(),meter=ctx.createAnalyser(),buf=new Float32Array(1024);meter.fftSize=1024;ctx.createMediaStreamSource(stream).connect(meter);test={stream,ctx,heard:0,t0:performance.now()};$('testAudio').textContent='Stop test';await devices();
+async function testAudio(){if(openingContinue){const resume=openingContinue;openingContinue=null;resume();return;}if(automaticAudio()&&!session.voices_ready){stopTest();await start();return;}if(test){stopTest();return;}const input=$('microphone').value;const stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});const ctx=new AudioContext(),meter=ctx.createAnalyser(),buf=new Float32Array(1024);meter.fftSize=1024;ctx.createMediaStreamSource(stream).connect(meter);test={stream,ctx,heard:0,t0:performance.now()};$('testAudio').textContent='Stop test';await devices();
   const tick=()=>{if(!test)return;meter.getFloatTimeDomainData(buf);const level=Math.min(1,Math.sqrt(Math.sqrt(buf.reduce((n,x)=>n+x*x,0)/buf.length))*2.2);$('meterLevel').style.transform=`scaleX(${level})`;if(level>.35&&++test.heard>8)$('entrance').classList.add('tested');$('testStatus').textContent=test.heard>8?'Your microphone is picking you up.':performance.now()-test.t0>4000?'Nothing heard yet. Try another microphone or move closer.':'Say something…';test.raf=requestAnimationFrame(tick);};tick();}
 function stopTest(){if(!test)return;cancelAnimationFrame(test.raf);test.stream.getTracks().forEach(t=>t.stop());test.ctx.close();test=null;$('testAudio').textContent=$('entrance').classList.contains('tested')?'Test again':'Test your audio';$('meterLevel').style.transform='scaleX(0)';}
 $('testAudio').onclick=guard(testAudio);
@@ -566,22 +589,42 @@ $('recap').addEventListener('click',guard(async e=>{
 
 
 /* Opening introductions are part of the same durable conversation recording. */
-function showPipelineInfo(){const kind=$('audioPipeline').value;$('audioPipelineInfo').textContent=pipelineConfig[kind]?.problem||(kind==='manual'?'Select speakers during recording.':'Start with each person saying their name and role, then continue without speaker buttons.');}
+function showPipelineInfo(){const kind=$('audioPipeline').value;$('audioPipelineInfo').textContent=pipelineConfig[kind]?.problem||(kind==='manual'?'Select speakers during recording.':'Test each speaker’s voice before opening the conversation.');}
 $('audioPipeline').onchange=showPipelineInfo;
 async function recordOpeningIntroductions(){
   const targetId=session.id,names=[...session.participants];
-  for(let index=0;index<2;index++){
-    for(let seconds=6;seconds>0;seconds--){
-      if(!recording||session?.id!==targetId)throw Error('Recording changed during introductions. Audio is retained in this browser.');
-      openingPrompt=`${names[index]}: say your name and role now (${seconds}s). The other person stays silent.`;
-      $('voiceStatus').textContent=openingPrompt;
-      await new Promise(resolve=>setTimeout(resolve,1000));
+  const meter=audioContext.createAnalyser(),buf=new Float32Array(1024);meter.fftSize=1024;source.connect(meter);
+  let meterFrame;
+  const tick=()=>{meter.getFloatTimeDomainData(buf);const level=Math.min(1,Math.sqrt(Math.sqrt(buf.reduce((n,x)=>n+x*x,0)/buf.length))*2.2);$('meterLevel').style.transform=`scaleX(${level})`;meterFrame=requestAnimationFrame(tick);};
+  tick();
+  try{
+    for(let index=0;index<2;index++){
+      for(let seconds=6;seconds>0;seconds--){
+        if(!recording||session?.id!==targetId)throw Error('Recording changed during the speaker test. Audio is retained in this browser.');
+        openingPrompt=`Speaker ${index+1} of 2 · ${personName(names[index])} · ${seconds}s`;
+        $('voiceStatus').textContent=openingPrompt;
+        $('voiceScript').textContent=`“${voiceIntroduction(names[index])}”`;
+        $('testStatus').textContent='Read the line above. The other person stays quiet.';
+        await new Promise(resolve=>setTimeout(resolve,1000));
+      }
+      openingIndex=index===0?1:null;
+      await rotate();
+      if(index===0){
+        // Keep the meter live, but save no waiting-room audio in the second sample.
+        source.disconnect(worklet);
+        openingPrompt=`Next: ${personName(names[1])}. Read this line when you start the test.`;
+        $('voiceStatus').textContent=openingPrompt;
+        $('voiceScript').textContent=`“${voiceIntroduction(names[1])}”`;
+        $('testAudio').textContent='Test person 2 audio';$('testAudio').disabled=false;
+        $('testStatus').textContent='Person 1 recorded. Person 2 can start when ready.';
+        await new Promise(resolve=>{openingContinue=resolve;});
+        $('testAudio').disabled=true;source.connect(worklet);
+      }
     }
-    // Rotate the existing recorder, never stop it or create a separate recording.
-    openingIndex=index===0?1:null;
-    await rotate();
-  }
-  openingPrompt='Introductions recorded. Continue your conversation naturally.';
-  $('voiceStatus').textContent=openingPrompt;
-  void uploadPending();
+    openingPrompt='Saving both voices…';$('voiceStatus').textContent=openingPrompt;
+    while(sending)await new Promise(resolve=>setTimeout(resolve,50));
+    await uploadPending();
+    if(!session.voices_ready)throw Error('Voice setup could not finish. Check the error and test both speakers again.');
+    $('testStatus').textContent='Both speakers are ready.';
+  }finally{cancelAnimationFrame(meterFrame);source.disconnect(meter);$('meterLevel').style.transform='scaleX(0)';}
 }
