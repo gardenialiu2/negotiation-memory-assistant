@@ -88,3 +88,16 @@ keep zero timestamps, so duration-based measures are unavailable for those turns
 Only transcript turns are imported; agreements and point statuses are reanalyzed.
 The original source is included in the session ZIP. Live analysis uses HUIT;
 demo mode still produces placeholder interpretations.
+
+## End-of-session summary
+
+End recording opens one popup with agreements, open points grouped by participant,
+and a link to Analysis. Copy summary copies the agreements and open points together.
+The popup waits for pending uploads, transcription and ledger analysis. If processing
+fails or browser audio still needs recovery, retry before copying a final summary.
+
+The automatic audio mode assigns speakers from their opening voice introductions;
+manual sessions can additionally infer speaker turns from the transcript content
+(`SPEAKER_TURNS=auto`), using the selected name as a fallback. Content inference is
+not voice recognition and still needs review. Use `SPEAKER_TURNS=manual` to rely
+strictly on the selected name in manual sessions.

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=20">
+<link rel="stylesheet" href="/static/style.css?v=24">
 </head>
 <body>
 <!-- Icon set: drawn for this app, 20px grid, 1.6px stroke -->
@@ -45,10 +45,9 @@
       <h1 id="sessionTitle"></h1>
       <div class="analysis-line"><span class="pulse" aria-hidden="true"></span><span id="analysisStatus">Waiting for the first turn</span><button id="retry" class="link" hidden>Retry processing</button></div>
     </div>
-    <!-- Map and analysis are for after the conversation, so they appear once recording has ended -->
+    <!-- The analysis is for after the conversation, so they appear once recording has ended -->
     <div class="view-tabs after-only" role="tablist" aria-label="View">
       <button type="button" role="tab" data-view="ledger" aria-controls="ledgerView">Ledger</button>
-      <button type="button" role="tab" data-view="map" aria-controls="mapView">Argument map</button>
       <button type="button" role="tab" data-view="analysis" aria-controls="analysisView">Analysis</button>
     </div>
     <div class="session-actions">
@@ -139,7 +138,7 @@
     </div>
     <p id="transcriptionNote" class="notice" hidden>This laptop isn’t set up to transcribe (demo mode or missing HUIT settings). Recording will save audio but no text will appear.</p>
     <button id="entranceRecord" type="button" class="record big">Start recording</button>
-    <p class="entrance-hint">While recording, tap a name at the top of its column when that person starts speaking, or press 1 or 2.</p>
+    <p class="entrance-hint">Just talk. Each turn is assigned to a speaker from what is said. Tapping a name (or pressing 1 or 2) when someone starts speaking makes that more reliable.</p>
   </section>
 
   <!-- Live view: one column of numbered issues per person, newest first, and the agreed terms beside them.
@@ -165,48 +164,37 @@
     </section>
   </div>
 
-  <section id="mapView" class="analysis" role="tabpanel" hidden>
-    <section class="sheet map-sheet" aria-labelledby="mapHeading">
-      <div class="sheet-head">
-        <h2 id="mapHeading"><svg class="ico"><use href="#i-map"/></svg>Argument map</h2>
-        <ul class="legend" aria-label="Legend">
-          <li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" class="lg-open"/></svg>Unaddressed</li>
-          <li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" class="lg-open"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" class="lg-fill"/></svg>Partial</li>
-          <li><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" class="lg-full"/></svg>Addressed</li>
-          <li><svg viewBox="0 0 16 16"><path d="M8 2l6 6-6 6-6-6z" class="lg-agree"/></svg>Agreement</li>
-          <li><svg viewBox="0 0 22 16"><path d="M1 8h20" class="lg-thread"/></svg>Open thread</li>
-        </ul>
-      </div>
-      <div id="mapScroll" class="map-scroll"><svg id="argMap" role="img" aria-labelledby="mapHeading"></svg></div>
-      <div id="mapTip" class="map-tip" role="tooltip" hidden></div>
-    </section>
-  </section>
-
+  <!-- Analysis: how positions converged, then where things stand, then how the two sides compare -->
   <section id="analysisView" class="analysis" role="tabpanel" hidden>
     <dl id="metrics" class="metrics"></dl>
-    <section class="sheet" aria-labelledby="backlogHeading">
-      <div class="sheet-head"><h2 id="backlogHeading"><svg class="ico"><use href="#i-chart"/></svg>Issue backlog</h2><span class="sheet-note">Shaded gap = open points</span></div>
-      <div class="sheet-body"><div id="backlogChart" class="chart"></div></div>
-      <div id="chartTip" class="chart-tip" role="tooltip" hidden></div>
+    <section class="sheet" aria-labelledby="convHeading">
+      <div class="sheet-head"><h2 id="convHeading"><svg class="ico"><use href="#i-chart"/></svg>Convergence</h2>
+        <ul class="conv-legend" aria-label="Legend"><li class="party-a"><span class="conv-dot"></span><span id="legendA"></span></li><li class="party-b"><span class="conv-dot"></span><span id="legendB"></span></li><li><svg viewBox="0 0 16 16"><path d="M8 1l7 7-7 7-7-7z" class="lg-agree"/></svg>Agreed</li></ul>
+      </div>
+      <p class="sheet-lede">One chart per issue. Each dot is a proposal; the lines show where each of you stood, and the shaded band is the gap between you.</p>
+      <div id="convergence" class="convergence"></div>
     </section>
-    <div class="analysis-grid">
-      <section class="sheet" aria-labelledby="balanceHeading">
-        <div class="sheet-head"><h2 id="balanceHeading"><svg class="ico"><use href="#i-hand"/></svg>Balance</h2></div>
-        <div class="sheet-body"><div id="balanceChart" class="balance"></div></div>
-      </section>
-      <section class="sheet" aria-labelledby="ageHeading">
-        <div class="sheet-head"><h2 id="ageHeading"><svg class="ico"><use href="#i-clock"/></svg>Open points by age</h2></div>
-        <div class="table-wrap"><table id="ageTable" class="data-table"></table></div>
-      </section>
-    </div>
+    <section class="sheet" aria-labelledby="islandHeading">
+      <div class="sheet-head"><h2 id="islandHeading"><svg class="ico"><use href="#i-hand"/></svg>Where things stand</h2><span class="sheet-note">Island of Agreement · select any entry for its transcript</span></div>
+      <div id="island" class="island"></div>
+    </section>
+    <section class="sheet" aria-labelledby="balanceHeading">
+      <div class="sheet-head"><h2 id="balanceHeading"><svg class="ico"><use href="#i-ledger"/></svg>Balance</h2><span class="sheet-note">How the two sides compare</span></div>
+      <div class="sheet-body"><div id="balanceChart" class="balance"></div></div>
+    </section>
     <details class="method">
-      <summary>Definitions</summary>
+      <summary>How to read this page</summary>
       <dl>
-        <div><dt>Answered</dt><dd>First later turn the model linked as a response.</dd></div>
-        <div><dt>Addressed</dt><dd>Marked addressed; counted at its last linked response.</dd></div>
-        <div><dt>Response lag</dt><dd>Turns from a point to its first response.</dd></div>
-        <div><dt>Responded to other side</dt><dd>Share of the other side’s points this participant answered.</dd></div>
-        <div><dt>Caveat</dt><dd>All figures rely on the model’s unvalidated reading of the transcript.</dd></div>
+        <div><dt>Issue</dt><dd>Points that counter each other, such as an offer and its counteroffers, grouped together.</dd></div>
+        <div><dt>Gap closed</dt><dd>1 − (distance between the two positions now ÷ distance between their first offers). 100% means they met.</dd></div>
+        <div><dt>Share of the movement</dt><dd>How far one side moved from its first offer, divided by how far both sides moved in total.</dd></div>
+        <div><dt>Figures</dt><dd>Numbers and dates are read from the wording of each point. A “?” marks a figure flagged as possibly misheard.</dd></div>
+        <div><dt>Reply</dt><dd>A later turn by the other person that the model linked to the point.</dd></div>
+        <div><dt>Resolved</dt><dd>The point was answered in full, or an agreement settled it.</dd></div>
+        <div><dt>Contested</dt><dd>One side’s position directly counters the other’s and neither has been settled.</dd></div>
+        <div><dt>Waiting</dt><dd>Turns that have passed since a point was raised without it being resolved.</dd></div>
+        <div><dt>Island of Agreement</dt><dd>The sorting frontline negotiators use: what is agreed, what is contested, what is unanswered. It describes the conversation and never recommends a move.</dd></div>
+        <div><dt>Caveat</dt><dd>Everything here is the model’s reading of the transcript. Open any entry to check it against what was said.</dd></div>
       </dl>
     </details>
   </section>
@@ -226,10 +214,9 @@
 <div id="globalError" role="alert" hidden></div>
 </main>
 
-<!-- End of session: what you agreed, what is still open, then the map and analysis. Filled in by renderRecap() -->
+<!-- One recap containing agreements, open points, copy and analysis. -->
 <dialog id="recap" class="recap" aria-labelledby="recapHeading">
   <div class="recap-top">
-    <div class="recap-steps" aria-hidden="true"><span></span><span></span><span></span></div>
     <p id="recapKicker" class="recap-kicker"></p>
     <button type="button" id="closeRecap" class="icon ghost" aria-label="Close recap">✕</button>
   </div>
@@ -251,6 +238,6 @@
     <button class="primary">Save correction</button>
   </form>
 </dialog>
-<script src="/static/app.js?v=19" defer></script>
+<script src="/static/app.js?v=23" defer></script>
 </body>
 </html>

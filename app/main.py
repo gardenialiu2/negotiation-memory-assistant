@@ -131,6 +131,37 @@ def drop_invalid_links(ledger):
             agreement['point_ids'] = [ref for ref in agreement['point_ids'] if isinstance(ref, str) and ref in speakers]
 
 
+def close_settled(ledger, utterances):
+    """An agreement settles every competing position on its issue, in place.
+
+    Points linked by contests form one issue (Friday, then Monday, then Wednesday). When the model names
+    any of them in an agreement's point_ids, the rest are settled too, and each settled point is marked
+    addressed with the agreement's last cited turn as its response. Withdrawn agreements settle nothing.
+    """
+    points = {p['id']: p for p in ledger['points']}
+    order = {u['id']: i for i, u in enumerate(utterances)}
+    linked = {pid: set() for pid in points}
+    for p in ledger['points']:
+        for ref in p['contests']:
+            linked[p['id']].add(ref); linked[ref].add(p['id'])
+    for agreement in ledger['agreements']:
+        if agreement['status'] != 'current':
+            continue
+        seen, queue = set(), list(agreement['point_ids'])
+        while queue:
+            pid = queue.pop()
+            if pid not in seen:
+                seen.add(pid); queue.extend(linked[pid] - seen)
+        agreement['point_ids'] = sorted(seen, key=lambda pid: int(pid[1:]) if pid[1:].isdigit() else 0)
+        accepted = max(agreement['evidence_ids'], key=lambda uid: order.get(uid, -1))
+        for pid in seen:
+            point = points[pid]
+            if accepted not in point['response_ids'] and accepted not in point['evidence_ids']:
+                point['response_ids'].append(accepted)
+            if point['response_ids']:
+                point['status'] = 'addressed'
+
+
 def create_app(data_dir=None, provider=None, audio_pipelines=None):
     app = FastAPI(title='Negotiation Memory Assistant')
     local_hosts = ['localhost','127.0.0.1','[::1]','testserver']
@@ -190,6 +221,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 drop_invalid_links(conservative)
                 output = validate_prediction(conservative, state)
                 model_output_valid = conservative == raw
+            close_settled(output, state['utterances'])
             for collection in ('points', 'agreements'):
                 for record in output[collection]:
                     overrides = state['overrides'].get(record['id'], {})
@@ -358,9 +390,31 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             store.save(state)
             return True
         try:
-            text = await model.transcribe(store.directory(state['id'])/'audio'/segment['filename'])
+            hint = ' '.join(u['text'] for u in state['utterances'][-4:])
+            try:
+                text = await model.transcribe(store.directory(state['id'])/'audio'/segment['filename'], hint)
+            except TypeError:
+                # Providers written before the context hint take the path only.
+                text = await model.transcribe(store.directory(state['id'])/'audio'/segment['filename'])
             if text.strip():
-                append_utterance(state, UtteranceInput(speaker=segment['speaker'],text=text,start_ms=segment['start_ms'],end_ms=segment['end_ms']), segment['filename'])
+                # One microphone hears both people, so a segment can hold several turns. The model may only
+                # divide the transcribed words between the two participants; the selected speaker is the fallback.
+                split = getattr(model, 'split_turns', None)
+                turns = (await split(state, text.strip(), segment['speaker'])) if split else None
+                if not turns:
+                    turns = [{'speaker': segment['speaker'], 'text': text.strip()}]
+                total = sum(len(t['text']) for t in turns) or 1
+                span, at, done = segment['end_ms']-segment['start_ms'], segment['start_ms'], 0
+                for i, turn in enumerate(turns):
+                    done += len(turn['text'])
+                    end = segment['end_ms'] if i == len(turns)-1 else segment['start_ms']+round(span*done/total)
+                    item = append_utterance(state, UtteranceInput(speaker=turn['speaker'], text=turn['text'], start_ms=at, end_ms=end), segment['filename'])
+                    if len(turns) > 1 or turn['speaker'] != segment['speaker']:
+                        # Shown as "speaker detected from content" so people know to check it.
+                        item['speaker_source'] = 'content'
+                    at = end
+                if len(turns) > 1 or turns[0]['speaker'] != segment['speaker']:
+                    store.log(state['id'], 'speaker_events', {'segment_id': segment['id'], 'button_speaker': segment['speaker'], 'turns': turns})
             else:
                 segment['no_speech'] = True
                 store.log(state['id'], 'speaker_events', {'segment_id':segment['id'], 'no_speech':True})

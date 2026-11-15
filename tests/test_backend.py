@@ -345,7 +345,8 @@ def test_bad_links_are_dropped_after_bounded_repair(setup):
     assert len(calls)==3 and 'cannot contest itself' in calls[2]['validation_feedback']['error']
     assert result['status']=='idle' and result['last_error'] is None
     assert result['points'][1]['contests']==['p1']
-    assert result['agreements'][0]['point_ids']==['p1']
+    # p2 contests p1, so the agreement that settles p1 settles p2 as well
+    assert result['agreements'][0]['point_ids']==['p1','p2']
     logged=json.loads((path/sid/'model_updates.jsonl').read_text().splitlines()[-1])
     assert logged['valid'] is False and logged['applied_valid'] is True
     assert logged['output']['points'][1]['contests']==['p2','p1','p9']
@@ -354,8 +355,8 @@ def test_bad_links_are_dropped_after_bounded_repair(setup):
 def test_prompt_version_and_link_instructions(setup):
     client,_,_,_=setup
     from app.provider import PROMPT, PROMPT_VERSION
-    assert PROMPT_VERSION=='ledger-v5'
-    assert client.get('/api/config').json()['prompt_version']=='ledger-v5'
+    assert PROMPT_VERSION=='ledger-v7'
+    assert client.get('/api/config').json()['prompt_version']=='ledger-v7'
     for phrase in ('contests lists the IDs of points raised by the OTHER participant','point_ids lists the IDs of the points an agreement settles',
                    'Never attribute it to whoever raised it','A question asking whether a proposed deal is acceptable is NOT acceptance'):
         assert phrase in PROMPT
@@ -386,3 +387,49 @@ def test_legacy_api_stays_manual_when_browser_default_is_automatic(tmp_path, mon
         files={'file':('x.wav',wav(),'audio/wav')}).json()
     assert result['audio_pipeline'] == 'manual'
     assert result['status'] == 'idle' and len(result['utterances']) == 1
+
+def test_agreement_closes_every_competing_position():
+    from app.main import close_settled
+    P=lambda i,ev,rs,c,st='partially_addressed':dict(id=i,description=i,speaker='A',status=st,evidence_ids=ev,response_ids=rs,contests=c,needs_review=False)
+    ledger={'points':[P('p1',['u1'],['u2'],[]),P('p2',['u2'],['u3'],['p1']),P('p3',['u3'],[],['p2'],'unaddressed'),P('p4',['u1'],[],[],'unaddressed')],
+            'agreements':[dict(id='a1',terms='t',evidence_ids=['u3','u4'],status='current',point_ids=['p3'],needs_review=False)]}
+    close_settled(ledger,[{'id':f'u{i}'} for i in range(1,5)])
+    assert ledger['agreements'][0]['point_ids']==['p1','p2','p3']
+    assert [p['status'] for p in ledger['points']]==['addressed','addressed','addressed','unaddressed']
+    assert ledger['points'][2]['response_ids']==['u4'] and ledger['points'][3]['response_ids']==[]
+
+
+def test_transcription_drops_invented_phrases_and_keeps_speech():
+    from app.provider import spoken_text
+    seg=lambda t,nsp,lp:{'text':t,'no_speech_prob':nsp,'avg_logprob':lp}
+    assert spoken_text({'text':'Thank you.','segments':[seg(' Thank you.',.47,-.87)]})==''
+    assert spoken_text({'text':'x','segments':[seg(' Yep, the 12th works.',.04,-.25),seg(' Thanks for watching!',.2,-.9)]})=='Yep, the 12th works.'
+    assert spoken_text({'text':'Thank you.','segments':[seg(' Thank you.',.02,-.2)]})=='Thank you.'
+    assert spoken_text({'text':' plain json '})=='plain json'
+
+
+def test_turn_split_never_changes_words():
+    from app.provider import check_turns
+    P=['A (buyer)','B (seller)'];text='When do you need it? By the 11th.'
+    good={'turns':[{'why':'q','speaker':P[1],'text':'When do you need it?'},{'speaker':P[0],'text':'By the 11th.'}]}
+    assert [t['speaker'] for t in check_turns(good,text,P)]==[P[1],P[0]]
+    assert check_turns({'turns':[{'speaker':P[1],'text':'When do you need it?'},{'speaker':P[0],'text':'By the 12th.'}]},text,P) is None
+    assert check_turns({'turns':[{'speaker':'C','text':text}]},text,P) is None
+    assert check_turns({'turns':[{'speaker':P[0],'text':'When do you need it?'},{'speaker':P[0],'text':'By the 11th.'}]},text,P)==[{'speaker':P[0],'text':text}]
+    assert check_turns({'nope':1},text,P) is None
+
+
+def test_audio_segment_is_split_into_turns_by_content(setup):
+    client,_,provider,path=setup
+    sid=client.post('/api/sessions',json={'participants':['A','B']}).json()['id']
+    async def transcribe(p,hint=''): return 'When do you need it? By the 11th.'
+    async def split_turns(state,text,button): return [{'speaker':'B','text':'When do you need it?'},{'speaker':'A','text':'By the 11th.'}]
+    provider.transcribe=transcribe;provider.split_turns=split_turns
+    import io,wave
+    buf=io.BytesIO()
+    with wave.open(buf,'wb') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(8000);w.writeframes(b'\0\0'*80)
+    state=client.post(f'/api/sessions/{sid}/audio',files={'file':('s.wav',buf.getvalue(),'audio/wav')},data={'speaker':'A','start_ms':0,'end_ms':10000,'segment_id':'seg1'}).json()
+    turns=state['utterances']
+    assert [(u['speaker'],u['text']) for u in turns]==[('B','When do you need it?'),('A','By the 11th.')]
+    assert turns[0]['start_ms']==0 and turns[0]['end_ms']==turns[1]['start_ms'] and turns[1]['end_ms']==10000
+    assert all(u['speaker_source']=='content' and u['audio_file']=='seg1.wav' for u in turns)
