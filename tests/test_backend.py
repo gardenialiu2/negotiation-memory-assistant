@@ -433,3 +433,13 @@ def test_audio_segment_is_split_into_turns_by_content(setup):
     assert [(u['speaker'],u['text']) for u in turns]==[('B','When do you need it?'),('A','By the 11th.')]
     assert turns[0]['start_ms']==0 and turns[0]['end_ms']==turns[1]['start_ms'] and turns[1]['end_ms']==10000
     assert all(u['speaker_source']=='content' and u['audio_file']=='seg1.wav' for u in turns)
+
+
+def test_page_link_previews_use_the_requesting_address(tmp_path):
+    client=TestClient(create_app(tmp_path,Fake()))
+    page=client.get('/',headers={'x-forwarded-proto':'https'})
+    assert page.status_code==200 and '{{ORIGIN}}' not in page.text
+    assert '<meta property="og:image" content="https://testserver/static/og.png">' in page.text
+    assert page.headers['cache-control']=='no-cache'
+    for asset in ('og.png','favicon.svg','favicon-32.png','apple-touch-icon.png'):
+        assert client.get('/static/'+asset).status_code==200

@@ -36,8 +36,8 @@ Use only for the intended shared pilot group. Each pair should create a separate
 session and record from one device. This is not a private multi-user service.
 
 Audio is buffered in the recording browser's IndexedDB in approximately one-second
-chunks, then uploaded as mono WAV segments every 15 seconds, at a manual speaker
-switch, or on stop. Uploaded files are saved on the hosting Mac under
+chunks, then uploaded as mono WAV segments at a speech pause after 3 seconds,
+after at most 8 seconds, at a manual speaker switch, or on stop. Uploaded files are saved on the hosting Mac under
 `sessions/tunnel-pilot/<session-id>/audio/`. Transcripts, state and model/correction
 logs are stored alongside them. Audio/text pass through Cloudflare and are sent
 to HUIT; they are not processed exclusively on the Mac. The API key stays server-side.

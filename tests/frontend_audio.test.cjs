@@ -101,7 +101,7 @@ test('pending opening audio saves both references before uploading the original 
  const context=vm.createContext({session,sending:false,FormData,Blob,encodeURIComponent,automaticAudio:()=>true,
    dbOp:async(store,action,value)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==value);},
    api:async url=>{calls.push(url);return {...session,voices_ready:url.endsWith('/voices/1')||url.endsWith('/audio/queue')};},
-   controls(){},checkRecovery:async()=>{},$:()=>({textContent:''}),fail:error=>{throw error;}});
+   controls(){},render(){},checkRecovery:async()=>{},$:()=>({textContent:''}),fail:error=>{throw error;}});
  await vm.runInContext(code+';uploadPending()',context);
  assert.deepEqual(calls,['/api/sessions/pair/voices/0','/api/sessions/pair/voices/1','/api/sessions/pair/audio/queue','/api/sessions/pair/audio/queue']);
  assert.equal(pending.length,0);assert.equal(context.session.voices_ready,true);
@@ -199,4 +199,29 @@ test('one recap contains agreements, open points and analysis, and waits for fin
  assert.match($('recapFoot').innerHTML,/data-recap="copy" disabled/);
  $('recovery').hidden=true;vm.runInContext('renderRecap()',ctx);
  assert.doesNotMatch($('recapFoot').innerHTML,/data-recap="copy" disabled/);
+});
+test('upload acknowledgement paints its ledger even when subsequent polling is unchanged',async()=>{
+ const response={id:'pair',audio_pipeline:'local_huit',voices_ready:true,points:[{id:'p1',description:'Delivery Friday'}],live_audio:{pending:0,end_ms:2000}};
+ let pending=[{id:'part0',sessionId:'pair',start_ms:0,end_ms:2000,speaker:'',blob:new Blob(['audio'])}],visible=[];
+ const uploadCode=src.slice(src.indexOf('async function prepareOpeningVoices('),src.indexOf('async function checkRecovery('));
+ const refreshCode=src.slice(src.indexOf('async function refresh('),src.indexOf("window.addEventListener('beforeunload'"));
+ const context=vm.createContext({session:{id:'pair',audio_pipeline:'local_huit',voices_ready:true,points:[]},sending:false,FormData,Blob,encodeURIComponent,
+  automaticAudio:()=>true,controls(){},checkRecovery:async()=>{},$:()=>({open:false,textContent:''}),
+  dbOp:async(store,action,id)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==id);},
+  api:async()=>JSON.parse(JSON.stringify(response)),render:()=>{visible=Array.from(context.session.points,p=>p.description);},fail:error=>{throw error;}});
+ await vm.runInContext(uploadCode+refreshCode+';uploadPending()',context);
+ await vm.runInContext('refresh()',context); // same response: refresh legitimately makes no further render
+ assert.deepEqual(visible,['Delivery Friday']);assert.equal(pending.length,0);
+});
+test('pending uploads keep their original pipeline when the viewer changes sessions',async()=>{
+ let pending=[0,1].map(i=>({id:`part${i}`,sessionId:'pair',start_ms:i*2000,end_ms:(i+1)*2000,speaker:'',blob:new Blob(['audio'])}));
+ const calls=[];
+ const code=src.slice(src.indexOf('async function prepareOpeningVoices('),src.indexOf('async function checkRecovery('));
+ const context=vm.createContext({session:{id:'pair',audio_pipeline:'local_huit',voices_ready:true},sending:false,FormData,Blob,encodeURIComponent,
+  automaticAudio:()=>context.session?.audio_pipeline==='local_huit',controls(){},render(){},checkRecovery:async()=>{},$:()=>({open:false,textContent:''}),
+  dbOp:async(store,action,id)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==id);},
+  api:async url=>{calls.push(url);context.session={id:'other',audio_pipeline:'manual'};return {id:'pair',audio_pipeline:'local_huit',voices_ready:true};},fail:error=>{throw error;}});
+ await vm.runInContext(code+';uploadPending()',context);
+ assert.deepEqual(calls,['/api/sessions/pair/audio/queue','/api/sessions/pair/audio/queue']);
+ assert.equal(context.session.id,'other');assert.equal(pending.length,0);
 });

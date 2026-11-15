@@ -16,6 +16,7 @@ class LiveAudioQueue:
         self.workers = {}
         self.resolving = {}
         self.inbox_locks = {}
+        self.closed = False
 
     def directory(self, sid):
         folder = self.store.directory(sid) / 'live-audio'
@@ -76,9 +77,16 @@ class LiveAudioQueue:
             self.start(sid)
 
     def start(self, sid, retry=False):
+        if self.closed:
+            return
         worker = self.workers.get(sid)
         if worker and not worker.done():
-            self.fill(sid)
+            if retry and any(job.get('error') for job in self.pending(sid)):
+                # A failed worker may still be cancelling lookahead. Honor Retry
+                # after cleanup, rather than resetting records under live tasks.
+                worker.add_done_callback(lambda _: self.start(sid, retry=True))
+            else:
+                self.fill(sid)
             return
         pending = self.pending(sid)
         if not pending:
@@ -164,6 +172,7 @@ class LiveAudioQueue:
             await asyncio.gather(*running.values(), return_exceptions=True)
 
     async def close(self):
+        self.closed = True
         tasks = list(self.workers.values())
         for task in tasks:
             task.cancel()

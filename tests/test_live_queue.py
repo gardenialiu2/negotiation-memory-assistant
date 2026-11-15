@@ -175,3 +175,39 @@ def test_failed_earlier_recognition_blocks_later_ready_turns_until_retry(tmp_pat
                 assert [u['text'] for u in state['utterances']]==['chunk1','chunk2']
                 assert voices.calls.count('chunk1')==2 and voices.calls.count('chunk2')==1
     asyncio.run(run())
+
+
+def test_retry_during_failed_worker_cleanup_is_honored(tmp_path):
+    async def run():
+        cancelling=asyncio.Event();finish_cleanup=asyncio.Event();later_started=asyncio.Event()
+        class Model(Ledger):
+            fail=True
+            async def analyze(self,state):
+                if self.fail:
+                    await later_started.wait()
+                    raise ValueError('Ledger unavailable')
+                return await super().analyze(state)
+        class Voices:
+            block=True
+            async def transcribe(self,kind,folder,path):
+                if path.stem=='chunk2' and self.block:
+                    later_started.set()
+                    try:await asyncio.Event().wait()
+                    finally:
+                        cancelling.set();await finish_cleanup.wait()
+                return [dict(speaker=0,start=0,end=1,text=path.stem)]
+        model=Model();voices=Voices();app=create_app(tmp_path,model,voices)
+        async with app.router.lifespan_context(app):
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://testserver') as client:
+                sid=await create_pair(client)
+                await upload(client,sid,1);await upload(client,sid,2)
+                await asyncio.wait_for(cancelling.wait(),2)
+                old=app.state.live_queue.workers[sid]
+                model.fail=False;voices.block=False
+                await client.post(f'/api/sessions/{sid}/retry')
+                finish_cleanup.set();await asyncio.wait_for(old,2);await asyncio.sleep(0)
+                await finish(app,sid)
+                state=(await client.get('/api/sessions/'+sid)).json()
+                assert state['status']=='idle' and state['live_audio']['pending']==0
+                assert [u['text'] for u in state['utterances']]==['chunk1','chunk2']
+    asyncio.run(run())

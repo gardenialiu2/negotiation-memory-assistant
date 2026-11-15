@@ -12,8 +12,8 @@ from contextlib import asynccontextmanager
 from urllib.parse import urlparse
 from pathlib import Path
 from typing import Literal
-from fastapi import FastAPI, HTTPException, UploadFile, File, Form
-from fastapi.responses import FileResponse, StreamingResponse, JSONResponse
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request
+from fastapi.responses import FileResponse, StreamingResponse, JSONResponse, HTMLResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
@@ -167,6 +167,7 @@ def close_settled(ledger, utterances):
 def create_app(data_dir=None, provider=None, audio_pipelines=None):
     @asynccontextmanager
     async def lifespan(app):
+        live_queue.closed = False
         preload = None
         if model.mode == 'live' and readiness('local_huit') is None and hasattr(audio_engine, 'warmup'):
             preload = asyncio.create_task(audio_engine.warmup())
@@ -695,6 +696,13 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
     static=Path(__file__).parent/'static'
     if not static.exists(): static=Path(__file__).parent.parent/'static'
     if static.exists():
+        # Link previews need absolute URLs, and a shared tunnel address changes each run, so the page
+        # is served with this request's own origin filled in. TrustedHostMiddleware has already checked the host.
+        @app.get('/',include_in_schema=False)
+        def index(request: Request):
+            scheme=request.headers.get('x-forwarded-proto',request.url.scheme).split(',')[0].strip()
+            origin=f"{scheme}://{request.headers.get('host',request.url.netloc)}"
+            return HTMLResponse((static/'index.html').read_text().replace('{{ORIGIN}}',origin),headers={'Cache-Control':'no-cache'})
         app.mount('/static',StaticFiles(directory=static),name='static')
         app.mount('/',StaticFiles(directory=static,html=True),name='frontend')
     return app

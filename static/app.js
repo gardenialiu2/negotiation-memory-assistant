@@ -123,7 +123,7 @@ async function prepareOpeningVoices(targetSession){
 }
 async function uploadPending(){
   if(sending||!session)return;
-  const targetSession=session.id;sending=true;if($('recap').open)renderRecap();
+  const targetSession=session.id,queued=automaticAudio();sending=true;if($('recap').open)renderRecap();
   try{
     if(!await prepareOpeningVoices(targetSession)){
       $('savedStatus').textContent='Opening audio saved in this browser · waiting for both introductions';return;
@@ -134,8 +134,8 @@ async function uploadPending(){
       const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);
       for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));
       form.append('segment_id',item.id);
-      const result=await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio${automaticAudio()?'/queue':''}`,{method:'POST',body:form});
-      if(session?.id===item.sessionId)session=result;
+      const result=await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio${queued?'/queue':''}`,{method:'POST',body:form});
+      if(session?.id===item.sessionId){session=result;render();}
       await dbOp('pending','delete',item.id);
     }
     $('savedStatus').textContent='Saved audio uploaded to the server.';
@@ -511,7 +511,7 @@ function renderRecap(){
   }else{
     const incomplete=session.status==='error'||!$('recovery').hidden;
     const col=(items,i)=>{const [name,role]=nameRole(session.participants[i]);return `<section class="recap-side"><h4>${esc(name)}${role?` <span class="side-role">${esc(role)}</span>`:''}</h4>`+
-      (items.length?`<ul class="recap-list">${items.map((p,j)=>{const c=d.contested.has(p.id);return `<li style="--i:${j}"${c?' class="is-contested"':''}><span class="mark" aria-hidden="true"></span><span>${esc(p.description)}${c?' <span class="status">Contested</span>':''}</span></li>`;}).join('')}</ul>`:'<p class="recap-none">Nothing open</p>')+'</section>';};
+      (items.length?`<ul class="recap-list">${items.map((p,j)=>{const c=d.contested.has(p.id);return `<li style="--i:${j}"${c?' class="is-contested"':''}><span class="open-dot" aria-hidden="true"></span><span>${esc(p.description)}${c?' <span class="status">Contested</span>':''}</span></li>`;}).join('')}</ul>`:'<p class="recap-none">Nothing open</p>')+'</section>';};
     body=`<h2 id="recapHeading">Conversation summary</h2>`+
       (incomplete?'<p class="recap-note" role="alert">This summary is incomplete. Close it and retry the saved audio or analysis before copying.</p>':'')+
       `<section class="recap-section"><h3>Agreed <span class="recap-n">${n}</span></h3>`+
