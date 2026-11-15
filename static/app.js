@@ -441,7 +441,7 @@ function renderRecap(){
     foot=`<button type="button" class="link" data-recap="resume">Ended by mistake? Resume recording</button>${next('Still on the table <span aria-hidden="true">→</span>')}`;
   }else if(recapStep===1){
     const col=(items,i)=>{const [name,role]=nameRole(session.participants[i]);return `<section class="recap-side"><h3>${esc(name)}${role?` <span class="side-role">${esc(role)}</span>`:''}</h3>`+
-      (items.length?`<ul class="recap-list">${items.map((p,j)=>{const c=d.contested.has(p.id);return `<li style="--i:${j}"${c?' class="is-contested"':''}><span class="mark" aria-hidden="true"></span><span>${esc(p.description)}${c?' <span class="status">Contested</span>':''}</span></li>`;}).join('')}</ul>`:'<p class="recap-none">Nothing open</p>')+'</section>';};
+      (items.length?`<ul class="recap-list">${items.map((p,j)=>{const c=d.contested.has(p.id);return `<li style="--i:${j}"${c?' class="is-contested"':''}><span class="open-dot" aria-hidden="true"></span><span>${esc(p.description)}${c?' <span class="status">Contested</span>':''}</span></li>`;}).join('')}</ul>`:'<p class="recap-none">Nothing open</p>')+'</section>';};
     body=`<h2 id="recapHeading">${o?`<span class="recap-n open">${o}</span> ${o===1?'point is':'points are'} still on the table`:'Nothing left on the table'}</h2>${note}`+
       (o?`<div class="recap-sides">${col(d.sides[0],0)}${col(d.sides[1],1)}</div>`:'<p class="recap-lede">Every point was either answered or agreed.</p>');
     foot=`${back}<div class="recap-actions"><button type="button" class="secondary" data-recap="copy">Copy summary</button>${next('Go deeper <span aria-hidden="true">→</span>')}</div>`;

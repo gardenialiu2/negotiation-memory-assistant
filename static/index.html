@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Common Ground</title>
+<meta name="description" content="Common Ground keeps a running list of every point each of you raises, so nothing gets lost on the way to an agreement.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#EDEFF3">
+<!-- Link previews. The server fills in the ORIGIN placeholders, since the shared address changes with each tunnel -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Common Ground">
+<meta property="og:title" content="Common Ground">
+<meta property="og:description" content="Common Ground keeps a running list of every point each of you raises, so nothing gets lost on the way to an agreement.">
+<meta property="og:url" content="{{ORIGIN}}/">
+<meta property="og:image" content="{{ORIGIN}}/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Common Ground: two overlapping rings, orange and blue, with the shared middle in green">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Theme before first paint: the viewer's saved choice, otherwise the system setting -->
 <script>(()=>{let t;try{t=localStorage.getItem('common-ground-theme');}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +52,7 @@
 
 <header class="appbar">
   <a class="brand" href="/" aria-label="Common Ground, start a new session" title="Start a new session">
-    <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="7" width="14" height="14" class="mark-a"/><rect x="12" y="7" width="14" height="14" class="mark-b"/></svg>
+    <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path class="mark-lens" d="M14 6.5A8.5 8.5 0 0 1 14 21.5A8.5 8.5 0 0 1 14 6.5Z"/><circle class="mark-a" cx="10" cy="14" r="8.5"/><circle class="mark-b" cx="18" cy="14" r="8.5"/></svg>
     <span>Common Ground</span>
   </a>
   <span id="modePill" class="mode-pill" hidden></span>
