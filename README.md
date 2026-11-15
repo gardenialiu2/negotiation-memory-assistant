@@ -101,3 +101,29 @@ manual sessions can additionally infer speaker turns from the transcript content
 (`SPEAKER_TURNS=auto`), using the selected name as a fallback. Content inference is
 not voice recognition and still needs review. Use `SPEAKER_TURNS=manual` to rely
 strictly on the selected name in manual sessions.
+
+## Live audio processing
+
+Automatic-speaker recordings now use a durable background audio queue. Audio is
+sent at pauses after 3 seconds, or after at most 8 seconds; the page checks results
+every second. Uploads acknowledge after the original audio and queue record are
+saved, without waiting for recognition, transcription or ledger analysis.
+
+Up to two chunks can be prepared ahead. Pyannote inference is serialized to bound
+local model use, while HUIT transcriptions run concurrently (at most three across
+this backend). The preceding chunk's ledger analysis can run at the same time.
+Results are applied by recording sequence; an unfinished or failed earlier chunk
+blocks later transcript/ledger updates. Retries reuse saved recognition results
+and cannot duplicate already applied turns. Interrupted jobs resume on server
+startup. A full inbox retains further audio in the browser until uploads are retried.
+The recap stays pending until all accepted audio is processed. Manual sessions keep
+their existing endpoint and behavior. Run only one backend worker with persistent
+`DATA_DIR`; this file queue is not a distributed worker queue.
+
+`PYANNOTE_DEVICE=auto` uses CUDA when available, otherwise CPU. Set `cpu`, `cuda`,
+or `mps` explicitly to select a device; MPS must be tested on the target Apple host.
+Unavailable explicit devices produce a retryable error rather than guessed labels.
+The model preloads at server startup in configured live mode and remains loaded between chunks. Recognition, queue wait, transcription
+and analysis timings are written to session-local `recognition_timings.jsonl` and
+`audio_timings.jsonl`. Shorter chunks and concurrent requests reduce waiting, but
+real-time performance still depends on the hosting machine and HUIT latency.

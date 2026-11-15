@@ -100,10 +100,10 @@ test('pending opening audio saves both references before uploading the original 
  const code=src.slice(src.indexOf('async function prepareOpeningVoices('),src.indexOf('async function checkRecovery('));
  const context=vm.createContext({session,sending:false,FormData,Blob,encodeURIComponent,automaticAudio:()=>true,
    dbOp:async(store,action,value)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==value);},
-   api:async url=>{calls.push(url);return {...session,voices_ready:url.endsWith('/voices/1')};},
+   api:async url=>{calls.push(url);return {...session,voices_ready:url.endsWith('/voices/1')||url.endsWith('/audio/queue')};},
    controls(){},checkRecovery:async()=>{},$:()=>({textContent:''}),fail:error=>{throw error;}});
  await vm.runInContext(code+';uploadPending()',context);
- assert.deepEqual(calls,['/api/sessions/pair/voices/0','/api/sessions/pair/voices/1','/api/sessions/pair/audio','/api/sessions/pair/audio']);
+ assert.deepEqual(calls,['/api/sessions/pair/voices/0','/api/sessions/pair/voices/1','/api/sessions/pair/audio/queue','/api/sessions/pair/audio/queue']);
  assert.equal(pending.length,0);assert.equal(context.session.voices_ready,true);
 });
 test('automatic speaker switching ignores clicks without rotating or changing selection',async()=>{

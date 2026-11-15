@@ -250,6 +250,7 @@ def test_pyannote_api_input_and_cached_model(monkeypatch):
     monkeypatch.setitem(sys.modules, 'pyannote.audio', audio)
     monkeypatch.delenv('PYANNOTE_MODEL_PATH', raising=False)
     engine = AudioPipelines(Ledger())
+    engine._warmup() # Preload and both later requests share one model instance.
     for _ in range(2):
         assert engine._local_spans(16000, b'\x00\x80\x00\x00\xff\x7f') == [
             dict(start=0.2, end=1.4, speaker='speaker-a')]
@@ -286,3 +287,29 @@ def test_original_opening_names_and_roles_are_in_transcript_and_combined_recordi
     assert state['utterances'][1]['speaker'] == 'Jordan' and 'border patrol' in state['utterances'][1]['text']
     with wave.open(io.BytesIO(client.get(f'/api/sessions/{sid}/recording').content), 'rb') as reader:
         assert reader.getnframes()/reader.getframerate() == 14
+
+
+def test_parallel_transcription_returns_turns_in_voice_time_order(tmp_path, monkeypatch):
+    monkeypatch.setattr('app.audio_pipeline.readiness', lambda kind: None)
+    (tmp_path/'voices').mkdir()
+    for i in range(2): (tmp_path/'voices'/f'{i}.wav').write_bytes(wav())
+    path=tmp_path/'chunk.wav';path.write_bytes(wav(3))
+    async def run():
+        first=asyncio.Event();second=asyncio.Event();completed=[]
+        class Transcriber(Ledger):
+            async def transcribe(self,clip):
+                if clip.stem.endswith('_0'):
+                    first.set();await asyncio.wait_for(second.wait(),1)
+                else:
+                    await first.wait();completed.append('second');second.set()
+                    return 'Second speaker'
+                completed.append('first');return 'First speaker'
+        engine=AudioPipelines(Transcriber())
+        monkeypatch.setattr(engine,'_local_spans',lambda *args:[
+            dict(speaker='a',start=0,end=6),dict(speaker='b',start=6,end=12),
+            dict(speaker='a',start=12,end=13),dict(speaker='b',start=13,end=14)])
+        turns=await engine.transcribe('local_huit',tmp_path,path)
+        assert completed==['second','first']
+        assert [(t['speaker'],t['text']) for t in turns]==[(0,'First speaker'),(1,'Second speaker')]
+        assert (tmp_path/'recognition_timings.jsonl').exists()
+    asyncio.run(run())

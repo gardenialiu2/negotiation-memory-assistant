@@ -8,6 +8,7 @@ import re
 import uuid
 import zipfile
 import wave
+from contextlib import asynccontextmanager
 from urllib.parse import urlparse
 from pathlib import Path
 from typing import Literal
@@ -20,6 +21,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from .provider import Provider, PROMPT_VERSION
 from .store import Store, now
+from .live_queue import LiveAudioQueue
 from .audio_pipeline import AudioPipelines, PIPELINES, readiness, read_wav
 from .transcript_import import parse_transcript
 
@@ -163,7 +165,24 @@ def close_settled(ledger, utterances):
 
 
 def create_app(data_dir=None, provider=None, audio_pipelines=None):
-    app = FastAPI(title='Negotiation Memory Assistant')
+    @asynccontextmanager
+    async def lifespan(app):
+        preload = None
+        if model.mode == 'live' and readiness('local_huit') is None and hasattr(audio_engine, 'warmup'):
+            preload = asyncio.create_task(audio_engine.warmup())
+            # A preload failure is reported normally if recording is attempted.
+            preload.add_done_callback(lambda task: task.exception() if not task.cancelled() else None)
+        for saved in store.list():
+            live_queue.start(saved['id'])
+        try:
+            yield
+        finally:
+            await live_queue.close()
+            if preload is not None:
+                preload.cancel()
+                await asyncio.gather(preload, return_exceptions=True)
+
+    app = FastAPI(title='Negotiation Memory Assistant', lifespan=lifespan)
     local_hosts = ['localhost','127.0.0.1','[::1]','testserver']
     public_hosts = [h.strip().lower() for h in os.getenv('ALLOWED_HOSTS', '').split(',') if h.strip()]
     if any(not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', h) or '..' in h for h in public_hosts):
@@ -281,7 +300,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         folder = store.directory(sid)
         async with lock(sid):
             state = read(sid)
-            if state['audio_segments']:
+            if state['audio_segments'] or live_queue.jobs(sid):
                 raise HTTPException(409, 'Start a new session to replace voice samples after recording.')
             (folder/'voices').mkdir(exist_ok=True)
             candidate = folder/'voices'/f'{index}.pending'
@@ -303,16 +322,18 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
 
     @app.get('/api/sessions')
     def listing():
-        return store.list()
+        return [live_queue.view(state) for state in store.list()]
 
     @app.get('/api/sessions/{sid}')
     def get(sid: str):
-        return read(sid)
+        return live_queue.view(read(sid))
 
     @app.post('/api/sessions/{sid}/utterances')
     async def utterance(sid: str, data: UtteranceInput):
         read(sid)
         async with lock(sid):
+            if live_queue.pending(sid):
+                raise HTTPException(409, 'Wait for saved audio to finish before adding text turns.')
             state = read(sid)
             append_utterance(state, data)
             return await analyze(state)
@@ -332,7 +353,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         read(sid)
         async with lock(sid):
             state = read(sid)
-            if state['utterances'] or state['audio_segments'] or state.get('transcript_imported'):
+            if state['utterances'] or state['audio_segments'] or state.get('transcript_imported') or live_queue.jobs(sid):
                 raise HTTPException(409, 'Import into a new, empty conversation to avoid mixing or duplicating transcripts.')
             turns = imported_turns(state, data)
             # Validate the entire source before writing; persist all turns before analysis.
@@ -427,10 +448,76 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             store.save(state)
             return False
 
+    async def resolve_live_audio(sid, job):
+        folder = store.directory(sid)
+        turns = await audio_engine.transcribe(job['pipeline'], folder, folder/'audio'/job['filename'])
+        duration = (job['end_ms']-job['start_ms'])/1000
+        previous_end = 0
+        for turn in turns:
+            if type(turn.get('speaker')) is not int or turn['speaker'] not in (0, 1):
+                raise ValueError('Invalid automatic speaker label')
+            if not isinstance(turn.get('text'), str) or not turn['text'].strip():
+                raise ValueError('Invalid automatic transcript text')
+            if not (0 <= previous_end <= turn['start'] < turn['end'] <= duration + 0.1 and turn['start'] < duration):
+                raise ValueError('Automatic transcript turns must be in time order without overlap')
+            previous_end = turn['end']
+        return turns
+
+    async def apply_live_audio(sid, job):
+        # Network/model work for later jobs proceeds independently of this ledger lock.
+        async with lock(sid):
+            state = read(sid)
+            segment = next((s for s in state['audio_segments'] if s['id'] == job['id']), None)
+            if segment is None:
+                segment = {k: job[k] for k in ('id', 'filename', 'speaker', 'pipeline', 'start_ms', 'end_ms')}
+                state['audio_segments'].append(segment)
+            for index, turn in enumerate(job['resolved_turns']):
+                if any(u.get('audio_file') == job['filename'] and u.get('audio_turn_index') == index for u in state['utterances']):
+                    continue
+                item = dict(id=f"u{len(state['utterances'])+1}", speaker=state['participants'][turn['speaker']],
+                            text=turn['text'], start_ms=job['start_ms']+round(turn['start']*1000),
+                            end_ms=min(job['end_ms'], job['start_ms']+round(turn['end']*1000)),
+                            audio_file=job['filename'], audio_turn_index=index, speaker_source='automatic')
+                state['utterances'].append(item)
+                # Segment, turn and recovery key are one atomic write before any external call.
+                store.save(state)
+                store.log(sid, 'transcript', item)
+            segment.update(transcribed=True, no_speech=not job['resolved_turns'])
+            store.save(state)
+            await analyze(state)
+            return state['status'] != 'error'
+
+    live_queue = LiveAudioQueue(store, resolve_live_audio, apply_live_audio)
+    app.state.live_queue = live_queue
+
+    @app.post('/api/sessions/{sid}/audio/queue', status_code=202)
+    async def queue_audio(sid: str, file: UploadFile=File(...), start_ms: int=Form(...), end_ms: int=Form(...), segment_id: str=Form(...)):
+        state = read(sid)
+        if state.get('audio_pipeline', 'manual') != 'local_huit':
+            raise HTTPException(422, 'Live voice recognition requires an automatic-speaker session.')
+        if not state.get('voices_ready'):
+            raise HTTPException(409, 'Save both opening introductions before uploading conversation audio.')
+        if state.get('replay_queue') or state.get('transcript_imported'):
+            raise HTTPException(409, 'Start a new recording session for live audio.')
+        if start_ms < 0 or end_ms <= start_ms or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', segment_id):
+            raise HTTPException(422, 'Invalid segment ID or time range')
+        body = await file.read(25*1024*1024+1)
+        if len(body)>25*1024*1024 or body[:4]!=b'RIFF' or body[8:12]!=b'WAVE':
+            raise HTTPException(422, 'Upload an independently playable WAV under 25 MB')
+        segment = dict(id=segment_id, filename=segment_id+'.wav', speaker=None, pipeline='local_huit',
+                       start_ms=start_ms, end_ms=end_ms, transcribed=False)
+        try:
+            await live_queue.enqueue(sid, segment, body)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from None
+        return live_queue.view(read(sid))
+
     @app.post('/api/sessions/{sid}/audio')
     async def audio(sid: str, file: UploadFile=File(...), speaker: str=Form(''), start_ms: int=Form(...), end_ms: int=Form(...), segment_id: str=Form(...)):
         state = read(sid)
         kind = state.get('audio_pipeline', 'manual')
+        if live_queue.jobs(sid):
+            raise HTTPException(409, 'Continue this recording through the live audio queue.')
         if (kind == 'manual' and speaker not in state['participants']) or start_ms < 0 or end_ms < start_ms or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', segment_id):
             raise HTTPException(422, 'Invalid speaker, segment ID, or time range')
         body = await file.read(25*1024*1024+1)
@@ -471,6 +558,9 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
     @app.post('/api/sessions/{sid}/retry')
     async def retry(sid: str):
         read(sid)
+        if live_queue.pending(sid):
+            live_queue.start(sid, retry=True)
+            return live_queue.view(read(sid))
         async with lock(sid):
             state=read(sid)
             if 'replay_queue' in state:
@@ -542,6 +632,8 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
     @app.post('/api/sessions/{sid}/replay')
     async def replay(sid: str, data: ReplayInput):
         original=read(sid)
+        if live_queue.pending(sid):
+            raise HTTPException(409, 'Finish or retry saved audio before replaying the session.')
         state=store.create(original['participants'],original['context'],model.mode,model.model)
         state['audio_pipeline']=original.get('audio_pipeline', 'manual')
         state['voices_ready']=original.get('voices_ready', False)

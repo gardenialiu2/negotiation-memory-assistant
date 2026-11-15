@@ -11,6 +11,8 @@ import os
 import sys
 import threading
 import wave
+import time
+import json
 from collections import defaultdict
 
 
@@ -110,21 +112,49 @@ class AudioPipelines:
     def __init__(self, provider):
         self.provider = provider
         self.pipeline = None
+        self.device = None
+        self.transcription_slots = asyncio.Semaphore(3)
         self.model_lock = threading.Lock()
         # Local inference is bounded across groups and never blocks the event loop.
         self.local_slots = asyncio.Semaphore(1)
 
+    def _ensure_pipeline(self):
+        import torch
+        from pyannote.audio import Pipeline
+        if self.pipeline is None:
+            try:
+                self.pipeline = Pipeline.from_pretrained(
+                    os.getenv('PYANNOTE_MODEL_PATH') or 'pyannote/speaker-diarization-community-1',
+                    token=os.getenv('HF_TOKEN'))
+            except Exception:
+                raise ValueError('Cannot load Pyannote. Check model access, HF_TOKEN and the local installation.') from None
+        if self.device is None:
+            requested = os.getenv('PYANNOTE_DEVICE', 'auto').lower()
+            cuda = getattr(torch, 'cuda', None)
+            device = ('cuda' if cuda and cuda.is_available() else 'cpu') if requested == 'auto' else requested
+            if device not in ('cpu', 'cuda', 'mps'):
+                raise ValueError('PYANNOTE_DEVICE must be auto, cpu, cuda, or mps.')
+            if device != 'cpu':
+                try:
+                    self.pipeline.to(torch.device(device))
+                except Exception:
+                    raise ValueError('Cannot use the configured Pyannote device. Configure an available device or use cpu.') from None
+            self.device = device
+
+    async def warmup(self):
+        # Load weights while participants open the page / introduce themselves.
+        # No audio, voice samples or HUIT requests are needed for preloading.
+        async with self.local_slots:
+            await asyncio.to_thread(self._warmup)
+
+    def _warmup(self):
+        with self.model_lock:
+            self._ensure_pipeline()
+
     def _local_spans(self, rate, pcm):
         with self.model_lock:
             import torch
-            from pyannote.audio import Pipeline
-            if self.pipeline is None:
-                try:
-                    self.pipeline = Pipeline.from_pretrained(
-                        os.getenv('PYANNOTE_MODEL_PATH') or 'pyannote/speaker-diarization-community-1',
-                        token=os.getenv('HF_TOKEN'))
-                except Exception:
-                    raise ValueError('Cannot load Pyannote. Check model access, HF_TOKEN and the local installation.') from None
+            self._ensure_pipeline()
             samples = array.array('h', pcm)
             if sys.byteorder != 'little':
                 samples.byteswap()
@@ -142,18 +172,44 @@ class AudioPipelines:
             raise ValueError(problem)
         if not all((folder/'voices'/f'{i}.wav').is_file() for i in range(2)):
             raise ValueError('Both opening introductions must finish saving before automatic transcription can start.')
+        started = time.perf_counter()
         rate, pcm, durations, prefix = reference_audio(folder, path)
         async with self.local_slots:
+            inference_started = time.perf_counter()
             spans = await asyncio.to_thread(self._local_spans, rate, pcm)
+        detected_at = time.perf_counter()
         spans = current_spans(spans, durations, prefix)
-        turns = []
-        for i, span in enumerate(spans):
+        # Join adjacent fragments of the same voice to avoid tiny redundant API calls.
+        merged = []
+        for span in sorted(spans, key=lambda s: (s['start'], s['end'])):
+            if merged and merged[-1]['speaker'] == span['speaker'] and 0 <= span['start']-merged[-1]['end'] <= .15:
+                merged[-1]['end'] = span['end']
+            else:
+                merged.append(dict(span))
+
+        async def transcribe_turn(i, span):
             start = int((prefix + span['start']) * rate) * 2
             end = int((prefix + span['end']) * rate) * 2
-            # Do not overwrite original recordings; derived clips stay in the export.
             clip = path.parent / f'{path.stem}_turn_{i}.wav'
             clip.write_bytes(wav_bytes(rate, pcm[start:end]))
-            text = await self.provider.transcribe(clip)
-            if text.strip():
-                turns.append({**span, 'text': text.strip()})
-        return turns
+            async with self.transcription_slots:
+                text = await self.provider.transcribe(clip)
+            return {**span, 'text': text.strip()}
+
+        # gather retains chronological input order even if later API calls finish first.
+        tasks = [asyncio.create_task(transcribe_turn(i, span)) for i, span in enumerate(merged)]
+        try:
+            turns = await asyncio.gather(*tasks)
+        finally:
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+        finished = time.perf_counter()
+        metrics = dict(audio_file=path.name, audio_s=durations[2], device=self.device,
+                       inference_queue_s=round(inference_started-started, 3),
+                       recognition_s=round(detected_at-inference_started, 3),
+                       transcription_s=round(finished-detected_at, 3), total_s=round(finished-started, 3))
+        with (folder/'recognition_timings.jsonl').open('a') as log:
+            log.write(json.dumps(metrics)+'\n')
+        return [turn for turn in turns if turn['text']]

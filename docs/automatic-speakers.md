@@ -204,3 +204,37 @@ The ordinary suite passes separately from opt-in model tests. A writable Matplot
 cache is configured in ignored `.env` to avoid repeated slow system font discovery
 when the audio dependencies first import. Hugging Face model/cache paths are also
 local ignored configuration and must be set appropriately on a deployed server.
+
+## Background live queue
+
+The browser's automatic mode posts to `POST /api/sessions/{sid}/audio/queue`.
+The response is HTTP 202 after audio and a sequence record are on disk, not after
+analysis. `GET /api/sessions/{sid}` includes `live_audio.pending` and the last
+accepted audio end time. This prevents a resumed recorder from reusing timestamps
+while accepted chunks are still processing. Uploads are idempotent by segment ID
+and must be contiguous in recording time; a gap, overlap or conflicting retry is
+rejected before it can change the ledger.
+
+Recognition/transcription uses bounded lookahead, while one session ledger lock
+applies results in sequence. A later chunk may finish recognition first but stays
+cached until every earlier chunk has been applied and analyzed. A failure blocks
+that sequence until Retry. Original audio, cached recognition and per-turn recovery
+keys survive restarts; startup resumes interrupted jobs. One backend process and
+persistent storage are required. The legacy synchronous audio endpoint remains
+available to old sessions, but cannot be mixed with the queue in the same recording.
+
+CPU inference remains a possible bottleneck. `PYANNOTE_DEVICE=auto` selects CUDA
+if available, otherwise CPU. Explicit `mps` is available for testing on supported
+Mac hosts. No classroom throughput or latency claim follows from mocked tests.
+Use the session timing logs and the actual-model smoke test to measure your host.
+
+### CPU measurement, November 15, 2026
+
+The actual-model smoke test passed on the existing assembled public two-voice
+fixture: all four annotated turns had 100% correctly assigned energetic frames.
+Recognition took 41.58 seconds including model loading for 18.1 seconds of
+conversation plus the reference prefix. The runtime reported neither CUDA nor
+MPS available. This confirms voice routing on that fixture, and also shows this
+CPU configuration is not fast enough for live speech. It is not a before/after
+speed benchmark or a classroom accuracy estimate. A supported GPU or faster
+recognition host is required before claiming reliable real-time throughput.
