@@ -96,15 +96,15 @@ test('one recording guides both opening introductions and then continues without
 test('pending opening audio saves both references before uploading the original introductions',async()=>{
  let pending=[{id:'intro0',sessionId:'pair',intro_index:0,start_ms:0,end_ms:6000,speaker:'',blob:new Blob(['first'])},
               {id:'intro1',sessionId:'pair',intro_index:1,start_ms:6000,end_ms:12000,speaker:'',blob:new Blob(['second'])}];
- const calls=[];const session={id:'pair',audio_pipeline:'local_huit',voices_ready:false};
+ const calls=[],introFlags=[];const session={id:'pair',audio_pipeline:'local_huit',voices_ready:false};
  const code=src.slice(src.indexOf('async function prepareOpeningVoices('),src.indexOf('async function checkRecovery('));
  const context=vm.createContext({session,sending:false,FormData,Blob,encodeURIComponent,automaticAudio:()=>true,
    dbOp:async(store,action,value)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==value);},
-   api:async url=>{calls.push(url);return {...session,voices_ready:url.endsWith('/voices/1')||url.endsWith('/audio/queue')};},
+   api:async(url,options)=>{calls.push(url);if(url.endsWith('/audio/queue'))introFlags.push(options.body.get('intro_index'));return {...session,voices_ready:url.endsWith('/voices/1')||url.endsWith('/audio/queue')};},
    controls(){},render(){},checkRecovery:async()=>{},$:()=>({textContent:''}),fail:error=>{throw error;}});
  await vm.runInContext(code+';uploadPending()',context);
  assert.deepEqual(calls,['/api/sessions/pair/voices/0','/api/sessions/pair/voices/1','/api/sessions/pair/audio/queue','/api/sessions/pair/audio/queue']);
- assert.equal(pending.length,0);assert.equal(context.session.voices_ready,true);
+ assert.equal(pending.length,0);assert.equal(context.session.voices_ready,true);assert.deepEqual(introFlags,['0','1']);
 });
 test('automatic speaker switching ignores clicks without rotating or changing selection',async()=>{
  const code=src.slice(src.indexOf('async function switchSpeaker('),src.indexOf("$('setupForm').onsubmit"));
@@ -224,4 +224,16 @@ test('pending uploads keep their original pipeline when the viewer changes sessi
  await vm.runInContext(code+';uploadPending()',context);
  assert.deepEqual(calls,['/api/sessions/pair/audio/queue','/api/sessions/pair/audio/queue']);
  assert.equal(context.session.id,'other');assert.equal(pending.length,0);
+});
+
+test('argument analysis excludes voice introductions while transcript retains them',()=>{
+ const session={participants:['Alex','Jordan'],utterances:[
+  {id:'u1',speaker:'Alex',text:'My name is Alex',start_ms:0,end_ms:6000,is_introduction:true},
+  {id:'u2',speaker:'Jordan',text:'My name is Jordan',start_ms:6000,end_ms:12000,is_introduction:true},
+  {id:'u3',speaker:'Alex',text:'300 units?',start_ms:12000,end_ms:13000},
+  {id:'u4',speaker:'Jordan',text:'Yes',start_ms:13000,end_ms:14000}],points:[],agreements:[],processed_through:'u4'};
+ const code=src.slice(src.indexOf('const median='),src.indexOf('function renderAnalysis('));
+ const data=vm.runInNewContext(code+';analysisData()',{session,issueLinks:()=>({replies:[],settles:new Map()})});
+ assert.equal(session.utterances.length,4);assert.equal(data.n,2);
+ assert.deepEqual(Array.from(data.u,u=>u.id),['u3','u4']);assert.deepEqual(Array.from(data.talk),[1000,1000]);
 });

@@ -214,20 +214,27 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             raise HTTPException(404, 'Unknown session') from None
 
     async def analyze(state):
+        analysis_state = copy.deepcopy(state)
+        analysis_state['utterances'] = [u for u in analysis_state['utterances'] if not u.get('is_introduction', False)]
+        # Keep setup speech in the recording/transcript, but never send it to the ledger.
+        if state['utterances'] and not analysis_state['utterances']:
+            state.update(status='idle', last_error=None, processed_through=state['utterances'][-1]['id'] if state['utterances'] else None)
+            store.save(state)
+            return state
         state.update(status='processing', last_error=None)
         store.save(state)
         raw = None
         model_output_valid = True
-        request_snapshot={k:copy.deepcopy(state[k]) for k in ('context','participants','utterances','points','agreements','overrides')}
+        request_snapshot={k:copy.deepcopy(analysis_state[k]) for k in ('context','participants','utterances','points','agreements','overrides')}
         metadata={'model':model.model,'prompt_version':PROMPT_VERSION,'mode':model.mode}
         try:
-            raw = await model.analyze(copy.deepcopy(state))
+            raw = await model.analyze(copy.deepcopy(analysis_state))
             try:
-                output = validate_prediction(raw, state)
+                output = validate_prediction(raw, analysis_state)
             except ValueError as invalid:
                 # Preserve rejected output, then allow one model repair. Never invent evidence.
-                store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':False, 'error':str(invalid), 'input':request_snapshot, 'repair_pending':True, **metadata})
-                repair_state = copy.deepcopy(state)
+                store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in analysis_state['utterances']], 'output':raw, 'valid':False, 'error':str(invalid), 'input':request_snapshot, 'repair_pending':True, **metadata})
+                repair_state = copy.deepcopy(analysis_state)
                 repair_state['validation_feedback'] = {'error':str(invalid), 'rejected_output':raw, 'instruction':'Return a complete corrected ledger. Use only actual supporting utterances; keep unsupported points unaddressed.'}
                 raw = await model.analyze(repair_state)
                 # Unsupported closure must never hide an outstanding point. Keep it
@@ -239,9 +246,9 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                         if isinstance(point, dict) and point.get('status') in ('addressed', 'partially_addressed') and not point.get('response_ids'):
                             point.update(status='unaddressed', needs_review=True)
                 drop_invalid_links(conservative)
-                output = validate_prediction(conservative, state)
+                output = validate_prediction(conservative, analysis_state)
                 model_output_valid = conservative == raw
-            close_settled(output, state['utterances'])
+            close_settled(output, analysis_state['utterances'])
             for collection in ('points', 'agreements'):
                 for record in output[collection]:
                     overrides = state['overrides'].get(record['id'], {})
@@ -252,19 +259,21 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             Prediction.model_validate(output)
             state.update(output)
             state.update(status='idle', last_error=None, processed_through=state['utterances'][-1]['id'] if state['utterances'] else None)
-            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'applied_output':output, 'valid':model_output_valid, 'applied_valid':True, 'input':request_snapshot, **metadata})
+            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in analysis_state['utterances']], 'output':raw, 'applied_output':output, 'valid':model_output_valid, 'applied_valid':True, 'input':request_snapshot, **metadata})
             store.log(state['id'], 'snapshots', {'state':copy.deepcopy(state), 'display_ready_at':now(), **metadata})
         except Exception as exc:
             message = str(exc) if isinstance(exc, ValueError) else 'Processing failed. Saved input is safe; retry.'
             state.update(status='error', last_error=message)
-            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in state['utterances']], 'output':raw, 'valid':False, 'error':message, 'input':request_snapshot, **metadata})
+            store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in analysis_state['utterances']], 'output':raw, 'valid':False, 'error':message, 'input':request_snapshot, **metadata})
         store.save(state)
         return state
 
-    def append_utterance(state, data, audio_file=None):
+    def append_utterance(state, data, audio_file=None, is_introduction=False):
         if data.speaker not in state['participants'] or data.end_ms < data.start_ms:
             raise HTTPException(422, 'Unknown speaker or invalid time range')
         item = dict(id=f"u{len(state['utterances'])+1}", **data.model_dump(), audio_file=audio_file)
+        if is_introduction:
+            item['is_introduction'] = True
         state['utterances'].append(item)
         store.log(state['id'], 'transcript', item)
         store.save(state)
@@ -392,6 +401,8 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                         end_ms=min(segment['end_ms'], segment['start_ms']+round(turn['end']*1000)))
                     item = dict(id=f"u{len(state['utterances'])+1}", **data.model_dump(),
                                 audio_file=segment['filename'], audio_turn_index=index, speaker_source='automatic')
+                    if segment.get('intro_index') is not None:
+                        item['is_introduction'] = True
                     state['utterances'].append(item)
                     store.save(state)
                     store.log(state['id'], 'transcript', item)
@@ -471,6 +482,8 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             segment = next((s for s in state['audio_segments'] if s['id'] == job['id']), None)
             if segment is None:
                 segment = {k: job[k] for k in ('id', 'filename', 'speaker', 'pipeline', 'start_ms', 'end_ms')}
+                if job.get('intro_index') is not None:
+                    segment['intro_index'] = job['intro_index']
                 state['audio_segments'].append(segment)
             for index, turn in enumerate(job['resolved_turns']):
                 if any(u.get('audio_file') == job['filename'] and u.get('audio_turn_index') == index for u in state['utterances']):
@@ -479,6 +492,8 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                             text=turn['text'], start_ms=job['start_ms']+round(turn['start']*1000),
                             end_ms=min(job['end_ms'], job['start_ms']+round(turn['end']*1000)),
                             audio_file=job['filename'], audio_turn_index=index, speaker_source='automatic')
+                if job.get('intro_index') is not None:
+                    item['is_introduction'] = True
                 state['utterances'].append(item)
                 # Segment, turn and recovery key are one atomic write before any external call.
                 store.save(state)
@@ -492,7 +507,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
     app.state.live_queue = live_queue
 
     @app.post('/api/sessions/{sid}/audio/queue', status_code=202)
-    async def queue_audio(sid: str, file: UploadFile=File(...), start_ms: int=Form(...), end_ms: int=Form(...), segment_id: str=Form(...)):
+    async def queue_audio(sid: str, file: UploadFile=File(...), start_ms: int=Form(...), end_ms: int=Form(...), segment_id: str=Form(...), intro_index: int | None=Form(None)):
         state = read(sid)
         if state.get('audio_pipeline', 'manual') != 'local_huit':
             raise HTTPException(422, 'Live voice recognition requires an automatic-speaker session.')
@@ -500,13 +515,15 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             raise HTTPException(409, 'Save both opening introductions before uploading conversation audio.')
         if state.get('replay_queue') or state.get('transcript_imported'):
             raise HTTPException(409, 'Start a new recording session for live audio.')
+        if intro_index is not None and intro_index not in (0, 1):
+            raise HTTPException(422, 'Introduction index must be 0 or 1')
         if start_ms < 0 or end_ms <= start_ms or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', segment_id):
             raise HTTPException(422, 'Invalid segment ID or time range')
         body = await file.read(25*1024*1024+1)
         if len(body)>25*1024*1024 or body[:4]!=b'RIFF' or body[8:12]!=b'WAVE':
             raise HTTPException(422, 'Upload an independently playable WAV under 25 MB')
         segment = dict(id=segment_id, filename=segment_id+'.wav', speaker=None, pipeline='local_huit',
-                       start_ms=start_ms, end_ms=end_ms, transcribed=False)
+                       start_ms=start_ms, end_ms=end_ms, transcribed=False, intro_index=intro_index)
         try:
             await live_queue.enqueue(sid, segment, body)
         except ValueError as exc:
@@ -514,11 +531,16 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         return live_queue.view(read(sid))
 
     @app.post('/api/sessions/{sid}/audio')
-    async def audio(sid: str, file: UploadFile=File(...), speaker: str=Form(''), start_ms: int=Form(...), end_ms: int=Form(...), segment_id: str=Form(...)):
+    async def audio(sid: str, file: UploadFile=File(...), speaker: str=Form(''), start_ms: int=Form(...), end_ms: int=Form(...), segment_id: str=Form(...), intro_index: int | None=Form(None)):
         state = read(sid)
         kind = state.get('audio_pipeline', 'manual')
         if live_queue.jobs(sid):
             raise HTTPException(409, 'Continue this recording through the live audio queue.')
+        existing_intro = next((segment for segment in state['audio_segments'] if segment['id'] == segment_id), None)
+        if existing_intro is not None and existing_intro.get('intro_index') != intro_index:
+            raise HTTPException(409, 'An existing audio segment cannot change its introduction marker')
+        if intro_index is not None and (kind == 'manual' or intro_index not in (0, 1) or (existing_intro is None and intro_index != len(state['audio_segments']))):
+            raise HTTPException(422, 'Only the first two automatic audio segments can be voice introductions')
         if (kind == 'manual' and speaker not in state['participants']) or start_ms < 0 or end_ms < start_ms or not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', segment_id):
             raise HTTPException(422, 'Invalid speaker, segment ID, or time range')
         body = await file.read(25*1024*1024+1)
@@ -535,7 +557,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             existing=next((s for s in state['audio_segments'] if s['id']==segment_id),None)
             if existing:
                 return state
-            segment=dict(id=segment_id, filename=filename, speaker=speaker if kind == 'manual' else None, pipeline=kind,start_ms=start_ms,end_ms=end_ms,transcribed=False)
+            segment=dict(id=segment_id, filename=filename, speaker=speaker if kind == 'manual' else None, pipeline=kind,start_ms=start_ms,end_ms=end_ms,transcribed=False, intro_index=intro_index)
             state['audio_segments'].append(segment)
             store.log(sid,'speaker_events',segment)
             store.save(state)
@@ -611,7 +633,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 if not item.get('utterance_id'):
                     # Queue marker and appended utterance are saved in one state write.
                     item['utterance_id']=f"u{len(state['utterances'])+1}"
-                    append_utterance(state,UtteranceInput.model_validate(item['source']))
+                    append_utterance(state,UtteranceInput.model_validate(item['source']), is_introduction=item['source'].get('is_introduction',False))
             else:
                 segment=next(s for s in state['audio_segments'] if s['id']==item['segment_id'])
                 if not segment['transcribed'] and not await transcribe_segment(state,segment):
@@ -689,7 +711,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             for path in store.directory(sid).rglob('*'):
                 if path.is_file() and path.suffix!='.tmp':
                     archive.write(path,str(path.relative_to(store.directory(sid))))
-            archive.writestr('transcript.txt','\n\n'.join(f"[{u['id']}] {u['speaker']} ({u['start_ms']/1000:.1f}s): {u['text']}" for u in state['utterances']))
+            archive.writestr('transcript.txt','\n\n'.join(f"[{u['id']}] {u['speaker']} ({u['start_ms']/1000:.1f}s){' [voice introduction]' if u.get('is_introduction') else ''}: {u['text']}" for u in state['utterances']))
         stream.seek(0)
         return StreamingResponse(stream,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="{sid}.zip"'})
 

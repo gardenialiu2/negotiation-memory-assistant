@@ -56,8 +56,8 @@ class LiveAudioQueue:
             if path.exists() and path.read_bytes() != body:
                 raise ValueError('Segment ID already belongs to different audio')
             if previous:
-                if any(previous[k] != segment[k] for k in ('start_ms', 'end_ms', 'pipeline')):
-                    raise ValueError('Segment ID already belongs to different recording times')
+                if any(previous.get(k) != segment.get(k) for k in ('start_ms', 'end_ms', 'pipeline', 'intro_index')):
+                    raise ValueError('Segment ID already belongs to different recording times or purpose')
                 self.start(sid)
                 return
             state = self.store.read(sid)
@@ -67,6 +67,8 @@ class LiveAudioQueue:
                 raise ValueError('Audio must be uploaded in recording order, without gaps or overlaps')
             if any(s['id'] == segment['id'] for s in state['audio_segments']):
                 raise ValueError('Segment ID already belongs to a previous recording')
+            if segment.get('intro_index') is not None and (segment['intro_index'] != len(jobs) or len(jobs) > 1 or (not jobs and state['audio_segments'])):
+                raise ValueError('Only the first two automatic audio chunks can be voice introductions')
             if len([j for j in jobs if j['stage'] != 'done']) >= 32:
                 raise ValueError('Server audio queue is full. Audio remains in your browser; retry uploads after processing catches up.')
             # Persist original bytes before acknowledging. A dropped response can be retried by ID.

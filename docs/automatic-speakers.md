@@ -43,8 +43,9 @@ of that same recording, follow the opening prompts: first participant says their
 name and role alone for six seconds, then the second does the same. Keep the other
 person silent during each introduction. Continue the conversation immediately
 afterwards; the microphone never stops between introductions and conversation.
-The opening turns stay in the original audio and are transcribed like later turns,
-so negotiation analysis sees the names and roles. The voice-to-name mapping uses
+The opening turns stay in the original audio and transcript, with a Voice setup
+label. They are excluded from the argument model, points, agreements and analysis
+charts. Participant names and roles still come from the session setup fields. The voice-to-name mapping uses
 the entered participant order, not an unverified inference from spoken names.
 Automatic modes hide the recurring speaker buttons and disable their shortcuts.
 Manual text entry has its own speaker dropdown; speaker corrections remain available.
@@ -238,3 +239,21 @@ MPS available. This confirms voice routing on that fixture, and also shows this
 CPU configuration is not fast enough for live speech. It is not a before/after
 speed benchmark or a classroom accuracy estimate. A supported GPU or faster
 recognition host is required before claiming reliable real-time throughput.
+
+## Introduction evidence boundary
+
+The browser marks its two opening audio chunks with `intro_index` 0 and 1. The
+backend persists that marker and tags their transcript turns `is_introduction`.
+Only the first two automatic audio chunks can receive this marker. A duplicate
+upload cannot change its purpose, and later conversation chunks cannot be hidden
+as introductions. No phrase matching or model guess determines this boundary.
+
+Before ledger analysis and validation, setup turns are removed from the model's
+utterance list. Introduction-only input completes without a ledger call. The full
+transcript and original WAV remain available, and processed-through accounting
+still includes setup so the ending recap does not wait forever. Retry and both
+replay modes preserve the exclusion. JSON exports retain `is_introduction`; text
+exports use `Name (0.0s) [voice introduction]: ...`, which transcript import also
+understands. Older recordings without an explicit marker are not reclassified by
+guessing which speech was an introduction; start a fresh automatic session for
+this behavior.

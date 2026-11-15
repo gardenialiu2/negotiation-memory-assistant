@@ -662,3 +662,5 @@ dialog>*:not(.dialog-header),#correctionForm>*:not(.dialog-header){margin-left:2
 .tool-foot{overflow-wrap:anywhere}
 .capture-center{flex-wrap:wrap;justify-content:center}
 .capture-state{flex-wrap:wrap;white-space:normal}
+
+.intro-tag{font:500 11px/1.4 var(--font);color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:2px 7px;white-space:nowrap}

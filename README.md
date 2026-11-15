@@ -60,7 +60,8 @@ do not establish live tunnel connectivity, microphone quality, or LLM accuracy.
 
 New sessions use **Pyannote speaker detection + HUIT**. Start recording once: each participant says their name and role during a guided
 opening turn, then the conversation continues without switching speaker buttons.
-Those opening turns stay in the recording and transcript. The local option needs
+Those opening turns stay in the recording and transcript, labeled Voice setup,
+but are excluded from points, agreements and analysis charts. The local option needs
 optional Pyannote dependencies and model access.
 Existing sessions retain their original manual-speaker behavior.
 
@@ -86,6 +87,8 @@ object with an `utterances` array (including exported `state.json`). Names must
 match the session participants exactly. Timestamps are optional; untimed turns
 keep zero timestamps, so duration-based measures are unavailable for those turns.
 Only transcript turns are imported; agreements and point statuses are reanalyzed.
+The `is_introduction` JSON flag and exported `[voice introduction]` text marker
+preserve voice-setup exclusions when a saved transcript is imported again.
 The original source is included in the session ZIP. Live analysis uses HUIT;
 demo mode still produces placeholder interpretations.
 

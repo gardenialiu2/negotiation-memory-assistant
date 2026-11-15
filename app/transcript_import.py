@@ -24,16 +24,18 @@ def parse_transcript(content, participants):
         for index, row in enumerate(rows, 1):
             if not isinstance(row, dict):
                 raise ValueError(f'Turn {index} must be an object.')
-            turns.append({k: row[k] for k in ('speaker', 'text', 'start_ms', 'end_ms') if k in row})
+            turns.append({k: row[k] for k in ('speaker', 'text', 'start_ms', 'end_ms', 'is_introduction') if k in row})
     else:
         labels = '|'.join(re.escape(name) for name in sorted(participants, key=len, reverse=True))
-        header = re.compile(rf'^(?:\[u\d+\]\s*)?(?P<speaker>{labels})(?:\s+\((?P<seconds>\d+(?:\.\d+)?)s\))?\s*:\s*(?P<text>.*)$')
+        header = re.compile(rf'^(?:\[u\d+\]\s*)?(?P<speaker>{labels})(?:\s+\((?P<seconds>\d+(?:\.\d+)?)s\))?(?:\s+\[(?P<introduction>voice introduction)\])?\s*:\s*(?P<text>.*)$')
         for number, line in enumerate(content.splitlines(), 1):
             if not line.strip():
                 continue
             match = header.match(line.strip())
             if match:
                 turn = dict(speaker=match['speaker'], text=match['text'])
+                if match['introduction']:
+                    turn['is_introduction'] = True
                 if match['seconds'] is not None:
                     turn['start_ms'] = turn['end_ms'] = round(float(match['seconds']) * 1000)
                 turns.append(turn)
@@ -49,6 +51,8 @@ def parse_transcript(content, participants):
             raise ValueError(f'Turn {index}: speaker must match one of the two participant names.')
         if not isinstance(turn.get('text'), str) or not turn['text'].strip():
             raise ValueError(f'Turn {index}: text cannot be empty.')
+        if 'is_introduction' in turn and type(turn['is_introduction']) is not bool:
+            raise ValueError(f'Turn {index}: is_introduction must be true or false.')
         turn['text'] = turn['text'].strip()
         # Untimed text keeps zero timestamps rather than invented speech durations.
         for key in ('start_ms', 'end_ms'):

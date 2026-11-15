@@ -86,7 +86,7 @@ function renderTranscript(){
   const list=$('utterances'),all=session.utterances||[];
   const key=JSON.stringify([session.id,all]);
   if(list.dataset.transcriptKey!==key){
-    list.innerHTML=all.map((u,i)=>utteranceHTML(u,all[i-1]?.speaker===u.speaker)).join('')||'<div class="conversation-empty">Your conversation will appear here.<br><span>Start recording or import a transcript under Tools.</span></div>';
+    list.innerHTML=all.map((u,i)=>utteranceHTML(u,all[i-1]?.speaker===u.speaker&&!!all[i-1]?.is_introduction===!!u.is_introduction)).join('')||'<div class="conversation-empty">Your conversation will appear here.<br><span>Start recording or import a transcript under Tools.</span></div>';
     list.dataset.transcriptKey=key;
     list.scrollTop=list.scrollHeight;
   }
@@ -100,7 +100,7 @@ function renderTranscript(){
 function reviewHTML(record){return `${record.needs_review?'<span class="review" title="The model’s interpretation is provisional. Check the evidence.">Needs review</span>':''}${record.manual_override||record.corrected||session?.overrides?.[record.id]?'<span class="review corrected">Corrected by hand</span>':''}`;}
 function rowMenu(type,id){return `<details class="row-menu"><summary aria-label="More options" title="More options"><svg class="ico"><use href="#i-more"/></svg></summary><div class="menu"><button data-evidence="${type}:${esc(id)}">View evidence</button><button data-correct="${type}:${esc(id)}">${type==='point'?'Correct this point':'Correct these terms'}</button></div></details>`;}
 function agreementHTML(a){const flags=reviewHTML(a);return `<article class="agreement"><span class="num" aria-hidden="true">✓</span><div class="issue-body"><button class="point-text" data-evidence="agreement:${esc(a.id)}" title="View evidence">${esc(a.terms)}</button>${flags?`<div class="point-meta">${flags}</div>`:''}</div>${rowMenu('agreement',a.id)}</article>`;}
-function utteranceHTML(u,continued=false,role=''){const side=u.speaker===session.participants[1]?'right':'left';const auto=u.speaker_source==='content'?'<span class="auto" title="Speaker worked out from what was said, not from the speaker button. Use Details to change it.">auto</span>':'';return `<article class="utterance message-${side}${continued?' continued':''}">${role?`<div class="turn-role">${role}</div>`:''}<div class="meta"><strong>${esc(shortName(u.speaker))}</strong><span>${time(u.start_ms)}</span>${auto}</div><div class="message-bubble"><p>${esc(u.text)}</p></div><details class="message-details"><summary>Details</summary><div class="meta">${esc(u.id)} · ${time(u.start_ms)}–${time(u.end_ms)}</div>${u.audio_file?`<audio controls preload="none" src="/api/sessions/${encodeURIComponent(session.id)}/audio/${encodeURIComponent(u.audio_file)}"></audio>`:''}<button class="link" data-correct="utterance:${esc(u.id)}">Edit text or speaker</button></details></article>`;}
+function utteranceHTML(u,continued=false,role=''){const side=u.speaker===session.participants[1]?'right':'left';const auto=u.speaker_source==='content'?'<span class="auto" title="Speaker worked out from what was said, not from the speaker button. Use Details to change it.">auto</span>':'';return `<article class="utterance message-${side}${continued?' continued':''}">${role?`<div class="turn-role">${role}</div>`:''}<div class="meta"><strong>${esc(shortName(u.speaker))}</strong><span>${time(u.start_ms)}</span>${auto}${u.is_introduction?'<span class="intro-tag" title="Kept in the transcript, excluded from points and agreements">Voice setup</span>':''}</div><div class="message-bubble"><p>${esc(u.text)}</p></div><details class="message-details"><summary>Details</summary><div class="meta">${esc(u.id)} · ${time(u.start_ms)}–${time(u.end_ms)}</div>${u.audio_file?`<audio controls preload="none" src="/api/sessions/${encodeURIComponent(session.id)}/audio/${encodeURIComponent(u.audio_file)}"></audio>`:''}<button class="link" data-correct="utterance:${esc(u.id)}">Edit text or speaker</button></details></article>`;}
 
 function findRecord(type,id){return (type==='point'?session.points:type==='agreement'?session.agreements:session.utterances)?.find(x=>x.id===id);}
 function evidence(type,id){const record=findRecord(type,id);if(!record)return;evidenceIds=[...new Set([...(record.evidence_ids||[]),...(record.response_ids||[])])];$('evidenceTitle').textContent=record.description||record.terms||'Evidence';const rows=(session.utterances||[]).filter(u=>evidenceIds.includes(u.id));const roleOf=u=>type==='agreement'?'':(record.evidence_ids||[]).includes(u.id)?'Point raised':'Reply';$('evidenceContent').innerHTML=rows.map(u=>utteranceHTML(u,false,roleOf(u))).join('')||'<p>No supporting transcript evidence has been attached.</p>';if(type==='point'&&record.status==='unaddressed')$('evidenceContent').insertAdjacentHTML('beforeend',`<p class="muted">No addressing response identified through ${esc(session.processed_through||'the current analyzed transcript')}.</p>`);$('evidenceDialog').showModal();}
@@ -135,6 +135,7 @@ async function uploadPending(){
       const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);
       for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));
       form.append('segment_id',item.id);
+      if(item.intro_index!=null)form.append('intro_index',String(item.intro_index));
       const result=await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio${queued?'/queue':''}`,{method:'POST',body:form});
       if(session?.id===item.sessionId){session=result;render();}
       await dbOp('pending','delete',item.id);
@@ -183,7 +184,7 @@ $('previewTranscript').onclick=guard(async()=>{
   const result=await api(`/api/sessions/${id}/transcript/preview`,{method:'POST',body:JSON.stringify({content})});
   if(session?.id!==id||$('transcriptText').value!==content)return;
   transcriptPreview={id,content};
-  $('importPreview').textContent=`${result.utterances.length} turns ready to import. Review speakers and text:\n\n`+result.utterances.map(u=>`${u.speaker}: ${u.text}`).join('\n\n');
+  $('importPreview').textContent=`${result.utterances.length} turns ready to import. Review speakers and text:\n\n`+result.utterances.map(u=>`${u.speaker}${u.is_introduction?' [voice introduction]':''}: ${u.text}`).join('\n\n');
   $('importPreview').hidden=false;$('importTranscript').disabled=false;
 });
 $('importForm').onsubmit=guard(async e=>{
@@ -245,7 +246,7 @@ const shortName=s=>{const f=x=>String(x).replace(/\s*\(.*\)\s*$/,'')||String(x);
   if(P.length===2&&f(P[0])===f(P[1])){const r=String(s).match(/\((.*)\)\s*$/);return r?r[1].replace(/^./,c=>c.toUpperCase()):String(s);}return f(s);};
 const STATUS={unaddressed:'Unaddressed',partially_addressed:'Partially addressed',addressed:'Addressed'};
 function analysisData(){
-  const u=session.utterances||[],P=session.participants,n=u.length,idx=new Map(u.map((x,i)=>[x.id,i]));
+  const u=(session.utterances||[]).filter(x=>!x.is_introduction),P=session.participants,n=u.length,idx=new Map(u.map((x,i)=>[x.id,i]));
   const at=ids=>(ids||[]).map(id=>idx.get(id)).filter(i=>i!=null).sort((a,b)=>a-b);
   const processed=session.processed_through&&idx.has(session.processed_through)?idx.get(session.processed_through)+1:0;
   const last=Math.max(0,(processed||n)-1);
