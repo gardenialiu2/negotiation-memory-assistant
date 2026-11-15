@@ -127,3 +127,12 @@ The model preloads at server startup in configured live mode and remains loaded 
 and analysis timings are written to session-local `recognition_timings.jsonl` and
 `audio_timings.jsonl`. Shorter chunks and concurrent requests reduce waiting, but
 real-time performance still depends on the hosting machine and HUIT latency.
+
+## Updating the shared site and validating capacity
+
+A Cloudflare quick-tunnel link forwards to the running host; pushing a branch does
+not redeploy that host. See [live rollout and validation](docs/live-validation.md)
+for the safe host updater, actual CPU measurements, two-person rehearsal and GPU
+benchmark commands. `./update-live.command` must run on the hosting computer after
+active sessions have finished and the old tunnel is stopped. It produces a new
+public URL. The current CPU measurements do not establish classroom capacity.
