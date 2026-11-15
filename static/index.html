@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=25">
+<link rel="stylesheet" href="/static/style.css?v=26">
 </head>
 <body>
 <!-- Icon set: drawn for this app, 20px grid, 1.6px stroke -->
@@ -72,6 +72,7 @@
       <details class="session-tools">
         <summary title="Session tools"><svg class="ico"><use href="#i-tools"/></svg><span>Tools</span></summary>
         <div class="tools-grid">
+          <div class="tools-panel-header"><h2>Session tools</h2><span class="tools-scroll-hint">Scroll for more ↓</span><button id="closeTools" class="icon ghost" type="button" aria-label="Close session tools">✕</button></div>
           <section class="tool mic-tool">
             <h3>Microphone</h3>
             <div class="mic-row"><label class="mic-select"><svg class="ico"><use href="#i-mic"/></svg><span class="sr-only">Microphone</span><select id="microphone"><option value="">Default microphone</option></select></label><button id="refreshDevices" class="icon" type="button" aria-label="Refresh microphone list" title="Refresh microphone list"><svg class="ico"><use href="#i-refresh"/></svg></button></div>
@@ -141,6 +142,12 @@
 <section id="workspace" hidden>
   <div id="error" role="alert" hidden></div>
   <div id="recovery" class="notice" hidden><span>Audio from an interrupted recording is saved in this browser.</span><button id="recover">Recover and upload</button></div>
+
+  <section id="automaticVoices" class="voice-setup" hidden aria-labelledby="voiceSetupHeading">
+    <h2 id="voiceSetupHeading">Before recording: introduce each voice</h2>
+    <p id="voiceStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="voice-setup-help">When recording starts, each person gets a six-second turn to say their name and role. Follow the name on screen; the other person stays quiet.</p>
+  </section>
 
   <!-- Entrance: what the tool does, an audio check, then recording -->
   <section id="entrance" class="entrance" aria-labelledby="entranceHeading">
@@ -217,8 +224,7 @@
 
   <section class="capture" aria-label="Recording controls">
     <div class="capture-center">
-      <div class="capture-state"><span id="recordDot" class="dot"></span><strong id="captureStatus">Not recording yet</strong><span id="elapsed" class="muted"></span><span id="savedStatus" class="saved"></span></div>
-      <div id="automaticVoices" hidden><span id="voiceStatus" role="status"></span></div>
+      <div class="capture-state"><span id="recordDot" class="dot"></span><strong id="captureStatus">Not recording yet</strong><span id="elapsed" class="muted"></span><span id="savedStatus" class="saved"></span><span id="speakerMode" class="speaker-mode"></span></div>
       <div class="record-controls">
         <button id="record" class="record">Start recording</button>
         <button id="pause" class="secondary" hidden>Pause</button>
@@ -254,6 +260,6 @@
     <button class="primary">Save correction</button>
   </form>
 </dialog>
-<script src="/static/app.js?v=25" defer></script>
+<script src="/static/app.js?v=26" defer></script>
 </body>
 </html>

@@ -108,12 +108,12 @@ body:has(#workspace[hidden]) .session-bar{display:none}
 .session-tools>summary::-webkit-details-marker{display:none}
 .session-actions .secondary:hover,.session-tools>summary:hover,.session-tools[open]>summary{color:var(--ink);background:var(--glass-2)}
 .session-tools{position:relative}
-.tools-grid{position:absolute;right:0;top:calc(100% + 10px);z-index:40;width:560px;max-width:calc(100vw - 32px);display:grid;grid-template-columns:1fr 1fr;background:var(--bg-solid);border:1px solid var(--line-strong);border-radius:var(--r-l);box-shadow:var(--shadow),0 30px 70px -24px rgba(0,0,0,.4)}
-body:not([data-stage=ended]) .tools-grid{width:300px;grid-template-columns:1fr}
-.tool{padding:18px;display:grid;gap:10px;align-content:start}
-.tool+.tool{border-left:1px solid var(--line)}
+.tools-grid{position:fixed;right:auto;top:64px;z-index:40;width:560px;max-width:calc(100vw - 24px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--bg-solid);border:1px solid var(--line-strong);border-radius:var(--r-l);box-shadow:var(--shadow),0 30px 70px -24px rgba(0,0,0,.4)}
+body:not([data-stage=ended]) #textForm{grid-column:1/-1}
+.tool{min-width:0;padding:18px;display:grid;gap:10px;align-content:start}
+.tool+.tool{border-top:1px solid var(--line)}
 .tool h3{font-size:var(--t-ui)}
-.mic-tool{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.mic-tool{grid-column:1/-1}
 .mic-tool+.tool{border-left:0}
 .mic-row{display:flex;align-items:center;gap:6px}
 .mic-select{flex:1;min-width:0;display:flex;align-items:center;gap:8px;margin:0;color:var(--muted)}
@@ -475,7 +475,7 @@ dialog>*:not(.dialog-header),#correctionForm>*:not(.dialog-header){margin-left:2
   .session-id{flex:1 1 60%}
   .view-tabs{order:5;flex:0 0 100%;height:40px;border-top:1px solid var(--line)}
   .view-tabs button{flex:1;padding:0 4px}
-  .tools-grid{position:fixed;left:16px;right:16px;top:auto;width:auto!important;grid-template-columns:1fr}
+  .tools-grid{grid-template-columns:minmax(0,1fr)}
   .tool+.tool{border-left:0;border-top:1px solid var(--line)}
   .negotiation-layout{display:flex;flex-direction:column;min-height:0}
   .board{border-right:0}
@@ -515,9 +515,13 @@ dialog>*:not(.dialog-header),#correctionForm>*:not(.dialog-header){margin-left:2
 }
 
 /* Transcript import and automatic speaker prompts. */
-.tools-grid{max-height:calc(100dvh - 100px);overflow-y:auto}
+.tools-grid{max-height:calc(100dvh - 80px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin}
 #importForm{grid-column:1 / -1}
-#automaticVoices{font:500 var(--t-label)/1.4 var(--font);color:var(--ink-2);text-align:center}
+.voice-setup{flex:none;margin:12px var(--gutter) 0;padding:16px 20px;border:1px solid var(--a-line);border-radius:16px;background:var(--a-tint);color:var(--ink)}
+.voice-setup h2{font:500 20px/1.3 var(--font);margin:0 0 8px}
+#voiceStatus{font:500 17px/1.5 var(--font);overflow-wrap:anywhere}
+.voice-setup-help{margin-top:8px;color:var(--ink-2);font-size:13px;line-height:1.45}
+.speaker-mode{padding:3px 8px;border:1px solid var(--line-strong);border-radius:999px;font-size:11px}
 
 /* ---------- Transcript and evidence as a chat: one bubble per turn, each person on their own side ---------- */
 .utterance,.message-right{display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:min(68%,720px);text-align:left}
@@ -646,3 +650,15 @@ dialog>*:not(.dialog-header),#correctionForm>*:not(.dialog-header){margin-left:2
 .recap-section>h3{font:500 20px/1.3 var(--font);letter-spacing:-.02em}
 .recap-section>.recap-list{margin-top:16px}
 .recap-section .recap-sides{margin-top:18px}
+
+/* Tools can exceed a short screen; keep their header, scroll hint and close control visible. */
+.tools-panel-header{grid-column:1/-1;position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 18px;background:var(--bg-solid);border-bottom:1px solid var(--line)}
+.tools-panel-header h2{font:500 16px/1.3 var(--font);margin-right:auto}
+.tools-panel-header .icon{flex:none;width:32px;height:32px}
+.tools-scroll-hint{display:none;color:var(--muted);font-size:12px;white-space:nowrap}
+.session-tools[data-scrollable] .tools-scroll-hint{display:inline}
+.tool input,.tool select,.tool textarea{max-width:100%;min-width:0}
+.tool button,.tool-buttons button{max-width:100%;height:auto;min-height:38px;white-space:normal;line-height:1.35;padding:9px 12px;text-align:center}
+.tool-foot{overflow-wrap:anywhere}
+.capture-center{flex-wrap:wrap;justify-content:center}
+.capture-state{flex-wrap:wrap;white-space:normal}

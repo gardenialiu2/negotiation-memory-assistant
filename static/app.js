@@ -16,8 +16,9 @@ const guard = fn => async(...args)=>{try{await fn(...args);}catch(e){fail(e);}};
 function speakerName(){return session.participants[selected];}
 function automaticAudio(){return session && session.audio_pipeline && session.audio_pipeline!=='manual';}
 function configureVoiceControls(){
-  const auto=automaticAudio();$('automaticVoices').hidden=!auto;document.querySelector('.entrance-hint').textContent=auto?'Start with each person saying their name and role. The conversation then continues without selecting speakers.':'Tap a name at the top of its column when that person starts speaking, or press 1 or 2.';
+  const auto=automaticAudio();$('automaticVoices').hidden=!auto||(session.voices_ready&&!openingPrompt);$('speakerMode').textContent=auto?'Automatic speakers':'Manual speakers';document.querySelector('.entrance-hint').textContent=auto?'Start with each person saying their name and role. The conversation then continues without selecting speakers.':'This session uses manual speaker selection. Tap a name when that person starts speaking, or press 1 or 2. Voice introductions are available in a new automatic-speaker session.';
   const problem=pipelineConfig[session.audio_pipeline]?.problem;
+  $('voiceSetupHeading').textContent=problem?'Speaker recognition needs setup':recording?'Introduce your voices':'Before recording: introduce each voice';
   $('voiceStatus').textContent=problem||openingPrompt||(session.voices_ready?'Speakers detected automatically':recording?'Saving opening introductions · continue recording':'Start recording. Each person will introduce their name and role in turn.');
   if(auto)$('record').disabled=busy||!!problem;$('entranceRecord').disabled=busy||(auto&&!!problem);
 }
@@ -204,6 +205,25 @@ window.addEventListener('beforeunload',e=>{if(recording){e.preventDefault();e.re
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording)$('savedStatus').textContent='Keep this tab active while recording; background capture may be interrupted.';});
 setInterval(()=>{if(session)refresh().catch(e=>{ $('analysisStatus').textContent=`Connection interrupted · ${e.message}`; });},1000);
 guard(async()=>{await dbReady;const config=await api('/api/config');pipelineConfig=config.audio_pipelines||{};$('audioPipeline').value=config.default_audio_pipeline||'local_huit';showPipelineInfo();const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent='Demo mode';pill.hidden=config.mode==='live';$('modelInfo').textContent=config.mode==='live'?`Live: audio and text go to HUIT for transcription and analysis (${config.model||'model not set'}, prompt ${config.prompt_version}).`:'Demo mode: nothing leaves this laptop, and the analysis is placeholder text.';$('transcriptionNote').hidden=!!config.transcription_configured;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
+
+/* ---------- Session tools: fit the current viewport and keep all controls reachable ---------- */
+const toolsMenu=document.querySelector('.session-tools'),toolsPanel=toolsMenu.querySelector('.tools-grid');
+function positionTools(){
+  if(!toolsMenu.open)return;
+  const anchor=toolsMenu.querySelector('summary').getBoundingClientRect();
+  const vw=window.visualViewport?.width||innerWidth,vh=window.visualViewport?.height||innerHeight;
+  const width=Math.min(560,vw-24),left=Math.max(12,Math.min(anchor.right-width,vw-width-12));
+  const top=Math.max(12,Math.min(anchor.bottom+8,vh-140));
+  toolsPanel.style.width=`${width}px`;toolsPanel.style.left=`${left}px`;toolsPanel.style.top=`${top}px`;
+  toolsPanel.style.maxHeight=`${Math.max(100,vh-top-12)}px`;
+  toolsMenu.toggleAttribute('data-scrollable',toolsPanel.scrollHeight>toolsPanel.clientHeight+1);
+}
+toolsMenu.addEventListener('toggle',()=>{if(toolsMenu.open){toolsPanel.scrollTop=0;positionTools();}});
+window.addEventListener('resize',positionTools);window.visualViewport?.addEventListener('resize',positionTools);
+function closeTools(){toolsMenu.open=false;toolsMenu.querySelector('summary').focus();}
+$('closeTools').onclick=closeTools;
+document.addEventListener('click',e=>{if(toolsMenu.open&&!toolsMenu.contains(e.target))toolsMenu.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toolsMenu.open){e.preventDefault();closeTools();}});
 
 /* ---------- Home link ---------- */
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();if(session)startOver();});
