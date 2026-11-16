@@ -2,7 +2,7 @@
 # Run from inside the existing repository on the computer hosting the tunnel.
 set -eu
 cd "$(dirname "$0")"
-branch='feat/automatic-speakers-transcript-import'
+branch='main'
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   echo 'Put this updater inside your existing negotiation-memory-assistant folder, then run it again.'
   exit 1
