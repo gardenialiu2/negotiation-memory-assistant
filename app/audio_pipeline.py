@@ -1,7 +1,7 @@
 """Pyannote speaker detection with HUIT transcription.
 
-Each request includes session-specific opening references to anchor arbitrary
-cluster labels. Only the original conversation audio becomes transcript evidence.
+Live transcription uses full audio chunks in parallel with cached voice embeddings.
+The legacy cropped-diarization adapter remains for providers without timed ASR.
 """
 import asyncio
 import array
@@ -113,6 +113,7 @@ class AudioPipelines:
         self.provider = provider
         self.pipeline = None
         self.device = None
+        self.voice_cache = {}
         self.transcription_slots = asyncio.Semaphore(3)
         self.model_lock = threading.Lock()
         # Local inference is bounded across groups and never blocks the event loop.
@@ -164,6 +165,84 @@ class AudioPipelines:
             return [{'start': float(turn.start), 'end': float(turn.end), 'speaker': str(label)}
                     for turn, label in output.exclusive_speaker_diarization]
 
+    def _voice_windows(self, folder, path):
+        """Use enrolled embeddings directly; no repeated diarization/clustering.
+
+        Pyannote 4's pipeline embedding inference accepts mono waveform batches.
+        Cache references by content, not by speaker name, to isolate sessions and retries.
+        """
+        import hashlib
+        import numpy as np
+        import torch
+        import torchaudio
+        with self.model_lock:
+            self._ensure_pipeline()
+            if self.device == 'cpu':
+                torch.set_num_threads(int(os.getenv('PYANNOTE_CPU_THREADS', '2')))
+            embedding = self.pipeline._embedding
+            def waveform(file):
+                rate, pcm = read_wav(file)
+                samples = array.array('h', pcm)
+                if sys.byteorder != 'little': samples.byteswap()
+                value = torch.tensor(samples, dtype=torch.float32).unsqueeze(0) / 32768
+                if rate != embedding.sample_rate:
+                    value = torchaudio.functional.resample(value, rate, embedding.sample_rate)
+                return value
+            references = [folder/'voices'/f'{i}.wav' for i in range(2)]
+            key = (str(folder.resolve()), *(hashlib.sha256(p.read_bytes()).hexdigest() for p in references))
+            if key not in self.voice_cache:
+                vectors = np.vstack([embedding(waveform(p).unsqueeze(0)) for p in references])
+                vectors /= np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-10)
+                if len(self.voice_cache) >= 128: self.voice_cache.pop(next(iter(self.voice_cache)))
+                self.voice_cache[key] = vectors
+            references = self.voice_cache[key]
+            # Similar enrollment samples cannot establish two distinct identities.
+            distinct = np.isfinite(references).all() and float(references[0] @ references[1]) < .85
+            x = waveform(path); rate = embedding.sample_rate
+            n = x.shape[-1]; width = 2*rate; step = rate//2
+            windows, times = [], []
+            for offset in range(0, n, step):
+                offset = min(offset, max(0, n-width)); end = min(n, offset+width)
+                sample = x[:, offset:end]
+                windows.append(torch.nn.functional.pad(sample, (0, width-sample.shape[-1])))
+                times.append((offset/rate, end/rate))
+                if end == n: break
+            scores = []
+            for offset in range(0, len(windows), 8):
+                vectors = embedding(torch.stack(windows[offset:offset+8]))
+                vectors /= np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-10)
+                scores.extend((vectors @ references.T).tolist())
+            return [dict(start=a, end=b, scores=s if distinct else [0, 0])
+                    for (a, b), s in zip(times, scores)]
+
+    async def _transcribe_complete(self, folder, path):
+        rate, pcm = read_wav(path); duration = len(pcm)/(2*rate)
+        started = time.perf_counter()
+        async def recognize():
+            async with self.local_slots:
+                try:
+                    return await asyncio.to_thread(self._voice_windows, folder, path)
+                except (ValueError, RuntimeError) as exc:
+                    # Recognition failure must never discard a successful transcript.
+                    with (folder/'recognition_timings.jsonl').open('a') as log:
+                        log.write(json.dumps(dict(audio_file=path.name, speaker_warning=str(exc)))+'\n')
+                    return []
+        async def transcribe():
+            async with self.transcription_slots:
+                return await self.provider.transcribe_timed(path)
+        tasks = [asyncio.create_task(recognize()), asyncio.create_task(transcribe())]
+        try:
+            windows, words = await asyncio.gather(*tasks)
+        finally:
+            for task in tasks:
+                if not task.done(): task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+        turns = timed_turns(words, windows, duration)
+        with (folder/'recognition_timings.jsonl').open('a') as log:
+            log.write(json.dumps(dict(audio_file=path.name, audio_s=duration, device=self.device,
+                strategy='cached_voice_embeddings_full_chunk_asr', total_s=round(time.perf_counter()-started, 3)))+'\n')
+        return turns
+
     async def transcribe(self, kind, folder, path):
         if kind != 'local_huit':
             raise ValueError('Unknown automatic audio pipeline.')
@@ -172,6 +251,8 @@ class AudioPipelines:
             raise ValueError(problem)
         if not all((folder/'voices'/f'{i}.wav').is_file() for i in range(2)):
             raise ValueError('Both opening introductions must finish saving before automatic transcription can start.')
+        if hasattr(self.provider, 'transcribe_timed'):
+            return await self._transcribe_complete(folder, path)
         started = time.perf_counter()
         rate, pcm, durations, prefix = reference_audio(folder, path)
         async with self.local_slots:
@@ -213,3 +294,54 @@ class AudioPipelines:
         with (folder/'recognition_timings.jsonl').open('a') as log:
             log.write(json.dumps(metrics)+'\n')
         return [turn for turn in turns if turn['text']]
+
+
+def timed_turns(words, windows, duration):
+    """Keep every ASR word even when voice identity is unavailable or uncertain."""
+    import math
+    import re
+    turns = []
+    previous_end = 0
+    for word in words:
+        text = str(word.get('text', '')).strip()
+        if not text: continue
+        start = max(previous_end, float(word['start']))
+        end = min(duration, float(word['end']) if word.get('end') is not None else duration)
+        if math.isfinite(start) and math.isfinite(end) and 0 <= end <= duration and end <= start:
+            if turns:
+                turns[-1]['text'] = re.sub(r'\s+([,.;:!?])', r'\1', turns[-1]['text']+' '+text)
+                continue
+            end = min(duration, start+.001)
+        if not (math.isfinite(start) and math.isfinite(end) and 0 <= start < end <= duration):
+            raise ValueError('Transcription returned invalid word timestamps. Audio is saved; retry.')
+        midpoint = (start+end)/2
+        candidates = [w for w in windows if w['start'] <= midpoint <= w['end']]
+        window = min(candidates, key=lambda w: abs((w['start']+w['end'])/2-midpoint)) if candidates else None
+        def confident(scores):
+            if not all(math.isfinite(s) for s in scores): return None
+            best = max(range(2), key=lambda i: scores[i])
+            return best if scores[best] >= .25 and abs(scores[0]-scores[1]) >= .08 else None
+        speaker = confident(window['scores']) if window else None
+        if end-start >= 1.2:
+            # Some gateways supply phrase timestamps, not word timestamps. A phrase
+            # may begin in silence, so inspect its interval rather than only its center.
+            evidence = []
+            for w in windows:
+                overlap = min(end, w['end'])-max(start, w['start'])
+                label = confident(w['scores'])
+                if (overlap >= min(.5, (end-start)/2) and label is not None
+                        and start <= (w['start']+w['end'])/2 <= end
+                        and max(w['scores']) >= .5 and abs(w['scores'][0]-w['scores'][1]) >= .15):
+                    evidence.append((label, overlap*abs(w['scores'][0]-w['scores'][1])))
+            labels = {label for label, _ in evidence}
+            if len(labels) == 1: speaker = next(iter(labels))
+            elif len(labels) > 1: speaker = None # a phrase may contain both voices
+        # Untimed plain JSON cannot justify assigning the whole chunk to one speaker.
+        if word.get('end') is None: speaker = None
+        if turns and turns[-1]['speaker'] == speaker and start-turns[-1]['end'] <= .8:
+            turns[-1]['text'] = re.sub(r'\s+([,.;:!?])', r'\1', turns[-1]['text']+' '+text)
+            turns[-1]['end'] = end
+        else:
+            turns.append(dict(speaker=speaker, start=start, end=end, text=text))
+        previous_end = end
+    return turns

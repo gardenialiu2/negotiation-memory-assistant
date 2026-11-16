@@ -1,0 +1,95 @@
+{
+  "session": "5a5531935575483aa8b428fb60c64029",
+  "status": "idle",
+  "error": null,
+  "wall_s": 25.32,
+  "audio_s": 28.58,
+  "pending": 0,
+  "scores": [
+    1.0,
+    0.9327354260089686,
+    0.4,
+    0.5739130434782609
+  ],
+  "turns": [
+    {
+      "speaker": "Test voice A",
+      "text": "I thought, you know, I heard a beep. This is Diane in New Jersey.",
+      "start_ms": 0,
+      "end_ms": 3360,
+      "is_introduction": true
+    },
+    {
+      "speaker": "Test voice B",
+      "text": "Well, there isn't that much difference. At least, you know, they all call me a Yankee down here, so.",
+      "start_ms": 3360,
+      "end_ms": 9200,
+      "is_introduction": true
+    },
+    {
+      "speaker": "Test voice A",
+      "text": "I thought, you know, I heard a beep. This is Diane in New Jersey.",
+      "start_ms": 9330,
+      "end_ms": 13690,
+      "is_introduction": null
+    },
+    {
+      "speaker": "Test voice B",
+      "text": "Well, there isn't that much difference. At least, you know, they all.",
+      "start_ms": 13690,
+      "end_ms": 17330,
+      "is_introduction": null
+    },
+    {
+      "speaker": "Test voice B",
+      "text": "a Yankee down here somewhere.",
+      "start_ms": 17330,
+      "end_ms": 19330,
+      "is_introduction": null
+    },
+    {
+      "speaker": "Unknown speaker",
+      "text": "I'm originally from Chicago also.",
+      "start_ms": 20330,
+      "end_ms": 21330,
+      "is_introduction": null
+    },
+    {
+      "speaker": "Test voice A",
+      "text": "I'm in New Jersey now, though.",
+      "start_ms": 22330,
+      "end_ms": 23330,
+      "is_introduction": null
+    },
+    {
+      "speaker": "Unknown speaker",
+      "text": "Sheila and Tim.",
+      "start_ms": 24330,
+      "end_ms": 25330,
+      "is_introduction": null
+    },
+    {
+      "speaker": "Test voice B",
+      "text": "Texas, originally from Chicago.",
+      "start_ms": 25330,
+      "end_ms": 27330,
+      "is_introduction": null
+    }
+  ],
+  "scope": "In-process HTTP endpoints with real CPU Pyannote voice embeddings and real HUIT transcription/ledger; assembled public speech, not live microphones.",
+  "model_preload_s": 6.44,
+  "baseline_processing_s": 141.65,
+  "baseline_audio_s": 28.58,
+  "same_voice_fallback": {
+    "status": "idle",
+    "speakers": [
+      "Unknown speaker"
+    ],
+    "text_retained": true
+  },
+  "limitations": [
+    "No word-error-rate ground truth; retrieved ASR phrases were compared with the previous transcript.",
+    "Some labels remain Unknown speaker. Coarse ASR phrase timestamps affect energetic-frame label coverage.",
+    "Small assembled telephone-speech test, not classroom noise, concurrent real groups, live microphones or GPU performance."
+  ]
+}

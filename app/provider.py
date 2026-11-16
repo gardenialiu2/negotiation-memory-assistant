@@ -88,6 +88,21 @@ class Provider:
         return check_turns(raw, text, state['participants'])
 
     async def transcribe(self, path, hint=''):
+        return spoken_text(await self._transcription(path, hint))
+
+    async def transcribe_timed(self, path):
+        body = await self._transcription(path, timed=True)
+        words = body.get('words')
+        if isinstance(words, list) and words:
+            return [dict(start=w['start'], end=w['end'], text=w['word']) for w in words]
+        segments = body.get('segments')
+        if isinstance(segments, list) and segments:
+            return [dict(start=w['start'], end=w['end'], text=w['text']) for w in segments
+                    if not (w.get('no_speech_prob', 0) > .6 and w.get('avg_logprob', 0) < -1)]
+        # Plain JSON models still retain the entire text, with uncertain identity.
+        return [dict(start=0, end=None, text=body['text'])] if body['text'].strip() else []
+
+    async def _transcription(self, path, hint='', timed=False):
         url = os.getenv('HUIT_TRANSCRIPTION_URL', 'https://apis.huit.harvard.edu/ais-openai-direct/v2/audio/transcriptions')
         key, model = (os.getenv(x, '') for x in ('HUIT_API_KEY', 'HUIT_TRANSCRIPTION_MODEL'))
         if self.mode == 'demo' or not all((url, key, model)):
@@ -96,7 +111,8 @@ class Provider:
         # back as stray phrases in other languages. The hint carries the conversation so far, so a segment
         # that starts mid-sentence is heard in context. Temperature 0 keeps repeated runs the same.
         data = {'model': model, 'language': os.getenv('TRANSCRIPTION_LANGUAGE', 'en'), 'temperature': '0'}
-        data['prompt'] = 'An English conversation between two people. Preserve the spoken wording, including questions, negations, numbers and conditions.'
+        if not timed:
+            data['prompt'] = 'An English conversation between two people. Preserve the spoken wording, including questions, negations, numbers and conditions.'
         if hint:
             data['prompt'] += ' Recent conversation: ' + hint[-600:]
         async with httpx.AsyncClient(timeout=120) as client:
@@ -105,7 +121,7 @@ class Provider:
             # Models that reject it (gpt-4o-transcribe) get plain json.
             for fmt in ('verbose_json', 'json'):
                 with path.open('rb') as audio:
-                    response = await client.post(url, headers={'X-Api-Key': key}, data={**data, 'response_format': fmt}, files={'file': (path.name, audio, 'audio/wav')})
+                    response = await client.post(url, headers={'X-Api-Key': key}, data={**data, 'response_format': fmt, **({'timestamp_granularities[]': ['word', 'segment']} if timed and fmt == 'verbose_json' else {})}, files={'file': (path.name, audio, 'audio/wav')})
                 if response.is_success or response.status_code not in (400, 422):
                     break
         if not response.is_success:
@@ -117,7 +133,7 @@ class Provider:
         text = body.get('text') if isinstance(body, dict) else None
         if not isinstance(text, str):
             raise ValueError('Audio saved; transcription response was missing text.')
-        return spoken_text(body)
+        return body
 
 
 STOCK = re.compile(r"^\W*(thank you|thanks|thanks for watching|thank you for watching|bye|you|subtitles by.*|please subscribe.*)\W*$", re.I)

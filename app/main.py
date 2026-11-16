@@ -215,7 +215,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
 
     async def analyze(state):
         analysis_state = copy.deepcopy(state)
-        analysis_state['utterances'] = [u for u in analysis_state['utterances'] if not u.get('is_introduction', False)]
+        analysis_state['utterances'] = [u for u in analysis_state['utterances'] if not u.get('is_introduction', False) and u['speaker'] in state['participants']]
         # Keep setup speech in the recording/transcript, but never send it to the ledger.
         if state['utterances'] and not analysis_state['utterances']:
             state.update(status='idle', last_error=None, processed_through=state['utterances'][-1]['id'] if state['utterances'] else None)
@@ -268,8 +268,8 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         store.save(state)
         return state
 
-    def append_utterance(state, data, audio_file=None, is_introduction=False):
-        if data.speaker not in state['participants'] or data.end_ms < data.start_ms:
+    def append_utterance(state, data, audio_file=None, is_introduction=False, allow_unknown=False):
+        if (data.speaker not in state['participants'] and not (allow_unknown and data.speaker == 'Unknown speaker')) or data.end_ms < data.start_ms:
             raise HTTPException(422, 'Unknown speaker or invalid time range')
         item = dict(id=f"u{len(state['utterances'])+1}", **data.model_dump(), audio_file=audio_file)
         if is_introduction:
@@ -385,7 +385,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                         store.directory(state['id'])/'audio'/segment['filename'])
                     # Validate all turns before applying any; cache to make crash recovery idempotent.
                     for turn in segment['resolved_turns']:
-                        if type(turn.get('speaker')) is not int or turn['speaker'] not in (0, 1):
+                        if turn.get('speaker') is not None and (type(turn['speaker']) is not int or turn['speaker'] not in (0, 1)):
                             raise ValueError('Invalid automatic speaker label')
                         if not isinstance(turn.get('text'), str) or not turn['text'].strip():
                             raise ValueError('Invalid automatic transcript text')
@@ -396,7 +396,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 for index, turn in enumerate(segment['resolved_turns']):
                     if any(u.get('audio_file') == segment['filename'] and u.get('audio_turn_index') == index for u in state['utterances']):
                         continue
-                    data = UtteranceInput(speaker=state['participants'][turn['speaker']], text=turn['text'],
+                    data = UtteranceInput(speaker=state['participants'][turn['speaker']] if turn['speaker'] is not None else 'Unknown speaker', text=turn['text'],
                         start_ms=segment['start_ms']+round(turn['start']*1000),
                         end_ms=min(segment['end_ms'], segment['start_ms']+round(turn['end']*1000)))
                     item = dict(id=f"u{len(state['utterances'])+1}", **data.model_dump(),
@@ -466,7 +466,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         duration = (job['end_ms']-job['start_ms'])/1000
         previous_end = 0
         for turn in turns:
-            if type(turn.get('speaker')) is not int or turn['speaker'] not in (0, 1):
+            if turn.get('speaker') is not None and (type(turn['speaker']) is not int or turn['speaker'] not in (0, 1)):
                 raise ValueError('Invalid automatic speaker label')
             if not isinstance(turn.get('text'), str) or not turn['text'].strip():
                 raise ValueError('Invalid automatic transcript text')
@@ -488,7 +488,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             for index, turn in enumerate(job['resolved_turns']):
                 if any(u.get('audio_file') == job['filename'] and u.get('audio_turn_index') == index for u in state['utterances']):
                     continue
-                item = dict(id=f"u{len(state['utterances'])+1}", speaker=state['participants'][turn['speaker']],
+                item = dict(id=f"u{len(state['utterances'])+1}", speaker=state['participants'][turn['speaker']] if turn['speaker'] is not None else 'Unknown speaker',
                             text=turn['text'], start_ms=job['start_ms']+round(turn['start']*1000),
                             end_ms=min(job['end_ms'], job['start_ms']+round(turn['end']*1000)),
                             audio_file=job['filename'], audio_turn_index=index, speaker_source='automatic')
@@ -633,7 +633,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 if not item.get('utterance_id'):
                     # Queue marker and appended utterance are saved in one state write.
                     item['utterance_id']=f"u{len(state['utterances'])+1}"
-                    append_utterance(state,UtteranceInput.model_validate(item['source']), is_introduction=item['source'].get('is_introduction',False))
+                    append_utterance(state,UtteranceInput.model_validate(item['source']), is_introduction=item['source'].get('is_introduction',False), allow_unknown=True)
             else:
                 segment=next(s for s in state['audio_segments'] if s['id']==item['segment_id'])
                 if not segment['transcribed'] and not await transcribe_segment(state,segment):
@@ -682,7 +682,11 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
     @app.get('/api/sessions/{sid}/recording')
     def recording(sid: str):
         state=read(sid)
-        segments=sorted(state['audio_segments'],key=lambda s:(s['start_ms'],s['end_ms']))
+        segments={s['id']:s for s in state['audio_segments']}
+        # Every acknowledged upload is downloadable, including failed/pending recognition.
+        for job in live_queue.jobs(sid):
+            segments.setdefault(job['id'], job)
+        segments=sorted(segments.values(),key=lambda s:(s['start_ms'],s['end_ms']))
         if not segments:
             raise HTTPException(404,'No recorded audio')
         output=io.BytesIO()

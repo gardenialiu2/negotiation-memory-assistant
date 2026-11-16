@@ -52,14 +52,24 @@ the entered participant order, not an unverified inference from spoken names.
 Automatic modes hide the recurring speaker buttons and disable their shortcuts.
 Manual text entry has its own speaker dropdown; speaker corrections remain available.
 
-Each original WAV is saved. Both voice samples are prepended to each processing
-request, which anchors that request's otherwise arbitrary speaker numbers to the
-same two participant names. The prepended reference copies are excluded from the negotiation transcript;
-the original opening turns are included once through normal audio processing. Local processing crops detected turns before sending them to HUIT.
-References and crops are included
-in the session ZIP, but not in the combined conversation WAV.
+Each original WAV is saved. The live provider transcribes the entire chunk with HUIT
+while Pyannote voice embeddings match short windows against the two enrolled samples.
+Reference embeddings are cached by session and sample content; the full diarization
+and clustering pipeline no longer reprocesses both introductions for every live chunk.
+The existing cropped adapter is retained only for custom providers without timed ASR.
 
-Indistinguishable reference voices and missing labels fail visibly. Original audio remains available for retry. Opening segments and their participant
+ASR words or phrases are labeled using overlapping voice windows. Coarse phrase
+timestamps can be inaccurate; when identity is unclear, the transcript says
+**Unknown speaker** and retains the text. Correct that label in Details to include
+it in participant-specific points and analysis. Unknown speech is excluded from
+participant-specific ledger evidence until corrected. Similar enrollment samples
+(such as one person rehearsing both slots) keep transcription running with unknown
+identity. A recognition model failure also preserves successful ASR output.
+The full recording download includes every server-acknowledged chunk, even if its
+recognition failed or processing is pending. Audio still waiting in the browser
+must finish uploading before the server can include it.
+
+Opening segments and their participant
 indices are retained in browser IndexedDB until both references have been saved
 and the original segments have been uploaded. A page reload needs the same browser
 and origin to recover unsent introductions. This is an identity-anchoring heuristic, not a voice
@@ -268,3 +278,26 @@ A full inbox returns HTTP 429; the browser retains the original audio and retrie
 in order with a 1–15 second backoff. Older backends returning the same queue-full
 message with HTTP 409 are supported too. This reduces request overhead and manual
 recovery, but does not guarantee real-time CPU inference.
+
+### Full-chunk transcription validation
+
+The real HUIT/Pyannote reproduction is:
+
+```sh
+.venv/bin/python scripts/check_live_transcription.py \
+  --fixture sessions/public-speaker-repro-check/fixture \
+  --output sessions/new-live-transcription-check
+```
+
+Prepare the documented public fixture first if it is absent. This command uses
+HUIT API quota, an isolated session store, and prerecorded public voices. It tests
+normal voice enrollment and one voice enrolled twice. It writes the normal-run
+transcript, timing and voiced-frame label coverage to `report.json`. Label coverage
+is not a word-error-rate measurement: silence and coarse ASR timestamps affect it.
+The older `benchmark_live_audio.py` uses an untimed stub and exercises the legacy
+diarization adapter, so its timings do not represent the new live implementation.
+
+In a local CPU replay, processing 28.58 seconds of audio improved from about 142
+seconds to about 24–25 seconds, excluding roughly 7 seconds of model startup.
+The previously absent phrases were recovered; some speaker labels remain uncertain.
+This is a small assembled-speech smoke test, not classroom-load or microphone proof.
