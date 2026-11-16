@@ -257,7 +257,16 @@ def test_pyannote_api_input_and_cached_model(monkeypatch):
     assert [c[0] for c in calls] == ['load', 'infer', 'infer']
 
 
-def test_missing_local_dependencies_fail_before_huit(tmp_path, monkeypatch):
+@pytest.mark.parametrize('huit_configured', [False, True])
+def test_missing_local_dependencies_fail_before_huit(tmp_path, monkeypatch, huit_configured):
+    # This exercises strict voice detection. Configured contextual fallback is
+    # intentionally allowed without Pyannote, and is tested separately.
+    monkeypatch.setenv('SPEAKER_FALLBACK', 'off')
+    for key in ('HUIT_API_KEY', 'HUIT_TRANSCRIPTION_MODEL', 'HUIT_MODEL'):
+        if huit_configured:
+            monkeypatch.setenv(key, 'test-only')
+        else:
+            monkeypatch.delenv(key, raising=False)
     monkeypatch.setattr('app.audio_pipeline.importlib.util.find_spec', lambda name: None)
     class MustNotCall(Ledger):
         async def transcribe(self, clip):
