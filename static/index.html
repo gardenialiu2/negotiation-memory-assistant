@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=24">
+<link rel="stylesheet" href="/static/style.css?v=30">
 </head>
 <body>
 <!-- Icon set: drawn for this app, 20px grid, 1.6px stroke -->
@@ -72,12 +72,23 @@
       <details class="session-tools">
         <summary title="Session tools"><svg class="ico"><use href="#i-tools"/></svg><span>Tools</span></summary>
         <div class="tools-grid">
+          <div class="tools-panel-header"><h2>Session tools</h2><span class="tools-scroll-hint">Scroll for more ↓</span><button id="closeTools" class="icon ghost" type="button" aria-label="Close session tools">✕</button></div>
           <section class="tool mic-tool">
             <h3>Microphone</h3>
             <div class="mic-row"><label class="mic-select"><svg class="ico"><use href="#i-mic"/></svg><span class="sr-only">Microphone</span><select id="microphone"><option value="">Default microphone</option></select></label><button id="refreshDevices" class="icon" type="button" aria-label="Refresh microphone list" title="Refresh microphone list"><svg class="ico"><use href="#i-refresh"/></svg></button></div>
           </section>
+      <form id="importForm" class="tool">
+        <h3>Import a transcript</h3>
+        <p class="muted">Use a new, empty conversation. Match the participant names above. Put each turn on a new line: Name: what they said. Indent continuation lines.</p>
+        <label>Upload text or JSON<input id="transcriptFile" type="file" accept=".txt,.json,text/plain,application/json"></label>
+        <label>Or paste a transcript<textarea id="transcriptText" rows="5" maxlength="1048576" placeholder="Alex: Can you deliver on Friday?&#10;Jordan: Yes, Friday works."></textarea></label>
+        <button id="previewTranscript" class="secondary" type="button">Preview transcript</button>
+        <div id="importPreview" role="status" hidden style="max-height:260px;overflow:auto;white-space:pre-wrap"></div>
+        <button id="importTranscript" class="secondary" type="submit" disabled>Import and analyze</button>
+        <p class="muted">Preview uses no API quota. Import analyzes the full conversation and may use API quota. JSON accepts a list of speaker/text turns with optional start_ms/end_ms timestamps.</p>
+      </form>
           <form id="textForm" class="tool">
-            <h3>Add a turn by hand</h3>
+            <h3>Add a turn by hand</h3><label>Speaker<select id="textSpeaker"></select></label>
             <label for="turnText" class="sr-only">Transcript turn for selected speaker</label>
             <textarea id="turnText" rows="2" required placeholder="What the selected speaker said"></textarea>
             <button class="secondary" type="submit">Add turn</button>
@@ -118,6 +129,11 @@
           <label>Role<input id="role2" maxlength="40" placeholder="e.g. Supplier" autocomplete="off"></label>
         </div>
       </fieldset>
+      <label>Speaker detection<select id="audioPipeline">
+        <option value="local_huit">Automatic · local speaker detection + HUIT</option>
+        <option value="manual">Manual speaker selection</option>
+      </select></label>
+      <p id="audioPipelineInfo" class="muted" role="status"></p>
       <button class="primary wide" type="submit">Start session</button>
     </form>
   </div>
@@ -132,6 +148,12 @@
     <h2 id="entranceHeading">Common Ground keeps a running list of every point each of you raises,<br class="wide-only"> so nothing gets lost on the way to an agreement.</h2>
     <!-- Testing audio is the first step, so it is the main button until the microphone has been heard -->
     <div class="audio-test">
+      <section id="automaticVoices" class="voice-test" hidden aria-labelledby="voiceSetupHeading">
+        <h3 id="voiceSetupHeading">Test each speaker</h3>
+        <p id="voiceStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p id="voiceScript" class="voice-script"></p>
+        <p class="voice-test-help">Each person reads their line aloud while the other stays quiet. Voice samples stay in the transcript and are excluded from points and agreements.</p>
+      </section>
       <button id="testAudio" type="button" class="cta">Test your audio</button>
       <div class="meter" aria-hidden="true"><span id="meterLevel"></span></div>
       <p id="testStatus" class="test-status" role="status">Speak normally from where you’ll sit.</p>
@@ -202,7 +224,7 @@
 
   <section class="capture" aria-label="Recording controls">
     <div class="capture-center">
-      <div class="capture-state"><span id="recordDot" class="dot"></span><strong id="captureStatus">Not recording yet</strong><span id="elapsed" class="muted"></span><span id="savedStatus" class="saved"></span></div>
+      <div class="capture-state"><span id="recordDot" class="dot"></span><strong id="captureStatus">Not recording yet</strong><span id="elapsed" class="muted"></span><span id="savedStatus" class="saved"></span><span id="speakerMode" class="speaker-mode"></span></div>
       <div class="record-controls">
         <button id="record" class="record">Start recording</button>
         <button id="pause" class="secondary" hidden>Pause</button>
@@ -214,10 +236,9 @@
 <div id="globalError" role="alert" hidden></div>
 </main>
 
-<!-- End of session: what you agreed, what is still open, then the map and analysis. Filled in by renderRecap() -->
+<!-- One recap containing agreements, open points, copy and analysis. -->
 <dialog id="recap" class="recap" aria-labelledby="recapHeading">
   <div class="recap-top">
-    <div class="recap-steps" aria-hidden="true"><span></span><span></span><span></span></div>
     <p id="recapKicker" class="recap-kicker"></p>
     <button type="button" id="closeRecap" class="icon ghost" aria-label="Close recap">✕</button>
   </div>
@@ -239,6 +260,6 @@
     <button class="primary">Save correction</button>
   </form>
 </dialog>
-<script src="/static/app.js?v=22" defer></script>
+<script src="/static/app.js?v=30" defer></script>
 </body>
 </html>

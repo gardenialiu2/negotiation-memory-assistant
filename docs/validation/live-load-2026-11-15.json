@@ -1,0 +1,113 @@
+{
+  "scope": "Measure real speaker recognition under concurrent sessions, without HUIT charges.\n\nUses annotated public speech, the real Pyannote model and real queue endpoints.\nTranscription and ledger providers are stubs: this measures recognition capacity,\nordering, persistence and upload acknowledgements, not HUIT/classroom end-to-end\nlatency. No microphone is captured and no audio leaves the machine.\n",
+  "device": "cpu",
+  "available_devices": {
+    "cuda": false,
+    "mps": false
+  },
+  "groups": 2,
+  "upload_mode": "capture-paced",
+  "chunk_seconds": 8,
+  "model_preload_s": 5.702,
+  "audio_seconds_per_group": 18.1,
+  "processing_wall_s": 68.279,
+  "aggregate_audio_seconds_per_wall_second": 0.53,
+  "upload_ack_p50_s": 0.03,
+  "upload_ack_p95_s": 0.057,
+  "source_fixture": {
+    "synthetic": false,
+    "assembled": true,
+    "source_audio": "https://raw.githubusercontent.com/pyannote/pyannote-audio/main/tutorials/assets/sample.wav",
+    "source_annotations": "https://raw.githubusercontent.com/pyannote/pyannote-audio/main/tutorials/assets/sample.rttm",
+    "note": "Clean non-overlapping excerpts assembled from public tutorial speech. Routing smoke test, not held-out classroom evaluation.",
+    "turns": [
+      {
+        "speaker": 0,
+        "start": 0.0,
+        "end": 3.3,
+        "source_start": 11.1,
+        "source_end": 14.4
+      },
+      {
+        "speaker": 1,
+        "start": 4.3,
+        "end": 9.3,
+        "source_start": 22,
+        "source_end": 27
+      },
+      {
+        "speaker": 0,
+        "start": 10.3,
+        "end": 13.1,
+        "source_start": 18.65,
+        "source_end": 21.45
+      },
+      {
+        "speaker": 1,
+        "start": 14.1,
+        "end": 17.1,
+        "source_start": 14.8,
+        "source_end": 17.8
+      }
+    ]
+  },
+  "results": [
+    {
+      "status": "idle",
+      "pending": 0,
+      "turn_count": 7,
+      "chronological": true,
+      "unique_turn_ids": true,
+      "processed_through": "u7",
+      "last_turn": "u7",
+      "per_turn_correct_voiced_frame_fraction": [
+        0.9747899159663865,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "job_total_latencies_s": [
+        13.83,
+        31.454,
+        44.297
+      ],
+      "errors": [],
+      "group": 1
+    },
+    {
+      "status": "idle",
+      "pending": 0,
+      "turn_count": 7,
+      "chronological": true,
+      "unique_turn_ids": true,
+      "processed_through": "u7",
+      "last_turn": "u7",
+      "per_turn_correct_voiced_frame_fraction": [
+        0.9747899159663865,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "job_total_latencies_s": [
+        26.429,
+        43.983,
+        46.864
+      ],
+      "errors": [],
+      "group": 2
+    }
+  ],
+  "limitations": [
+    "Local in-process HTTP transport, not Cloudflare or real network latency.",
+    "Public assembled speech, not live microphones or classroom noise.",
+    "HUIT transcription and ledger calls are stubbed; no HUIT load was tested.",
+    "No result establishes GPU performance unless device is cuda or mps.",
+    "The initial benchmark observed completion on a 10-second progress loop; its drain time is an upper bound."
+  ],
+  "huit_connectivity": {
+    "status": "blocked",
+    "mode": "live",
+    "error_type": "ConnectError",
+    "elapsed_s": 0.459
+  }
+}

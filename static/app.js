@@ -3,24 +3,45 @@ const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const time = ms => { const sec=Math.floor((ms||0)/1000);return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; };
 const uid = () => crypto.randomUUID();
+let pipelineConfig={};
+let openingIndex=null, openingPrompt='', openingContinue=null;
 let session=null, selected=0, recording=false, busy=false, stream, audioContext, worklet, source, silentGain, interval;
 let group=null, chunkIndex=0, writeChain=Promise.resolve(), flushToken=0, flushWaiters=new Map(), sending=false, correctionTarget, evidenceIds=[];
 const dbReady = new Promise((resolve,reject)=>{const r=indexedDB.open('common-ground-audio',1);r.onupgradeneeded=()=>{r.result.createObjectStore('chunks',{keyPath:'id'});r.result.createObjectStore('pending',{keyPath:'id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
 async function dbOp(store,action,value){const db=await dbReady;return new Promise((resolve,reject)=>{const tx=db.transaction(store,action==='getAll'?'readonly':'readwrite');const req=tx.objectStore(store)[action](...(value===undefined?[]:[value]));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);});}
-async function api(path,options={}){const res=await fetch(path,{...options,headers:options.body instanceof FormData?{}:{'Content-Type':'application/json',...options.headers}});if(!res.ok){let message=await res.text();try{const v=JSON.parse(message);message=typeof v.detail==='string'?v.detail:JSON.stringify(v.detail||v);}catch{}throw Error(message||`Request failed (${res.status})`);}return res.status===204?null:res.json();}
+async function api(path,options={}){const res=await fetch(path,{...options,headers:options.body instanceof FormData?{}:{'Content-Type':'application/json',...options.headers}});if(!res.ok){let message=await res.text();try{const v=JSON.parse(message);message=typeof v.detail==='string'?v.detail:JSON.stringify(v.detail||v);}catch{}const error=Error(message||`Request failed (${res.status})`);error.status=res.status;throw error;}return res.status===204?null:res.json();}
 function fail(error){const box=session?$('error'):$('globalError');box.textContent=error.message||String(error);box.hidden=false;console.error(error);}
 function clearError(){$('error').hidden=true;$('globalError').hidden=true;}
 const guard = fn => async(...args)=>{try{await fn(...args);}catch(e){fail(e);}};
 function speakerName(){return session.participants[selected];}
+function automaticAudio(){return session && session.audio_pipeline && session.audio_pipeline!=='manual';}
+function voiceIntroduction(participant){const [name,role]=nameRole(participant);return `My name is ${name}${role?`, and my role is ${role}`:''}.`;}
+function configureVoiceControls(){
+  const auto=automaticAudio(),needsVoices=auto&&!session.voices_ready,problem=pipelineConfig[session.audio_pipeline]?.problem;
+  $('automaticVoices').hidden=!needsVoices&&!openingPrompt;
+  $('speakerMode').textContent=auto?'Automatic speakers':'Manual speakers';
+  document.querySelector('.entrance-hint').textContent=auto?'Test both speakers first. Your conversation opens automatically after the voice check.':'Tap a name when that person starts speaking, or press 1 or 2.';
+  $('voiceSetupHeading').textContent=problem?'Speaker recognition needs setup':openingPrompt?'Testing speakers':'Test each speaker';
+  $('voiceStatus').textContent=problem||openingPrompt||`First: ${personName(session.participants[0])}. Read this line aloud when the test starts.`;
+  $('voiceScript').textContent=needsVoices?`“${voiceIntroduction(session.participants[openingIndex??0])}”`:'';
+  $('entrance').toggleAttribute('data-voice-test',needsVoices||!!openingPrompt);
+  $('testAudio').textContent=needsVoices?`Test person ${(openingIndex??0)+1} audio`:'Test your audio';
+  $('testAudio').disabled=(!openingContinue&&(busy||recording))||!!(auto&&problem);
+  $('entranceMic').disabled=busy||recording;
+  $('entranceRecord').hidden=needsVoices||!!openingPrompt;
+  if(auto)$('record').disabled=busy||!!problem;
+  $('entranceRecord').disabled=busy||(auto&&!!problem);
+}
+
 function lastEnd(){return Math.max(0,...(session?.utterances||[]).map(u=>u.end_ms||0));}
-function setSpeakerButtons(){for(let i=0;i<2;i++){const b=$(`speaker${i}`);b.title=`Tap when ${personName(session.participants[i])} starts speaking (or press ${i+1})`;b.classList.toggle('selected',selected===i);b.setAttribute('aria-pressed',String(selected===i));b.disabled=busy;}}
+function setSpeakerButtons(){for(let i=0;i<2;i++){const b=$(`speaker${i}`);b.title=automaticAudio()?'Speakers detected automatically':`Tap when ${personName(session.participants[i])} starts speaking (or press ${i+1})`;b.classList.toggle('selected',!automaticAudio()&&selected===i);b.setAttribute('aria-pressed',String(!automaticAudio()&&selected===i));b.disabled=busy||automaticAudio();}}
 // Where a session is: 'entrance' before recording starts, 'live' during the negotiation, 'ended' after End recording.
 // Kept in this browser; a session reopened without one counts as ended if it has turns, so its map and analysis show.
 const stageKey=id=>`common-ground-stage:${id}`;
-function stage(){if(!session)return 'entrance';let s;try{s=localStorage.getItem(stageKey(session.id));}catch{}const turns=(session.utterances||[]).length;if(!s)return turns?'ended':'entrance';return s==='entrance'&&turns?'live':s;}
+function stage(){if(!session||openingPrompt)return 'entrance';let s;try{s=localStorage.getItem(stageKey(session.id));}catch{}const turns=(session.utterances||[]).length;if(!s)return turns?'ended':'entrance';return s==='entrance'&&turns&&(!automaticAudio()||session.voices_ready)?'live':s;}
 function setStage(s){try{localStorage.setItem(stageKey(session.id),s);}catch{}}
-function controls(){setSpeakerButtons();const st=stage();document.body.dataset.speaker=selected;document.body.dataset.stage=st;document.body.toggleAttribute('data-recording',recording);if(st!=='ended'&&view!=='ledger')setView('ledger');$('record').hidden=recording;$('record').textContent=st==='live'?'Resume recording':'Start recording';$('pause').hidden=!recording;$('end').hidden=!(recording||st==='live');$('microphone').disabled=recording;$('record').disabled=busy;$('pause').disabled=busy;$('end').disabled=busy;$('captureStatus').textContent=recording?'Recording':{live:'Paused',ended:'Session ended'}[st]||'Not recording yet';$('recordDot').classList.toggle('recording',recording);}
-async function load(id){if(recording)await stop();stopTest();$('entrance').classList.remove('tested');session=await api(`/api/sessions/${encodeURIComponent(id)}`);localStorage.setItem('common-ground-session',session.id);$('setup').hidden=true;$('workspace').hidden=false;selected=0;render();await checkRecovery();}
+function controls(){setSpeakerButtons();const st=stage();if(automaticAudio())delete document.body.dataset.speaker;else document.body.dataset.speaker=selected;document.body.dataset.stage=st;document.body.toggleAttribute('data-recording',recording);if(st!=='ended'&&view!=='ledger')setView('ledger');$('record').hidden=recording;$('record').textContent=st==='live'?'Resume recording':'Start recording';$('pause').hidden=!recording;$('end').hidden=!(recording||st==='live');$('microphone').disabled=recording;$('record').disabled=busy;$('pause').disabled=busy;$('end').disabled=busy;$('captureStatus').textContent=recording?'Recording':{live:'Paused',ended:'Session ended'}[st]||'Not recording yet';$('recordDot').classList.toggle('recording',recording);configureVoiceControls();}
+async function load(id){if(recording)await stop();stopTest();$('entrance').classList.remove('tested');session=await api(`/api/sessions/${encodeURIComponent(id)}`);localStorage.setItem('common-ground-session',session.id);$('setup').hidden=true;$('workspace').hidden=false;selected=0;$('textSpeaker').innerHTML=session.participants.map(name=>`<option>${esc(name)}</option>`).join('');resetTranscriptPreview();render();await checkRecovery();}
 function render(){if(!session)return;$('sessionTitle').textContent=session.participants.join(' & ');controls();const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),raisedAt=p=>Math.min(...(p.evidence_ids||[]).map(id=>order.get(id)??Infinity)),settledAt=a=>Math.max(-1,...(a.evidence_ids||[]).map(id=>order.get(id)??-1));const points=(session.points||[]).slice().sort((a,b)=>raisedAt(a)-raisedAt(b));const agreements=(session.agreements||[]).filter(a=>a.status!=='withdrawn').sort((a,b)=>settledAt(b)-settledAt(a));renderIssues(points,agreements);$('agreementCount').textContent=agreements.length;$('agreementCount').dataset.n=agreements.length;$('agreements').innerHTML=agreements.map(agreementHTML).join('')||'<div class="empty">Terms you both explicitly accept appear here.</div>';renderTranscript();renderAnalysis();if($('recap').open)renderRecap();const st=session.status||'idle';document.querySelector('.pulse').dataset.state=session.last_error?'error':st;$('analysisStatus').textContent=`${st==='idle'?'Up to date':st[0].toUpperCase()+st.slice(1)}${session.processed_through?`, analyzed through turn ${String(session.processed_through).replace(/^u/,'')}`:', no analysis yet'}`;$('retry').hidden=!session.last_error;if(session.last_error){$('error').textContent=session.last_error;$('error').hidden=false;}else{$('error').textContent='';$('error').hidden=true;}}
 const personName=s=>String(s).replace(/\s*\(.*\)\s*$/,'')||String(s);
 const ISSUE={partially_addressed:'Partly answered',addressed:'Answered',contested:'Contested',agreed:'Agreed'};
@@ -75,7 +96,7 @@ function renderTranscript(){
   const list=$('utterances'),all=session.utterances||[];
   const key=JSON.stringify([session.id,all]);
   if(list.dataset.transcriptKey!==key){
-    list.innerHTML=all.map((u,i)=>utteranceHTML(u,all[i-1]?.speaker===u.speaker)).join('')||'<div class="conversation-empty">Your conversation will appear here.<br><span>Choose a speaker and start recording.</span></div>';
+    list.innerHTML=all.map((u,i)=>utteranceHTML(u,all[i-1]?.speaker===u.speaker&&!!all[i-1]?.is_introduction===!!u.is_introduction)).join('')||'<div class="conversation-empty">Your conversation will appear here.<br><span>Start recording or import a transcript under Tools.</span></div>';
     list.dataset.transcriptKey=key;
     list.scrollTop=list.scrollHeight;
   }
@@ -89,35 +110,116 @@ function renderTranscript(){
 function reviewHTML(record){return `${record.needs_review?'<span class="review" title="The model’s interpretation is provisional. Check the evidence.">Needs review</span>':''}${record.manual_override||record.corrected||session?.overrides?.[record.id]?'<span class="review corrected">Corrected by hand</span>':''}`;}
 function rowMenu(type,id){return `<details class="row-menu"><summary aria-label="More options" title="More options"><svg class="ico"><use href="#i-more"/></svg></summary><div class="menu"><button data-evidence="${type}:${esc(id)}">View evidence</button><button data-correct="${type}:${esc(id)}">${type==='point'?'Correct this point':'Correct these terms'}</button></div></details>`;}
 function agreementHTML(a){const flags=reviewHTML(a);return `<article class="agreement"><span class="num" aria-hidden="true">✓</span><div class="issue-body"><button class="point-text" data-evidence="agreement:${esc(a.id)}" title="View evidence">${esc(a.terms)}</button>${flags?`<div class="point-meta">${flags}</div>`:''}</div>${rowMenu('agreement',a.id)}</article>`;}
-function utteranceHTML(u,continued=false,role=''){const side=u.speaker===session.participants[1]?'right':'left';const auto=u.speaker_source==='content'?'<span class="auto" title="Speaker worked out from what was said, not from the speaker button. Use Details to change it.">auto</span>':'';return `<article class="utterance message-${side}${continued?' continued':''}">${role?`<div class="turn-role">${role}</div>`:''}<div class="meta"><strong>${esc(shortName(u.speaker))}</strong><span>${time(u.start_ms)}</span>${auto}</div><div class="message-bubble"><p>${esc(u.text)}</p></div><details class="message-details"><summary>Details</summary><div class="meta">${esc(u.id)} · ${time(u.start_ms)}–${time(u.end_ms)}</div>${u.audio_file?`<audio controls preload="none" src="/api/sessions/${encodeURIComponent(session.id)}/audio/${encodeURIComponent(u.audio_file)}"></audio>`:''}<button class="link" data-correct="utterance:${esc(u.id)}">Edit text or speaker</button></details></article>`;}
+function utteranceHTML(u,continued=false,role=''){const side=!session.participants.includes(u.speaker)?'unknown':u.speaker===session.participants[1]?'right':'left';const auto=u.speaker_source==='content'?'<span class="auto" title="Speaker worked out from what was said, not from the speaker button. Use Details to change it.">auto</span>':'';return `<article class="utterance message-${side}${continued?' continued':''}">${role?`<div class="turn-role">${role}</div>`:''}<div class="meta"><strong>${esc(shortName(u.speaker))}</strong><span>${time(u.start_ms)}</span>${auto}${u.is_introduction?'<span class="intro-tag" title="Kept in the transcript, excluded from points and agreements">Voice setup</span>':''}</div><div class="message-bubble"><p>${esc(u.text)}</p></div><details class="message-details"><summary>Details</summary><div class="meta">${esc(u.id)} · ${time(u.start_ms)}–${time(u.end_ms)}</div>${u.audio_file?`<audio controls preload="none" src="/api/sessions/${encodeURIComponent(session.id)}/audio/${encodeURIComponent(u.audio_file)}"></audio>`:''}<button class="link" data-correct="utterance:${esc(u.id)}">Edit text or speaker</button></details></article>`;}
 
 function findRecord(type,id){return (type==='point'?session.points:type==='agreement'?session.agreements:session.utterances)?.find(x=>x.id===id);}
 function evidence(type,id){const record=findRecord(type,id);if(!record)return;evidenceIds=[...new Set([...(record.evidence_ids||[]),...(record.response_ids||[])])];$('evidenceTitle').textContent=record.description||record.terms||'Evidence';const rows=(session.utterances||[]).filter(u=>evidenceIds.includes(u.id));const roleOf=u=>type==='agreement'?'':(record.evidence_ids||[]).includes(u.id)?'Point raised':'Reply';$('evidenceContent').innerHTML=rows.map(u=>utteranceHTML(u,false,roleOf(u))).join('')||'<p>No supporting transcript evidence has been attached.</p>';if(type==='point'&&record.status==='unaddressed')$('evidenceContent').insertAdjacentHTML('beforeend',`<p class="muted">No addressing response identified through ${esc(session.processed_through||'the current analyzed transcript')}.</p>`);$('evidenceDialog').showModal();}
 function correct(type,id){const r=findRecord(type,id);if(!r)return;correctionTarget={type,id};$('correctionText').value=r.description||r.terms||r.text||'';$('correctionStatusLabel').hidden=type==='utterance';$('correctionSpeakerLabel').hidden=type!=='utterance';const statuses=type==='point'?['unaddressed','partially_addressed','addressed']:['current','withdrawn'];$('correctionStatus').innerHTML=statuses.map(s=>`<option value="${s}">${s.replaceAll('_',' ')}</option>`).join('');$('correctionStatus').value=r.status;$('correctionSpeaker').innerHTML=session.participants.map(s=>`<option>${esc(s)}</option>`).join('');$('correctionSpeaker').value=r.speaker;$('correctionDialog').showModal();}
 function wav(parts,rate){const samples=parts.reduce((n,p)=>n+p.length,0);const buffer=new ArrayBuffer(44+samples*2),view=new DataView(buffer);const str=(at,s)=>{for(let i=0;i<s.length;i++)view.setUint8(at+i,s.charCodeAt(i));};str(0,'RIFF');view.setUint32(4,36+samples*2,true);str(8,'WAVE');str(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);str(36,'data');view.setUint32(40,samples*2,true);let at=44;for(const part of parts)for(const sample of part){const x=Math.max(-1,Math.min(1,sample));view.setInt16(at,x<0?x*32768:x*32767,true);at+=2;}return new Blob([buffer],{type:'audio/wav'});}
-function newGroup(start){group={id:uid(),sessionId:session.id,speaker:speakerName(),start_ms:start,rate:audioContext.sampleRate,samples:0};chunkIndex=0;}
-async function pendingFromChunks(chunks){if(!chunks.length)return;chunks.sort((a,b)=>a.index-b.index);const first=chunks[0];const count=chunks.reduce((n,c)=>n+c.pcm.length,0);const pending={id:first.groupId,sessionId:first.sessionId,speaker:first.speaker,start_ms:first.start_ms,end_ms:first.start_ms+Math.round(count*1000/first.rate),blob:wav(chunks.map(c=>c.pcm),first.rate)};await dbOp('pending','put',pending);for(const c of chunks)await dbOp('chunks','delete',c.id);return pending;}
-async function rotate(nextSpeaker=selected){if(!worklet)return;const oldGroup={...group};const token=++flushToken;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{flushWaiters.delete(token);reject(Error('Audio capture did not acknowledge a segment boundary. Pause recording and retry.'));},4000);flushWaiters.set(token,()=>{clearTimeout(timer);const next=group.start_ms+Math.round(group.samples*1000/group.rate);selected=nextSpeaker;newGroup(next);resolve();});worklet.port.postMessage({type:'flush',token});});await writeChain;const chunks=(await dbOp('chunks','getAll')).filter(c=>c.groupId===oldGroup.id);await pendingFromChunks(chunks);void uploadPending();}
-async function uploadPending(){if(sending||!session)return;const targetSession=session.id;sending=true;if($('recap').open)renderRecap();try{while(true){const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>a.start_ms-b.start_ms);if(!pending.length)break;const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));form.append('segment_id',item.id);await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio`,{method:'POST',body:form});await dbOp('pending','delete',item.id);}$('savedStatus').textContent='Saved';}catch(e){$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}finally{sending=false;await checkRecovery();if($('recap').open)renderRecap();}}
+function newGroup(start){group={id:uid(),sessionId:session.id,speaker:automaticAudio()?'':speakerName(),intro_index:openingIndex,start_ms:start,rate:audioContext.sampleRate,samples:0};chunkIndex=0;}
+async function pendingFromChunks(chunks){if(!chunks.length)return;chunks.sort((a,b)=>a.index-b.index);const first=chunks[0];const count=chunks.reduce((n,c)=>n+c.pcm.length,0);const pending={id:first.groupId,sessionId:first.sessionId,speaker:first.speaker,start_ms:first.start_ms,end_ms:first.start_ms+Math.round(count*1000/first.rate),intro_index:first.intro_index,blob:wav(chunks.map(c=>c.pcm),first.rate)};await dbOp('pending','put',pending);for(const c of chunks)await dbOp('chunks','delete',c.id);return pending;}
+async function rotate(nextSpeaker=selected){if(!worklet)return;const oldGroup={...group};const token=++flushToken;await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{flushWaiters.delete(token);reject(Error('Audio capture did not acknowledge a segment boundary. Pause recording and retry.'));},4000);flushWaiters.set(token,()=>{clearTimeout(timer);const next=group.start_ms+Math.round(group.samples*1000/group.rate);selected=nextSpeaker;newGroup(next);resolve();});worklet.port.postMessage({type:'flush',token});});await writeChain;const chunks=(await dbOp('chunks','getAll')).filter(c=>c.groupId===oldGroup.id);const pending=await pendingFromChunks(chunks);void uploadPending();return pending;}
+let uploadRetry=null,uploadRetryDelay=1000;
+async function prepareOpeningVoices(targetSession){
+  if(!automaticAudio()||session.voices_ready)return true;
+  const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>b.start_ms-a.start_ms);
+  const intros=[0,1].map(index=>pending.find(p=>p.intro_index===index));
+  if(intros.some(p=>!p))return false;
+  for(let index=0;index<2;index++){
+    const form=new FormData();form.append('file',intros[index].blob,`${index}.wav`);
+    const result=await api(`/api/sessions/${encodeURIComponent(targetSession)}/voices/${index}`,{method:'POST',body:form});
+    if(session?.id!==targetSession)throw Error('Session changed while saving introductions. Reopen the original session.');
+    session=result;
+  }
+  controls();return true;
+}
+async function uploadPending(){
+  if(sending||!session)return;
+  const targetSession=session.id,queued=automaticAudio();clearTimeout(uploadRetry);uploadRetry=null;sending=true;if($('recap').open)renderRecap();
+  try{
+    if(!await prepareOpeningVoices(targetSession)){
+      $('savedStatus').textContent='Opening audio saved in this browser · waiting for both introductions';return;
+    }
+    while(true){
+      const pending=(await dbOp('pending','getAll')).filter(p=>p.sessionId===targetSession).sort((a,b)=>a.start_ms-b.start_ms);
+      if(!pending.length)break;
+      const item=pending[0];$('savedStatus').textContent='Uploading saved audio…';const form=new FormData();form.append('file',item.blob,`${item.id}.wav`);
+      for(const key of ['speaker','start_ms','end_ms'])form.append(key,String(item[key]));
+      form.append('segment_id',item.id);
+      if(item.intro_index!=null)form.append('intro_index',String(item.intro_index));
+      const result=await api(`/api/sessions/${encodeURIComponent(item.sessionId)}/audio${queued?'/queue':''}`,{method:'POST',body:form});
+      if(session?.id===item.sessionId){session=result;render();}
+      await dbOp('pending','delete',item.id);uploadRetryDelay=1000;
+    }
+    $('savedStatus').textContent='Saved audio uploaded to the server.';
+  }catch(e){
+    const backpressure=e.status===429||(e.status===409&&e.message.includes('queue is full'));
+    if(backpressure){
+      $('savedStatus').textContent='Processing is catching up · audio saved here · uploads retry automatically';
+      uploadRetry=setTimeout(()=>{uploadRetry=null;if(session?.id===targetSession)void uploadPending();},uploadRetryDelay);
+      uploadRetryDelay=Math.min(15000,uploadRetryDelay*2);
+    }else{$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}
+  }
+  finally{sending=false;await checkRecovery();if($('recap').open)renderRecap();}
+}
 async function checkRecovery(){const chunks=await dbOp('chunks','getAll'),pending=await dbOp('pending','getAll');const has=chunks.some(c=>c.sessionId===session?.id&&c.groupId!==group?.id)||pending.some(p=>p.sessionId===session?.id);$('recovery').hidden=!has;}
 async function devices(){if(!navigator.mediaDevices){throw Error('Microphone capture requires localhost or a secure browser connection.');}const existing=$('microphone').value;const list=await navigator.mediaDevices.enumerateDevices();$('microphone').innerHTML='<option value="">Default microphone</option>'+list.filter(d=>d.kind==='audioinput').map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||`Microphone ${i+1}`)}</option>`).join('');$('microphone').value=existing;$('entranceMic').innerHTML=$('microphone').innerHTML;$('entranceMic').value=$('microphone').value;}
-async function start(){if(recording||busy)return;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=(session.audio_segments||[]).map(a=>a.end_ms||0);const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='pause'){void cutSegment(MIN_SEGMENT_S);return;}if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;setStage('live');interval=setInterval(()=>void cutSegment(MAX_SEGMENT_S),1000);await devices();}catch(e){stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{busy=false;controls();}}
+async function start(){if(recording||busy)return;const problem=pipelineConfig[session.audio_pipeline]?.problem;if(automaticAudio()&&problem)throw Error(problem);openingIndex=automaticAudio()&&!session.voices_ready?0:null;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=[session.live_audio?.end_ms||0,...(session.audio_segments||[]).map(a=>a.end_ms||0)];const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='pause'){void cutSegment(segmentLimits()[0]);return;}if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,intro_index:g.intro_index,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};writeChain=writeChain.then(()=>dbOp('chunks','put',item));writeChain.catch(e=>{fail(Error(`Audio could not be saved locally: ${e.message}`));});}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;if(openingIndex===null)setStage('live');else setStage('entrance');controls();interval=setInterval(()=>void cutSegment(segmentLimits()[1]),1000);await devices();if(openingIndex!==null){await recordOpeningIntroductions();setStage('live');}}catch(e){clearInterval(interval);recording=false;stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{openingIndex=null;openingPrompt='';openingContinue=null;busy=false;controls();}}
 // A segment ends at the first pause after MIN_SEGMENT_S of audio, so sentences are not cut in half, and at
 // MAX_SEGMENT_S at the latest so the screen keeps up when nobody pauses. The worklet reports the pauses.
-const MIN_SEGMENT_S=6,MAX_SEGMENT_S=22;
+const MIN_SEGMENT_S=3,MAX_SEGMENT_S=8;
+function segmentLimits(){
+  // Avoid repeating the 12-second speaker references for many tiny chunks when behind.
+  const behind=automaticAudio()&&((session.live_audio?.pending||0)>=4||uploadRetry!==null);
+  return behind?[8,15]:[MIN_SEGMENT_S,MAX_SEGMENT_S];
+}
 const cutSegment=guard(async atLeast=>{if(busy||!recording||!group||group.samples/group.rate<atLeast)return;busy=true;controls();try{await rotate();}finally{busy=false;controls();}});
 async function stop(){if(!recording||busy)return;busy=true;clearInterval(interval);controls();try{source?.disconnect();await rotate();}finally{stream?.getTracks().forEach(t=>t.stop());source?.disconnect();worklet?.disconnect();await audioContext?.close();recording=false;busy=false;worklet=null;group=null;controls();await checkRecovery();}}
-async function switchSpeaker(index){if(index===selected||busy)return;if(recording){busy=true;controls();try{await rotate(index);}finally{busy=false;controls();}}else{selected=index;controls();}}
-$('setupForm').onsubmit=guard(async e=>{e.preventDefault();clearError();const who=i=>{const name=$(`person${i}`).value.trim(),role=$(`role${i}`).value.trim();return name&&role?`${name} (${role})`:name;};const participants=[who(1),who(2)];if(!participants.every(Boolean)||participants[0]===participants[1])throw Error('Enter two different participant names.');const created=await api('/api/sessions',{method:'POST',body:JSON.stringify({participants,context:''})});await load(created.id||created.session_id);});
-const startOver=guard(async()=>{if(recording){if(!confirm('Stop recording and open a new session?'))return;await stop();}stopTest();session=null;delete document.body.dataset.stage;localStorage.removeItem('common-ground-session');$('setup').hidden=false;$('workspace').hidden=true;});
-$('record').onclick=guard(start);$('pause').onclick=guard(stop);$('end').onclick=guard(async()=>{await stop();if(!recording){setStage('ended');controls();openRecap(0);}});$('refreshDevices').onclick=guard(devices);for(let i=0;i<2;i++)$(`speaker${i}`).onclick=guard(()=>switchSpeaker(i));
-document.addEventListener('keydown',guard(async e=>{if(!session||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;if(e.key==='1'||e.key==='2'){e.preventDefault();await switchSpeaker(Number(e.key)-1);}}));
+async function switchSpeaker(index){if(automaticAudio()||index===selected||busy)return;if(recording){busy=true;controls();try{await rotate(index);}finally{busy=false;controls();}}else{selected=index;controls();}}
+$('setupForm').onsubmit=guard(async e=>{e.preventDefault();clearError();const who=i=>{const name=$(`person${i}`).value.trim(),role=$(`role${i}`).value.trim();return name&&role?`${name} (${role})`:name;};const participants=[who(1),who(2)];if(!participants.every(Boolean)||participants[0]===participants[1])throw Error('Enter two different participant names.');const created=await api('/api/sessions',{method:'POST',body:JSON.stringify({participants,context:'',audio_pipeline:$('audioPipeline').value})});await load(created.id||created.session_id);});
+const startOver=guard(async()=>{if(busy)throw Error('Finish the current operation before changing sessions.');if(recording){if(!confirm('Stop recording and open a new session?'))return;await stop();}stopTest();session=null;delete document.body.dataset.stage;localStorage.removeItem('common-ground-session');$('setup').hidden=false;$('workspace').hidden=true;});
+$('record').onclick=guard(start);$('pause').onclick=guard(stop);$('end').onclick=guard(async()=>{if(busy)return;await stop();if(!recording){setStage('ended');controls();openRecap(0);}});$('refreshDevices').onclick=guard(devices);for(let i=0;i<2;i++)$(`speaker${i}`).onclick=guard(()=>switchSpeaker(i));
+document.addEventListener('keydown',guard(async e=>{if(!session||automaticAudio()||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;if(e.key==='1'||e.key==='2'){e.preventDefault();await switchSpeaker(Number(e.key)-1);}}));
 document.addEventListener('click',e=>{const evidenceButton=e.target.closest('[data-evidence]'),correctionButton=e.target.closest('[data-correct]');if(evidenceButton){const [t,...ids]=evidenceButton.dataset.evidence.split(':');evidence(t,ids.join(':'));}if(correctionButton){const [t,...ids]=correctionButton.dataset.correct.split(':');correct(t,ids.join(':'));}});
 // A row menu closes once one of its actions runs or the click lands elsewhere
 document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.row-menu[open]'))if(!m.contains(e.target)||e.target.closest('.menu button'))m.open=false;});
 $('closeEvidence').onclick=()=>$('evidenceDialog').close();$('closeCorrection').onclick=()=>$('correctionDialog').close();$('expandContext').onclick=()=>{const all=session.utterances||[];const indexes=new Set();all.forEach((u,i)=>{if(evidenceIds.includes(u.id))for(let j=Math.max(0,i-1);j<=Math.min(all.length-1,i+1);j++)indexes.add(j);});$('evidenceContent').innerHTML=all.filter((_,i)=>indexes.has(i)).map(u=>`<div class="ctx${evidenceIds.includes(u.id)?' cited':''}">${utteranceHTML(u)}</div>`).join('');};
 $('correctionForm').onsubmit=guard(async e=>{e.preventDefault();const {type,id}=correctionTarget;const changes={[type==='point'?'description':type==='agreement'?'terms':'text']:$('correctionText').value.trim()};if(type==='utterance')changes.speaker=$('correctionSpeaker').value;else changes.status=$('correctionStatus').value;await api(`/api/sessions/${session.id}/corrections`,{method:'POST',body:JSON.stringify({target_type:type,target_id:id,changes})});$('correctionDialog').close();await refresh();});
-$('textForm').onsubmit=guard(async e=>{e.preventDefault();const text=$('turnText').value.trim();if(!text)return;if(recording)throw Error('Pause recording before adding a text turn.');const start=lastEnd();await api(`/api/sessions/${session.id}/utterances`,{method:'POST',body:JSON.stringify({speaker:speakerName(),text,start_ms:start,end_ms:start+1000})});$('turnText').value='';await refresh();});
+$('textForm').onsubmit=guard(async e=>{e.preventDefault();const text=$('turnText').value.trim();if(!text)return;if(recording)throw Error('Pause recording before adding a text turn.');const start=lastEnd();await api(`/api/sessions/${session.id}/utterances`,{method:'POST',body:JSON.stringify({speaker:$('textSpeaker').value||speakerName(),text,start_ms:start,end_ms:start+1000})});$('turnText').value='';await refresh();});
+let transcriptPreview=null;
+function resetTranscriptPreview(){transcriptPreview=null;$('importPreview').hidden=true;$('importTranscript').disabled=true;}
+$('transcriptText').addEventListener('input',resetTranscriptPreview);
+$('transcriptFile').onchange=guard(async()=>{
+  resetTranscriptPreview();
+  const file=$('transcriptFile').files[0];if(!file)return;
+  if(file.size>1024*1024)throw Error('Transcript must be under 1 MB.');
+  $('transcriptText').value=await file.text();
+});
+async function checkTranscriptDestination(){
+  if(recording||busy||sending)throw Error('Finish recording and audio uploads before importing.');
+  if(session.utterances.length||session.audio_segments.length)throw Error('Create a new, empty conversation for transcript import.');
+  const saved=await dbOp('chunks','getAll'),pending=await dbOp('pending','getAll');
+  if([...saved,...pending].some(x=>x.sessionId===session.id))throw Error('This conversation has saved browser audio. Create a new conversation for transcript import.');
+}
+$('previewTranscript').onclick=guard(async()=>{
+  resetTranscriptPreview();await checkTranscriptDestination();
+  const id=session.id,content=$('transcriptText').value;
+  const result=await api(`/api/sessions/${id}/transcript/preview`,{method:'POST',body:JSON.stringify({content})});
+  if(session?.id!==id||$('transcriptText').value!==content)return;
+  transcriptPreview={id,content};
+  $('importPreview').textContent=`${result.utterances.length} turns ready to import. Review speakers and text:\n\n`+result.utterances.map(u=>`${u.speaker}${u.is_introduction?' [voice introduction]':''}: ${u.text}`).join('\n\n');
+  $('importPreview').hidden=false;$('importTranscript').disabled=false;
+});
+$('importForm').onsubmit=guard(async e=>{
+  e.preventDefault();await checkTranscriptDestination();
+  if(!transcriptPreview||transcriptPreview.id!==session.id||transcriptPreview.content!==$('transcriptText').value)throw Error('Preview this transcript before importing.');
+  const {id,content}=transcriptPreview;
+  busy=true;controls();$('importTranscript').disabled=true;$('previewTranscript').disabled=true;
+  try{
+    await api(`/api/sessions/${id}/transcript`,{method:'POST',body:JSON.stringify({content})});
+    setStage('ended');resetTranscriptPreview();$('transcriptText').value='';$('transcriptFile').value='';await refresh();
+  }finally{busy=false;$('previewTranscript').disabled=false;controls();}
+});
 $('recover').onclick=guard(async()=>{await writeChain;const all=await dbOp('chunks','getAll');const groups=new Map();for(const c of all){if(c.sessionId!==session.id||c.groupId===group?.id)continue;if(!groups.has(c.groupId))groups.set(c.groupId,[]);groups.get(c.groupId).push(c);}for(const chunks of groups.values())await pendingFromChunks(chunks);await uploadPending();});
 $('retry').onclick=guard(async()=>{await api(`/api/sessions/${session.id}/retry`,{method:'POST'});await refresh();});$('downloadAudio').onclick=()=>{window.location.href=`/api/sessions/${session.id}/recording`;};$('export').onclick=()=>{window.location.href=`/api/sessions/${session.id}/export`;};
 async function replay(mode){if(recording)throw Error('Pause recording before starting a separate replay.');if(!confirm('Create a new processing run? This may use API quota.'))return;const r=await api(`/api/sessions/${session.id}/replay`,{method:'POST',body:JSON.stringify({mode})});await load(r.id||r.session_id);}
@@ -125,8 +227,27 @@ $('replayTranscript').onclick=guard(()=>replay('transcript'));$('replayAudio').o
 async function refresh(){if(!session)return;const id=session.id;const result=await api(`/api/sessions/${id}`);if(session?.id===id&&(JSON.stringify(session)!==JSON.stringify(result)||$('analysisStatus').textContent.startsWith('Connection interrupted'))){session=result;render();}}
 window.addEventListener('beforeunload',e=>{if(recording){e.preventDefault();e.returnValue='';}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording)$('savedStatus').textContent='Keep this tab active while recording; background capture may be interrupted.';});
-setInterval(()=>{if(session)refresh().catch(e=>{ $('analysisStatus').textContent=`Connection interrupted · ${e.message}`; });},2500);
-guard(async()=>{await dbReady;const config=await api('/api/config');const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent='Demo mode';pill.hidden=config.mode==='live';$('modelInfo').textContent=config.mode==='live'?`Live: audio and text go to HUIT for transcription and analysis (${config.model||'model not set'}, prompt ${config.prompt_version}).`:'Demo mode: nothing leaves this laptop, and the analysis is placeholder text.';$('transcriptionNote').hidden=!!config.transcription_configured;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
+setInterval(()=>{if(session)refresh().catch(e=>{ $('analysisStatus').textContent=`Connection interrupted · ${e.message}`; });},1000);
+guard(async()=>{await dbReady;const config=await api('/api/config');pipelineConfig=config.audio_pipelines||{};$('audioPipeline').value=config.default_audio_pipeline||'local_huit';showPipelineInfo();const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent='Demo mode';pill.hidden=config.mode==='live';$('modelInfo').textContent=config.mode==='live'?`Live: audio and text go to HUIT for transcription and analysis (${config.model||'model not set'}, prompt ${config.prompt_version}).`:'Demo mode: nothing leaves this laptop, and the analysis is placeholder text.';$('transcriptionNote').hidden=!!config.transcription_configured;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
+
+/* ---------- Session tools: fit the current viewport and keep all controls reachable ---------- */
+const toolsMenu=document.querySelector('.session-tools'),toolsPanel=toolsMenu.querySelector('.tools-grid');
+function positionTools(){
+  if(!toolsMenu.open)return;
+  const anchor=toolsMenu.querySelector('summary').getBoundingClientRect();
+  const vw=window.visualViewport?.width||innerWidth,vh=window.visualViewport?.height||innerHeight;
+  const width=Math.min(560,vw-24),left=Math.max(12,Math.min(anchor.right-width,vw-width-12));
+  const top=Math.max(12,Math.min(anchor.bottom+8,vh-140));
+  toolsPanel.style.width=`${width}px`;toolsPanel.style.left=`${left}px`;toolsPanel.style.top=`${top}px`;
+  toolsPanel.style.maxHeight=`${Math.max(100,vh-top-12)}px`;
+  toolsMenu.toggleAttribute('data-scrollable',toolsPanel.scrollHeight>toolsPanel.clientHeight+1);
+}
+toolsMenu.addEventListener('toggle',()=>{if(toolsMenu.open){toolsPanel.scrollTop=0;positionTools();}});
+window.addEventListener('resize',positionTools);window.visualViewport?.addEventListener('resize',positionTools);
+function closeTools(){toolsMenu.open=false;toolsMenu.querySelector('summary').focus();}
+$('closeTools').onclick=closeTools;
+document.addEventListener('click',e=>{if(toolsMenu.open&&!toolsMenu.contains(e.target))toolsMenu.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toolsMenu.open){e.preventDefault();closeTools();}});
 
 /* ---------- Home link ---------- */
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();if(session)startOver();});
@@ -148,7 +269,7 @@ const shortName=s=>{const f=x=>String(x).replace(/\s*\(.*\)\s*$/,'')||String(x);
   if(P.length===2&&f(P[0])===f(P[1])){const r=String(s).match(/\((.*)\)\s*$/);return r?r[1].replace(/^./,c=>c.toUpperCase()):String(s);}return f(s);};
 const STATUS={unaddressed:'Unaddressed',partially_addressed:'Partially addressed',addressed:'Addressed'};
 function analysisData(){
-  const u=session.utterances||[],P=session.participants,n=u.length,idx=new Map(u.map((x,i)=>[x.id,i]));
+  const u=(session.utterances||[]).filter(x=>!x.is_introduction&&session.participants.includes(x.speaker)),P=session.participants,n=u.length,idx=new Map(u.map((x,i)=>[x.id,i]));
   const at=ids=>(ids||[]).map(id=>idx.get(id)).filter(i=>i!=null).sort((a,b)=>a-b);
   const processed=session.processed_through&&idx.has(session.processed_through)?idx.get(session.processed_through)+1:0;
   const last=Math.max(0,(processed||n)-1);
@@ -381,7 +502,7 @@ setView(view);
 
 /* ---------- Entrance: check the microphone before recording ---------- */
 let test=null;
-async function testAudio(){if(test){stopTest();return;}const input=$('microphone').value;const stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});const ctx=new AudioContext(),meter=ctx.createAnalyser(),buf=new Float32Array(1024);meter.fftSize=1024;ctx.createMediaStreamSource(stream).connect(meter);test={stream,ctx,heard:0,t0:performance.now()};$('testAudio').textContent='Stop test';await devices();
+async function testAudio(){if(openingContinue){const resume=openingContinue;openingContinue=null;resume();return;}if(automaticAudio()&&!session.voices_ready){stopTest();await start();return;}if(test){stopTest();return;}const input=$('microphone').value;const stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});const ctx=new AudioContext(),meter=ctx.createAnalyser(),buf=new Float32Array(1024);meter.fftSize=1024;ctx.createMediaStreamSource(stream).connect(meter);test={stream,ctx,heard:0,t0:performance.now()};$('testAudio').textContent='Stop test';await devices();
   const tick=()=>{if(!test)return;meter.getFloatTimeDomainData(buf);const level=Math.min(1,Math.sqrt(Math.sqrt(buf.reduce((n,x)=>n+x*x,0)/buf.length))*2.2);$('meterLevel').style.transform=`scaleX(${level})`;if(level>.35&&++test.heard>8)$('entrance').classList.add('tested');$('testStatus').textContent=test.heard>8?'Your microphone is picking you up.':performance.now()-test.t0>4000?'Nothing heard yet. Try another microphone or move closer.':'Say something…';test.raf=requestAnimationFrame(tick);};tick();}
 function stopTest(){if(!test)return;cancelAnimationFrame(test.raf);test.stream.getTracks().forEach(t=>t.stop());test.ctx.close();test=null;$('testAudio').textContent=$('entrance').classList.contains('tested')?'Test again':'Test your audio';$('meterLevel').style.transform='scaleX(0)';}
 $('testAudio').onclick=guard(testAudio);
@@ -401,10 +522,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{let sav
 themeLabel();
 $('heroThreads').innerHTML=threadsSVG(Array.from({length:150},(_,i)=>({side:i%2,kind:i%9?'':'raised'})));
 
-// ---------- End of session: a three-step recap ----------
-// 1. What you agreed. 2. What is still on the table (copyable to send on). 3. The map and analysis, now unlocked.
+// ---------- End of session: one combined, copyable recap ----------
 // It re-renders with each refresh, so turns still being analyzed when recording ends appear as they land.
-let recapStep=0;
 const nameRole=s=>{const [,n,r]=String(s).match(/^(.*?)\s*(?:\((.*)\))?\s*$/);return [n||String(s),r||''];};
 function recapData(){
   const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),at=id=>order.get(id)??Infinity;
@@ -421,37 +540,33 @@ function renderRecap(){
   const d=recapData(),all=session.utterances||[],n=d.agreements.length,o=d.open.length,last=all[all.length-1];
   const min=Math.round(Math.max(0,...all.map(u=>u.end_ms||0))/60000);
   $('recapKicker').textContent=`Session ended · ${all.length} turn${all.length===1?'':'s'} · ${min<1?'under a minute':`${min} min`}`;
-  document.querySelectorAll('.recap-steps span').forEach((el,i)=>el.classList.toggle('on',i<=recapStep));
   // Ending a recording leaves the last segment to upload, transcribe and analyze (often 10-20 s). Until that is
   // done the recap would show "No agreements" and an empty table, so it shows what is happening instead.
-  const untranscribed=(session.audio_segments||[]).some(s=>!s.transcribed),analyzing=session.status==='processing'||(last&&session.processed_through!==last.id);
+  const untranscribed=!!session.live_audio?.pending||(session.audio_segments||[]).some(s=>!s.transcribed),analyzing=session.status==='processing'||(last&&session.processed_through!==last.id);
   const stage=sending||untranscribed?0:analyzing?1:null,pending=stage!=null&&session.status!=='error';
-  const note='';
-  const next=(label,act='next')=>`<button type="button" class="recap-next" data-recap="${act}">${label}</button>`,back='<button type="button" class="link" data-recap="back">← Back</button>';
+  const next=(label,act)=>`<button type="button" class="recap-next" data-recap="${act}">${label}</button>`;
   let body,foot;
-  if(pending&&recapStep<2){
+  if(pending){
     const steps=['Sending the end of the recording','Transcribing and updating the ledger','Writing your recap'];
     body=`<div class="recap-wait" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><h2 id="recapHeading">Finishing up…</h2>`+
-      `<p class="recap-lede">Hold on while the last part of the conversation is processed. This usually takes 10 to 20 seconds, and the recap appears here on its own.</p>`+
+      `<p class="recap-lede">Hold on while the last part of the conversation is processed. The recap appears here as soon as the saved audio and analysis finish.</p>`+
       `<ol class="recap-progress">${steps.map((t,k)=>`<li class="${k<stage?'done':k===stage?'now':''}"><span class="step-mark" aria-hidden="true"></span>${t}${k===stage?'<span class="sr-only"> (in progress)</span>':k<stage?'<span class="sr-only"> (done)</span>':''}</li>`).join('')}</ol></div>`;
     foot=`<button type="button" class="link" data-recap="resume">Ended by mistake? Resume recording</button><button type="button" class="recap-next" disabled>Please wait…</button>`;
-  }else if(recapStep===0){
-    body=`<h2 id="recapHeading">${n?`You agreed on <span class="recap-n">${n}</span> ${n===1?'thing':'things'}`:'No agreements this time'}</h2>${note}`+
-      (n?`<ol class="recap-list recap-agreed">${d.agreements.map((a,i)=>`<li style="--i:${i}"><span class="tick" aria-hidden="true">✓</span><span>${esc(a.terms)}</span></li>`).join('')}</ol>`:'<p class="recap-lede">Everything each of you raised is on the next page.</p>');
-    foot=`<button type="button" class="link" data-recap="resume">Ended by mistake? Resume recording</button>${next('Still on the table <span aria-hidden="true">→</span>')}`;
-  }else if(recapStep===1){
-    const col=(items,i)=>{const [name,role]=nameRole(session.participants[i]);return `<section class="recap-side"><h3>${esc(name)}${role?` <span class="side-role">${esc(role)}</span>`:''}</h3>`+
-      (items.length?`<ul class="recap-list">${items.map((p,j)=>{const c=d.contested.has(p.id);return `<li style="--i:${j}"${c?' class="is-contested"':''}><span class="open-dot" aria-hidden="true"></span><span>${esc(p.description)}${c?' <span class="status">Contested</span>':''}</span></li>`;}).join('')}</ul>`:'<p class="recap-none">Nothing open</p>')+'</section>';};
-    body=`<h2 id="recapHeading">${o?`<span class="recap-n open">${o}</span> ${o===1?'point is':'points are'} still on the table`:'Nothing left on the table'}</h2>${note}`+
-      (o?`<div class="recap-sides">${col(d.sides[0],0)}${col(d.sides[1],1)}</div>`:'<p class="recap-lede">Every point was either answered or agreed.</p>');
-    foot=`${back}<div class="recap-actions"><button type="button" class="secondary" data-recap="copy">Copy summary</button>${next('Go deeper <span aria-hidden="true">→</span>')}</div>`;
   }else{
-    body=`<h2 id="recapHeading">Go deeper</h2><p class="recap-lede">The analysis is now open for this session.</p><div class="recap-cards">`+
-      `<button type="button" class="recap-card" data-recap="analysis" style="--i:0"><svg class="ico"><use href="#i-map"/></svg><strong>Analysis</strong><span>How your positions converged, where things stand, and how the two of you compare.</span></button></div>`;
-    foot=`${back}${next('Back to the board','close')}`;
+    const incomplete=session.status==='error'||!$('recovery').hidden;
+    const col=(items,i)=>{const [name,role]=nameRole(session.participants[i]);return `<section class="recap-side"><h4>${esc(name)}${role?` <span class="side-role">${esc(role)}</span>`:''}</h4>`+
+      (items.length?`<ul class="recap-list">${items.map((p,j)=>{const c=d.contested.has(p.id);return `<li style="--i:${j}"${c?' class="is-contested"':''}><span class="open-dot" aria-hidden="true"></span><span>${esc(p.description)}${c?' <span class="status">Contested</span>':''}</span></li>`;}).join('')}</ul>`:'<p class="recap-none">Nothing open</p>')+'</section>';};
+    body=`<h2 id="recapHeading">Conversation summary</h2>`+
+      (incomplete?'<p class="recap-note" role="alert">This summary is incomplete. Close it and retry the saved audio or analysis before copying.</p>':'')+
+      `<section class="recap-section"><h3>Agreed <span class="recap-n">${n}</span></h3>`+
+      (n?`<ol class="recap-list recap-agreed">${d.agreements.map((a,i)=>`<li style="--i:${i}"><span class="tick" aria-hidden="true">✓</span><span>${esc(a.terms)}</span></li>`).join('')}</ol>`:'<p class="recap-none">No agreements recorded.</p>')+'</section>'+
+      `<section class="recap-section"><h3>Still on the table <span class="recap-n open">${o}</span></h3>`+
+      (o?`<div class="recap-sides">${col(d.sides[0],0)}${col(d.sides[1],1)}</div>`:'<p class="recap-none">Every point was either answered or agreed.</p>')+'</section>'+
+      '<section class="recap-section"><button type="button" class="secondary" data-recap="analysis">View analysis →</button></section>';
+    foot=`<button type="button" class="link" data-recap="resume">Resume recording</button><div class="recap-actions"><button type="button" class="secondary" data-recap="copy"${incomplete?' disabled':''}>Copy summary</button>${next('Back to the board','close')}</div>`;
   }
   // Only redraw when something changed, so the entrance animation does not replay on every refresh
-  if($('recapBody').dataset.html!==body+recapStep){$('recapBody').dataset.html=body+recapStep;$('recapBody').innerHTML=body;$('recapFoot').innerHTML=foot;}
+  if($('recapBody').dataset.html!==body+foot){$('recapBody').dataset.html=body+foot;$('recapBody').innerHTML=body;$('recapFoot').innerHTML=foot;}
 }
 function recapText(){
   const d=recapData(),out=[`Common Ground · ${session.participants.join(' & ')}`,'','Agreed',...(d.agreements.length?d.agreements.map(a=>`- ${a.terms}`):['- Nothing yet']),'','Still on the table'];
@@ -459,16 +574,57 @@ function recapText(){
   if(!d.open.length)out.push('- Nothing');
   return out.join('\n');
 }
-function openRecap(step=0){if(!session)return;recapStep=step;$('recapBody').dataset.html='';renderRecap();if(!$('recap').open)$('recap').showModal();$('recapFoot').querySelector('.recap-next')?.focus();}
+function openRecap(){if(!session)return;$('recapBody').dataset.html='';renderRecap();if(!$('recap').open)$('recap').showModal();$('recapFoot').querySelector('.recap-next')?.focus();}
 $('openRecap').onclick=()=>openRecap(0);
 $('closeRecap').onclick=()=>$('recap').close();
 $('recap').addEventListener('click',guard(async e=>{
   if(e.target===$('recap')){$('recap').close();return;}
   const b=e.target.closest('[data-recap]');if(!b)return;const act=b.dataset.recap;
-  if(act==='next'||act==='back'){recapStep=Math.max(0,Math.min(2,recapStep+(act==='next'?1:-1)));renderRecap();$('recapFoot').querySelector('.recap-next')?.focus();}
-  else if(act==='close')$('recap').close();
+  if(act==='close')$('recap').close();
   else if(act==='analysis'){$('recap').close();setView('analysis');}
   else if(act==='copy'){await navigator.clipboard.writeText(recapText());b.textContent='Copied';setTimeout(()=>{b.textContent='Copy summary';},1800);}
   else if(act==='resume'){$('recap').close();await start();}
 }));
 
+
+
+/* Opening introductions are part of the same durable conversation recording. */
+function showPipelineInfo(){const kind=$('audioPipeline').value;$('audioPipelineInfo').textContent=pipelineConfig[kind]?.problem||(kind==='manual'?'Select speakers during recording.':'Test each speaker’s voice before opening the conversation.');}
+$('audioPipeline').onchange=showPipelineInfo;
+async function recordOpeningIntroductions(){
+  const targetId=session.id,names=[...session.participants];
+  const meter=audioContext.createAnalyser(),buf=new Float32Array(1024);meter.fftSize=1024;source.connect(meter);
+  let meterFrame;
+  const tick=()=>{meter.getFloatTimeDomainData(buf);const level=Math.min(1,Math.sqrt(Math.sqrt(buf.reduce((n,x)=>n+x*x,0)/buf.length))*2.2);$('meterLevel').style.transform=`scaleX(${level})`;meterFrame=requestAnimationFrame(tick);};
+  tick();
+  try{
+    for(let index=0;index<2;index++){
+      for(let seconds=6;seconds>0;seconds--){
+        if(!recording||session?.id!==targetId)throw Error('Recording changed during the speaker test. Audio is retained in this browser.');
+        openingPrompt=`Speaker ${index+1} of 2 · ${personName(names[index])} · ${seconds}s`;
+        $('voiceStatus').textContent=openingPrompt;
+        $('voiceScript').textContent=`“${voiceIntroduction(names[index])}”`;
+        $('testStatus').textContent='Read the line above. The other person stays quiet.';
+        await new Promise(resolve=>setTimeout(resolve,1000));
+      }
+      openingIndex=index===0?1:null;
+      await rotate();
+      if(index===0){
+        // Keep the meter live, but save no waiting-room audio in the second sample.
+        source.disconnect(worklet);
+        openingPrompt=`Next: ${personName(names[1])}. Read this line when you start the test.`;
+        $('voiceStatus').textContent=openingPrompt;
+        $('voiceScript').textContent=`“${voiceIntroduction(names[1])}”`;
+        $('testAudio').textContent='Test person 2 audio';$('testAudio').disabled=false;
+        $('testStatus').textContent='Person 1 recorded. Person 2 can start when ready.';
+        await new Promise(resolve=>{openingContinue=resolve;});
+        $('testAudio').disabled=true;source.connect(worklet);
+      }
+    }
+    openingPrompt='Saving both voices…';$('voiceStatus').textContent=openingPrompt;
+    while(sending)await new Promise(resolve=>setTimeout(resolve,50));
+    await uploadPending();
+    if(!session.voices_ready)throw Error('Voice setup could not finish. Check the error and test both speakers again.');
+    $('testStatus').textContent='Both speakers are ready.';
+  }finally{cancelAnimationFrame(meterFrame);source.disconnect(meter);$('meterLevel').style.transform='scaleX(0)';}
+}

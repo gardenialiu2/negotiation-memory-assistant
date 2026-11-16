@@ -29,10 +29,11 @@ test('successful refreshed state clears previous processing error',()=>{
  const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,textContent:'',innerHTML:'',dataset:{}});return nodes.get(id);};
  const session={participants:['A','B'],points:[],agreements:[],utterances:[],status:'error',last_error:'Missing response evidence'};
  const renderSource=src.slice(src.indexOf('function render('),src.indexOf('function reviewHTML('));
- const render=vm.runInNewContext(renderSource+';render',{$,session,controls(){},pointHTML(){},agreementHTML(){},utteranceHTML(){},renderAnalysis(){},document:{querySelector:()=>({dataset:{}})},esc:x=>x});
- render();assert.equal($('error').hidden,false);assert.equal($('retry').hidden,false);
+ const pulse={dataset:{}};
+ const render=vm.runInNewContext(renderSource+';render',{$,session,controls(){},pointHTML(){},agreementHTML(){},utteranceHTML(){},renderAnalysis(){},document:{querySelector:()=>pulse},esc:x=>x});
+ render();assert.equal($('error').hidden,false);assert.equal($('retry').hidden,false);assert.equal(pulse.dataset.state,'error');
  session.last_error=null;session.status='idle';render();
- assert.equal($('error').hidden,true);assert.equal($('error').textContent,'');assert.equal($('retry').hidden,true);
+ assert.equal($('error').hidden,true);assert.equal($('error').textContent,'');assert.equal($('retry').hidden,true);assert.equal(pulse.dataset.state,'idle');
 });
 test('issue links are read from cited turns when the model gives none',()=>{
  const linksSource=src.slice(src.indexOf('function issueLinks('),src.indexOf('function renderIssues('));
@@ -72,6 +73,77 @@ test('reconnection restores status even when saved state is unchanged',async()=>
  const refresh=vm.runInNewContext(refreshSource+';refresh',{session,api:async()=>({...session}),$:()=>({textContent:'Connection interrupted · Failed to fetch'}),render:()=>renders++});
  await refresh();assert.equal(renders,1);
 });
+test('speaker setup uses the entered name and role and hides the conversation start',()=>{
+ const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:false,disabled:false,textContent:'',toggleAttribute(){}});return nodes.get(id);};
+ const session={participants:['Alex (Buyer)','Jordan (Seller)'],audio_pipeline:'local_huit',voices_ready:false};
+ const code=src.slice(src.indexOf('function automaticAudio('),src.indexOf('function lastEnd('));
+ const nameRole=s=>{const [,n,r]=s.match(/^(.*?)\s*(?:\((.*)\))?\s*$/);return [n,r||''];};
+ const configure=vm.runInNewContext(code+';configureVoiceControls',{$,document:{querySelector:()=>$('hint')},session,nameRole,openingContinue:null,personName:s=>nameRole(s)[0],busy:false,recording:false,openingIndex:null,openingPrompt:'',pipelineConfig:{local_huit:{problem:null}}});
+ configure();assert.equal($('entranceRecord').hidden,true);assert.equal($('testAudio').textContent,'Test person 1 audio');assert.match($('voiceScript').textContent,/My name is Alex, and my role is Buyer/);
+ session.voices_ready=true;configure();assert.equal($('automaticVoices').hidden,true);assert.equal($('entranceRecord').hidden,false);
+ session.audio_pipeline='manual';configure();assert.match($('hint').textContent,/Tap a name/);assert.equal($('automaticVoices').hidden,true);
+});
+test('speaker test guides each person and waits for saved voices before completing',async()=>{
+ const messages=[],scripts=[],rotations=[];let uploads=0;
+ const code=src.slice(src.indexOf('async function recordOpeningIntroductions('));
+ const context=vm.createContext({session:{id:'pair',participants:['Alex','Jordan'],voices_ready:false},recording:true,openingIndex:0,openingPrompt:'',openingContinue:null,worklet:{},sending:false,
+   audioContext:{createAnalyser:()=>({getFloatTimeDomainData(){}})},source:{connect(){},disconnect(){}},Float32Array,
+   personName:s=>s,voiceIntroduction:s=>`My name is ${s}.`,requestAnimationFrame:()=>1,cancelAnimationFrame(){},
+   $:id=>({style:{},toggleAttribute(){},disabled:true,set textContent(value){if(id==='voiceStatus')messages.push(value);if(id==='voiceScript')scripts.push(value);}}),setTimeout:fn=>fn(),
+   rotate:async()=>rotations.push(context.openingIndex),uploadPending:async()=>{uploads++;context.session.voices_ready=true;}});
+ const completion=vm.runInContext(code+';recordOpeningIntroductions()',context);
+ for(let i=0;i<30&&!context.openingContinue;i++)await Promise.resolve();
+ assert.equal(typeof context.openingContinue,'function');context.openingContinue();await completion;
+ assert.deepEqual(rotations,[1,null]);assert.equal(uploads,1);assert.equal(context.recording,true);
+ assert.match(messages[0],/Speaker 1 of 2 · Alex/);assert.match(messages[7],/Speaker 2 of 2 · Jordan/);
+ assert.match(scripts[0],/My name is Alex/);assert.match(scripts[7],/My name is Jordan/);
+ assert.equal(context.session.voices_ready,true);
+});
+test('pending opening audio saves both references before uploading the original introductions',async()=>{
+ let pending=[{id:'intro0',sessionId:'pair',intro_index:0,start_ms:0,end_ms:6000,speaker:'',blob:new Blob(['first'])},
+              {id:'intro1',sessionId:'pair',intro_index:1,start_ms:6000,end_ms:12000,speaker:'',blob:new Blob(['second'])}];
+ const calls=[],introFlags=[];const session={id:'pair',audio_pipeline:'local_huit',voices_ready:false};
+ const code=src.slice(src.indexOf('let uploadRetry='),src.indexOf('async function checkRecovery('));
+ const context=vm.createContext({session,sending:false,clearTimeout(){},setTimeout(){},FormData,Blob,encodeURIComponent,automaticAudio:()=>true,
+   dbOp:async(store,action,value)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==value);},
+   api:async(url,options)=>{calls.push(url);if(url.endsWith('/audio/queue'))introFlags.push(options.body.get('intro_index'));return {...session,voices_ready:url.endsWith('/voices/1')||url.endsWith('/audio/queue')};},
+   controls(){},render(){},checkRecovery:async()=>{},$:()=>({textContent:''}),fail:error=>{throw error;}});
+ await vm.runInContext(code+';uploadPending()',context);
+ assert.deepEqual(calls,['/api/sessions/pair/voices/0','/api/sessions/pair/voices/1','/api/sessions/pair/audio/queue','/api/sessions/pair/audio/queue']);
+ assert.equal(pending.length,0);assert.equal(context.session.voices_ready,true);assert.deepEqual(introFlags,['0','1']);
+});
+test('automatic speaker switching ignores clicks without rotating or changing selection',async()=>{
+ const code=src.slice(src.indexOf('async function switchSpeaker('),src.indexOf("$('setupForm').onsubmit"));
+ let rotations=0,updates=0;
+ const context=vm.createContext({automaticAudio:()=>true,selected:0,busy:false,recording:true,
+   rotate:async()=>rotations++,controls:()=>updates++});
+ await vm.runInContext(code+';switchSpeaker(1)',context);
+ assert.equal(context.selected,0);assert.equal(rotations,0);assert.equal(updates,0);
+});
+test('literal UI controls referenced by the script exist in the combined page',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../static/index.html'),'utf8');
+ const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));
+ // The remote UI keeps an unused renderSummary helper after removing its panel.
+ const active=src.slice(0,src.indexOf('function renderSummary('))+src.slice(src.indexOf('function renderMetrics('));
+ for(const [,id] of active.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.has(id),`Missing control: ${id}`);
+});
+test('transcript preview and import use the same reviewed source and unlock the recap',async()=>{
+ const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',addEventListener(){}});return nodes.get(id);};
+ const calls=[],stages=[];let refreshed=0;
+ const session={id:'pair',utterances:[],audio_segments:[]};
+ const code=src.slice(src.indexOf('let transcriptPreview='),src.indexOf("$('recover').onclick"));
+ const context=vm.createContext({$,session,recording:false,busy:false,sending:false,guard:fn=>fn,
+  dbOp:async()=>[],api:async(url,options)=>{calls.push([url,JSON.parse(options.body)]);return {utterances:[{speaker:'Alex',text:'Friday?'}]};},
+  controls(){},setStage:s=>stages.push(s),refresh:async()=>refreshed++});
+ vm.runInContext(code,context);
+ $('transcriptText').value='Alex: Friday?';
+ await $('previewTranscript').onclick();assert.equal(calls.length,1);assert.equal($('importTranscript').disabled,false);
+ assert.match($('importPreview').textContent,/Alex: Friday/);
+ await $('importForm').onsubmit({preventDefault(){}});
+ assert.equal(calls[1][0],'/api/sessions/pair/transcript');assert.deepEqual(calls[1][1],calls[0][1]);
+ assert.deepEqual(stages,['ended']);assert.equal(refreshed,1);assert.equal(context.busy,false);
+ assert.equal($('transcriptText').value,'');assert.equal($('importTranscript').disabled,true);
+});
 test('convergence reads figures and measures the gap closed and who moved',()=>{
  const code=src.slice(src.indexOf('const MONTHS='),src.indexOf('function renderConvergence('));
  const {parseValues,convergence}=vm.runInNewContext(code+';({parseValues,convergence})',{});
@@ -107,4 +179,94 @@ test('figures spoken as words are read, and a revised count is one issue',()=>{
  assert.deepEqual(plain(qty.points.map(p=>p.id)),['p1','p2']);assert.equal(qty.numeric,true);assert.equal(qty.gap0,null);assert.equal(qty.settled.v,3);
  assert.equal(price.kind,'money');assert.deepEqual(plain(price.offers.map(o=>o.v)),[12,10,11]);
  assert.equal(price.settled.v,11);assert.equal(price.gap0,2);assert.equal(price.closed,1);assert.deepEqual(plain(price.share),[0.5,0.5]);
+});
+test('one recap contains agreements, open points and analysis, and waits for final processing',()=>{
+ const part=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b));
+ const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,innerHTML:'',textContent:'',dataset:{}});return nodes.get(id);};
+ const session={participants:['Alex','Jordan'],status:'idle',processed_through:'u2',audio_segments:[],
+  utterances:[{id:'u1',end_ms:1000},{id:'u2',end_ms:2000}],
+  points:[{id:'p1',speaker:'Alex',description:'Include delivery',status:'unaddressed',evidence_ids:['u1'],response_ids:[]}],
+  agreements:[{id:'a1',terms:'$350 per month',status:'current',evidence_ids:['u1','u2'],point_ids:[]}]};
+ const code=part('function issueLinks(','function renderIssues(')+part('const nameRole=','function recapText(');
+ const ctx=vm.createContext({session,$,sending:false,esc:x=>x});
+ vm.runInContext(code+';renderRecap()',ctx);
+ assert.match($('recapBody').innerHTML,/\$350 per month/);
+ assert.match($('recapBody').innerHTML,/Include delivery/);
+ assert.match($('recapBody').innerHTML,/View analysis/);
+ assert.match($('recapFoot').innerHTML,/Copy summary/);
+ assert.doesNotMatch($('recapFoot').innerHTML,/data-recap="(?:next|back)"/);
+ ctx.sending=true;vm.runInContext('renderRecap()',ctx);
+ assert.match($('recapBody').innerHTML,/Finishing up/);
+ assert.doesNotMatch($('recapFoot').innerHTML,/Copy summary/);
+ ctx.sending=false;session.status='error';vm.runInContext('renderRecap()',ctx);
+ assert.match($('recapBody').innerHTML,/summary is incomplete/);
+ assert.match($('recapFoot').innerHTML,/data-recap="copy" disabled/);
+ session.status='idle';$('recovery').hidden=false;vm.runInContext('renderRecap()',ctx);
+ assert.match($('recapFoot').innerHTML,/data-recap="copy" disabled/);
+ $('recovery').hidden=true;vm.runInContext('renderRecap()',ctx);
+ assert.doesNotMatch($('recapFoot').innerHTML,/data-recap="copy" disabled/);
+});
+test('upload acknowledgement paints its ledger even when subsequent polling is unchanged',async()=>{
+ const response={id:'pair',audio_pipeline:'local_huit',voices_ready:true,points:[{id:'p1',description:'Delivery Friday'}],live_audio:{pending:0,end_ms:2000}};
+ let pending=[{id:'part0',sessionId:'pair',start_ms:0,end_ms:2000,speaker:'',blob:new Blob(['audio'])}],visible=[];
+ const uploadCode=src.slice(src.indexOf('let uploadRetry='),src.indexOf('async function checkRecovery('));
+ const refreshCode=src.slice(src.indexOf('async function refresh('),src.indexOf("window.addEventListener('beforeunload'"));
+ const context=vm.createContext({session:{id:'pair',audio_pipeline:'local_huit',voices_ready:true,points:[]},sending:false,clearTimeout(){},setTimeout(){},FormData,Blob,encodeURIComponent,
+  automaticAudio:()=>true,controls(){},checkRecovery:async()=>{},$:()=>({open:false,textContent:''}),
+  dbOp:async(store,action,id)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==id);},
+  api:async()=>JSON.parse(JSON.stringify(response)),render:()=>{visible=Array.from(context.session.points,p=>p.description);},fail:error=>{throw error;}});
+ await vm.runInContext(uploadCode+refreshCode+';uploadPending()',context);
+ await vm.runInContext('refresh()',context); // same response: refresh legitimately makes no further render
+ assert.deepEqual(visible,['Delivery Friday']);assert.equal(pending.length,0);
+});
+test('pending uploads keep their original pipeline when the viewer changes sessions',async()=>{
+ let pending=[0,1].map(i=>({id:`part${i}`,sessionId:'pair',start_ms:i*2000,end_ms:(i+1)*2000,speaker:'',blob:new Blob(['audio'])}));
+ const calls=[];
+ const code=src.slice(src.indexOf('let uploadRetry='),src.indexOf('async function checkRecovery('));
+ const context=vm.createContext({session:{id:'pair',audio_pipeline:'local_huit',voices_ready:true},sending:false,clearTimeout(){},setTimeout(){},FormData,Blob,encodeURIComponent,
+  automaticAudio:()=>context.session?.audio_pipeline==='local_huit',controls(){},render(){},checkRecovery:async()=>{},$:()=>({open:false,textContent:''}),
+  dbOp:async(store,action,id)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==id);},
+  api:async url=>{calls.push(url);context.session={id:'other',audio_pipeline:'manual'};return {id:'pair',audio_pipeline:'local_huit',voices_ready:true};},fail:error=>{throw error;}});
+ await vm.runInContext(code+';uploadPending()',context);
+ assert.deepEqual(calls,['/api/sessions/pair/audio/queue','/api/sessions/pair/audio/queue']);
+ assert.equal(context.session.id,'other');assert.equal(pending.length,0);
+});
+
+test('argument analysis excludes voice introductions while transcript retains them',()=>{
+ const session={participants:['Alex','Jordan'],utterances:[
+  {id:'u1',speaker:'Alex',text:'My name is Alex',start_ms:0,end_ms:6000,is_introduction:true},
+  {id:'u2',speaker:'Jordan',text:'My name is Jordan',start_ms:6000,end_ms:12000,is_introduction:true},
+  {id:'u3',speaker:'Alex',text:'300 units?',start_ms:12000,end_ms:13000},
+  {id:'u4',speaker:'Jordan',text:'Yes',start_ms:13000,end_ms:14000}],points:[],agreements:[],processed_through:'u4'};
+ const code=src.slice(src.indexOf('const median='),src.indexOf('function renderAnalysis('));
+ const data=vm.runInNewContext(code+';analysisData()',{session,issueLinks:()=>({replies:[],settles:new Map()})});
+ assert.equal(session.utterances.length,4);assert.equal(data.n,2);
+ assert.deepEqual(Array.from(data.u,u=>u.id),['u3','u4']);assert.deepEqual(Array.from(data.talk),[1000,1000]);
+});
+
+test('queue backpressure retains audio and retries automatically in order',async()=>{
+ const code=src.slice(src.indexOf('let uploadRetry='),src.indexOf('async function checkRecovery('));
+ let pending=[0,1].map(i=>({id:`part${i}`,sessionId:'pair',start_ms:i*2000,end_ms:(i+1)*2000,speaker:'',blob:new Blob(['audio'])}));
+ const calls=[],timers=[],statuses=[];let full=true;
+ const context=vm.createContext({session:{id:'pair',audio_pipeline:'local_huit',voices_ready:true},sending:false,FormData,Blob,encodeURIComponent,
+  automaticAudio:()=>true,clearTimeout(){},setTimeout:(fn,ms)=>{timers.push({fn,ms});return timers.length;},
+  controls(){},render(){},checkRecovery:async()=>{},$:()=>({open:false,set textContent(value){statuses.push(value);}}),
+  dbOp:async(store,action,id)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==id);},
+  api:async(url,options)=>{calls.push(options.body.get('segment_id'));if(full){const e=Error('queue is full');e.status=429;throw e;}return context.session;},
+  fail:e=>{throw e;}});
+ await vm.runInContext(code+';uploadPending()',context);
+ assert.equal(pending.length,2);assert.deepEqual(calls,['part0']);assert.equal(timers[0].ms,1000);
+ assert.ok(statuses.some(s=>s.includes('retry automatically')));
+ full=false;timers[0].fn();
+ for(let i=0;i<30&&context.sending;i++)await Promise.resolve();
+ assert.equal(pending.length,0);assert.deepEqual(calls,['part0','part0','part1']);
+});
+test('busy recognition uses fewer larger chunks and restores live cadence when caught up',()=>{
+ const code=src.slice(src.indexOf('const MIN_SEGMENT_S='),src.indexOf('const cutSegment='));
+ const context=vm.createContext({session:{live_audio:{pending:0}},automaticAudio:()=>true,uploadRetry:null});
+ vm.runInContext(code,context);
+ const limits=()=>Array.from(vm.runInContext('segmentLimits()',context));
+ assert.deepEqual(limits(),[3,8]);context.session.live_audio.pending=4;assert.deepEqual(limits(),[8,15]);
+ context.session.live_audio.pending=0;context.uploadRetry=1;assert.deepEqual(limits(),[8,15]);
+ context.uploadRetry=null;assert.deepEqual(limits(),[3,8]);
 });

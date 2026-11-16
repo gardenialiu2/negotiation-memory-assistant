@@ -1,0 +1,4 @@
+-r requirements.txt
+# Optional: install only on servers running the local_huit pipeline.
+pyannote.audio>=4,<5
+torch>=2.8,<3
