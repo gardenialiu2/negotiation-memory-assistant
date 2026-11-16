@@ -105,6 +105,19 @@ class Provider:
         text = ''.join(c.get('text', '') for o in body.get('output', []) for c in o.get('content', []) if c.get('type') == 'output_text')
         return json.loads(text)
 
+    async def guess_speakers(self, state, turns):
+        """Return uncertain-span proposals only; the caller checks words, labels and time bounds."""
+        from .speaker_fallback import FALLBACK_PROMPT
+        from .audio_pipeline import content_fallback_enabled
+        if self.mode != 'live' or not content_fallback_enabled():
+            return None
+        recent = [dict(speaker=u['speaker'], text=u['text'], speaker_source=u.get('speaker_source'))
+                  for u in state['utterances'] if not u.get('is_introduction')][-8:]
+        return await self._json_call(FALLBACK_PROMPT, {
+            'participants': state['participants'], 'context': state.get('context', ''),
+            'recent': recent, 'turns': turns,
+        }, 2500)
+
     async def split_turns(self, state, text, button_speaker):
         """Divide one transcribed segment into speaker turns: [{'speaker','text'}], or None to keep the button's label.
 

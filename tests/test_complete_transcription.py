@@ -32,6 +32,7 @@ def test_untimed_transcript_keeps_text_without_inventing_identity():
 
 def test_full_original_audio_is_transcribed_concurrently_with_voice_recognition(tmp_path,monkeypatch):
     monkeypatch.setattr('app.audio_pipeline.readiness',lambda _:None)
+    monkeypatch.setattr('app.audio_pipeline.recognition_problem',lambda:None)
     (tmp_path/'voices').mkdir()
     for i in range(2):(tmp_path/'voices'/f'{i}.wav').write_bytes(wav())
     path=tmp_path/'chunk.wav';original=wav(4);path.write_bytes(original)

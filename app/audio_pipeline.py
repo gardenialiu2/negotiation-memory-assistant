@@ -19,22 +19,36 @@ from collections import defaultdict
 PIPELINES = ('manual', 'local_huit')
 
 
+def content_fallback_enabled():
+    return os.getenv('SPEAKER_FALLBACK', 'auto').lower() not in ('off', 'manual', '0')
+
+
+def recognition_problem():
+    try:
+        installed = bool(importlib.util.find_spec('torch') and importlib.util.find_spec('pyannote.audio'))
+    except (ModuleNotFoundError, ValueError):
+        installed = False
+    if not installed:
+        return 'Install requirements-diarization.txt on the server.'
+    if not (os.getenv('HF_TOKEN') or os.getenv('PYANNOTE_MODEL_PATH')):
+        return 'Download the Pyannote model, or accept its Hugging Face conditions and set HF_TOKEN.'
+    return None
+
+
 def readiness(kind):
     if kind == 'manual':
         return None
-    if kind == 'local_huit':
-        try:
-            installed = bool(importlib.util.find_spec('torch') and importlib.util.find_spec('pyannote.audio'))
-        except (ModuleNotFoundError, ValueError):
-            installed = False
-        if not installed:
-            return 'Install requirements-diarization.txt on the server.'
-        if not (os.getenv('HF_TOKEN') or os.getenv('PYANNOTE_MODEL_PATH')):
-            return 'Download the Pyannote model, or accept its Hugging Face conditions and set HF_TOKEN.'
-        if not all(os.getenv(k) for k in ('HUIT_API_KEY', 'HUIT_TRANSCRIPTION_MODEL')):
-            return 'Configure HUIT_API_KEY and HUIT_TRANSCRIPTION_MODEL.'
-        return None
-    return 'Unknown audio pipeline.'
+    if kind != 'local_huit':
+        return 'Unknown audio pipeline.'
+    # Missing voice-model setup need not block transcription plus contextual speaker inference.
+    problem = recognition_problem()
+    fallback_configured = content_fallback_enabled() and all(os.getenv(k) for k in
+        ('HUIT_API_KEY', 'HUIT_TRANSCRIPTION_MODEL', 'HUIT_MODEL'))
+    if problem and not fallback_configured:
+        return problem
+    if not all(os.getenv(k) for k in ('HUIT_API_KEY', 'HUIT_TRANSCRIPTION_MODEL')):
+        return 'Configure HUIT_API_KEY and HUIT_TRANSCRIPTION_MODEL.'
+    return None
 
 
 def read_wav(path):
@@ -221,11 +235,14 @@ class AudioPipelines:
         async def recognize():
             async with self.local_slots:
                 try:
+                    problem = recognition_problem()
+                    if problem:
+                        raise ValueError(problem)
                     return await asyncio.to_thread(self._voice_windows, folder, path)
-                except (ValueError, RuntimeError) as exc:
+                except Exception as exc:
                     # Recognition failure must never discard a successful transcript.
                     with (folder/'recognition_timings.jsonl').open('a') as log:
-                        log.write(json.dumps(dict(audio_file=path.name, speaker_warning=str(exc)))+'\n')
+                        log.write(json.dumps(dict(audio_file=path.name, speaker_warning=type(exc).__name__))+'\n')
                     return []
         async def transcribe():
             async with self.transcription_slots:

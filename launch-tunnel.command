@@ -28,9 +28,9 @@ tunnel_pid=$!
 attempt=0
 tunnel_url=''
 while [ "$attempt" -lt 30 ]; do
-  tunnel_url=$(sed -nE 's/.*(https:\/\/[a-z0-9-]+\.trycloudflare\.com).*/\1/p' "$tunnel_log" | head -n 1)
-  [ -z "$tunnel_url" ] || break
   if ! kill -0 "$tunnel_pid" 2>/dev/null; then break; fi
+  tunnel_url=$(sed -nE 's/.*(https:\/\/[a-z0-9-]+\.trycloudflare\.com).*/\1/p' "$tunnel_log" | awk '$0 != "https://api.trycloudflare.com" { print; exit }')
+  [ -z "$tunnel_url" ] || break
   attempt=$((attempt + 1))
   sleep 1
 done

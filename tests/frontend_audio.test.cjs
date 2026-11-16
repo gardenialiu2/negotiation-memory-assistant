@@ -78,25 +78,25 @@ test('speaker setup uses the entered name and role and hides the conversation st
  const session={participants:['Alex (Buyer)','Jordan (Seller)'],audio_pipeline:'local_huit',voices_ready:false};
  const code=src.slice(src.indexOf('function automaticAudio('),src.indexOf('function lastEnd('));
  const nameRole=s=>{const [,n,r]=s.match(/^(.*?)\s*(?:\((.*)\))?\s*$/);return [n,r||''];};
- const configure=vm.runInNewContext(code+';configureVoiceControls',{$,document:{querySelector:()=>$('hint')},session,nameRole,openingContinue:null,personName:s=>nameRole(s)[0],busy:false,recording:false,openingIndex:null,openingPrompt:'',pipelineConfig:{local_huit:{problem:null}}});
+ const configure=vm.runInNewContext(code+';configureVoiceControls',{$,document:{querySelector:()=>$('hint')},session,nameRole,openingContinue:null,openingAction:'',personName:s=>nameRole(s)[0],busy:false,recording:false,openingIndex:null,openingPrompt:'',pipelineConfig:{local_huit:{problem:null}}});
  configure();assert.equal($('entranceRecord').hidden,true);assert.equal($('testAudio').textContent,'Test person 1 audio');assert.match($('voiceScript').textContent,/My name is Alex, and my role is Buyer/);
  session.voices_ready=true;configure();assert.equal($('automaticVoices').hidden,true);assert.equal($('entranceRecord').hidden,false);
  session.audio_pipeline='manual';configure();assert.match($('hint').textContent,/Tap a name/);assert.equal($('automaticVoices').hidden,true);
 });
 test('speaker test guides each person and waits for saved voices before completing',async()=>{
  const messages=[],scripts=[],rotations=[];let uploads=0;
- const code=src.slice(src.indexOf('async function recordOpeningIntroductions('));
+ const code=src.slice(src.indexOf('async function recordOpeningIntroductions('),src.indexOf('function waitForVoiceSample('));
  const context=vm.createContext({session:{id:'pair',participants:['Alex','Jordan'],voices_ready:false},recording:true,openingIndex:0,openingPrompt:'',openingContinue:null,worklet:{},sending:false,
    audioContext:{createAnalyser:()=>({getFloatTimeDomainData(){}})},source:{connect(){},disconnect(){}},Float32Array,
    personName:s=>s,voiceIntroduction:s=>`My name is ${s}.`,requestAnimationFrame:()=>1,cancelAnimationFrame(){},
-   $:id=>({style:{},toggleAttribute(){},disabled:true,set textContent(value){if(id==='voiceStatus')messages.push(value);if(id==='voiceScript')scripts.push(value);}}),setTimeout:fn=>fn(),
+   $:id=>({style:{},toggleAttribute(){},disabled:true,set textContent(value){if(id==='voiceStatus')messages.push(value);if(id==='voiceScript')scripts.push(value);}}),setTimeout:fn=>fn(),waitForVoiceSample:async()=>{},
    rotate:async()=>rotations.push(context.openingIndex),uploadPending:async()=>{uploads++;context.session.voices_ready=true;}});
  const completion=vm.runInContext(code+';recordOpeningIntroductions()',context);
  for(let i=0;i<30&&!context.openingContinue;i++)await Promise.resolve();
  assert.equal(typeof context.openingContinue,'function');context.openingContinue();await completion;
  assert.deepEqual(rotations,[1,null]);assert.equal(uploads,1);assert.equal(context.recording,true);
- assert.match(messages[0],/Speaker 1 of 2 · Alex/);assert.match(messages[7],/Speaker 2 of 2 · Jordan/);
- assert.match(scripts[0],/My name is Alex/);assert.match(scripts[7],/My name is Jordan/);
+ assert.match(messages[0],/Alex: read your script/);assert.match(messages[2],/Jordan: read your script/);
+ assert.match(scripts[0],/My name is Alex/);assert.match(scripts[2],/My name is Jordan/);
  assert.equal(context.session.voices_ready,true);
 });
 test('pending opening audio saves both references before uploading the original introductions',async()=>{
@@ -271,6 +271,41 @@ test('busy recognition uses fewer larger chunks and restores live cadence when c
  context.uploadRetry=null;assert.deepEqual(limits(),[3,8]);
 });
 
+test('speaker test finishes on request after enough recorded audio, not a six-second deadline',async()=>{
+ let tick,cleared=false,done=false;const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{disabled:true,textContent:''});return nodes.get(id);};
+ const context=vm.createContext({$,recording:true,group:{samples:0,rate:100},openingContinue:null,setInterval:fn=>{tick=fn;return 1;},clearInterval:()=>{cleared=true;}});
+ const code=src.slice(src.indexOf('function waitForVoiceSample('));
+ const completion=vm.runInContext(code+';waitForVoiceSample()',context).then(()=>{done=true;});
+ assert.equal(context.openingContinue,null);context.group.samples=299;tick();assert.equal(context.openingContinue,null);
+ context.group.samples=300;tick();assert.equal(typeof context.openingContinue,'function');assert.equal($('testAudio').disabled,false);
+ await Promise.resolve();assert.equal(done,false);context.openingContinue();await completion;
+ assert.equal(done,true);assert.equal(cleared,true);
+});
+test('speaker sample has a safe maximum if the person never clicks finish',async()=>{
+ let tick;const context=vm.createContext({$:()=>({}),recording:true,group:{samples:0,rate:100},openingContinue:null,setInterval:fn=>{tick=fn;return 1;},clearInterval(){}});
+ const completion=vm.runInContext(src.slice(src.indexOf('function waitForVoiceSample('))+';waitForVoiceSample()',context);
+ context.group.samples=900;tick();await completion;assert.equal(context.openingContinue,null);
+});
+test('closing IndexedDB connection reopens and retries the same idempotent write',async()=>{
+ let opens=0,puts=0;const indexedDB={open(){const req={};const bad=++opens===1;
+  req.result={close(){},transaction(){if(bad){const e=Error('connection is closing');e.name='InvalidStateError';throw e;}
+   const tx={objectStore:()=>({put:item=>{puts++;assert.equal(item.id,'chunk1');queueMicrotask(()=>tx.oncomplete());return {result:item.id};}})};return tx;}};
+  queueMicrotask(()=>req.onsuccess());return req;}};
+ const code=src.slice(src.indexOf('let audioDb='),src.indexOf('const unsavedChunks='));
+ const dbOp=vm.runInNewContext(code+';dbOp',{indexedDB,Promise});
+ assert.equal(await dbOp('chunks','put',{id:'chunk1'}),'chunk1');assert.equal(opens,2);assert.equal(puts,1);
+});
+test('failed local save retains chunks and does not poison all following writes',async()=>{
+ let failed=false;const saved=[],errors=[];
+ const context=vm.createContext({writeChain:Promise.resolve(),dbOp:async(store,action,item)=>{if(!failed){failed=true;throw Error('temporary storage error');}saved.push(item.id);},fail:e=>errors.push(e.message)});
+ const code=src.slice(src.indexOf('const unsavedChunks='),src.indexOf('async function api('));
+ vm.runInContext(code+";saveAudioChunk({id:'first'})",context);
+ await context.writeChain.catch(()=>{});
+ vm.runInContext("saveAudioChunk({id:'second'})",context);await context.writeChain;
+ assert.deepEqual(saved,['first','second']);assert.equal(errors.length,1);
+ assert.equal(vm.runInContext('unsavedChunks.size',context),0);
+});
+
 test('an uncertain agreement does not remove proposals from the open list',()=>{
  const code=src.slice(src.indexOf('function issueLinks('),src.indexOf('function renderIssues('));
  const session={participants:['A','B'],utterances:[{id:'u1'},{id:'u2'}]};
@@ -293,7 +328,7 @@ test('final review waits for queued and browser audio and runs once after both d
  const code=src.slice(src.indexOf('// End recording requests'),src.indexOf("$('reviewConversation').onclick"));
  let pending=[{sessionId:'pair'}],calls=0,renders=0;
  const ctx=vm.createContext({session:{id:'pair',status:'idle',live_audio:{pending:1},utterances:[{id:'u1'}]},
-   recording:false,busy:false,sending:false,stage:()=>'ended',dbOp:async store=>store==='pending'?pending:[],
+   recording:false,busy:false,sending:false,unsavedChunks:new Map(),stage:()=>'ended',dbOp:async store=>store==='pending'?pending:[],
    api:async()=>{calls++;return {id:'pair',status:'idle'};},render:()=>renders++,$:()=>({open:false}),fail:e=>{throw e;}});
  vm.runInContext(code+";reviewRequestedFor='pair';",ctx);
  await vm.runInContext('finishReview()',ctx);assert.equal(calls,0);
@@ -303,4 +338,23 @@ test('final review waits for queued and browser audio and runs once after both d
  await Promise.all([vm.runInContext('finishReview()',ctx),vm.runInContext('finishReview()',ctx)]);
  assert.equal(calls,1);assert.equal(renders,1);
  await vm.runInContext('finishReview()',ctx);assert.equal(calls,1);
+});
+
+test('content fallback labels are visibly estimates and retain speaker correction',()=>{
+ const code=src.slice(src.indexOf('function utteranceHTML('),src.indexOf('function findRecord('));
+ const utteranceHTML=vm.runInNewContext(code+';utteranceHTML',{session:{id:'pair',participants:['A','B']},esc:x=>x,shortName:x=>x,time:()=>''});
+ const html=utteranceHTML({id:'u2',speaker:'B',text:'Monday instead.',speaker_source:'content_fallback'});
+ assert.match(html,/>inferred</);assert.match(html,/voice matching was uncertain/);assert.match(html,/Edit text or speaker/);
+ assert.doesNotMatch(utteranceHTML({id:'u1',speaker:'A',text:'Friday?',speaker_source:'automatic'}),/>inferred</);
+});
+
+test('final review waits for in-memory audio retained after a failed IndexedDB write',async()=>{
+ const code=src.slice(src.indexOf('// End recording requests'),src.indexOf("$('reviewConversation').onclick"));
+ let calls=0;const retained=new Map([['chunk',{sessionId:'pair'}]]);
+ const ctx=vm.createContext({session:{id:'pair',status:'idle'},recording:false,busy:false,sending:false,
+   unsavedChunks:retained,stage:()=>'ended',dbOp:async()=>[],api:async()=>{calls++;return {id:'pair',status:'idle'};},
+   render(){},$:()=>({open:false}),fail:e=>{throw e;}});
+ vm.runInContext(code+";reviewRequestedFor='pair';",ctx);
+ await vm.runInContext('finishReview()',ctx);assert.equal(calls,0);
+ retained.clear();await vm.runInContext('finishReview()',ctx);assert.equal(calls,1);
 });
