@@ -110,7 +110,7 @@ def validate_prediction(data, state):
                 if any(turns[uid]['speaker'] not in state['participants'] or
                        turns[uid]['speaker'] == record['speaker'] or order[uid] <= first
                        for uid in record['response_ids']):
-                    raise ValueError('Response evidence must come from the other participant after the point was raised')
+                    raise ValueError(f"Response evidence must come from the other participant after the point was raised: point {record['id']} belongs to {record['speaker']}; response_ids={record['response_ids']}. Do not cite this participant's own acceptance as their response.")
                 if record['status'] != 'unaddressed' and not record['response_ids']:
                     raise ValueError('Addressed statuses require response evidence')
                 if record['outcome'] in ('accepted', 'rejected', 'superseded') and record['status'] != 'addressed':
@@ -130,6 +130,42 @@ def validate_prediction(data, state):
             if ref not in speakers:
                 raise ValueError(f"Agreement {agreement['id']} settles unknown point {ref}")
     return output
+
+
+def recover_response_citations(raw, state):
+    """After one model repair, remove invalid reply citations without inventing replies.
+
+    Schema, origin evidence, agreements and history still go through strict validation.
+    A proposal losing all replies becomes pending; agreement settlement may subsequently
+    use its independently validated, explicitly linked evidence as usual.
+    """
+    ledger = copy.deepcopy(raw)
+    if not isinstance(ledger, dict) or not isinstance(ledger.get('points'), list):
+        return ledger
+    turns = {u['id']: u for u in state['utterances']}
+    order = {u['id']: i for i, u in enumerate(state['utterances'])}
+    for point in ledger['points']:
+        if not isinstance(point, dict):
+            continue
+        evidence, responses = point.get('evidence_ids'), point.get('response_ids', [])
+        if not isinstance(evidence, list) or not isinstance(responses, list):
+            continue  # Malformed fields remain errors, not guesses.
+        if not all(isinstance(uid, str) for uid in evidence + responses):
+            continue
+        origins = [uid for uid in evidence if uid in turns and turns[uid]['speaker'] == point.get('speaker')]
+        if not origins:
+            continue
+        first = min(order[uid] for uid in origins)
+        valid = [uid for uid in responses if uid in turns
+                 and turns[uid]['speaker'] in state['participants']
+                 and turns[uid]['speaker'] != point.get('speaker') and order[uid] > first]
+        if valid != responses:
+            point['response_ids'] = valid
+            point['needs_review'] = True
+        if not valid and (point.get('status') in ('addressed', 'partially_addressed')
+                          or point.get('outcome') in ('accepted', 'rejected', 'superseded')):
+            point.update(status='unaddressed', outcome='pending', needs_review=True)
+    return ledger
 
 
 def drop_invalid_links(ledger):
@@ -283,11 +319,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 # Unsupported closure must never hide an outstanding point. Keep it
                 # open and explicitly flagged, while retaining the raw model output.
                 # A link to a missing, same-speaker or self point is simply dropped.
-                conservative = copy.deepcopy(raw)
-                if isinstance(conservative, dict):
-                    for point in conservative.get('points', []):
-                        if isinstance(point, dict) and point.get('status') in ('addressed', 'partially_addressed') and not point.get('response_ids'):
-                            point.update(status='unaddressed', needs_review=True)
+                conservative = recover_response_citations(raw, analysis_state)
                 drop_invalid_links(conservative)
                 output = validate_prediction(conservative, analysis_state)
                 model_output_valid = conservative == raw

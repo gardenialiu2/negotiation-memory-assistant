@@ -163,3 +163,56 @@ def test_provider_sends_complete_context_and_final_review_flag(monkeypatch):
     assert payload['context_utterances'][1]['text']=='Not Tuesday, Wednesday.'
     assert payload['final_review'] is True
     assert len(payload['utterances'])==1
+
+
+@pytest.mark.parametrize('reply', ['u1', 'u3', 'missing'])
+def test_bounded_recovery_removes_invalid_replies_without_inventing_evidence(reply):
+    from app.main import recover_response_citations
+    s = state([turn(1, 'B'), turn(2, 'A'), turn(3, 'A'), turn(4, 'B')])
+    raw = dict(points=[point(1, 'A', ['u2'], [reply], outcome='accepted')], agreements=[])
+    recovered = recover_response_citations(raw, s)
+    out = validate_prediction(recovered, s)['points'][0]
+    assert out['response_ids'] == []
+    assert out['status'] == 'unaddressed' and out['outcome'] == 'pending' and out['needs_review']
+    assert raw['points'][0]['response_ids'] == [reply]
+
+
+def test_recorded_live_failure_recovers_through_normal_analysis(tmp_path):
+    # Exact structural mistake observed in the live 5-turn HUIT smoke test.
+    class RepeatedBadReply(Fake):
+        calls = 0
+        async def analyze(self, s):
+            self.calls += 1
+            return dict(points=[dict(id='p1', description='300 units Friday for $500',
+                speaker='A', status='addressed', evidence_ids=['u1', 'u3', 'u4'],
+                response_ids=['u5'], contests=[], needs_review=False,
+                issue_id='delivery_terms', outcome='accepted')], agreements=[dict(
+                id='a1', terms='300 units Friday for $500', evidence_ids=['u4', 'u5'],
+                status='current', point_ids=['p1'], needs_review=False)])
+    fake = RepeatedBadReply()
+    client = TestClient(create_app(tmp_path, fake))
+    sid = client.post('/api/sessions', json={'participants':['A','B']}).json()['id']
+    content = 'A: Can you deliver 300 units Friday for $500?\nB: No. Monday for $550.\nA: Can you do Friday for $500?\nB: Yes, 300 units Friday for $500.\nA: Yes, I agree.'
+    result = client.post(f'/api/sessions/{sid}/transcript', json={'content':content})
+    assert result.status_code == 200, result.text
+    result = client.get(f'/api/sessions/{sid}').json()
+    assert fake.calls == 2
+    assert result['status'] == 'idle', result.get('last_error')
+    assert result['points'][0]['response_ids'] == ['u4']
+    assert result['points'][0]['needs_review']
+    events = [json.loads(line) for line in (tmp_path/sid/'model_updates.jsonl').read_text().splitlines()]
+    assert events[-1]['output']['points'][0]['response_ids'] == ['u5']
+    assert events[-1]['applied_output']['points'][0]['response_ids'] == ['u4']
+    assert events[-1]['applied_valid'] and not events[-1]['valid']
+
+
+def test_recovery_keeps_valid_replies_and_rejects_bad_origin_evidence():
+    from app.main import recover_response_citations
+    s = state([turn(1, 'A'), turn(2, 'B'), turn(3, 'A')])
+    raw = dict(points=[point(1, 'A', ['u1'], ['u2', 'u3'], outcome='rejected')], agreements=[])
+    out = validate_prediction(recover_response_citations(raw, s), s)
+    assert out['points'][0]['response_ids'] == ['u2']
+    assert out['points'][0]['outcome'] == 'rejected'
+    raw['points'][0]['evidence_ids'] = ['missing']
+    with pytest.raises(ValueError, match='unknown transcript evidence'):
+        validate_prediction(recover_response_citations(raw, s), s)
