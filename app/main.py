@@ -22,8 +22,9 @@ load_dotenv()
 from .provider import Provider, PROMPT_VERSION
 from .store import Store, now
 from .live_queue import LiveAudioQueue
-from .audio_pipeline import AudioPipelines, PIPELINES, readiness, read_wav
+from .audio_pipeline import AudioPipelines, PIPELINES, readiness, read_wav, recognition_problem
 from .transcript_import import parse_transcript
+from .speaker_fallback import apply_fallback
 
 class Point(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -208,7 +209,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
     async def lifespan(app):
         live_queue.closed = False
         preload = None
-        if model.mode == 'live' and readiness('local_huit') is None and hasattr(audio_engine, 'warmup'):
+        if model.mode == 'live' and readiness('local_huit') is None and recognition_problem() is None and hasattr(audio_engine, 'warmup'):
             preload = asyncio.create_task(audio_engine.warmup())
             # A preload failure is reported normally if recording is attempted.
             preload.add_done_callback(lambda task: task.exception() if not task.cancelled() else None)
@@ -422,6 +423,18 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 store.log(sid, 'transcript', item)
             return await analyze(state)
 
+    async def label_uncertain(state, segment):
+        if segment.get('speaker_fallback_done') or segment.get('intro_index') is not None:
+            return
+        # A pre-upgrade crash may already have appended some turns. Keep their recovery indexes stable.
+        if any(u.get('audio_file') == segment['filename'] for u in state['utterances']):
+            return
+        turns, event = await apply_fallback(model, state, segment['resolved_turns'])
+        segment['resolved_turns'] = turns
+        segment['speaker_fallback_done'] = True
+        if event:
+            store.log(state['id'], 'speaker_events', {'segment_id':segment['id'], **event})
+
     async def transcribe_segment(state, segment):
         if segment.get('pipeline', state.get('audio_pipeline', 'manual')) != 'manual':
             try:
@@ -439,6 +452,8 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                         if not 0 <= turn['start'] < turn['end'] <= duration + 0.1:
                             raise ValueError('Invalid automatic transcript timestamps')
                     store.save(state)
+                await label_uncertain(state, segment)
+                store.save(state)
                 for index, turn in enumerate(segment['resolved_turns']):
                     if any(u.get('audio_file') == segment['filename'] and u.get('audio_turn_index') == index for u in state['utterances']):
                         continue
@@ -446,7 +461,9 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                         start_ms=segment['start_ms']+round(turn['start']*1000),
                         end_ms=min(segment['end_ms'], segment['start_ms']+round(turn['end']*1000)))
                     item = dict(id=f"u{len(state['utterances'])+1}", **data.model_dump(),
-                                audio_file=segment['filename'], audio_turn_index=index, speaker_source='automatic')
+                                audio_file=segment['filename'], audio_turn_index=index, speaker_source=turn.get('speaker_source', 'automatic'))
+                    if turn.get('timing_source'):
+                        item['timing_source'] = turn['timing_source']
                     if segment.get('intro_index') is not None:
                         item['is_introduction'] = True
                     state['utterances'].append(item)
@@ -459,6 +476,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 # Do not cache invalid results or silently fall back to a guessed speaker.
                 if not any(u.get('audio_file') == segment['filename'] for u in state['utterances']):
                     segment.pop('resolved_turns', None)
+                    segment.pop('speaker_fallback_done', None)
                 state.update(status='error', last_error=str(exc) if isinstance(exc,ValueError) else 'Automatic transcription failed. Audio is saved; retry.')
                 store.log(state['id'], 'errors', {'error':state['last_error'], 'segment':segment['id']})
                 store.save(state)
@@ -531,13 +549,17 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 if job.get('intro_index') is not None:
                     segment['intro_index'] = job['intro_index']
                 state['audio_segments'].append(segment)
+            await label_uncertain(state, job)
+            live_queue.save(sid, job)
             for index, turn in enumerate(job['resolved_turns']):
                 if any(u.get('audio_file') == job['filename'] and u.get('audio_turn_index') == index for u in state['utterances']):
                     continue
                 item = dict(id=f"u{len(state['utterances'])+1}", speaker=state['participants'][turn['speaker']] if turn['speaker'] is not None else 'Unknown speaker',
                             text=turn['text'], start_ms=job['start_ms']+round(turn['start']*1000),
                             end_ms=min(job['end_ms'], job['start_ms']+round(turn['end']*1000)),
-                            audio_file=job['filename'], audio_turn_index=index, speaker_source='automatic')
+                            audio_file=job['filename'], audio_turn_index=index, speaker_source=turn.get('speaker_source', 'automatic'))
+                if turn.get('timing_source'):
+                    item['timing_source'] = turn['timing_source']
                 if job.get('intro_index') is not None:
                     item['is_introduction'] = True
                 state['utterances'].append(item)
@@ -735,7 +757,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             state['replay_queue']=[{'segment_id':s['id']} for s in segments]
             for s in segments:
                 (store.directory(state['id'])/'audio'/s['filename']).write_bytes((store.directory(sid)/'audio'/s['filename']).read_bytes())
-                state['audio_segments'].append({k:v for k,v in {**s,'transcribed':False}.items() if k not in ('resolved_turns', 'no_speech')})
+                state['audio_segments'].append({k:v for k,v in {**s,'transcribed':False}.items() if k not in ('resolved_turns', 'no_speech', 'speaker_fallback_done')})
         # Persist the complete source queue before any model or transcription request.
         store.save(state)
         async with lock(state['id']):

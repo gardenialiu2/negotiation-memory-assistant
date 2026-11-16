@@ -304,3 +304,11 @@ test('final review waits for queued and browser audio and runs once after both d
  assert.equal(calls,1);assert.equal(renders,1);
  await vm.runInContext('finishReview()',ctx);assert.equal(calls,1);
 });
+
+test('content fallback labels are visibly estimates and retain speaker correction',()=>{
+ const code=src.slice(src.indexOf('function utteranceHTML('),src.indexOf('function findRecord('));
+ const utteranceHTML=vm.runInNewContext(code+';utteranceHTML',{session:{id:'pair',participants:['A','B']},esc:x=>x,shortName:x=>x,time:()=>''});
+ const html=utteranceHTML({id:'u2',speaker:'B',text:'Monday instead.',speaker_source:'content_fallback'});
+ assert.match(html,/>inferred</);assert.match(html,/voice matching was uncertain/);assert.match(html,/Edit text or speaker/);
+ assert.doesNotMatch(utteranceHTML({id:'u1',speaker:'A',text:'Friday?',speaker_source:'automatic'}),/>inferred</);
+});

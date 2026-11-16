@@ -1,4 +1,4 @@
-# Automatic speakers: Pyannote + HUIT
+# Automatic speakers: Pyannote with contextual fallback + HUIT
 
 HUIT can serve multiple groups through the same backend API key, subject to the
 account's access, quota and rate limits. Hosting a website does not require a
@@ -9,16 +9,19 @@ which is implemented separately from the HUIT negotiation ledger.
 
 | Setting | Speaker detection | English transcription | Negotiation analysis |
 | --- | --- | --- | --- |
-| `local_huit` | Pyannote on the backend | Existing HUIT audio endpoint | Existing HUIT responses endpoint |
+| `local_huit` | Pyannote, then contextual LLM inference for unknown spans | Existing HUIT audio endpoint | Existing HUIT responses endpoint |
 | `manual` | Original speaker controls | Existing HUIT audio endpoint | Existing HUIT responses endpoint |
 
 The browser shows the server's configured default (`AUDIO_PIPELINE`, default
 `local_huit`). Each new session explicitly selects a pipeline and retains it.
 Existing sessions and API clients omitting the new field retain manual behavior.
-No failure switches providers, changes billing destinations, or guesses a speaker.
+No failure switches providers or changes billing destinations. Unknown voice matches can
+receive explicitly marked content-inferred speaker estimates, as described below.
 The mode cannot be changed halfway through a recorded session; create a new one.
 
 ## Local HUIT setup
+
+For voice recognition (optional when the LLM fallback is configured):
 
 1. Install optional dependencies into the backend environment:
    `.venv/bin/python -m pip install -r requirements-diarization.txt`.
@@ -61,7 +64,8 @@ The existing cropped adapter is retained only for custom providers without timed
 ASR words or phrases are labeled using overlapping voice windows. Coarse phrase
 timestamps can be inaccurate; when identity is unclear, the transcript says
 **Unknown speaker** and retains the text. Correct that label in Details to include
-it in participant-specific points and analysis. Unknown speech is excluded from
+it in participant-specific points and analysis. Before leaving a span unknown, the
+backend can try the contextual LLM fallback below. Remaining unknown speech is excluded from
 participant-specific ledger evidence until corrected. Similar enrollment samples
 (such as one person rehearsing both slots) keep transcription running with unknown
 identity. A recognition model failure also preserves successful ASR output.
@@ -78,6 +82,41 @@ background voices and similar voices can still be misassigned. Verify with real
 speech and retain corrections. To replace introductions after any conversation audio has reached the server,
 create a new session.
 Changing microphones/sample rates also requires new references in a new session.
+
+## Speaker fallback order
+
+1. Pyannote matches speech against the enrolled voices. Confident matches stay unchanged.
+2. With `SPEAKER_FALLBACK=auto` (default), any unknown spans in a non-setup chunk get
+   at most one contextual HUIT model call, bounded to 20 seconds. It sees the two names,
+   session context, the preceding eight non-setup turns, and current voice-labeled/unknown
+   spans. In live capture this happens when the chunk is applied in recording order, after
+   earlier transcript updates, rather than during speculative recognition of later chunks.
+3. The LLM may divide unknown text between the two participants or abstain with null.
+   Output is checked for exact word/punctuation order and complete coverage. It cannot
+   change confident voice labels, invent a third person, edit words, or omit speech.
+   Invalid output, timeout or provider failure leaves the original unknown spans intact.
+4. Remaining unknown labels can be corrected in transcript Details. There is no automatic
+   guess from a selected-speaker button in this mode. Manual-speaker sessions retain their
+   separate controls/content-split behavior.
+
+Content-inferred turns show **inferred** in the transcript and retain
+`speaker_source=content_fallback`. Splitting a coarse span estimates its sub-turn times
+from text length; these carry `timing_source=estimated_from_text`, not measured word timing.
+Inference decisions, raw output, context and failures are logged in `speaker_events.jsonl`
+with `speaker-fallback-v1`. Applied labels are saved before transcript append and reused
+on retry. A fresh audio replay recomputes them in a separate session. Voice introductions
+never use this fallback or enter the argument model.
+
+When Pyannote dependencies or model-access configuration are missing, automatic mode can
+still proceed through transcription plus LLM inference if HUIT transcription and ledger-model
+settings are configured. It still requires both setup samples to be saved. Set
+`SPEAKER_FALLBACK=off` for strict voice-only labels; missing Pyannote setup then remains a
+blocking error. Inference adds one HUIT call for an uncertain chunk, not for every turn.
+The fallback uses the same HUIT service: it cannot restore missing transcript words or
+provide an independent transcription service when HUIT is unavailable. Saved audio remains
+retryable. Content inference can be wrong, so labels remain inspectable/correctable estimates.
+Automated regression tests establish these mechanics; real two-person audio/LLM accuracy
+must be checked separately before claiming an improvement.
 
 ## Deployment and simultaneous groups
 
