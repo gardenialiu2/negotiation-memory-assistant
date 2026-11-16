@@ -43,7 +43,8 @@ The first inference can require model downloads and be much slower than later on
 
 Enter two participant names and roles, then click **Test person 1 audio** on the
 audio setup screen. Each person reads “My name is [name], and my role is [role]”
-using their setup values, first participant then second, for six seconds each. After the first sample,
+using their setup values, first participant then second. Click Finish once the script is read (at least
+3 seconds). Each sample finishes automatically by about 10 seconds. After the first sample,
 click **Test person 2 audio** when the second person is ready.
 The other person stays quiet. Both voices must save before the three-column
 conversation opens automatically. There is no introduction banner on the board.
