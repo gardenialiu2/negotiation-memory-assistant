@@ -345,8 +345,10 @@ def test_bad_links_are_dropped_after_bounded_repair(setup):
     assert len(calls)==3 and 'cannot contest itself' in calls[2]['validation_feedback']['error']
     assert result['status']=='idle' and result['last_error'] is None
     assert result['points'][1]['contests']==['p1']
-    # p2 contests p1, so the agreement that settles p1 settles p2 as well
-    assert result['agreements'][0]['point_ids']==['p1','p2']
+    # p2 has no later opposite-speaker response. A link alone cannot invent acceptance.
+    assert result['agreements'][0]['point_ids']==['p1']
+    assert result['points'][1]['needs_review']
+    assert result['points'][1]['status']=='unaddressed'
     logged=json.loads((path/sid/'model_updates.jsonl').read_text().splitlines()[-1])
     assert logged['valid'] is False and logged['applied_valid'] is True
     assert logged['output']['points'][1]['contests']==['p2','p1','p9']
@@ -355,8 +357,8 @@ def test_bad_links_are_dropped_after_bounded_repair(setup):
 def test_prompt_version_and_link_instructions(setup):
     client,_,_,_=setup
     from app.provider import PROMPT, PROMPT_VERSION
-    assert PROMPT_VERSION=='ledger-v7'
-    assert client.get('/api/config').json()['prompt_version']=='ledger-v7'
+    assert PROMPT_VERSION=='ledger-v8'
+    assert client.get('/api/config').json()['prompt_version']=='ledger-v8'
     for phrase in ('contests lists the IDs of points raised by the OTHER participant','point_ids lists the IDs of the points an agreement settles',
                    'Never attribute it to whoever raised it','A question asking whether a proposed deal is acceptable is NOT acceptance'):
         assert phrase in PROMPT
@@ -393,7 +395,8 @@ def test_agreement_closes_every_competing_position():
     P=lambda i,ev,rs,c,st='partially_addressed':dict(id=i,description=i,speaker='A',status=st,evidence_ids=ev,response_ids=rs,contests=c,needs_review=False)
     ledger={'points':[P('p1',['u1'],['u2'],[]),P('p2',['u2'],['u3'],['p1']),P('p3',['u3'],[],['p2'],'unaddressed'),P('p4',['u1'],[],[],'unaddressed')],
             'agreements':[dict(id='a1',terms='t',evidence_ids=['u3','u4'],status='current',point_ids=['p3'],needs_review=False)]}
-    close_settled(ledger,[{'id':f'u{i}'} for i in range(1,5)])
+    ledger['points'][1]['speaker']='B'
+    close_settled(ledger,[{'id':f'u{i}','speaker':'A' if i%2 else 'B'} for i in range(1,5)])
     assert ledger['agreements'][0]['point_ids']==['p1','p2','p3']
     assert [p['status'] for p in ledger['points']]==['addressed','addressed','addressed','unaddressed']
     assert ledger['points'][2]['response_ids']==['u4'] and ledger['points'][3]['response_ids']==[]
