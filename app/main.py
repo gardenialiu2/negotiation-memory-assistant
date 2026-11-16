@@ -36,6 +36,10 @@ class Point(BaseModel):
     # IDs of the other participant's points that this point directly counters or answers.
     # Empty defaults let sessions saved before ledger-v5 load.
     contests: list[str] = []
+    # Independent subject, shared across competing proposals (not a bundle of conditions).
+    issue_id: str | None = None
+    # Legacy sessions keep None until reanalyzed. Addressed alone never meant agreement.
+    outcome: Literal['pending', 'accepted', 'rejected', 'superseded'] | None = None
     needs_review: bool = False
 
 class Agreement(BaseModel):
@@ -78,7 +82,9 @@ class TranscriptInput(BaseModel):
 
 def validate_prediction(data, state):
     output = Prediction.model_validate(data).model_dump()
-    utterances = {u['id'] for u in state['utterances']}
+    turns = {u['id']: u for u in state['utterances']}
+    utterances = set(turns)
+    order = {u['id']: i for i, u in enumerate(state['utterances'])}
     for collection in ('points', 'agreements'):
         ids = [r['id'] for r in output[collection]]
         if len(ids) != len(set(ids)):
@@ -95,8 +101,19 @@ def validate_prediction(data, state):
                     raise ValueError('Current agreements require proposal and acceptance evidence from both participants')
             if collection == 'points' and record['speaker'] not in state['participants']:
                 raise ValueError('Model used an unknown speaker')
-            if collection == 'points' and record['status'] != 'unaddressed' and not record['response_ids']:
-                raise ValueError('Addressed statuses require response evidence')
+            if collection == 'points':
+                origins = [uid for uid in record['evidence_ids'] if turns[uid]['speaker'] == record['speaker']]
+                if not origins:
+                    raise ValueError('Point evidence must include its own participant stating the position')
+                first = min(order[uid] for uid in origins)
+                if any(turns[uid]['speaker'] not in state['participants'] or
+                       turns[uid]['speaker'] == record['speaker'] or order[uid] <= first
+                       for uid in record['response_ids']):
+                    raise ValueError('Response evidence must come from the other participant after the point was raised')
+                if record['status'] != 'unaddressed' and not record['response_ids']:
+                    raise ValueError('Addressed statuses require response evidence')
+                if record['outcome'] in ('accepted', 'rejected', 'superseded') and record['status'] != 'addressed':
+                    raise ValueError('A closed proposal outcome requires addressed status and response evidence')
     # Issue links must name points in this same output; a point only contests the other participant's points.
     speakers = {p['id']: p['speaker'] for p in output['points']}
     for point in output['points']:
@@ -134,34 +151,56 @@ def drop_invalid_links(ledger):
 
 
 def close_settled(ledger, utterances):
-    """An agreement settles every competing position on its issue, in place.
+    """Settle explicit issue links using an accepted agreement, with real response evidence.
 
-    Points linked by contests form one issue (Friday, then Monday, then Wednesday). When the model names
-    any of them in an agreement's point_ids, the rest are settled too, and each settled point is marked
-    addressed with the agreement's last cited turn as its response. Withdrawn agreements settle nothing.
+    A shared issue_id connects same-speaker alternatives too. Never close a proposal raised
+    after the agreement; a later challenge must remain open for the model to reconcile.
     """
     points = {p['id']: p for p in ledger['points']}
+    turns = {u['id']: u for u in utterances}
     order = {u['id']: i for i, u in enumerate(utterances)}
     linked = {pid: set() for pid in points}
     for p in ledger['points']:
-        for ref in p['contests']:
+        for ref in p.get('contests', []):
+            # A bundled counteroffer can answer another issue without settling it.
+            if p.get('issue_id') and points[ref].get('issue_id') and p['issue_id'] != points[ref]['issue_id']:
+                continue
             linked[p['id']].add(ref); linked[ref].add(p['id'])
+        if p.get('issue_id'):
+            linked[p['id']].update(q['id'] for q in ledger['points']
+                                   if q.get('issue_id') == p['issue_id'] and q['id'] != p['id'])
     for agreement in ledger['agreements']:
-        if agreement['status'] != 'current':
+        if agreement['status'] != 'current' or agreement.get('needs_review'):
             continue
+        accepted_at = max(order[uid] for uid in agreement['evidence_ids'])
         seen, queue = set(), list(agreement['point_ids'])
+        settled = set()
         while queue:
             pid = queue.pop()
-            if pid not in seen:
-                seen.add(pid); queue.extend(linked[pid] - seen)
-        agreement['point_ids'] = sorted(seen, key=lambda pid: int(pid[1:]) if pid[1:].isdigit() else 0)
-        accepted = max(agreement['evidence_ids'], key=lambda uid: order.get(uid, -1))
-        for pid in seen:
+            if pid in seen:
+                continue
+            seen.add(pid)
             point = points[pid]
-            if accepted not in point['response_ids'] and accepted not in point['evidence_ids']:
-                point['response_ids'].append(accepted)
-            if point['response_ids']:
-                point['status'] = 'addressed'
+            first = min(order[uid] for uid in point['evidence_ids'])
+            if max(order[uid] for uid in point['evidence_ids']) > accepted_at:
+                continue
+            queue.extend(linked[pid] - seen)
+            # The acceptor's own acceptance is not a response to their earlier proposal.
+            # Cite a later turn from the opposite participant that supports the settlement.
+            responses = [uid for uid in agreement['evidence_ids']
+                         if turns[uid]['speaker'] != point['speaker'] and order[uid] > first]
+            if not responses and not point['response_ids']:
+                point['needs_review'] = True
+                continue
+            settled.add(pid)
+            if responses:
+                response = max(responses, key=order.get)
+                if response not in point['response_ids']:
+                    point['response_ids'].append(response)
+            point['status'] = 'addressed'
+            if point.get('outcome') not in ('accepted', 'rejected'):
+                point['outcome'] = 'superseded'
+        agreement['point_ids'] = sorted(settled)
 
 
 def create_app(data_dir=None, provider=None, audio_pipelines=None):
@@ -213,9 +252,12 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         except FileNotFoundError:
             raise HTTPException(404, 'Unknown session') from None
 
-    async def analyze(state):
+    async def analyze(state, final_review=False):
         analysis_state = copy.deepcopy(state)
         analysis_state['utterances'] = [u for u in analysis_state['utterances'] if not u.get('is_introduction', False) and u['speaker'] in state['participants']]
+        # Uncertain identities remain chronological context, never proof of attribution/acceptance.
+        analysis_state['context_utterances'] = [u for u in state['utterances'] if not u.get('is_introduction', False)]
+        analysis_state['final_review'] = final_review
         # Keep setup speech in the recording/transcript, but never send it to the ledger.
         if state['utterances'] and not analysis_state['utterances']:
             state.update(status='idle', last_error=None, processed_through=state['utterances'][-1]['id'] if state['utterances'] else None)
@@ -225,7 +267,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         store.save(state)
         raw = None
         model_output_valid = True
-        request_snapshot={k:copy.deepcopy(analysis_state[k]) for k in ('context','participants','utterances','points','agreements','overrides')}
+        request_snapshot={k:copy.deepcopy(analysis_state[k]) for k in ('context','participants','utterances','points','agreements','overrides','context_utterances','final_review')}
         metadata={'model':model.model,'prompt_version':PROMPT_VERSION,'mode':model.mode}
         try:
             raw = await model.analyze(copy.deepcopy(analysis_state))
@@ -249,6 +291,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 output = validate_prediction(conservative, analysis_state)
                 model_output_valid = conservative == raw
             close_settled(output, analysis_state['utterances'])
+            output = validate_prediction(output, analysis_state)
             for collection in ('points', 'agreements'):
                 for record in output[collection]:
                     overrides = state['overrides'].get(record['id'], {})
@@ -259,6 +302,9 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             Prediction.model_validate(output)
             state.update(output)
             state.update(status='idle', last_error=None, processed_through=state['utterances'][-1]['id'] if state['utterances'] else None)
+            if final_review:
+                state['reviewed_through'] = state['processed_through']
+                state['review_prompt_version'] = PROMPT_VERSION
             store.log(state['id'], 'model_updates', {'input_ids':[u['id'] for u in analysis_state['utterances']], 'output':raw, 'applied_output':output, 'valid':model_output_valid, 'applied_valid':True, 'input':request_snapshot, **metadata})
             store.log(state['id'], 'snapshots', {'state':copy.deepcopy(state), 'display_ready_at':now(), **metadata})
         except Exception as exc:
@@ -594,6 +640,18 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             state['utterances'].sort(key=lambda u:(u['start_ms'],u['end_ms']))
             return await analyze(state)
 
+    @app.post('/api/sessions/{sid}/review')
+    async def review(sid: str):
+        read(sid)
+        async with lock(sid):
+            state = read(sid)
+            if live_queue.pending(sid) or any(not s['transcribed'] for s in state['audio_segments']):
+                raise HTTPException(409, 'Wait for saved audio to finish before reviewing the complete conversation.')
+            last = state['utterances'][-1]['id'] if state['utterances'] else None
+            if not last or (state.get('reviewed_through') == last and state.get('review_prompt_version') == PROMPT_VERSION):
+                return state
+            return await analyze(state, final_review=True)
+
     @app.post('/api/sessions/{sid}/corrections')
     async def correct(sid: str, data: Correction):
         read(sid)
@@ -603,10 +661,12 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             target=next((r for r in state[collection] if r['id']==data.target_id),None)
             if target is None:
                 raise HTTPException(404,'Unknown correction target')
-            allowed={'point':{'description','status','needs_review'},'agreement':{'terms','status','needs_review'},'utterance':{'text','speaker'}}[data.target_type]
+            allowed={'point':{'description','status','outcome','needs_review'},'agreement':{'terms','status','needs_review'},'utterance':{'text','speaker'}}[data.target_type]
             if not data.changes or not set(data.changes)<=allowed:
                 raise HTTPException(422,'Unsupported correction fields')
             before=copy.deepcopy(target)
+            if data.target_type=='point' and 'status' in data.changes and 'outcome' not in data.changes:
+                data.changes['outcome'] = None
             target.update(data.changes)
             try:
                 if data.target_type=='utterance':
@@ -621,6 +681,8 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
             store.log(sid,'corrections',{'target_type':data.target_type,'target_id':data.target_id,'before':before,'after':target})
             store.save(state)
             if data.target_type=='utterance':
+                state.pop('reviewed_through', None)
+                state.pop('review_prompt_version', None)
                 return await analyze(state)
             store.log(sid,'snapshots',{'state':state,'manual_correction':True})
             return state

@@ -62,3 +62,42 @@ Verify microphone access, manual switches, 15-second boundaries, evidence, corre
 - **One issue, one settlement.** Points linked by `contests` form one issue. When an agreement settles any of them, `close_settled` settles the rest and marks them addressed, so superseded proposals do not stay open.
 - **Analysis tab.** One tab: headline counts, a convergence chart, an Island of Agreement panel (agreed, contested, waiting for an answer) and the balance comparison. The argument map, the backlog chart and the open-points-by-age table were removed.
 - **Convergence chart.** Points linked by `contests` form an issue. When the points on both sides carry a number or a date (read from the point wording by `parseValues`), each side's offers are drawn as a stepped line over turns. Two measures are reported per issue: gap closed = 1 − |a_T − b_T| / |a_0 − b_0|, and each side's share of the movement = |x_T − x_0| / (|a_T − a_0| + |b_T − b_0|), where 0 is a side's first offer and T its latest (or the agreed value). Issues without readable figures are listed as plain sequences. A figure flagged needs_review is drawn hollow with a question mark and still counts in the measures.
+
+## Proposal outcomes and final review (ledger-v8)
+
+Existing `unaddressed`, `partially_addressed`, and `addressed` statuses track response
+handling. They have never meant that both people agreed. New optional `outcome`
+values distinguish `pending`, `accepted`, `rejected`, and `superseded`; old sessions
+remain readable without the field. The interface displays the outcome when present.
+A rejected proposal may be closed while the underlying issue remains unsettled.
+Only separate current agreement records describe accepted terms. Closed-proposal
+counts are not a measure of how many negotiation subjects reached agreement.
+
+Points now carry a stable optional `issue_id` for one independently negotiable
+subject. A supported agreement can retire older alternatives on that subject,
+including alternatives raised by the same person without a direct `contests` link.
+Separate conditions, points raised or revised after the agreement, and agreements
+flagged for review do not trigger automatic closure. An expanded settlement link
+still requires an actual later opposite-speaker response. This is structural
+validation; whether the words support acceptance remains a model judgment.
+
+Unknown-speaker turns are provided in chronological `context_utterances` while
+known-speaker non-setup turns remain the only citable evidence. This preserves
+context without guessing identity or using uncertain speech as proof of acceptance.
+Voice introductions stay excluded from both lists. Response citations must follow
+the original proposal and belong to the other participant. Invalid outputs still
+get one bounded repair attempt; unsupported results remain retryable errors.
+
+End recording schedules one complete-conversation review after browser uploads and
+server processing drain. The recap waits for the review. Session tools also exposes
+**Recheck complete conversation** for saved conversations. `POST /api/sessions/{id}/review`
+returns 409 while saved audio is pending, respects manual overrides, preserves raw
+model events, and caches successful reviews by last turn and prompt version.
+Transcript corrections invalidate that cache. A review is an additional HUIT call
+in live mode (plus at most one validation repair), not a transcription correction.
+Garbled words or unknown identities may still need manual correction and review.
+
+Automated resolution fixtures exercise rejection, replacement, conditional-issue
+separation, later challenges, evidence order, unknown context, review gating,
+idempotency and corrections. Faked-provider tests establish system mechanics,
+not semantic model accuracy on live conversations.

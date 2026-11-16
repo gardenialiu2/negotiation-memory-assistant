@@ -270,3 +270,37 @@ test('busy recognition uses fewer larger chunks and restores live cadence when c
  context.session.live_audio.pending=0;context.uploadRetry=1;assert.deepEqual(limits(),[8,15]);
  context.uploadRetry=null;assert.deepEqual(limits(),[3,8]);
 });
+
+test('an uncertain agreement does not remove proposals from the open list',()=>{
+ const code=src.slice(src.indexOf('function issueLinks('),src.indexOf('function renderIssues('));
+ const session={participants:['A','B'],utterances:[{id:'u1'},{id:'u2'}]};
+ const issueLinks=vm.runInNewContext(code+';issueLinks',{session});
+ const p={id:'p1',speaker:'A',evidence_ids:['u1'],response_ids:[],contests:[]};
+ const {settles}=issueLinks([p],[{id:'a1',evidence_ids:['u1','u2'],point_ids:['p1'],needs_review:true}]);
+ assert.equal(settles.get('a1').length,0);
+});
+
+test('proposal outcome labels distinguish rejection from acceptance',()=>{
+ const code=src.slice(src.indexOf('function issueHTML('),src.indexOf('// One hairline per turn'));
+ const issueHTML=vm.runInNewContext(code+';issueHTML',{ISSUE:{addressed:'Answered'},reviewHTML:()=>'',rowMenu:()=>'',esc:x=>x});
+ for(const [outcome,label] of [['rejected','Rejected'],['accepted','Accepted'],['superseded','Replaced by agreement']]){
+   const html=issueHTML({id:'p1',description:'Wednesday only',outcome},1,'addressed');
+   assert.ok(html.includes(label));
+ }
+});
+
+test('final review waits for queued and browser audio and runs once after both drain',async()=>{
+ const code=src.slice(src.indexOf('// End recording requests'),src.indexOf("$('reviewConversation').onclick"));
+ let pending=[{sessionId:'pair'}],calls=0,renders=0;
+ const ctx=vm.createContext({session:{id:'pair',status:'idle',live_audio:{pending:1},utterances:[{id:'u1'}]},
+   recording:false,busy:false,sending:false,stage:()=>'ended',dbOp:async store=>store==='pending'?pending:[],
+   api:async()=>{calls++;return {id:'pair',status:'idle'};},render:()=>renders++,$:()=>({open:false}),fail:e=>{throw e;}});
+ vm.runInContext(code+";reviewRequestedFor='pair';",ctx);
+ await vm.runInContext('finishReview()',ctx);assert.equal(calls,0);
+ ctx.session.live_audio.pending=0;
+ await vm.runInContext('finishReview()',ctx);assert.equal(calls,0);
+ pending=[];
+ await Promise.all([vm.runInContext('finishReview()',ctx),vm.runInContext('finishReview()',ctx)]);
+ assert.equal(calls,1);assert.equal(renders,1);
+ await vm.runInContext('finishReview()',ctx);assert.equal(calls,1);
+});

@@ -45,6 +45,7 @@ async function load(id){if(recording)await stop();stopTest();$('entrance').class
 function render(){if(!session)return;$('sessionTitle').textContent=session.participants.join(' & ');controls();const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),raisedAt=p=>Math.min(...(p.evidence_ids||[]).map(id=>order.get(id)??Infinity)),settledAt=a=>Math.max(-1,...(a.evidence_ids||[]).map(id=>order.get(id)??-1));const points=(session.points||[]).slice().sort((a,b)=>raisedAt(a)-raisedAt(b));const agreements=(session.agreements||[]).filter(a=>a.status!=='withdrawn').sort((a,b)=>settledAt(b)-settledAt(a));renderIssues(points,agreements);$('agreementCount').textContent=agreements.length;$('agreementCount').dataset.n=agreements.length;$('agreements').innerHTML=agreements.map(agreementHTML).join('')||'<div class="empty">Terms you both explicitly accept appear here.</div>';renderTranscript();renderAnalysis();if($('recap').open)renderRecap();const st=session.status||'idle';document.querySelector('.pulse').dataset.state=session.last_error?'error':st;$('analysisStatus').textContent=`${st==='idle'?'Up to date':st[0].toUpperCase()+st.slice(1)}${session.processed_through?`, analyzed through turn ${String(session.processed_through).replace(/^u/,'')}`:', no analysis yet'}`;$('retry').hidden=!session.last_error;if(session.last_error){$('error').textContent=session.last_error;$('error').hidden=false;}else{$('error').textContent='';$('error').hidden=true;}}
 const personName=s=>String(s).replace(/\s*\(.*\)\s*$/,'')||String(s);
 const ISSUE={partially_addressed:'Partly answered',addressed:'Answered',contested:'Contested',agreed:'Agreed'};
+
 // One column per person, newest issue first, numbered down the column as shown. Issues that contest each other
 // share a row, placed by the newer one; agreed issues are struck through at the bottom.
 // Links come from the model (contests on points, point_ids on agreements) when it gives them. Until then they are
@@ -57,6 +58,7 @@ function issueLinks(points,agreements){
   if(points.some(p=>Array.isArray(p.contests)))for(const p of points)for(const id of p.contests||[])replies.push([p.id,id]);
   else for(const a of points)for(const b of points)if(side(a)!==side(b)&&(a.response_ids||[]).some(id=>(b.evidence_ids||[]).includes(id)))replies.push([a.id,b.id]);
   const settles=new Map(agreements.map(a=>{
+    if(a.needs_review)return [a.id,[]];
     if(Array.isArray(a.point_ids))return [a.id,a.point_ids];
     const ev=a.evidence_ids||[];if(!ev.length)return [a.id,[]];
     const first=ev.reduce((m,id)=>at(id)<at(m)?id:m),base=points.filter(p=>(p.evidence_ids||[]).includes(first));
@@ -88,7 +90,7 @@ function renderIssues(points,agreements){
   [0,1].forEach(i=>{const id='AB'[i],[,name,role]=String(P[i]).match(/^(.*?)\s*(?:\((.*)\))?\s*$/);
     $(`name${id}`).textContent=name;$(`role${id}`).textContent=role||'';$(`count${id}`).textContent=points.filter(p=>side(p)===i&&open(p)).length;});
 }
-function issueHTML(p,n,state){const label=ISSUE[state],flags=reviewHTML(p);return `<article class="issue is-${esc(state)}"><span class="num">${n}</span><div class="issue-body"><button class="point-text" data-evidence="point:${esc(p.id)}" title="View evidence">${esc(p.description)}</button>${label||flags?`<div class="point-meta">${label?`<span class="status">${label}</span>`:''}${flags}</div>`:''}</div>${rowMenu('point',p.id)}</article>`;}
+function issueHTML(p,n,state){const label=({accepted:'Accepted',rejected:'Rejected',superseded:'Replaced by agreement'})[p.outcome]||ISSUE[state],flags=reviewHTML(p);return `<article class="issue is-${esc(state)}"><span class="num">${n}</span><div class="issue-body"><button class="point-text" data-evidence="point:${esc(p.id)}" title="View evidence">${esc(p.description)}</button>${label||flags?`<div class="point-meta">${label?`<span class="status">${label}</span>`:''}${flags}</div>`:''}</div>${rowMenu('point',p.id)}</article>`;}
 // One hairline per turn, running from the speaker's side to where the sides meet. Golden-ratio spacing keeps
 // earlier threads exactly where they were as new turns arrive, so nothing on screen moves.
 function threadsSVG(lines){const seen=[0,0];return lines.map(({side,kind})=>{const s=(++seen[side]*.618034%1)*920,x=s<600?0:s-600,y=s<600?600-s:0;return `<line x1="${(side?1000-x:x).toFixed(1)}" y1="${y.toFixed(1)}" x2="500" y2="600" class="thread ${side?'t-b':'t-a'} ${kind||''}"/>`;}).join('');}
@@ -178,7 +180,7 @@ async function stop(){if(!recording||busy)return;busy=true;clearInterval(interva
 async function switchSpeaker(index){if(automaticAudio()||index===selected||busy)return;if(recording){busy=true;controls();try{await rotate(index);}finally{busy=false;controls();}}else{selected=index;controls();}}
 $('setupForm').onsubmit=guard(async e=>{e.preventDefault();clearError();const who=i=>{const name=$(`person${i}`).value.trim(),role=$(`role${i}`).value.trim();return name&&role?`${name} (${role})`:name;};const participants=[who(1),who(2)];if(!participants.every(Boolean)||participants[0]===participants[1])throw Error('Enter two different participant names.');const created=await api('/api/sessions',{method:'POST',body:JSON.stringify({participants,context:'',audio_pipeline:$('audioPipeline').value})});await load(created.id||created.session_id);});
 const startOver=guard(async()=>{if(busy)throw Error('Finish the current operation before changing sessions.');if(recording){if(!confirm('Stop recording and open a new session?'))return;await stop();}stopTest();session=null;delete document.body.dataset.stage;localStorage.removeItem('common-ground-session');$('setup').hidden=false;$('workspace').hidden=true;});
-$('record').onclick=guard(start);$('pause').onclick=guard(stop);$('end').onclick=guard(async()=>{if(busy)return;await stop();if(!recording){setStage('ended');controls();openRecap(0);}});$('refreshDevices').onclick=guard(devices);for(let i=0;i<2;i++)$(`speaker${i}`).onclick=guard(()=>switchSpeaker(i));
+$('record').onclick=guard(start);$('pause').onclick=guard(stop);$('end').onclick=guard(async()=>{if(busy)return;await stop();if(!recording){setStage('ended');reviewRequestedFor=session.id;session.final_review_pending=true;controls();openRecap(0);await finishReview();}});$('refreshDevices').onclick=guard(devices);for(let i=0;i<2;i++)$(`speaker${i}`).onclick=guard(()=>switchSpeaker(i));
 document.addEventListener('keydown',guard(async e=>{if(!session||automaticAudio()||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;if(e.key==='1'||e.key==='2'){e.preventDefault();await switchSpeaker(Number(e.key)-1);}}));
 document.addEventListener('click',e=>{const evidenceButton=e.target.closest('[data-evidence]'),correctionButton=e.target.closest('[data-correct]');if(evidenceButton){const [t,...ids]=evidenceButton.dataset.evidence.split(':');evidence(t,ids.join(':'));}if(correctionButton){const [t,...ids]=correctionButton.dataset.correct.split(':');correct(t,ids.join(':'));}});
 // A row menu closes once one of its actions runs or the click lands elsewhere
@@ -224,10 +226,34 @@ $('recover').onclick=guard(async()=>{await writeChain;const all=await dbOp('chun
 $('retry').onclick=guard(async()=>{await api(`/api/sessions/${session.id}/retry`,{method:'POST'});await refresh();});$('downloadAudio').onclick=()=>{window.location.href=`/api/sessions/${session.id}/recording`;};$('export').onclick=()=>{window.location.href=`/api/sessions/${session.id}/export`;};
 async function replay(mode){if(recording)throw Error('Pause recording before starting a separate replay.');if(!confirm('Create a new processing run? This may use API quota.'))return;const r=await api(`/api/sessions/${session.id}/replay`,{method:'POST',body:JSON.stringify({mode})});await load(r.id||r.session_id);}
 $('replayTranscript').onclick=guard(()=>replay('transcript'));$('replayAudio').onclick=guard(()=>replay('audio'));
-async function refresh(){if(!session)return;const id=session.id;const result=await api(`/api/sessions/${id}`);if(session?.id===id&&(JSON.stringify(session)!==JSON.stringify(result)||$('analysisStatus').textContent.startsWith('Connection interrupted'))){session=result;render();}}
+// End recording requests one final pass only after every local upload and server job finishes.
+let reviewRequestedFor=null, reviewInFlight=false;
+async function finishReview(){
+  if(!session||reviewRequestedFor!==session.id||reviewInFlight)return;
+  if(recording||stage()!=='ended'){reviewRequestedFor=null;return;}
+  if(busy||sending||session.status!=='idle'||session.live_audio?.pending||
+     (session.audio_segments||[]).some(s=>!s.transcribed))return;
+  const id=session.id,local=[...await dbOp('chunks','getAll'),...await dbOp('pending','getAll')];
+  if(local.some(x=>x.sessionId===id))return;
+  // Two polling ticks may have overlapped while IndexedDB was being read.
+  if(reviewInFlight||session?.id!==id||reviewRequestedFor!==id||recording)return;
+  reviewInFlight=true;
+  try{
+    const result=await api(`/api/sessions/${id}/review`,{method:'POST'});
+    if(session?.id===id){session=result;render();}
+    reviewRequestedFor=null;
+  }catch(error){
+    if(error.status!==409){reviewRequestedFor=null;fail(error);}
+  }finally{reviewInFlight=false;if(session?.id===id){delete session.final_review_pending;if($('recap').open)renderRecap();}}
+}
+$('reviewConversation').onclick=guard(async()=>{
+  if(recording||busy)throw Error('End recording before reviewing the complete conversation.');
+  setStage('ended');reviewRequestedFor=session.id;session.final_review_pending=true;openRecap();await finishReview();
+});
+async function refresh(){if(!session)return;const id=session.id;const result=await api(`/api/sessions/${id}`);if(typeof reviewRequestedFor!=='undefined'&&reviewRequestedFor===id)result.final_review_pending=true;if(session?.id===id&&(JSON.stringify(session)!==JSON.stringify(result)||$('analysisStatus').textContent.startsWith('Connection interrupted'))){session=result;render();}}
 window.addEventListener('beforeunload',e=>{if(recording){e.preventDefault();e.returnValue='';}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording)$('savedStatus').textContent='Keep this tab active while recording; background capture may be interrupted.';});
-setInterval(()=>{if(session)refresh().catch(e=>{ $('analysisStatus').textContent=`Connection interrupted · ${e.message}`; });},1000);
+setInterval(()=>{if(session)refresh().then(finishReview).catch(e=>{ $('analysisStatus').textContent=`Connection interrupted · ${e.message}`; });},1000);
 guard(async()=>{await dbReady;const config=await api('/api/config');pipelineConfig=config.audio_pipelines||{};$('audioPipeline').value=config.default_audio_pipeline||'local_huit';showPipelineInfo();const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent='Demo mode';pill.hidden=config.mode==='live';$('modelInfo').textContent=config.mode==='live'?`Live: audio and text go to HUIT for transcription and analysis (${config.model||'model not set'}, prompt ${config.prompt_version}).`:'Demo mode: nothing leaves this laptop, and the analysis is placeholder text.';$('transcriptionNote').hidden=!!config.transcription_configured;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
 
 /* ---------- Session tools: fit the current viewport and keep all controls reachable ---------- */
@@ -300,7 +326,7 @@ function renderMetrics(d){
   const lagMed=median(lags);
   const m=[
     ['Still open',open.length,open.length?`${unans} with no answer yet, ${open.length-unans} being discussed`:'Nothing outstanding'],
-    ['Resolved',d.pts.length?`${pct(closed,d.pts.length)}<small>%</small>`:'–',d.pts.length?`${closed} of ${plural(d.pts.length,'point')} answered or agreed`:'No points yet'],
+    ['Closed proposals',d.pts.length?`${pct(closed,d.pts.length)}<small>%</small>`:'–',d.pts.length?`${closed} of ${plural(d.pts.length,'point')} answered, rejected, replaced or agreed`:'No points yet'],
     ['Agreements',d.ags.length,d.ags.length?'accepted by both sides':'none recorded'],
     ['Typical time to a reply',lagMed==null?'–':`${num(lagMed)}<small>${lagMed===1?'turn':'turns'}</small>`,lags.length?`median over ${plural(lags.length,'answered point')}`:'No replies yet']];
   $('metrics').innerHTML=m.map(([k,v,note])=>`<div class="metric"><dt>${k}</dt><dd><span class="metric-value">${v}</span><span class="metric-note">${note}</span></dd></div>`).join('');
@@ -542,7 +568,7 @@ function renderRecap(){
   $('recapKicker').textContent=`Session ended · ${all.length} turn${all.length===1?'':'s'} · ${min<1?'under a minute':`${min} min`}`;
   // Ending a recording leaves the last segment to upload, transcribe and analyze (often 10-20 s). Until that is
   // done the recap would show "No agreements" and an empty table, so it shows what is happening instead.
-  const untranscribed=!!session.live_audio?.pending||(session.audio_segments||[]).some(s=>!s.transcribed),analyzing=session.status==='processing'||(last&&session.processed_through!==last.id);
+  const untranscribed=!!session.live_audio?.pending||(session.audio_segments||[]).some(s=>!s.transcribed),analyzing=session.final_review_pending||session.status==='processing'||(last&&session.processed_through!==last.id);
   const stage=sending||untranscribed?0:analyzing?1:null,pending=stage!=null&&session.status!=='error';
   const next=(label,act)=>`<button type="button" class="recap-next" data-recap="${act}">${label}</button>`;
   let body,foot;
@@ -561,7 +587,7 @@ function renderRecap(){
       `<section class="recap-section"><h3>Agreed <span class="recap-n">${n}</span></h3>`+
       (n?`<ol class="recap-list recap-agreed">${d.agreements.map((a,i)=>`<li style="--i:${i}"><span class="tick" aria-hidden="true">✓</span><span>${esc(a.terms)}</span></li>`).join('')}</ol>`:'<p class="recap-none">No agreements recorded.</p>')+'</section>'+
       `<section class="recap-section"><h3>Still on the table <span class="recap-n open">${o}</span></h3>`+
-      (o?`<div class="recap-sides">${col(d.sides[0],0)}${col(d.sides[1],1)}</div>`:'<p class="recap-none">Every point was either answered or agreed.</p>')+'</section>'+
+      (o?`<div class="recap-sides">${col(d.sides[0],0)}${col(d.sides[1],1)}</div>`:'<p class="recap-none">No individual proposals remain open. Check Agreed for the terms both people accepted.</p>')+'</section>'+
       '<section class="recap-section"><button type="button" class="secondary" data-recap="analysis">View analysis →</button></section>';
     foot=`<button type="button" class="link" data-recap="resume">Resume recording</button><div class="recap-actions"><button type="button" class="secondary" data-recap="copy"${incomplete?' disabled':''}>Copy summary</button>${next('Back to the board','close')}</div>`;
   }
