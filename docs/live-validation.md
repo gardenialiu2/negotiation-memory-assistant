@@ -34,12 +34,13 @@ microphone or private conversation was captured. Detailed measured results are i
 
    ```sh
    git fetch origin
-   git switch feat/automatic-speakers-transcript-import
+   git switch main
+   git merge --ff-only origin/main
    ./update-live.command
    ```
 
 The updater checks for local changes and a running app before making changes,
-fast-forwards this branch, installs/checks speaker dependencies, runs automated
+fast-forwards `main`, installs/checks speaker dependencies, runs automated
 and actual-model setup tests, and launches a new tunnel. It never overwrites
 uncommitted work. If the local branch has diverged, it stops for review. Keep
 local `.env` credentials on that host. Model access requires accepting Pyannote's
