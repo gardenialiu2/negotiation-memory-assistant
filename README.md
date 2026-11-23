@@ -113,7 +113,7 @@ sent at pauses after 3 seconds, or after at most 8 seconds; the page checks resu
 every second. Uploads acknowledge after the original audio and queue record are
 saved, without waiting for recognition, transcription or ledger analysis.
 
-Up to two chunks can be prepared ahead. Full-chunk HUIT transcription runs in
+Up to eight chunks can be prepared ahead. Full-chunk HUIT transcription runs in
 parallel with cached Pyannote voice matching (at most three transcription calls
 across this backend). Uncertain identities remain visible as Unknown speaker;
 they do not block or trim the transcript. Local inference remains bounded. The preceding chunk's ledger analysis can run at the same time.

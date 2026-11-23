@@ -1,0 +1,237 @@
+{
+  "scope": "Recorded-audio regression evidence. Actual voices were enrolled separately and tested through real Pyannote and Harvard HUIT. Source audio, transcripts, local session IDs, hashes of private voices and public pilot URLs are deliberately excluded.",
+  "attribution_ground_truth_limit": "Only selected interior spans have expected labels from the original named recording; not independent human word-level gold or a population accuracy claim.",
+  "voice_repetitions": {
+    "runs": 3,
+    "assembled_audio_seconds_each": 64,
+    "reference_seconds_each": [
+      8,
+      8
+    ],
+    "results": [
+      {
+        "checked_energetic_frames": 2764,
+        "correct": 2505,
+        "wrong": 0,
+        "unknown_or_uncovered": 259,
+        "correct_fraction": 0.9062952243125905,
+        "wrong_fraction": 0.0
+      },
+      {
+        "checked_energetic_frames": 2764,
+        "correct": 2505,
+        "wrong": 0,
+        "unknown_or_uncovered": 259,
+        "correct_fraction": 0.9062952243125905,
+        "wrong_fraction": 0.0
+      },
+      {
+        "checked_energetic_frames": 2764,
+        "correct": 2505,
+        "wrong": 0,
+        "unknown_or_uncovered": 259,
+        "correct_fraction": 0.9062952243125905,
+        "wrong_fraction": 0.0
+      }
+    ],
+    "negotiation_ledger": "stub; recognition, ASR and contextual fallback were real"
+  },
+  "full_recording_audio_only": {
+    "resumed": false,
+    "ledger": "stub",
+    "audio_seconds": 589.53725,
+    "elapsed_seconds": 100.04,
+    "audio_segments": 76,
+    "transcript_turns": 88,
+    "all_audio_bytes_preserved": true,
+    "zip_verified": true,
+    "processing_retries": 0,
+    "queue_full_retries": 2,
+    "selected_span_attribution": {
+      "checked_energetic_frames": 2764,
+      "correct": 2748,
+      "wrong": 0,
+      "unknown_or_uncovered": 16,
+      "correct_fraction": 0.9942112879884226,
+      "wrong_fraction": 0.0
+    }
+  },
+  "full_recording_fresh_live_pipeline": {
+    "resumed": false,
+    "ledger": "live",
+    "audio_seconds": 589.53725,
+    "elapsed_seconds": 317.88,
+    "audio_segments": 76,
+    "transcript_turns": 88,
+    "all_audio_bytes_preserved": true,
+    "zip_verified": true,
+    "processing_retries": 2,
+    "queue_full_retries": 2,
+    "final_review_complete": true,
+    "final_review_seconds": 13.12,
+    "selected_span_attribution": {
+      "checked_energetic_frames": 2764,
+      "correct": 2744,
+      "wrong": 0,
+      "unknown_or_uncovered": 20,
+      "correct_fraction": 0.9927641099855282,
+      "wrong_fraction": 0.0
+    }
+  },
+  "full_recording_interruption_recovery": {
+    "resumed": true,
+    "ledger": "live",
+    "audio_seconds": 589.53725,
+    "elapsed_seconds": 476.39,
+    "audio_segments": 76,
+    "transcript_turns": 88,
+    "all_audio_bytes_preserved": true,
+    "zip_verified": true,
+    "processing_retries": 1,
+    "queue_full_retries": 0,
+    "selected_span_attribution": {
+      "checked_energetic_frames": 2764,
+      "correct": 2748,
+      "wrong": 0,
+      "unknown_or_uncovered": 16,
+      "correct_fraction": 0.9942112879884226,
+      "wrong_fraction": 0.0
+    }
+  },
+  "failure_and_mapping_scenarios": {
+    "swapped": {
+      "audio_and_export_verified": true,
+      "actual_voice_model_and_huit": true,
+      "ledger": "stub",
+      "selected_span_attribution": {
+        "checked_energetic_frames": 2764,
+        "correct": 2505,
+        "wrong": 0,
+        "unknown_or_uncovered": 259,
+        "correct_fraction": 0.9062952243125905,
+        "wrong_fraction": 0.0
+      }
+    },
+    "same_voice": {
+      "audio_and_export_verified": true,
+      "actual_voice_model_and_huit": true,
+      "ledger": "stub",
+      "selected_span_attribution": {
+        "checked_energetic_frames": 2764,
+        "correct": 0,
+        "wrong": 0,
+        "unknown_or_uncovered": 2764,
+        "correct_fraction": 0.0,
+        "wrong_fraction": 0.0
+      }
+    },
+    "fallback_failure": {
+      "audio_and_export_verified": true,
+      "actual_voice_model_and_huit": true,
+      "ledger": "stub",
+      "selected_span_attribution": {
+        "checked_energetic_frames": 2764,
+        "correct": 2146,
+        "wrong": 0,
+        "unknown_or_uncovered": 618,
+        "correct_fraction": 0.776410998552822,
+        "wrong_fraction": 0.0
+      }
+    },
+    "recognition_failure": {
+      "audio_and_export_verified": true,
+      "actual_huit_transcription": true,
+      "fallback": "context may abstain; unknown words remain intact",
+      "selected_span_attribution": {
+        "checked_energetic_frames": 2764,
+        "correct": 2146,
+        "wrong": 0,
+        "unknown_or_uncovered": 618,
+        "correct_fraction": 0.776410998552822,
+        "wrong_fraction": 0.0
+      }
+    }
+  },
+  "actual_long_speech": {
+    "minutes": 20.721729166666666,
+    "audio_segments": 157,
+    "transcript_words": 3852,
+    "final_spoken_marker_present": true,
+    "every_audio_sample_matches": true,
+    "all_zip_audio_checksums_match": true,
+    "queue_full_retries": 4,
+    "short_81ms_tail_processed": true,
+    "elapsed_seconds": 152.33
+  },
+  "actual_long_speech_scope": "Real HUIT ASR on prerecorded synthetic speech in 8s chunks; ledger and speaker labels were stubs. Word error rate was not measured.",
+  "accelerated_long_exports": [
+    {
+      "minutes": 30,
+      "sample_rate": 8000,
+      "extra_final_clip_ms": 81,
+      "segments": 226,
+      "transcript_turns": 226,
+      "pcm_frames": 14400648,
+      "zip_audio_checksums_match": true,
+      "combined_recording_matches_every_sample": true,
+      "final_transcript_marker_present": true,
+      "backend_restart_recovered": true,
+      "transcription_failure_retried": 1,
+      "duplicate_uploads": 6,
+      "elapsed_seconds": 17.9
+    },
+    {
+      "minutes": 60,
+      "sample_rate": 8000,
+      "extra_final_clip_ms": 81,
+      "segments": 451,
+      "transcript_turns": 451,
+      "pcm_frames": 28800648,
+      "zip_audio_checksums_match": true,
+      "combined_recording_matches_every_sample": true,
+      "final_transcript_marker_present": true,
+      "backend_restart_recovered": true,
+      "transcription_failure_retried": 1,
+      "duplicate_uploads": 12,
+      "elapsed_seconds": 64.71
+    }
+  ],
+  "accelerated_long_export_scope": "Synthetic PCM with stub speech and ledger providers through production queues/restart/downloads; not real-time capture.",
+  "browser_worklet": {
+    "minutes": 60,
+    "sample_rate": 48000,
+    "final_partial_ms": 81,
+    "every_sample_checked": true,
+    "actual_microphone": false
+  },
+  "deployed_automatic_smoke": {
+    "pipeline": "local_huit",
+    "actual_voice_model_and_huit": true,
+    "public_fixture_audio_only": true,
+    "both_references_saved": true,
+    "audio_segments": 6,
+    "original_samples_match": true,
+    "zip_checksums_match": true,
+    "final_review_complete": true,
+    "silence_tail_transcript_turns": 0,
+    "processing_retries": 0,
+    "audio_seconds": 26.481
+  },
+  "recovered_export": {
+    "ready": true,
+    "original_wavs_byte_exact": 67,
+    "source_audio_seconds": 589.5372335600907,
+    "fresh_transcript_turns": 86,
+    "unknown_turns": 8,
+    "live_ledger_analyzed": true,
+    "all_original_archive_entries_preserved": true,
+    "human_verified": false
+  },
+  "remaining_limits": [
+    "No two-person live microphone rehearsal in the simulation room.",
+    "No accuracy claim for overlap, third voices or untested environments.",
+    "No classroom capacity or GPU performance claim.",
+    "The host actually hit low storage; free space before a long recording.",
+    "The public pilot link depends on the host and tunnel staying running."
+  ]
+}

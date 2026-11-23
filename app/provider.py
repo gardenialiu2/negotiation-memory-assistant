@@ -1,7 +1,9 @@
 """Server-only model adapters. Demo behavior is deliberately not model evaluation."""
 import json
+import io
 import os
 import re
+import wave
 import httpx
 
 PROMPT_VERSION = 'ledger-v8'
@@ -115,7 +117,8 @@ class Provider:
                   for u in state['utterances'] if not u.get('is_introduction')][-8:]
         return await self._json_call(FALLBACK_PROMPT, {
             'participants': state['participants'], 'context': state.get('context', ''),
-            'recent': recent, 'turns': turns,
+            'recent': recent, 'turns': [dict(turn, index=i) for i, turn in enumerate(turns)],
+            'unknown_indices': [i for i, turn in enumerate(turns) if turn['speaker'] is None],
         }, 2500)
 
     async def split_turns(self, state, text, button_speaker):
@@ -153,6 +156,8 @@ class Provider:
         key, model = (os.getenv(x, '') for x in ('HUIT_API_KEY', 'HUIT_TRANSCRIPTION_MODEL'))
         if self.mode == 'demo' or not all((url, key, model)):
             raise ValueError('Audio saved. Live transcription requires HUIT_TRANSCRIPTION_URL, HUIT_TRANSCRIPTION_MODEL, HUIT_API_KEY and APP_MODE=live. Use text input in demo mode.')
+        if is_digital_silence(path):
+            return {'text': '', 'words': [], 'segments': []}
         # English only (TRANSCRIPTION_LANGUAGE overrides): without a fixed language, silence and noise come
         # back as stray phrases in other languages. The hint carries the conversation so far, so a segment
         # that starts mid-sentence is heard in context. Temperature 0 keeps repeated runs the same.
@@ -161,12 +166,13 @@ class Provider:
             data['prompt'] = 'An English conversation between two people. Preserve the spoken wording, including questions, negations, numbers and conditions.'
         if hint:
             data['prompt'] += ' Recent conversation: ' + hint[-600:]
+        padded = pad_short_audio(path)
         async with httpx.AsyncClient(timeout=120) as client:
             response = None
             # verbose_json reports per-phrase confidence, used to drop phrases made up over silence.
             # Models that reject it (gpt-4o-transcribe) get plain json.
             for fmt in ('verbose_json', 'json'):
-                with path.open('rb') as audio:
+                with (io.BytesIO(padded) if padded is not None else path.open('rb')) as audio:
                     response = await client.post(url, headers={'X-Api-Key': key}, data={**data, 'response_format': fmt, **({'timestamp_granularities[]': ['word', 'segment']} if timed and fmt == 'verbose_json' else {})}, files={'file': (path.name, audio, 'audio/wav')})
                 if response.is_success or response.status_code not in (400, 422):
                     break
@@ -180,6 +186,46 @@ class Provider:
         if not isinstance(text, str):
             raise ValueError('Audio saved; transcription response was missing text.')
         return body
+
+
+def is_digital_silence(path):
+    """Skip only literal zero PCM samples, never quiet/nonzero speech."""
+    try:
+        with wave.open(str(path), 'rb') as reader:
+            if reader.getsampwidth() != 2 or reader.getcomptype() != 'NONE' or not reader.getnframes():
+                return False
+            expected = reader.getnframes() * reader.getnchannels() * 2
+            received = 0
+            while frames := reader.readframes(32768):
+                received += len(frames)
+                if any(frames):
+                    return False
+            return received == expected
+    except (wave.Error, EOFError):
+        return False
+
+
+def pad_short_audio(path):
+    """HUIT rejects clips below 100 ms. Add silence only to the upload copy.
+
+    A speaker switch or Stop can produce an 81 ms clip that otherwise blocks
+    every later chunk. Keep every original sample and the saved WAV unchanged.
+    """
+    try:
+        with wave.open(str(path), 'rb') as reader:
+            rate, frames = reader.getframerate(), reader.getnframes()
+            if frames / rate >= .1:
+                return None
+            params = reader.getparams()
+            pcm = reader.readframes(frames)
+    except (wave.Error, EOFError):
+        return None  # The service still reports malformed input normally.
+    output = io.BytesIO()
+    with wave.open(output, 'wb') as writer:
+        writer.setparams(params)
+        silence = (b'\x80' if params.sampwidth == 1 else b'\0' * params.sampwidth) * params.nchannels
+        writer.writeframes(pcm + silence * (round(rate * .2) - frames))
+    return output.getvalue()
 
 
 STOCK = re.compile(r"^\W*(thank you|thanks|thanks for watching|thank you for watching|bye|you|subtitles by.*|please subscribe.*)\W*$", re.I)
@@ -198,7 +244,7 @@ def spoken_text(body):
     for seg in segments:
         t = str(seg.get('text', '')).strip()
         nsp, lp = seg.get('no_speech_prob') or 0, seg.get('avg_logprob') or 0
-        if not t or nsp > 0.6 or (STOCK.match(t) and (nsp > 0.3 or lp < -0.7)):
+        if not t or (nsp > 0.6 and lp < -1) or (STOCK.match(t) and (nsp > 0.3 or lp < -0.7)):
             continue
         kept.append(t)
     return ' '.join(kept).strip()

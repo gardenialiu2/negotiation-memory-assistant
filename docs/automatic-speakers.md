@@ -44,11 +44,14 @@ The first inference can require model downloads and be much slower than later on
 Enter two participant names and roles, then click **Test person 1 audio** on the
 audio setup screen. Each person reads “My name is [name], and my role is [role]”
 using their setup values, first participant then second. Click Finish once the script is read (at least
-3 seconds). Each sample finishes automatically by about 10 seconds. After the first sample,
+5 seconds). Each sample finishes automatically by about 9 seconds. After the first sample,
 click **Test person 2 audio** when the second person is ready.
 The other person stays quiet. Both voices must save before the three-column
 conversation opens automatically. There is no introduction banner on the board.
-The microphone stays on between the voice check and conversation.
+Read the entire displayed line, including its neutral closing sentence. The
+browser now requires at least 5 seconds per sample (and caps it at about 9),
+giving the matcher more voiced speech than a brief name alone. The microphone
+stays on between the voice check and conversation.
 The opening turns stay in the original audio and transcript, with a Voice setup
 label. They are excluded from the argument model, points, agreements and analysis
 charts. Participant names and roles still come from the session setup fields. The voice-to-name mapping uses
@@ -104,7 +107,8 @@ Content-inferred turns show **inferred** in the transcript and retain
 `speaker_source=content_fallback`. Splitting a coarse span estimates its sub-turn times
 from text length; these carry `timing_source=estimated_from_text`, not measured word timing.
 Inference decisions, raw output, context and failures are logged in `speaker_events.jsonl`
-with `speaker-fallback-v1`. Applied labels are saved before transcript append and reused
+with `speaker-fallback-v2`. Requests supply explicit zero-based indices and a list
+of the only unknown indices the model may return. Applied labels are saved before transcript append and reused
 on retry. A fresh audio replay recomputes them in a separate session. Voice introductions
 never use this fallback or enter the argument model.
 

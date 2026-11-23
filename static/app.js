@@ -53,7 +53,7 @@ function clearError(){$('error').hidden=true;$('globalError').hidden=true;}
 const guard = fn => async(...args)=>{try{await fn(...args);}catch(e){fail(e);}};
 function speakerName(){return session.participants[selected];}
 function automaticAudio(){return session && session.audio_pipeline && session.audio_pipeline!=='manual';}
-function voiceIntroduction(participant){const [name,role]=nameRole(participant);return `My name is ${name}${role?`, and my role is ${role}`:''}.`;}
+function voiceIntroduction(participant){const [name,role]=nameRole(participant);return `My name is ${name}${role?`, and my role is ${role}`:''}. I am ready to discuss the options and hear your ideas.`;}
 function configureVoiceControls(){
   const auto=automaticAudio(),needsVoices=auto&&!session.voices_ready,problem=pipelineConfig[session.audio_pipeline]?.problem;
   $('automaticVoices').hidden=!needsVoices&&!openingPrompt;
@@ -194,8 +194,10 @@ async function uploadPending(){
     $('savedStatus').textContent='Saved audio uploaded to the server.';
   }catch(e){
     const backpressure=e.status===429||(e.status===409&&e.message.includes('queue is full'));
-    if(backpressure){
-      $('savedStatus').textContent='Processing is catching up · audio saved here · uploads retry automatically';
+    const storageFull=e.status===507;
+    if(backpressure||storageFull){
+      $('savedStatus').textContent=storageFull?'Hosting computer storage is full · audio saved here · uploads retry automatically':'Processing is catching up · audio saved here · uploads retry automatically';
+      if(storageFull)fail(e);
       uploadRetry=setTimeout(()=>{uploadRetry=null;if(session?.id===targetSession)void uploadPending();},uploadRetryDelay);
       uploadRetryDelay=Math.min(15000,uploadRetryDelay*2);
     }else{$('savedStatus').textContent='Audio retained in this browser · upload needs retry';fail(e);}
@@ -261,7 +263,21 @@ $('importForm').onsubmit=guard(async e=>{
   }finally{busy=false;$('previewTranscript').disabled=false;controls();}
 });
 $('recover').onclick=guard(async()=>{await writeChain.catch(()=>{});await persistUnsavedChunks();const all=await dbOp('chunks','getAll');const groups=new Map();for(const c of all){if(c.sessionId!==session.id||c.groupId===group?.id)continue;if(!groups.has(c.groupId))groups.set(c.groupId,[]);groups.get(c.groupId).push(c);}for(const chunks of groups.values())await pendingFromChunks(chunks);await uploadPending();});
-$('retry').onclick=guard(async()=>{await api(`/api/sessions/${session.id}/retry`,{method:'POST'});await refresh();});$('downloadAudio').onclick=()=>{window.location.href=`/api/sessions/${session.id}/recording`;};$('export').onclick=()=>{window.location.href=`/api/sessions/${session.id}/export`;};
+async function downloadSession(backup=false){
+  if(recording||busy||sending)throw Error('Finish recording and audio uploads before downloading.');
+  const id=session.id;
+  await writeChain.catch(()=>{});await persistUnsavedChunks();
+  const local=[...unsavedChunks.values(),...await dbOp('chunks','getAll'),...await dbOp('pending','getAll')];
+  if(local.some(item=>item.sessionId===id)){
+    await checkRecovery();
+    throw Error('Some audio is still saved only in this browser. Use Recover and upload before downloading. Keep this tab open.');
+  }
+  const report=await api(`/api/sessions/${id}/export-status`);
+  if(session?.id!==id||recording||busy||sending)throw Error('The session changed. Finish recording and try downloading again.');
+  if(!backup&&!report.ready)throw Error(report.message+' Wait for processing or use Retry. To preserve unfinished work, choose Download saved backup in Tools.');
+  window.location.href=`/api/sessions/${id}/export`;
+}
+$('retry').onclick=guard(async()=>{await api(`/api/sessions/${session.id}/retry`,{method:'POST'});await refresh();});$('downloadAudio').onclick=()=>{window.location.href=`/api/sessions/${session.id}/recording`;};$('export').onclick=guard(()=>downloadSession());$('downloadBackup').onclick=guard(()=>downloadSession(true));
 async function replay(mode){if(recording)throw Error('Pause recording before starting a separate replay.');if(!confirm('Create a new processing run? This may use API quota.'))return;const r=await api(`/api/sessions/${session.id}/replay`,{method:'POST',body:JSON.stringify({mode})});await load(r.id||r.session_id);}
 $('replayTranscript').onclick=guard(()=>replay('transcript'));$('replayAudio').onclick=guard(()=>replay('audio'));
 // End recording requests one final pass only after every local upload and server job finishes.
@@ -292,7 +308,7 @@ async function refresh(){if(!session)return;const id=session.id;const result=awa
 window.addEventListener('beforeunload',e=>{if(recording){e.preventDefault();e.returnValue='';}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording)$('savedStatus').textContent='Keep this tab active while recording; background capture may be interrupted.';});
 setInterval(()=>{if(session)refresh().then(finishReview).catch(e=>{ $('analysisStatus').textContent=`Connection interrupted · ${e.message}`; });},1000);
-guard(async()=>{await getAudioDb();const config=await api('/api/config');pipelineConfig=config.audio_pipelines||{};$('audioPipeline').value=config.default_audio_pipeline||'local_huit';showPipelineInfo();const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent='Demo mode';pill.hidden=config.mode==='live';$('modelInfo').textContent=config.mode==='live'?`Live: audio and text go to HUIT for transcription and analysis (${config.model||'model not set'}, prompt ${config.prompt_version}).`:'Demo mode: nothing leaves this laptop, and the analysis is placeholder text.';$('transcriptionNote').hidden=!!config.transcription_configured;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
+guard(async()=>{await getAudioDb();const config=await api('/api/config');if(config.storage_warning){$('globalError').textContent=config.storage_warning;$('globalError').hidden=false;}pipelineConfig=config.audio_pipelines||{};$('audioPipeline').value=config.default_audio_pipeline||'local_huit';showPipelineInfo();const pill=$('modePill');pill.dataset.mode=config.mode;pill.textContent='Demo mode';pill.hidden=config.mode==='live';$('modelInfo').textContent=config.mode==='live'?`Live: audio and text go to HUIT for transcription and analysis (${config.model||'model not set'}, prompt ${config.prompt_version}).`:'Demo mode: nothing leaves this laptop, and the analysis is placeholder text.';$('transcriptionNote').hidden=!!config.transcription_configured;if(config.mode!=='live'){const note=document.createElement('div');note.className='notice';note.textContent='Demo mode: interpretations are placeholders. Add HUIT settings to .env to turn on live transcription and analysis.';document.querySelector('main').prepend(note);}const previous=localStorage.getItem('common-ground-session');if(previous){try{await load(previous);}catch{localStorage.removeItem('common-ground-session');}}await devices();})();
 
 /* ---------- Session tools: fit the current viewport and keep all controls reachable ---------- */
 const toolsMenu=document.querySelector('.session-tools'),toolsPanel=toolsMenu.querySelector('.tools-grid');
@@ -668,7 +684,7 @@ async function recordOpeningIntroductions(){
       $('voiceStatus').textContent=openingPrompt;
       $('voiceScript').textContent=`“${voiceIntroduction(names[index])}”`;
       $('testAudio').textContent=openingAction;
-      $('testStatus').textContent='Read the line above. Record at least 3 seconds; the other person stays quiet.';
+      $('testStatus').textContent='Read the whole line clearly. Record at least 5 seconds; the other person stays quiet.';
       await waitForVoiceSample();
       openingIndex=index===0?1:null;
       await rotate();
@@ -700,7 +716,7 @@ function waitForVoiceSample(){
     const tick=()=>{
       if(!recording){clearInterval(timer);openingContinue=null;reject(Error('Speaker test was interrupted.'));return;}
       const seconds=group.samples/group.rate;
-      if(seconds>=3&&!openingContinue){openingContinue=finish;$('testAudio').disabled=false;$('testStatus').textContent='Finish whenever you have read the script.';}
+      if(seconds>=5&&!openingContinue){openingContinue=finish;$('testAudio').disabled=false;$('testStatus').textContent='Finish whenever you have read the whole script.';}
       // Bound the reference to the server’s 10-second limit, allowing one PCM block in flight.
       if(seconds>=9)finish();
     };

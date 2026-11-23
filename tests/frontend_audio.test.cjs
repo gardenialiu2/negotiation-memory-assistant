@@ -276,8 +276,8 @@ test('speaker test finishes on request after enough recorded audio, not a six-se
  const context=vm.createContext({$,recording:true,group:{samples:0,rate:100},openingContinue:null,setInterval:fn=>{tick=fn;return 1;},clearInterval:()=>{cleared=true;}});
  const code=src.slice(src.indexOf('function waitForVoiceSample('));
  const completion=vm.runInContext(code+';waitForVoiceSample()',context).then(()=>{done=true;});
- assert.equal(context.openingContinue,null);context.group.samples=299;tick();assert.equal(context.openingContinue,null);
- context.group.samples=300;tick();assert.equal(typeof context.openingContinue,'function');assert.equal($('testAudio').disabled,false);
+ assert.equal(context.openingContinue,null);context.group.samples=499;tick();assert.equal(context.openingContinue,null);
+ context.group.samples=500;tick();assert.equal(typeof context.openingContinue,'function');assert.equal($('testAudio').disabled,false);
  await Promise.resolve();assert.equal(done,false);context.openingContinue();await completion;
  assert.equal(done,true);assert.equal(cleared,true);
 });
@@ -357,4 +357,61 @@ test('final review waits for in-memory audio retained after a failed IndexedDB w
  vm.runInContext(code+";reviewRequestedFor='pair';",ctx);
  await vm.runInContext('finishReview()',ctx);assert.equal(calls,0);
  retained.clear();await vm.runInContext('finishReview()',ctx);assert.equal(calls,1);
+});
+
+test('complete download refuses browser-only audio and unfinished transcription, while backup stays available',async()=>{
+ const code=src.slice(src.indexOf('async function downloadSession('),src.indexOf("$('retry').onclick"));
+ let pending=[{sessionId:'pair'}],report={ready:false,message:'25 audio segments await transcription'},recoveries=0;
+ const context=vm.createContext({session:{id:'pair'},recording:false,busy:false,sending:false,
+  writeChain:Promise.resolve(),persistUnsavedChunks:async()=>{},unsavedChunks:new Map(),
+  dbOp:async store=>store==='pending'?pending:[],checkRecovery:async()=>recoveries++,
+  api:async()=>report,window:{location:{href:''}}});
+ const download=vm.runInContext(code+';downloadSession',context);
+ await assert.rejects(download(),/saved only in this browser/);assert.equal(recoveries,1);
+ assert.equal(context.window.location.href,'');pending=[];
+ await assert.rejects(download(),/25 audio segments await transcription/);
+ assert.equal(context.window.location.href,'');
+ await download(true);assert.equal(context.window.location.href,'/api/sessions/pair/export');
+ context.window.location.href='';report={ready:true};await download();
+ assert.equal(context.window.location.href,'/api/sessions/pair/export');
+ context.recording=true;await assert.rejects(download(),/Finish recording/);
+});
+
+test('a session change during export verification cannot download the wrong recording',async()=>{
+ const code=src.slice(src.indexOf('async function downloadSession('),src.indexOf("$('retry').onclick"));
+ const context=vm.createContext({session:{id:'pair'},recording:false,busy:false,sending:false,
+  writeChain:Promise.resolve(),persistUnsavedChunks:async()=>{},unsavedChunks:new Map(),
+  dbOp:async()=>[],checkRecovery:async()=>{},api:async()=>{context.session={id:'other'};return {ready:true};},window:{location:{href:''}}});
+ const download=vm.runInContext(code+';downloadSession',context);
+ await assert.rejects(download(),/session changed/);assert.equal(context.window.location.href,'');
+});
+
+test('sixty minutes of captured PCM retain every sample and the final 81ms flush',()=>{
+ let Recorder,total=0,acks=0;const rate=48000,frames=rate*60*60+Math.round(rate*.081);
+ class Base{constructor(){this.port={postMessage:m=>{
+  if(m.type==='flushed'){acks++;return;}
+  if(m.type!=='pcm')return;
+  for(const sample of m.pcm){assert.equal(sample,(Math.floor(total/128)%7)/8);total++;}
+ }};}}
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../static/recorder-worklet.js'),'utf8'),{AudioWorkletProcessor:Base,sampleRate:rate,Float32Array,registerProcessor:(name,cls)=>Recorder=cls});
+ const recorder=new Recorder();
+ for(let at=0;at<frames;at+=128){
+  recorder.process([[new Float32Array(Math.min(128,frames-at)).fill((Math.floor(at/128)%7)/8)]]);
+  if(at===rate*60*30)recorder.port.onmessage({data:{type:'flush',token:1}});
+ }
+ recorder.port.onmessage({data:{type:'flush',token:2}});
+ assert.equal(total,frames);assert.equal(acks,2);assert.equal(recorder.length,0);
+});
+
+test('a full server disk retains browser audio and automatically retries the same segment',async()=>{
+ let pending=[{id:'part0',sessionId:'pair',start_ms:0,end_ms:8000,speaker:'A',blob:new Blob(['actual audio'])}],attempts=0;
+ const timers=[],messages=[],session={id:'pair',audio_pipeline:'manual',voices_ready:true};
+ const code=src.slice(src.indexOf('let uploadRetry='),src.indexOf('async function checkRecovery('));
+ const context=vm.createContext({session,sending:false,clearTimeout(){},setTimeout:(fn,ms)=>{timers.push({fn,ms});return 1;},FormData,Blob,encodeURIComponent,automaticAudio:()=>false,
+  dbOp:async(store,action,id)=>{if(action==='getAll')return [...pending];pending=pending.filter(p=>p.id!==id);},
+  api:async(url,options)=>{assert.equal(options.body.get('segment_id'),'part0');if(attempts++===0){const e=Error('Server storage is full');e.status=507;throw e;}return session;},
+  controls(){},render(){},checkRecovery:async()=>{},$:()=>({set textContent(v){messages.push(v);}}),fail:()=>{}});
+ await vm.runInContext(code+';uploadPending()',context);assert.equal(pending.length,1);assert.equal(timers.length,1);
+ assert.ok(messages.some(m=>m.includes('storage is full')));assert.equal(timers[0].ms,1000);
+ await vm.runInContext('uploadPending()',context);assert.equal(pending.length,0);assert.equal(attempts,2);
 });

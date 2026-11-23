@@ -5,12 +5,13 @@ only the oldest unfinished job may change the transcript or ledger. One worker
 process owns this file store, just like the session store.
 """
 import asyncio
+import errno
 import time
 from .store import atomic, now
 
 
 class LiveAudioQueue:
-    def __init__(self, store, resolve, apply, lookahead=2):
+    def __init__(self, store, resolve, apply, lookahead=8):
         self.store, self.resolve, self.apply = store, resolve, apply
         self.lookahead = lookahead
         self.workers = {}
@@ -42,8 +43,12 @@ class LiveAudioQueue:
         state['live_audio'] = {'pending': len(pending),
                                'end_ms': max((j['end_ms'] for j in jobs), default=0)}
         error = next((j.get('error') for j in pending if j.get('error')), None)
+        worker = self.workers.get(state['id'])
+        stopped = worker and worker.done() and not worker.cancelled() and worker.exception() is not None
         if error:
             state.update(status='error', last_error=error)
+        elif pending and stopped:
+            state.update(status='error', last_error='Audio processing stopped. Saved audio is safe. Check free storage on the hosting computer, then retry.')
         elif pending and state['status'] != 'error':
             state['status'] = 'processing'
         return state
@@ -73,8 +78,14 @@ class LiveAudioQueue:
                 raise ValueError('Server audio queue is full. Audio remains in your browser; retry uploads after processing catches up.')
             # Persist original bytes before acknowledging. A dropped response can be retried by ID.
             temp = path.with_suffix('.upload')
-            temp.write_bytes(body)
-            temp.replace(path)
+            try:
+                temp.write_bytes(body)
+                temp.replace(path)
+            except OSError as exc:
+                temp.unlink(missing_ok=True)
+                if exc.errno == errno.ENOSPC:
+                    raise ValueError('Server storage is full. Audio remains in your browser. Free space on the hosting computer, then retry uploads.') from None
+                raise
             self.save(sid, dict(segment, sequence=len(jobs), stage='pending', received_at=now()))
             self.start(sid)
 

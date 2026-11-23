@@ -1,6 +1,7 @@
 """Local negotiation session API; original input and model events remain append-only."""
 import asyncio
 import copy
+import errno
 import io
 import json
 import os
@@ -25,6 +26,7 @@ from .live_queue import LiveAudioQueue
 from .audio_pipeline import AudioPipelines, PIPELINES, readiness, read_wav, recognition_problem
 from .transcript_import import parse_transcript
 from .speaker_fallback import apply_fallback
+from .exports import export_status, binary_chunks
 
 class Point(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -140,6 +142,11 @@ def recover_response_citations(raw, state):
     use its independently validated, explicitly linked evidence as usual.
     """
     ledger = copy.deepcopy(raw)
+    # Some models echo these read-only request fields even after a schema repair.
+    # They never affect the ledger; discard only these known metadata fields.
+    if isinstance(ledger, dict):
+        ledger.pop('context_utterances', None)
+        ledger.pop('final_review', None)
     if not isinstance(ledger, dict) or not isinstance(ledger.get('points'), list):
         return ledger
     turns = {u['id']: u for u in state['utterances']}
@@ -260,6 +267,11 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 await asyncio.gather(preload, return_exceptions=True)
 
     app = FastAPI(title='Negotiation Memory Assistant', lifespan=lifespan)
+    @app.exception_handler(OSError)
+    async def storage_error(request, exc):
+        if exc.errno == errno.ENOSPC:
+            return JSONResponse({'detail': 'Server storage is full. Audio remains in your browser. Free space on the hosting computer, then retry uploads.'}, status_code=507)
+        raise exc
     local_hosts = ['localhost','127.0.0.1','[::1]','testserver']
     public_hosts = [h.strip().lower() for h in os.getenv('ALLOWED_HOSTS', '').split(',') if h.strip()]
     if any(not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', h) or '..' in h for h in public_hosts):
@@ -360,7 +372,10 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
 
     @app.get('/api/config')
     def config():
-        return {'mode':model.mode, 'model':model.model, 'prompt_version':PROMPT_VERSION, 'transcription_configured':model.mode=='live' and bool(os.getenv('HUIT_TRANSCRIPTION_MODEL')),
+        import shutil
+        warning = ('The hosting computer is low on storage. Free at least 1 GB before a long recording.'
+                   if shutil.disk_usage(store.root).free < 1024**3 else None)
+        return {'mode':model.mode, 'model':model.model, 'prompt_version':PROMPT_VERSION, 'storage_warning':warning, 'transcription_configured':model.mode=='live' and bool(os.getenv('HUIT_TRANSCRIPTION_MODEL')),
                 'default_audio_pipeline': os.getenv('AUDIO_PIPELINE', 'local_huit'),
                 'audio_pipelines': {kind: {'ready': readiness(kind) is None, 'problem': readiness(kind)} for kind in PIPELINES}}
 
@@ -600,6 +615,17 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 store.log(sid, 'transcript', item)
             segment.update(transcribed=True, no_speech=not job['resolved_turns'])
             store.save(state)
+            # Catch up with an already transcribed later chunk before paying for
+            # another full-ledger pass. All turns remain ordered and durable; the
+            # final ready prefix is analyzed together, without skipping an ASR gap.
+            later_ready = any(j['sequence'] > job['sequence'] and j['stage'] == 'ready'
+                              for j in live_queue.pending(sid))
+            if later_ready:
+                job['ledger_deferred'] = True
+                state.update(status='processing', last_error=None)
+                store.save(state)
+                return True
+            job.pop('ledger_deferred', None)
             await analyze(state)
             return state['status'] != 'error'
 
@@ -627,7 +653,8 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         try:
             await live_queue.enqueue(sid, segment, body)
         except ValueError as exc:
-            raise HTTPException(429 if 'queue is full' in str(exc) else 409, str(exc)) from None
+            code = 507 if 'storage is full' in str(exc) else 429 if 'queue is full' in str(exc) else 409
+            raise HTTPException(code, str(exc)) from None
         return live_queue.view(read(sid))
 
     @app.post('/api/sessions/{sid}/audio')
@@ -651,7 +678,15 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         destination = store.directory(sid)/'audio'/filename
         if destination.exists() and destination.read_bytes()!=body:
             raise HTTPException(409, 'Segment ID already belongs to different audio')
-        destination.write_bytes(body)
+        temporary = destination.with_suffix('.upload')
+        try:
+            temporary.write_bytes(body)
+            temporary.replace(destination)
+        except OSError as exc:
+            temporary.unlink(missing_ok=True)
+            if exc.errno == errno.ENOSPC:
+                raise HTTPException(507, 'Server storage is full. Audio remains in your browser. Free space on the hosting computer, then retry uploads.') from None
+            raise
         async with lock(sid):
             state=read(sid)
             existing=next((s for s in state['audio_segments'] if s['id']==segment_id),None)
@@ -821,19 +856,32 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         except (wave.Error,ValueError):
             raise HTTPException(422,'Cannot combine audio formats. Individual segments remain available in export.') from None
         output.seek(0)
-        return StreamingResponse(output,media_type='audio/wav',headers={'Content-Disposition':f'attachment; filename="{sid}.wav"'})
+        return StreamingResponse(binary_chunks(output),media_type='audio/wav',headers={'Content-Disposition':f'attachment; filename="{sid}.wav"'})
+
+    @app.get('/api/sessions/{sid}/export-status')
+    def inspect_export(sid: str):
+        return export_status(read(sid), live_queue.jobs(sid), store.directory(sid))
 
     @app.get('/api/sessions/{sid}/export')
-    def export(sid: str):
-        state=read(sid)
-        stream=io.BytesIO()
-        with zipfile.ZipFile(stream,'w',zipfile.ZIP_DEFLATED) as archive:
-            for path in store.directory(sid).rglob('*'):
-                if path.is_file() and path.suffix!='.tmp':
-                    archive.write(path,str(path.relative_to(store.directory(sid))))
-            archive.writestr('transcript.txt','\n\n'.join(f"[{u['id']}] {u['speaker']} ({u['start_ms']/1000:.1f}s){' [voice introduction]' if u.get('is_introduction') else ''}: {u['text']}" for u in state['utterances']))
+    async def export(sid: str):
+        read(sid)
+        async with lock(sid):
+            state=read(sid)
+            folder=store.directory(sid)
+            report=export_status(state, live_queue.jobs(sid), folder, checksums=True)
+            stream=io.BytesIO()
+            # No awaits while packaging: state, queue records and transcript describe
+            # one snapshot, rather than different moments during a background update.
+            with zipfile.ZipFile(stream,'w',zipfile.ZIP_DEFLATED) as archive:
+                for path in folder.rglob('*'):
+                    relative = path.relative_to(folder).as_posix()
+                    if path.is_file() and path.suffix not in ('.tmp', '.upload', '.pending') and relative not in ('transcript.txt', 'export-manifest.json', 'EXPORT-STATUS.txt'):
+                        archive.write(path,relative)
+                archive.writestr('transcript.txt','\n\n'.join(f"[{u['id']}] {u['speaker']} ({u['start_ms']/1000:.1f}s){' [voice introduction]' if u.get('is_introduction') else ''}: {u['text']}" for u in state['utterances']))
+                archive.writestr('export-manifest.json', json.dumps(report, indent=2))
+                archive.writestr('EXPORT-STATUS.txt', ('COMPLETE SAVED SESSION\n' if report['ready'] else 'INCOMPLETE SAVED SESSION\n') + report['message'] + '\n\n' + report['scope'] + '\n\nOriginal recording segments are in audio/. Transcript text is in transcript.txt and state.json.\nCheck export-manifest.json for audio durations, checksums and unfinished segments.\n')
         stream.seek(0)
-        return StreamingResponse(stream,media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="{sid}.zip"'})
+        return StreamingResponse(binary_chunks(stream),media_type='application/zip',headers={'Content-Disposition':f'attachment; filename="{sid}.zip"'})
 
     static=Path(__file__).parent/'static'
     if not static.exists(): static=Path(__file__).parent.parent/'static'

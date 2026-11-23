@@ -93,3 +93,18 @@ def test_phrase_covering_two_confident_voices_is_marked_uncertain():
     words=[dict(start=0,end=4,text='Both speakers in one ASR phrase.')]
     windows=[dict(start=0,end=2,scores=[.9,.1]),dict(start=2,end=4,scores=[.1,.9])]
     assert timed_turns(words,windows,4)[0]['speaker'] is None
+
+
+def test_automatic_pipeline_retains_digital_silence_without_recognition_or_asr(tmp_path):
+    path = tmp_path / 'silence.wav'
+    out = io.BytesIO()
+    with wave.open(out, 'wb') as writer:
+        writer.setparams((1, 2, 16000, 0, 'NONE', 'not compressed'))
+        writer.writeframes(b'\0\0' * 1296)
+    path.write_bytes(out.getvalue())
+    class NeverCalled:
+        async def transcribe_timed(self, path):
+            raise AssertionError('Silence should not reach ASR')
+    engine = AudioPipelines(NeverCalled())
+    assert asyncio.run(engine._transcribe_complete(tmp_path, path)) == []
+    assert path.read_bytes() == out.getvalue()

@@ -57,7 +57,10 @@ def read_wav(path):
             if reader.getnchannels() != 1 or reader.getsampwidth() != 2 or reader.getcomptype() != 'NONE':
                 raise ValueError('Use mono 16-bit PCM WAV audio.')
             rate = reader.getframerate()
-            data = reader.readframes(reader.getnframes())
+            frames = reader.getnframes()
+            data = reader.readframes(frames)
+            if len(data) != frames * 2:
+                raise ValueError('WAV recording is truncated. Original audio is retained; retry the upload.')
             if not rate or not data or len(data) % 2:
                 raise ValueError('Audio contains no complete samples.')
             return rate, data
@@ -231,6 +234,8 @@ class AudioPipelines:
 
     async def _transcribe_complete(self, folder, path):
         rate, pcm = read_wav(path); duration = len(pcm)/(2*rate)
+        if not any(pcm):
+            return []  # Preserve the WAV, but do not hallucinate words over digital silence.
         started = time.perf_counter()
         async def recognize():
             async with self.local_slots:
@@ -290,6 +295,8 @@ class AudioPipelines:
             end = int((prefix + span['end']) * rate) * 2
             clip = path.parent / f'{path.stem}_turn_{i}.wav'
             clip.write_bytes(wav_bytes(rate, pcm[start:end]))
+            with (folder/'derived-audio.jsonl').open('a') as log:
+                log.write(json.dumps({'filename': clip.name, 'source': path.name})+'\n')
             async with self.transcription_slots:
                 text = await self.provider.transcribe(clip)
             return {**span, 'text': text.strip()}

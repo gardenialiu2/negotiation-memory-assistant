@@ -161,5 +161,7 @@ def test_provider_speaker_request_includes_anchors_context_and_allows_abstaining
     body=seen[0];payload=json.loads(body['input'].split('Data follows:\n',1)[1])
     assert payload['recent'][0]['text']=='What day?' and len(payload['recent'])==1
     assert payload['turns'][0]['speaker']==0
+    assert payload['turns'][0]['index']==0 and payload['turns'][1]['index']==1
+    assert payload['unknown_indices']==[1]
     assert 'use null' in body['instructions']
-    assert event['prompt_version']=='speaker-fallback-v1'
+    assert event['prompt_version']=='speaker-fallback-v2'
