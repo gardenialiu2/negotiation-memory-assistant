@@ -21,6 +21,20 @@ When identity is uncertain, the text stays visible as **Unknown speaker** or as
 an explicitly marked **inferred** estimate. Details can correct a speaker; manual
 speaker selection remains available when starting a new session.
 
+**Redo voice setup** is the default recovery action on the test screen and in
+Tools. It stops and flushes a test, saves its remaining audio in that browser,
+and opens a fresh automatic session with the same participants. During a
+conversation, pause first. Previous sessions and audio are retained separately;
+redo does not replace their voice references or merge their transcripts.
+**Tools → Use manual speakers** is a later fallback that starts a fresh manual
+session. It never switches automatically or assumes an uncertain voice is the
+other participant. Manual mode uses the name buttons or keys 1/2 as speaker hints.
+
+The running host saves server data under its configured `DATA_DIR` (normally
+`sessions/`). Browser IndexedDB retains audio waiting for upload. All clients of
+one running host share that host's store; separate installations have separate
+stores. Moving to another computer requires exporting/copying the session data.
+
 The contextual fallback receives explicit source indices and may modify only
 unknown spans. A rejected response, timeout or service outage preserves the
 transcribed words and confident acoustic labels. Exported Unknown speaker turns

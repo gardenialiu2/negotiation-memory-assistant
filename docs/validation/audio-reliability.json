@@ -238,7 +238,7 @@
     "backend_passed": 166,
     "backend_optional_skipped": 1,
     "subtests_passed": 20,
-    "frontend_passed": 33,
+    "frontend_passed": 41,
     "scope": "git archive of committed branch; excludes unrelated untracked annotation work"
   },
   "additional_recording_local_voice_check": {
@@ -428,5 +428,19 @@
     },
     "analysis_delays_observed": true,
     "updated_public_deployment_automatic_audio_check_passed": true
+  },
+  "voice_setup_recovery": {
+    "default_recovery": "Redo voice setup",
+    "manual_fallback_location": "Tools, explicit choice only",
+    "fresh_session_preserves_prior_session": true,
+    "deployed_browser_redo_and_manual_actions_verified": true,
+    "earlier_public_test_preserved": {
+      "audio_chunks": 6,
+      "transcript_turns": 8
+    },
+    "cancel_during_sample_or_before_second_person": "covered by frontend tests",
+    "remaining_pcm_flushed_before_microphone_stops": "covered by frontend capture fake; no live room microphone claim",
+    "browser_waiting_audio_preserved_before_new_session": true,
+    "manual_mode_never_selected_automatically": true
   }
 }

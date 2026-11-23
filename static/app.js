@@ -5,6 +5,7 @@ const time = ms => { const sec=Math.floor((ms||0)/1000);return `${Math.floor(sec
 const uid = () => crypto.randomUUID();
 let pipelineConfig={};
 let openingIndex=null, openingPrompt='', openingContinue=null, openingAction='';
+let openingAbort=null, openingCancel=null, openingFinished=null;
 let session=null, selected=0, recording=false, busy=false, stream, audioContext, worklet, source, silentGain, interval;
 let group=null, chunkIndex=0, writeChain=Promise.resolve(), flushToken=0, flushWaiters=new Map(), sending=false, correctionTarget, evidenceIds=[];
 let audioDb=null, audioDbOpening=null;
@@ -69,6 +70,11 @@ function configureVoiceControls(){
   $('entranceRecord').hidden=needsVoices||!!openingPrompt;
   if(auto)$('record').disabled=busy||!!problem;
   $('entranceRecord').disabled=busy||(auto&&!!problem);
+  for(const id of ['redoVoiceSetup','redoVoiceSetupTools','manualVoiceFallbackTools']){
+    $(id).hidden=!auto;$(id).disabled=(busy||recording||sending)&&!openingCancel;
+  }
+  $('voiceRecoveryHelp').hidden=!auto;
+  $('speakerRecoveryTools').hidden=!auto;
 }
 
 function lastEnd(){return Math.max(0,...(session?.utterances||[]).map(u=>u.end_ms||0));}
@@ -206,7 +212,31 @@ async function uploadPending(){
 }
 async function checkRecovery(){const chunks=await dbOp('chunks','getAll'),pending=await dbOp('pending','getAll');const has=[...unsavedChunks.values()].some(c=>c.sessionId===session?.id)||chunks.some(c=>c.sessionId===session?.id&&c.groupId!==group?.id)||pending.some(p=>p.sessionId===session?.id);$('recovery').hidden=!has;}
 async function devices(){if(!navigator.mediaDevices){throw Error('Microphone capture requires localhost or a secure browser connection.');}const existing=$('microphone').value;const list=await navigator.mediaDevices.enumerateDevices();$('microphone').innerHTML='<option value="">Default microphone</option>'+list.filter(d=>d.kind==='audioinput').map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||`Microphone ${i+1}`)}</option>`).join('');$('microphone').value=existing;$('entranceMic').innerHTML=$('microphone').innerHTML;$('entranceMic').value=$('microphone').value;}
-async function start(){if(recording||busy)return;const problem=pipelineConfig[session.audio_pipeline]?.problem;if(automaticAudio()&&problem)throw Error(problem);openingIndex=automaticAudio()&&!session.voices_ready?0:null;busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=[session.live_audio?.end_ms||0,...(session.audio_segments||[]).map(a=>a.end_ms||0)];const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='pause'){void cutSegment(segmentLimits()[0]);return;}if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,intro_index:g.intro_index,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};saveAudioChunk(item);}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;if(openingIndex===null)setStage('live');else setStage('entrance');controls();interval=setInterval(()=>void cutSegment(segmentLimits()[1]),1000);await devices();if(openingIndex!==null){await recordOpeningIntroductions();setStage('live');}}catch(e){clearInterval(interval);recording=false;stream?.getTracks().forEach(t=>t.stop());await audioContext?.close();throw e;}finally{openingIndex=null;openingPrompt='';openingContinue=null;openingAction='';busy=false;controls();}}
+async function start(){if(recording||busy)return;openingFinished=startCapture();return openingFinished;}
+async function startCapture(){if(recording||busy)return;const problem=pipelineConfig[session.audio_pipeline]?.problem;if(automaticAudio()&&problem)throw Error(problem);openingIndex=automaticAudio()&&!session.voices_ready?0:null;openingAbort=openingIndex===null?null:new AbortController();busy=true;controls();try{const input=$('microphone').value;stream=await navigator.mediaDevices.getUserMedia({audio:{...(input?{deviceId:{exact:input}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true}});audioContext=new AudioContext();await audioContext.audioWorklet.addModule('/static/recorder-worklet.js');await audioContext.resume();const savedChunks=await dbOp('chunks','getAll');const pendingAudio=await dbOp('pending','getAll');const audioEnds=[session.live_audio?.end_ms||0,...(session.audio_segments||[]).map(a=>a.end_ms||0)];const pendingEnds=pendingAudio.filter(a=>a.sessionId===session.id).map(a=>a.end_ms||0);const interruptedGroups=new Map();for(const a of savedChunks.filter(a=>a.sessionId===session.id)){const g=interruptedGroups.get(a.groupId)||{start:a.start_ms,samples:0,rate:a.rate};g.samples+=a.pcm.length;interruptedGroups.set(a.groupId,g);}const interruptedEnds=[...interruptedGroups.values()].map(a=>a.start+Math.round(a.samples*1000/a.rate));newGroup(Math.max(lastEnd(),...audioEnds,...pendingEnds,...interruptedEnds));worklet=new AudioWorkletNode(audioContext,'pcm-recorder');worklet.port.onmessage=({data})=>{if(data.type==='pause'){void cutSegment(segmentLimits()[0]);return;}if(data.type==='flushed'){flushWaiters.get(data.token)?.();flushWaiters.delete(data.token);return;}if(data.type==='pcm'){group.samples+=data.pcm.length;const g={...group};const item={id:`${g.id}:${chunkIndex}`,groupId:g.id,index:chunkIndex++,sessionId:g.sessionId,speaker:g.speaker,intro_index:g.intro_index,start_ms:g.start_ms,rate:g.rate,pcm:data.pcm};saveAudioChunk(item);}};source=audioContext.createMediaStreamSource(stream);silentGain=audioContext.createGain();silentGain.gain.value=0;source.connect(worklet);worklet.connect(silentGain);silentGain.connect(audioContext.destination);recording=true;if(openingIndex===null)setStage('live');else setStage('entrance');controls();interval=setInterval(()=>void cutSegment(segmentLimits()[1]),1000);await devices();if(openingIndex!==null){await recordOpeningIntroductions();checkOpeningCancelled();setStage('live');}}catch(e){
+    clearInterval(interval);
+    try{if(recording&&worklet&&group){source?.disconnect();await rotate();}}
+    finally{recording=false;stream?.getTracks().forEach(t=>t.stop());worklet?.disconnect();if(audioContext&&audioContext.state!=='closed')await audioContext.close();worklet=null;group=null;}
+    if(e.code!=='VOICE_SETUP_CANCELLED')throw e;
+  }finally{openingIndex=null;openingPrompt='';openingContinue=null;openingAction='';openingCancel=null;openingAbort=null;busy=false;controls();}}
+function cancelledVoiceSetup(){return Object.assign(Error('Voice setup restarted.'),{code:'VOICE_SETUP_CANCELLED'});}
+function checkOpeningCancelled(){if(openingAbort?.signal.aborted)throw cancelledVoiceSetup();}
+async function restartAudioSetup(pipeline){
+  if(!session||!['local_huit','manual'].includes(pipeline))return;
+  const previous=session.id,participants=[...session.participants],context=session.context||'';
+  if(openingCancel){const finished=openingFinished;openingCancel();await finished;}
+  if(recording||busy||sending)throw Error('Pause recording before restarting voice setup or choosing manual speakers.');
+  if(session?.id!==previous)throw Error('The session changed. Choose the audio setup again.');
+  busy=true;controls();
+  try{
+    await writeChain.catch(()=>{});await persistUnsavedChunks();
+    const created=await api('/api/sessions',{method:'POST',body:JSON.stringify({participants,context,audio_pipeline:pipeline})});
+    if(session?.id!==previous)throw Error('The session changed. Open the new session from the session list.');
+    await load(created.id||created.session_id);document.querySelector('.session-tools').open=false;setStage('entrance');clearError();render();
+  }finally{busy=false;controls();}
+}
+for(const id of ['redoVoiceSetup','redoVoiceSetupTools'])$(id).onclick=guard(()=>restartAudioSetup('local_huit'));
+for(const id of ['manualVoiceFallbackTools'])$(id).onclick=guard(()=>restartAudioSetup('manual'));
 // A segment ends at the first pause after MIN_SEGMENT_S of audio, so sentences are not cut in half, and at
 // MAX_SEGMENT_S at the latest so the screen keeps up when nobody pauses. The worklet reports the pauses.
 const MIN_SEGMENT_S=3,MAX_SEGMENT_S=8;
@@ -679,6 +709,7 @@ async function recordOpeningIntroductions(){
   tick();
   try{
     for(let index=0;index<2;index++){
+      checkOpeningCancelled();
       openingPrompt=`${personName(names[index])}: read your script aloud, then finish the test.`;
       openingAction=index===0?'Finish person 1 test':'Finish test and start conversation';
       $('voiceStatus').textContent=openingPrompt;
@@ -696,13 +727,15 @@ async function recordOpeningIntroductions(){
         $('voiceScript').textContent=`“${voiceIntroduction(names[1])}”`;
         openingAction='Test person 2 audio';$('testAudio').textContent=openingAction;$('testAudio').disabled=false;
         $('testStatus').textContent='Person 1 recorded. Person 2 can start when ready.';
-        await new Promise(resolve=>{openingContinue=resolve;});
+        await waitForNextVoiceSample();
+        checkOpeningCancelled();
         $('testAudio').disabled=true;source.connect(worklet);
       }
     }
     openingAction='Saving voices…';$('testAudio').textContent=openingAction;$('testAudio').disabled=true;
     openingPrompt='Saving both voices…';$('voiceStatus').textContent=openingPrompt;
-    while(sending)await new Promise(resolve=>setTimeout(resolve,50));
+    while(sending){checkOpeningCancelled();await new Promise(resolve=>setTimeout(resolve,50));}
+    checkOpeningCancelled();
     await uploadPending();
     if(!session.voices_ready)throw Error('Voice setup could not finish. Check the error and test both speakers again.');
     $('testStatus').textContent='Both speakers are ready.';
@@ -712,14 +745,34 @@ async function recordOpeningIntroductions(){
 function waitForVoiceSample(){
   return new Promise((resolve,reject)=>{
     let timer,finished=false;
-    const finish=()=>{if(finished)return;finished=true;clearInterval(timer);openingContinue=null;$('testAudio').disabled=true;resolve();};
+    const signal=openingAbort?.signal;
+    const cleanup=()=>{clearInterval(timer);signal?.removeEventListener('abort',cancel);openingContinue=null;openingCancel=null;controls();};
+    const cancel=()=>{if(finished)return;finished=true;cleanup();reject(cancelledVoiceSetup());};
+    const finish=()=>{if(finished)return;finished=true;cleanup();$('testAudio').disabled=true;resolve();};
+    signal?.addEventListener('abort',cancel,{once:true});
+    openingCancel=()=>openingAbort?.abort();
+    if(signal?.aborted){cancel();return;}
+    controls();
     const tick=()=>{
-      if(!recording){clearInterval(timer);openingContinue=null;reject(Error('Speaker test was interrupted.'));return;}
+      if(!recording){finished=true;cleanup();reject(Error('Speaker test was interrupted.'));return;}
       const seconds=group.samples/group.rate;
       if(seconds>=5&&!openingContinue){openingContinue=finish;$('testAudio').disabled=false;$('testStatus').textContent='Finish whenever you have read the whole script.';}
       // Bound the reference to the server’s 10-second limit, allowing one PCM block in flight.
       if(seconds>=9)finish();
     };
     timer=setInterval(tick,100);tick();
+  });
+}
+
+function waitForNextVoiceSample(){
+  return new Promise((resolve,reject)=>{
+    const signal=openingAbort?.signal;
+    const cleanup=()=>{signal?.removeEventListener('abort',cancel);openingCancel=null;openingContinue=null;controls();};
+    const cancel=()=>{cleanup();reject(cancelledVoiceSetup());};
+    signal?.addEventListener('abort',cancel,{once:true});
+    openingCancel=()=>openingAbort?.abort();
+    if(signal?.aborted){cancel();return;}
+    openingContinue=()=>{cleanup();resolve();};
+    controls();
   });
 }

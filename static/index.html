@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=31">
+<link rel="stylesheet" href="/static/style.css?v=32">
 </head>
 <body>
 <!-- Icon set: drawn for this app, 20px grid, 1.6px stroke -->
@@ -76,6 +76,11 @@
           <section class="tool mic-tool">
             <h3>Microphone</h3>
             <div class="mic-row"><label class="mic-select"><svg class="ico"><use href="#i-mic"/></svg><span class="sr-only">Microphone</span><select id="microphone"><option value="">Default microphone</option></select></label><button id="refreshDevices" class="icon" type="button" aria-label="Refresh microphone list" title="Refresh microphone list"><svg class="ico"><use href="#i-refresh"/></svg></button></div>
+          </section>
+          <section id="speakerRecoveryTools" class="tool speaker-recovery-tool">
+            <h3>Voice setup</h3>
+            <p class="muted">Try the voice tests again first. Manual speaker selection is a backup. Pause during a conversation before choosing either. Each starts a new session; earlier audio stays saved.</p>
+            <div class="tool-buttons"><button id="redoVoiceSetupTools" type="button" class="primary">Redo voice setup</button><button id="manualVoiceFallbackTools" type="button" class="secondary">Use manual speakers</button></div>
           </section>
       <form id="importForm" class="tool">
         <h3>Import a transcript</h3>
@@ -159,6 +164,8 @@
       <button id="testAudio" type="button" class="cta">Test your audio</button>
       <div class="meter" aria-hidden="true"><span id="meterLevel"></span></div>
       <p id="testStatus" class="test-status" role="status">Speak normally from where you’ll sit.</p>
+      <div class="tool-buttons" aria-label="Voice setup alternatives"><button id="redoVoiceSetup" type="button" class="secondary">Redo voice setup</button></div>
+      <p id="voiceRecoveryHelp" class="muted">Redo starts a new session. Your earlier audio stays saved. During a conversation, pause first.</p>
       <label class="mic-pick"><svg class="ico"><use href="#i-mic"/></svg><span class="sr-only">Microphone</span><select id="entranceMic"><option value="">Default microphone</option></select></label>
     </div>
     <p id="transcriptionNote" class="notice" hidden>This laptop isn’t set up to transcribe (demo mode or missing HUIT settings). Recording will save audio but no text will appear.</p>
@@ -262,6 +269,6 @@
     <button class="primary">Save correction</button>
   </form>
 </dialog>
-<script src="/static/app.js?v=33" defer></script>
+<script src="/static/app.js?v=34" defer></script>
 </body>
 </html>

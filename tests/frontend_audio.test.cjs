@@ -78,7 +78,7 @@ test('speaker setup uses the entered name and role and hides the conversation st
  const session={participants:['Alex (Buyer)','Jordan (Seller)'],audio_pipeline:'local_huit',voices_ready:false};
  const code=src.slice(src.indexOf('function automaticAudio('),src.indexOf('function lastEnd('));
  const nameRole=s=>{const [,n,r]=s.match(/^(.*?)\s*(?:\((.*)\))?\s*$/);return [n,r||''];};
- const configure=vm.runInNewContext(code+';configureVoiceControls',{$,document:{querySelector:()=>$('hint')},session,nameRole,openingContinue:null,openingAction:'',personName:s=>nameRole(s)[0],busy:false,recording:false,openingIndex:null,openingPrompt:'',pipelineConfig:{local_huit:{problem:null}}});
+ const configure=vm.runInNewContext(code+';configureVoiceControls',{$,document:{querySelector:()=>$('hint')},session,nameRole,openingContinue:null,openingAction:'',personName:s=>nameRole(s)[0],busy:false,recording:false,sending:false,openingCancel:null,openingIndex:null,openingPrompt:'',pipelineConfig:{local_huit:{problem:null}}});
  configure();assert.equal($('entranceRecord').hidden,true);assert.equal($('testAudio').textContent,'Test person 1 audio');assert.match($('voiceScript').textContent,/My name is Alex, and my role is Buyer/);
  session.voices_ready=true;configure();assert.equal($('automaticVoices').hidden,true);assert.equal($('entranceRecord').hidden,false);
  session.audio_pipeline='manual';configure();assert.match($('hint').textContent,/Tap a name/);assert.equal($('automaticVoices').hidden,true);
@@ -89,7 +89,7 @@ test('speaker test guides each person and waits for saved voices before completi
  const context=vm.createContext({session:{id:'pair',participants:['Alex','Jordan'],voices_ready:false},recording:true,openingIndex:0,openingPrompt:'',openingContinue:null,worklet:{},sending:false,
    audioContext:{createAnalyser:()=>({getFloatTimeDomainData(){}})},source:{connect(){},disconnect(){}},Float32Array,
    personName:s=>s,voiceIntroduction:s=>`My name is ${s}.`,requestAnimationFrame:()=>1,cancelAnimationFrame(){},
-   $:id=>({style:{},toggleAttribute(){},disabled:true,set textContent(value){if(id==='voiceStatus')messages.push(value);if(id==='voiceScript')scripts.push(value);}}),setTimeout:fn=>fn(),waitForVoiceSample:async()=>{},
+   $:id=>({style:{},toggleAttribute(){},disabled:true,set textContent(value){if(id==='voiceStatus')messages.push(value);if(id==='voiceScript')scripts.push(value);}}),setTimeout:fn=>fn(),checkOpeningCancelled(){},waitForNextVoiceSample:()=>new Promise(resolve=>{context.openingContinue=resolve;}),waitForVoiceSample:async()=>{},
    rotate:async()=>rotations.push(context.openingIndex),uploadPending:async()=>{uploads++;context.session.voices_ready=true;}});
  const completion=vm.runInContext(code+';recordOpeningIntroductions()',context);
  for(let i=0;i<30&&!context.openingContinue;i++)await Promise.resolve();
@@ -273,7 +273,7 @@ test('busy recognition uses fewer larger chunks and restores live cadence when c
 
 test('speaker test finishes on request after enough recorded audio, not a six-second deadline',async()=>{
  let tick,cleared=false,done=false;const nodes=new Map();const $=id=>{if(!nodes.has(id))nodes.set(id,{disabled:true,textContent:''});return nodes.get(id);};
- const context=vm.createContext({$,recording:true,group:{samples:0,rate:100},openingContinue:null,setInterval:fn=>{tick=fn;return 1;},clearInterval:()=>{cleared=true;}});
+ const context=vm.createContext({$,recording:true,group:{samples:0,rate:100},openingContinue:null,openingAbort:null,openingCancel:null,controls(){},setInterval:fn=>{tick=fn;return 1;},clearInterval:()=>{cleared=true;}});
  const code=src.slice(src.indexOf('function waitForVoiceSample('));
  const completion=vm.runInContext(code+';waitForVoiceSample()',context).then(()=>{done=true;});
  assert.equal(context.openingContinue,null);context.group.samples=499;tick();assert.equal(context.openingContinue,null);
@@ -282,7 +282,7 @@ test('speaker test finishes on request after enough recorded audio, not a six-se
  assert.equal(done,true);assert.equal(cleared,true);
 });
 test('speaker sample has a safe maximum if the person never clicks finish',async()=>{
- let tick;const context=vm.createContext({$:()=>({}),recording:true,group:{samples:0,rate:100},openingContinue:null,setInterval:fn=>{tick=fn;return 1;},clearInterval(){}});
+ let tick;const context=vm.createContext({$:()=>({}),recording:true,group:{samples:0,rate:100},openingContinue:null,openingAbort:null,openingCancel:null,controls(){},setInterval:fn=>{tick=fn;return 1;},clearInterval(){}});
  const completion=vm.runInContext(src.slice(src.indexOf('function waitForVoiceSample('))+';waitForVoiceSample()',context);
  context.group.samples=900;tick();await completion;assert.equal(context.openingContinue,null);
 });
@@ -414,4 +414,88 @@ test('a full server disk retains browser audio and automatically retries the sam
  await vm.runInContext(code+';uploadPending()',context);assert.equal(pending.length,1);assert.equal(timers.length,1);
  assert.ok(messages.some(m=>m.includes('storage is full')));assert.equal(timers[0].ms,1000);
  await vm.runInContext('uploadPending()',context);assert.equal(pending.length,0);assert.equal(attempts,2);
+});
+
+test('redo is the entrance recovery action and manual is kept in Tools',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../static/index.html'),'utf8');
+ const entrance=html.slice(html.indexOf('<section id="entrance"'),html.indexOf('<!-- Live view:'));
+ assert.match(entrance,/id="redoVoiceSetup"/);assert.doesNotMatch(entrance,/Use manual speakers/);
+ assert.match(html,/id="manualVoiceFallbackTools"/);
+});
+
+test('a voice test can be cancelled before five seconds without leaving a pending finish action',async()=>{
+ let cleared=false;
+ const ctx=vm.createContext({openingAbort:new AbortController(),openingCancel:null,openingContinue:null,
+  recording:true,group:{samples:10,rate:100},$:()=>({}),setInterval:()=>1,clearInterval:()=>{cleared=true;},
+  controls(){},cancelledVoiceSetup:()=>Object.assign(Error('restart'),{code:'VOICE_SETUP_CANCELLED'})});
+ const task=vm.runInContext(src.slice(src.indexOf('function waitForVoiceSample('))+';waitForVoiceSample()',ctx);
+ ctx.openingCancel();await assert.rejects(task,e=>e.code==='VOICE_SETUP_CANCELLED');
+ assert.equal(cleared,true);assert.equal(ctx.openingCancel,null);assert.equal(ctx.openingContinue,null);
+});
+
+test('redo can cancel the wait before person two starts',async()=>{
+ const ctx=vm.createContext({openingAbort:new AbortController(),openingCancel:null,openingContinue:null,
+  controls(){},cancelledVoiceSetup:()=>Object.assign(Error('restart'),{code:'VOICE_SETUP_CANCELLED'})});
+ const task=vm.runInContext(src.slice(src.indexOf('function waitForNextVoiceSample('))+';waitForNextVoiceSample()',ctx);
+ ctx.openingCancel();await assert.rejects(task,e=>e.code==='VOICE_SETUP_CANCELLED');
+ assert.equal(ctx.openingCancel,null);assert.equal(ctx.openingContinue,null);
+});
+
+test('cancelled voice capture flushes the last samples before stopping the microphone',async()=>{
+ const actions=[],stages=[];let ctx;
+ class AudioContextFake{
+  state='running';sampleRate=16000;audioWorklet={addModule:async()=>{}};
+  async resume(){}createMediaStreamSource(){return {connect(){},disconnect:()=>actions.push('disconnect')};}
+  createGain(){return {gain:{value:0},connect(){}};}async close(){actions.push('close');this.state='closed';}
+ }
+ class WorkletFake{port={};connect(){}disconnect(){actions.push('worklet-stop');}}
+ ctx=vm.createContext({AbortController,AudioContext:AudioContextFake,AudioWorkletNode:WorkletFake,
+  session:{id:'old',audio_pipeline:'local_huit',voices_ready:false,audio_segments:[]},pipelineConfig:{},
+  openingAbort:null,openingCancel:null,openingFinished:null,openingContinue:null,openingPrompt:'',openingAction:'',openingIndex:null,
+  recording:false,busy:false,stream:null,audioContext:null,worklet:null,group:null,interval:null,source:null,silentGain:null,
+  navigator:{mediaDevices:{getUserMedia:async()=>({getTracks:()=>[{stop:()=>actions.push('mic-stop')}]})}},
+  automaticAudio:()=>true,$:()=>({value:''}),controls(){},devices:async()=>{},dbOp:async()=>[],lastEnd:()=>0,
+  newGroup:at=>{ctx.group={samples:4000,rate:16000,start_ms:at};},setStage:s=>stages.push(s),setInterval:()=>1,clearInterval(){},
+  recordOpeningIntroductions:()=>new Promise((resolve,reject)=>{ctx.openingAbort.signal.addEventListener('abort',()=>reject(Object.assign(Error('restart'),{code:'VOICE_SETUP_CANCELLED'})),{once:true});ctx.openingCancel=()=>ctx.openingAbort.abort();}),
+  rotate:async()=>{assert.equal(ctx.group.samples,4000);actions.push('flush');},checkOpeningCancelled(){}});
+ const code=src.slice(src.indexOf('async function start(){'),src.indexOf('function cancelledVoiceSetup('));
+ const task=vm.runInContext(code+';start()',ctx);
+ for(let i=0;i<30&&!ctx.openingCancel;i++)await Promise.resolve();
+ assert.equal(typeof ctx.openingCancel,'function');ctx.openingCancel();await task;
+ assert.ok(actions.indexOf('flush')<actions.indexOf('mic-stop'));assert.ok(actions.indexOf('flush')<actions.indexOf('close'));
+ assert.equal(ctx.recording,false);assert.equal(ctx.busy,false);assert.equal(ctx.group,null);assert.equal(ctx.worklet,null);
+ assert.deepEqual(stages,['entrance']);
+});
+
+for(const pipeline of ['local_huit','manual'])test(`restart preserves old audio and creates a fresh ${pipeline} session`,async()=>{
+ const steps=[],nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id);};
+ const ctx=vm.createContext({$,document:{querySelector:()=>({open:true})},guard:f=>f,session:{id:'old',participants:['A','B'],context:'scenario',utterances:[{id:'u1'}]},
+  recording:false,busy:false,sending:false,openingCancel:null,writeChain:Promise.resolve(),controls(){},
+  persistUnsavedChunks:async()=>steps.push('persist-old-audio'),
+  api:async(url,options)=>{assert.equal(url,'/api/sessions');assert.deepEqual(JSON.parse(options.body),{participants:['A','B'],context:'scenario',audio_pipeline:pipeline});steps.push('create');return {id:'new'};},
+  load:async id=>{assert.equal(id,'new');steps.push('load');ctx.session={id};},setStage:s=>steps.push(s),clearError(){},render(){}});
+ const code=src.slice(src.indexOf('async function restartAudioSetup('),src.indexOf('// A segment ends'));
+ await vm.runInContext(code+`;restartAudioSetup('${pipeline}')`,ctx);
+ assert.deepEqual(steps,['persist-old-audio','create','load','entrance']);assert.equal(ctx.busy,false);
+});
+
+test('restart waits for cancelled recording cleanup and refuses a failed flush',async()=>{
+ let creates=0,cancelled=0;
+ const ctx=vm.createContext({$:()=>({}),guard:f=>f,session:{id:'old',participants:['A','B']},
+  openingCancel:()=>cancelled++,openingFinished:Promise.resolve(),recording:false,busy:false,sending:false,
+  writeChain:Promise.resolve(),persistUnsavedChunks:async()=>{},controls(){},
+  api:async()=>{creates++;return {id:'new'};},load:async()=>{},setStage(){},clearError(){},render(){}});
+ const code=src.slice(src.indexOf('async function restartAudioSetup('),src.indexOf('// A segment ends'));
+ const restart=vm.runInContext(code+';restartAudioSetup',ctx);
+ ctx.openingFinished=Promise.reject(Error('flush failed'));ctx.openingFinished.catch(()=>{});
+ await assert.rejects(restart('local_huit'),/flush failed/);assert.equal(cancelled,1);assert.equal(creates,0);
+});
+
+test('ordinary recording must be paused before changing speaker setup',async()=>{
+ let creates=0;
+ const ctx=vm.createContext({$:()=>({}),guard:f=>f,session:{id:'old',participants:['A','B']},openingCancel:null,
+  recording:true,busy:false,sending:false,api:async()=>{creates++;}});
+ const code=src.slice(src.indexOf('async function restartAudioSetup('),src.indexOf('// A segment ends'));
+ await assert.rejects(vm.runInContext(code+";restartAudioSetup('manual')",ctx),/Pause recording/);
+ assert.equal(creates,0);assert.equal(ctx.session.id,'old');
 });

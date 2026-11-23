@@ -113,7 +113,7 @@ body:not([data-stage=ended]) #textForm{grid-column:1/-1}
 .tool{min-width:0;padding:18px;display:grid;gap:10px;align-content:start}
 .tool+.tool{border-top:1px solid var(--line)}
 .tool h3{font-size:var(--t-ui)}
-.mic-tool{grid-column:1/-1}
+.mic-tool,.speaker-recovery-tool{grid-column:1/-1}
 .mic-tool+.tool{border-left:0}
 .mic-row{display:flex;align-items:center;gap:6px}
 .mic-select{flex:1;min-width:0;display:flex;align-items:center;gap:8px;margin:0;color:var(--muted)}
