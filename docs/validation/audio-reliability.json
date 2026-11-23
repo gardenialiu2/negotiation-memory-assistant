@@ -235,7 +235,7 @@
     "The public pilot link depends on the host and tunnel staying running."
   ],
   "clean_committed_tree_tests": {
-    "backend_passed": 161,
+    "backend_passed": 166,
     "backend_optional_skipped": 1,
     "subtests_passed": 20,
     "frontend_passed": 33,
@@ -275,6 +275,158 @@
         "unknown": 0
       }
     ],
-    "interpretation": "Consistency against prior machine acoustic labels only; no verified real-name mapping or independent accuracy claim. Full HUIT replay awaits specific authorization for this recording."
+    "interpretation": "Consistency against prior machine acoustic labels only; no verified real-name mapping or independent accuracy claim. Full HUIT replay was subsequently authorized and completed; see additional_recording_huit_checks."
+  },
+  "additional_recording_huit_checks": {
+    "recording": "Georgia/Yixin Simulation 3",
+    "scope": "Actual Georgia/Yixin recording. Reference slots and selected interior-span expectations come from a prior machine acoustic draft, not independently human-verified speaker identity. Enrollment clips do not overlap the selected scored spans; the full replay includes their original locations. No claim which real name belongs to voice A/B. Full 672.3425 second source; only selected probe spans scored.",
+    "source_duration_seconds": 672.3425,
+    "source_audio_kept_off_public_link": true,
+    "reference_seconds_each": 8,
+    "repeated_audio_voice_checks": [
+      {
+        "run": 1,
+        "resumed": false,
+        "actual_voice_model": true,
+        "actual_huit_transcription": true,
+        "ledger": "stub",
+        "audio_seconds": 56.0,
+        "elapsed_seconds": 10.33,
+        "audio_segments": 9,
+        "transcript_turns": 9,
+        "speaker_sources": {
+          "automatic": 7
+        },
+        "all_audio_bytes_preserved": true,
+        "zip_verified": true,
+        "duplicate_uploads": 2,
+        "processing_retries": 0,
+        "queue_full_retries": 0,
+        "elapsed_scope": "Fresh run",
+        "selected_span_consistency": {
+          "voiced_frames": 2011,
+          "correct": 1925,
+          "wrong": 0,
+          "unknown_or_uncovered": 86,
+          "correct_voice": 1925,
+          "correct_inferred": 0,
+          "wrong_voice": 0,
+          "wrong_inferred": 0
+        }
+      },
+      {
+        "run": 2,
+        "resumed": false,
+        "actual_voice_model": true,
+        "actual_huit_transcription": true,
+        "ledger": "stub",
+        "audio_seconds": 56.0,
+        "elapsed_seconds": 10.55,
+        "audio_segments": 9,
+        "transcript_turns": 9,
+        "speaker_sources": {
+          "automatic": 7
+        },
+        "all_audio_bytes_preserved": true,
+        "zip_verified": true,
+        "duplicate_uploads": 2,
+        "processing_retries": 0,
+        "queue_full_retries": 0,
+        "elapsed_scope": "Fresh run",
+        "selected_span_consistency": {
+          "voiced_frames": 2011,
+          "correct": 1925,
+          "wrong": 0,
+          "unknown_or_uncovered": 86,
+          "correct_voice": 1925,
+          "correct_inferred": 0,
+          "wrong_voice": 0,
+          "wrong_inferred": 0
+        }
+      },
+      {
+        "run": 3,
+        "resumed": false,
+        "actual_voice_model": true,
+        "actual_huit_transcription": true,
+        "ledger": "stub",
+        "audio_seconds": 56.0,
+        "elapsed_seconds": 10.89,
+        "audio_segments": 9,
+        "transcript_turns": 9,
+        "speaker_sources": {
+          "automatic": 7
+        },
+        "all_audio_bytes_preserved": true,
+        "zip_verified": true,
+        "duplicate_uploads": 2,
+        "processing_retries": 0,
+        "queue_full_retries": 0,
+        "elapsed_scope": "Fresh run",
+        "selected_span_consistency": {
+          "voiced_frames": 2011,
+          "correct": 1925,
+          "wrong": 0,
+          "unknown_or_uncovered": 86,
+          "correct_voice": 1925,
+          "correct_inferred": 0,
+          "wrong_voice": 0,
+          "wrong_inferred": 0
+        }
+      }
+    ],
+    "full_recording_live_pipeline": {
+      "run": 1,
+      "resumed": true,
+      "actual_voice_model": true,
+      "actual_huit_transcription": true,
+      "ledger": "live",
+      "audio_seconds": 672.3425,
+      "elapsed_seconds": 38.14,
+      "audio_segments": 87,
+      "transcript_turns": 103,
+      "speaker_sources": {
+        "automatic": 95,
+        "unknown": 6
+      },
+      "all_audio_bytes_preserved": true,
+      "zip_verified": true,
+      "duplicate_uploads": 2,
+      "processing_retries": 1,
+      "queue_full_retries": 0,
+      "final_review_complete": true,
+      "final_review_seconds": 15.73,
+      "unknown_transcript_turns": 8,
+      "named_transcript_turns": 93,
+      "audio_end_ms": 688342,
+      "export_complete": true,
+      "elapsed_scope": "Resume duration only; original audio processing occurred before the additional agreement fix.",
+      "selected_span_consistency": {
+        "voiced_frames": 2011,
+        "correct": 1843,
+        "wrong": 0,
+        "unknown_or_uncovered": 168,
+        "correct_voice": 1843,
+        "correct_inferred": 0,
+        "wrong_voice": 0,
+        "wrong_inferred": 0
+      },
+      "final_applied_ledger_valid": true,
+      "points_needing_review": 3,
+      "current_agreements": 1
+    },
+    "limits": "Prerecorded source with neutral voice slots. Selected-span consistency is measured against earlier machine acoustic labels, not human ground truth. Remaining Unknown speaker turns require review. No live room microphone test.",
+    "initial_run_failure": {
+      "observed_error": "Current agreements require proposal and acceptance evidence from both participants",
+      "rejected_agreements": 1,
+      "points_flagged_for_review": 4,
+      "strict_validation_passed": true,
+      "audio_segments_preserved": 86,
+      "transcript_turns_preserved": 102,
+      "prior_analysis_failed_attempts": 4,
+      "seconds_until_last_failed_analysis": 1073.97
+    },
+    "analysis_delays_observed": true,
+    "updated_public_deployment_automatic_audio_check_passed": true
   }
 }
