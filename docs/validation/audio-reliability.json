@@ -240,5 +240,41 @@
     "subtests_passed": 20,
     "frontend_passed": 33,
     "scope": "git archive of committed branch; excludes unrelated untracked annotation work"
+  },
+  "additional_recording_local_voice_check": {
+    "recording": "Georgia/Yixin Simulation 3",
+    "scope": "Actual Georgia/Yixin recording. Reference slots and selected interior-span expectations come from a prior machine acoustic draft, not independently human-verified speaker identity. Enrollment and probe audio are disjoint. No claim which real name belongs to voice A/B.",
+    "actual_local_voice_model": true,
+    "network_audio_uploads": false,
+    "asr_tested": false,
+    "selected_audio_seconds": 56,
+    "reference_seconds_each": 8,
+    "runs": [
+      {
+        "run": 1,
+        "seconds": 6.66,
+        "checked_energetic_frames": 2011,
+        "correct": 2011,
+        "wrong": 0,
+        "unknown": 0
+      },
+      {
+        "run": 2,
+        "seconds": 7.29,
+        "checked_energetic_frames": 2011,
+        "correct": 2011,
+        "wrong": 0,
+        "unknown": 0
+      },
+      {
+        "run": 3,
+        "seconds": 8.73,
+        "checked_energetic_frames": 2011,
+        "correct": 2011,
+        "wrong": 0,
+        "unknown": 0
+      }
+    ],
+    "interpretation": "Consistency against prior machine acoustic labels only; no verified real-name mapping or independent accuracy claim. Full HUIT replay awaits specific authorization for this recording."
   }
 }
