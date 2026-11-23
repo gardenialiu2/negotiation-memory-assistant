@@ -233,5 +233,12 @@
     "No classroom capacity or GPU performance claim.",
     "The host actually hit low storage; free space before a long recording.",
     "The public pilot link depends on the host and tunnel staying running."
-  ]
+  ],
+  "clean_committed_tree_tests": {
+    "backend_passed": 161,
+    "backend_optional_skipped": 1,
+    "subtests_passed": 20,
+    "frontend_passed": 33,
+    "scope": "git archive of committed branch; excludes unrelated untracked annotation work"
+  }
 }
