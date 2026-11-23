@@ -216,3 +216,59 @@ def test_recovery_keeps_valid_replies_and_rejects_bad_origin_evidence():
     raw['points'][0]['evidence_ids'] = ['missing']
     with pytest.raises(ValueError, match='unknown transcript evidence'):
         validate_prediction(recover_response_citations(raw, s), s)
+
+
+@pytest.mark.parametrize('refs', [['u1'], ['u1', 'u3']])
+def test_unknown_voice_cannot_supply_the_other_participants_agreement(refs):
+    s = state([turn(1, 'A'), turn(2, 'B'), turn(3, 'Unknown speaker')])
+    a = dict(id='a1', terms='Monday', evidence_ids=refs, status='current', point_ids=['p1'])
+    raw = dict(points=[point(1, 'A', ['u1'], ['u2'], outcome='accepted')], agreements=[a])
+    with pytest.raises(ValueError, match='both participants'):
+        validate_prediction(raw, s)
+    from app.main import recover_response_citations
+    out = validate_prediction(recover_response_citations(raw, s), s)
+    assert out['agreements'] == []
+    assert out['points'][0]['status'] == 'unaddressed'
+    assert out['points'][0]['outcome'] == 'pending' and out['points'][0]['needs_review']
+    assert raw['agreements'] == [a] and raw['points'][0]['outcome'] == 'accepted'
+
+
+def test_bad_agreement_revision_preserves_existing_history_for_review():
+    from app.main import recover_response_citations
+    original = dict(id='a1', terms='Monday', evidence_ids=['u1', 'u2'], status='current', point_ids=['p1'])
+    s = state([turn(1, 'A'), turn(2, 'B')], agreements=[original])
+    raw = dict(points=[point(1, 'A', ['u1'])], agreements=[dict(original, terms='Friday', evidence_ids=['u1'])])
+    out = validate_prediction(recover_response_citations(raw, s), s)
+    assert out['agreements'][0]['terms'] == 'Monday'
+    assert out['agreements'][0]['evidence_ids'] == ['u1', 'u2']
+    assert out['agreements'][0]['needs_review'] and out['points'][0]['needs_review']
+
+
+def test_unknown_agreement_evidence_remains_a_strict_error():
+    from app.main import recover_response_citations
+    s = state([turn(1, 'A'), turn(2, 'B')])
+    raw = dict(points=[], agreements=[dict(id='a1', terms='Monday', evidence_ids=['missing'], status='current')])
+    with pytest.raises(ValueError, match='unknown transcript evidence'):
+        validate_prediction(recover_response_citations(raw, s), s)
+
+
+def test_repeated_unsupported_agreement_does_not_block_saved_transcript(tmp_path):
+    class UnsupportedAgreement(Fake):
+        calls = 0
+        async def analyze(self, s):
+            self.calls += 1
+            return dict(points=[point(1, 'A', ['u1'], ['u2'], outcome='accepted')], agreements=[
+                dict(id='a1', terms='Monday', evidence_ids=['u1'], status='current', point_ids=['p1'])])
+    fake = UnsupportedAgreement()
+    client = TestClient(create_app(tmp_path, fake))
+    sid = client.post('/api/sessions', json={'participants':['A','B']}).json()['id']
+    client.post(f'/api/sessions/{sid}/transcript', json={'content':'A: Monday?\nB: Let me think.'}).raise_for_status()
+    out = client.get(f'/api/sessions/{sid}').json()
+    assert fake.calls == 2 and out['status'] == 'idle'
+    assert len(out['utterances']) == 2 and out['processed_through'] == 'u2'
+    assert out['agreements'] == [] and out['points'][0]['needs_review']
+    assert out['points'][0]['status'] == 'unaddressed'
+    events = [json.loads(line) for line in (tmp_path/sid/'model_updates.jsonl').read_text().splitlines()]
+    assert events[-1]['output']['agreements'][0]['id'] == 'a1'
+    assert events[-1]['applied_output']['agreements'] == []
+    assert events[-1]['applied_valid'] and not events[-1]['valid']

@@ -100,7 +100,7 @@ def validate_prediction(data, state):
                 raise ValueError('Model cited unknown transcript evidence')
             if collection == 'agreements' and record['status'] == 'current':
                 speakers = {u['speaker'] for u in state['utterances'] if u['id'] in record['evidence_ids']}
-                if len(speakers) < 2:
+                if not set(state['participants']).issubset(speakers):
                     raise ValueError('Current agreements require proposal and acceptance evidence from both participants')
             if collection == 'points' and record['speaker'] not in state['participants']:
                 raise ValueError('Model used an unknown speaker')
@@ -137,7 +137,8 @@ def validate_prediction(data, state):
 def recover_response_citations(raw, state):
     """After one model repair, remove invalid reply citations without inventing replies.
 
-    Schema, origin evidence, agreements and history still go through strict validation.
+    Unsupported new agreements are withheld; existing agreement history is retained
+    for review. Schema, origin evidence and history still go through strict validation.
     A proposal losing all replies becomes pending; agreement settlement may subsequently
     use its independently validated, explicitly linked evidence as usual.
     """
@@ -172,6 +173,29 @@ def recover_response_citations(raw, state):
         if not valid and (point.get('status') in ('addressed', 'partially_addressed')
                           or point.get('outcome') in ('accepted', 'rejected', 'superseded')):
             point.update(status='unaddressed', outcome='pending', needs_review=True)
+    if isinstance(ledger.get('agreements'), list):
+        previous = {a['id']: a for a in state['agreements']}
+        retained, unsettled = [], set()
+        for agreement in ledger['agreements']:
+            try:
+                candidate = Agreement.model_validate(agreement).model_dump()
+            except ValueError:
+                retained.append(agreement)  # Malformed output still fails strict validation.
+                continue
+            refs = candidate['evidence_ids']
+            speakers = {turns[uid]['speaker'] for uid in refs if uid in turns}
+            if (candidate['status'] == 'current' and all(uid in turns for uid in refs)
+                    and not set(state['participants']).issubset(speakers)):
+                unsettled.update(candidate['point_ids'])
+                if candidate['id'] in previous:
+                    retained.append(dict(copy.deepcopy(previous[candidate['id']]), needs_review=True))
+                # Keep the rejected proposal in the raw model log, not as an agreement.
+            else:
+                retained.append(agreement)
+        ledger['agreements'] = retained
+        for point in ledger['points']:
+            if isinstance(point, dict) and point.get('id') in unsettled:
+                point.update(status='unaddressed', outcome='pending', needs_review=True)
     return ledger
 
 

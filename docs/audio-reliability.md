@@ -27,6 +27,14 @@ transcribed words and confident acoustic labels. Exported Unknown speaker turns
 can now be imported again without inventing a participant or making that speech
 citable as either participant's agreement evidence.
 
+The second classroom recording exposed repeated unsupported agreement output
+that blocked otherwise saved transcription after the model repair. The bounded
+recovery now withholds a new agreement lacking evidence from both enrolled
+participants, reopens linked points for review, and preserves the rejected output
+in the model log. An invalid revision retains the existing agreement for review.
+Unknown speaker cannot stand in for either participant's acceptance. Unknown
+citations, malformed records and dropped history still fail strict validation.
+
 The durable inbox prepares at most 8 chunks ahead. Real transcription calls stay
 bounded to 3 across the backend and local inference stays serialized. When a
 later transcription is already ready, the app applies that ordered prefix before
