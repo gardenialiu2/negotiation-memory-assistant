@@ -26,7 +26,7 @@ def parse_transcript(content, participants):
                 raise ValueError(f'Turn {index} must be an object.')
             turns.append({k: row[k] for k in ('speaker', 'text', 'start_ms', 'end_ms', 'is_introduction') if k in row})
     else:
-        labels = '|'.join(re.escape(name) for name in sorted(participants, key=len, reverse=True))
+        labels = '|'.join(re.escape(name) for name in sorted(set(participants) | {'Unknown speaker'}, key=len, reverse=True))
         header = re.compile(rf'^(?:\[u\d+\]\s*)?(?P<speaker>{labels})(?:\s+\((?P<seconds>\d+(?:\.\d+)?)s\))?(?:\s+\[(?P<introduction>voice introduction)\])?\s*:\s*(?P<text>.*)$')
         for number, line in enumerate(content.splitlines(), 1):
             if not line.strip():
@@ -47,8 +47,8 @@ def parse_transcript(content, participants):
         raise ValueError(f'Provide between 1 and {MAX_TURNS} turns.')
     previous = 0
     for index, turn in enumerate(turns, 1):
-        if turn.get('speaker') not in participants:
-            raise ValueError(f'Turn {index}: speaker must match one of the two participant names.')
+        if turn.get('speaker') not in participants and turn.get('speaker') != 'Unknown speaker':
+            raise ValueError(f'Turn {index}: speaker must match a participant name or the Unknown speaker placeholder.')
         if not isinstance(turn.get('text'), str) or not turn['text'].strip():
             raise ValueError(f'Turn {index}: text cannot be empty.')
         if 'is_introduction' in turn and type(turn['is_introduction']) is not bool:

@@ -6,5 +6,6 @@ __pycache__/
 .env.*
 !.env.example
 sessions/
+output/
 *.log
 .DS_Store

@@ -237,3 +237,37 @@ def test_full_queue_backpressure_retries_same_chunk_without_loss(tmp_path):
                 assert len(state['audio_segments']) == 33
                 assert state['live_audio']['pending'] == 0
     asyncio.run(run())
+
+
+def test_ready_transcripts_catch_up_before_redundant_ledger_calls(tmp_path):
+    async def run():
+        first = asyncio.Event(); second = asyncio.Event(); release = asyncio.Event()
+        analyzed = []
+        class Voices:
+            async def transcribe(self, kind, folder, path):
+                if path.stem == 'chunk1':
+                    first.set(); await release.wait()
+                elif path.stem == 'chunk2':
+                    second.set()
+                return [dict(speaker=0, start=0, end=1, text=path.stem)]
+        class Model(Ledger):
+            async def analyze(self, state):
+                analyzed.append([u['text'] for u in state['utterances']])
+                await asyncio.sleep(.001)
+                return {'points': [], 'agreements': []}
+        app = create_app(tmp_path, Model(), Voices())
+        async with app.router.lifespan_context(app):
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url='http://testserver') as client:
+                sid = await create_pair(client)
+                await upload(client, sid, 1); await first.wait()
+                for i in range(2, 5):
+                    await upload(client, sid, i)
+                await second.wait(); release.set(); await finish(app, sid)
+                state = (await client.get('/api/sessions/' + sid)).json()
+                expected = [f'chunk{i}' for i in range(1, 5)]
+                assert [u['text'] for u in state['utterances']] == expected
+                assert analyzed[-1] == expected and len(analyzed) < len(expected)
+                assert state['processed_through'] == 'u4' and state['status'] == 'idle'
+                assert any(j.get('ledger_deferred') for j in app.state.live_queue.jobs(sid))
+                assert state['live_audio']['pending'] == 0
+    asyncio.run(run())

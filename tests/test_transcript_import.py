@@ -72,3 +72,25 @@ def test_invalid_tail_leaves_no_partial_transcript(tmp_path):
     assert client.post(url, json={'content':'Alex: Hi\nUnknown: Hi'}).status_code == 422
     assert client.get('/api/sessions/'+sid).json()['utterances'] == []
     assert not (tmp_path/sid/'imported-transcript.txt').exists()
+
+
+def test_exported_unknown_speech_roundtrips_without_guessing_or_becoming_citable(tmp_path):
+    fake = Fake()
+    inputs = []
+    analyze = fake.analyze
+    async def inspect(state):
+        inputs.append(state)
+        return await analyze(state)
+    fake.analyze = inspect
+    client = TestClient(create_app(tmp_path, fake))
+    sid = client.post('/api/sessions', json={'participants': ['Alex', 'Jordan']}).json()['id']
+    source = '[u1] Alex (0.0s): Friday?\n\n[u2] Unknown speaker (1.0s): Keep these uncertain words.\n\n[u3] Jordan (2.0s): Monday instead.'
+    response = client.post(f'/api/sessions/{sid}/transcript', json={'content': source})
+    assert response.status_code == 200 and response.json()['status'] == 'idle'
+    assert response.json()['utterances'][1]['speaker'] == 'Unknown speaker'
+    assert [u['id'] for u in inputs[-1]['utterances']] == ['u1', 'u3']
+    assert inputs[-1]['context_utterances'][1]['text'] == 'Keep these uncertain words.'
+    with zipfile.ZipFile(io.BytesIO(client.get(f'/api/sessions/{sid}/export').content)) as archive:
+        text = archive.read('transcript.txt').decode()
+        assert parse_transcript(text, ['Alex', 'Jordan'])[1]['speaker'] == 'Unknown speaker'
+        assert parse_transcript(archive.read('state.json').decode(), ['Alex', 'Jordan'])[1]['text'] == 'Keep these uncertain words.'
