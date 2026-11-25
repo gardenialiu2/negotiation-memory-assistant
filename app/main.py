@@ -17,11 +17,12 @@ from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request
 from fastapi.responses import FileResponse, StreamingResponse, JSONResponse, HTMLResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, StrictBool
 from dotenv import load_dotenv
 load_dotenv()
-from .provider import Provider, PROMPT_VERSION
+from .provider import Provider, PROMPT, PROMPT_VERSION
 from .store import Store, now
+from .manual_controls import human_corrections, ledger_instructions, MANUAL_PROMPT_VERSION, respect_manual_controls
 from .live_queue import LiveAudioQueue
 from .audio_pipeline import AudioPipelines, PIPELINES, readiness, read_wav, recognition_problem
 from .transcript_import import parse_transcript
@@ -76,6 +77,18 @@ class Correction(BaseModel):
     target_type: Literal['point', 'agreement', 'utterance']
     target_id: str
     changes: dict
+
+class EntryControlChanges(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    placement: Literal['left', 'right', 'agreed'] | None = None
+    completed: StrictBool = False
+    deleted: StrictBool = False
+
+class EntryControl(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    target_type: Literal['point', 'agreement']
+    target_id: str
+    changes: EntryControlChanges
 
 class ReplayInput(BaseModel):
     mode: Literal['transcript', 'audio'] = 'transcript'
@@ -301,7 +314,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
     public_hosts = [h.strip().lower() for h in os.getenv('ALLOWED_HOSTS', '').split(',') if h.strip()]
     if any(not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', h) or '..' in h for h in public_hosts):
         raise ValueError('ALLOWED_HOSTS must contain exact hostnames without schemes, ports or wildcards')
-    # Added before the host and origin checks, so those still run first on every request.
+    # Keep host and origin checks outside the optional login middleware.
     if os.getenv('APP_PASSWORD'):
         access.install(app, os.getenv('APP_PASSWORD'))
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=local_hosts + public_hosts)
@@ -335,6 +348,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         # Uncertain identities remain chronological context, never proof of attribution/acceptance.
         analysis_state['context_utterances'] = [u for u in state['utterances'] if not u.get('is_introduction', False)]
         analysis_state['final_review'] = final_review
+        respect_manual_controls(analysis_state, state)
         # Keep setup speech in the recording/transcript, but never send it to the ledger.
         if state['utterances'] and not analysis_state['utterances']:
             state.update(status='idle', last_error=None, processed_through=state['utterances'][-1]['id'] if state['utterances'] else None)
@@ -345,7 +359,14 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
         raw = None
         model_output_valid = True
         request_snapshot={k:copy.deepcopy(analysis_state[k]) for k in ('context','participants','utterances','points','agreements','overrides','context_utterances','final_review')}
+        edits = human_corrections(analysis_state)
+        if edits:
+            request_snapshot['human_corrections'] = copy.deepcopy(edits)
         metadata={'model':model.model,'prompt_version':PROMPT_VERSION,'mode':model.mode}
+        if edits:
+            import hashlib
+            metadata.update(human_corrections_used=True, manual_prompt_version=MANUAL_PROMPT_VERSION,
+                prompt_sha256=hashlib.sha256(ledger_instructions(analysis_state, PROMPT).encode()).hexdigest())
         try:
             raw = await model.analyze(copy.deepcopy(analysis_state))
             try:
@@ -363,6 +384,7 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 drop_invalid_links(conservative)
                 output = validate_prediction(conservative, analysis_state)
                 model_output_valid = conservative == raw
+            respect_manual_controls(output, state)
             close_settled(output, analysis_state['utterances'])
             output = validate_prediction(output, analysis_state)
             for collection in ('points', 'agreements'):
@@ -795,6 +817,8 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 raise HTTPException(422,'Invalid correction value') from None
             if data.target_type!='utterance':
                 state['overrides'].setdefault(target['id'],{}).update(data.changes)
+                state.pop('reviewed_through', None)
+                state.pop('review_prompt_version', None)
             store.log(sid,'corrections',{'target_type':data.target_type,'target_id':data.target_id,'before':before,'after':target})
             store.save(state)
             if data.target_type=='utterance':
@@ -802,6 +826,36 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 state.pop('review_prompt_version', None)
                 return await analyze(state)
             store.log(sid,'snapshots',{'state':state,'manual_correction':True})
+            return state
+
+    @app.post('/api/sessions/{sid}/entry-controls')
+    async def control_entry(sid: str, data: EntryControl):
+        read(sid)
+        changes = data.changes.model_dump(exclude_unset=True)
+        if not changes:
+            raise HTTPException(422, 'Choose an entry action')
+        async with lock(sid):
+            state = read(sid)
+            collection = 'points' if data.target_type == 'point' else 'agreements'
+            if not any(r['id'] == data.target_id for r in state[collection]):
+                raise HTTPException(404, 'Unknown entry')
+            # Keep human organization separate from evidence-based model predictions.
+            # Analysis replaces the ledger lists, but never these durable controls.
+            key = f'{data.target_type}:{data.target_id}'
+            controls = state.setdefault('entry_controls', {})
+            before = copy.deepcopy(controls.get(key, {}))
+            controls.setdefault(key, {}).update(changes)
+            # Preserve a visible agreement's placement through deletion/Undo even
+            # if a later model update withdraws its evidence-ledger record.
+            if data.target_type == 'agreement' and not controls[key].get('placement'):
+                controls[key]['placement'] = 'agreed'
+            state.pop('reviewed_through', None)
+            state.pop('review_prompt_version', None)
+            store.log(sid, 'corrections', {'target_type': data.target_type,
+                'target_id': data.target_id, 'action': 'entry_control',
+                'before': before, 'after': controls[key]})
+            store.save(state)
+            store.log(sid, 'snapshots', {'state': state, 'manual_correction': True})
             return state
 
     async def continue_replay(state):

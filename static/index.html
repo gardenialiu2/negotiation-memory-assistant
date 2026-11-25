@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="/static/style.css?v=32">
+<link rel="stylesheet" href="/static/style.css?v=33">
 </head>
 <body>
 <!-- Icon set: drawn for this app, 20px grid, 1.6px stroke -->
@@ -175,6 +175,7 @@
 
   <!-- Live view: one column of numbered issues per person, newest first, and the agreed terms beside them.
        Contested issues share a row; agreed issues are struck through at the bottom of their column. -->
+  <div id="entryNotice" class="entry-notice" role="status" hidden>Entry deleted. <button id="undoEntryDelete" type="button" class="link">Undo</button></div>
   <div class="negotiation-layout" id="ledgerView" role="tabpanel">
     <section class="board" aria-label="Issues">
       <div class="board-head">
@@ -269,6 +270,6 @@
     <button class="primary">Save correction</button>
   </form>
 </dialog>
-<script src="/static/app.js?v=35" defer></script>
+<script src="/static/app.js?v=36" defer></script>
 </body>
 </html>

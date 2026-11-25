@@ -85,8 +85,39 @@ const stageKey=id=>`common-ground-stage:${id}`;
 function stage(){if(!session||openingPrompt)return 'entrance';let s;try{s=localStorage.getItem(stageKey(session.id));}catch{}const turns=(session.utterances||[]).length;if(!s)return turns?'ended':'entrance';return s==='entrance'&&turns&&(!automaticAudio()||session.voices_ready)?'live':s;}
 function setStage(s){try{localStorage.setItem(stageKey(session.id),s);}catch{}}
 function controls(){setSpeakerButtons();const st=stage();if(automaticAudio())delete document.body.dataset.speaker;else document.body.dataset.speaker=selected;document.body.dataset.stage=st;document.body.toggleAttribute('data-recording',recording);if(st!=='ended'&&view!=='ledger')setView('ledger');$('record').hidden=recording;$('record').textContent=st==='live'?'Resume recording':'Start recording';$('pause').hidden=!recording;$('end').hidden=!(recording||st==='live');$('microphone').disabled=recording;$('record').disabled=busy;$('pause').disabled=busy;$('end').disabled=busy;$('captureStatus').textContent=recording?'Recording':{live:'Paused',ended:'Session ended'}[st]||'Not recording yet';$('recordDot').classList.toggle('recording',recording);configureVoiceControls();}
-async function load(id){if(recording)await stop();stopTest();$('entrance').classList.remove('tested');session=await api(`/api/sessions/${encodeURIComponent(id)}`);localStorage.setItem('common-ground-session',session.id);try{history.replaceState(null,'',`/?session=${encodeURIComponent(session.id)}`);}catch{}$('setup').hidden=true;$('workspace').hidden=false;selected=0;$('textSpeaker').innerHTML=session.participants.map(name=>`<option>${esc(name)}</option>`).join('');resetTranscriptPreview();render();await checkRecovery();}
-function render(){if(!session)return;$('sessionTitle').textContent=session.participants.join(' & ');controls();const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),raisedAt=p=>Math.min(...(p.evidence_ids||[]).map(id=>order.get(id)??Infinity)),settledAt=a=>Math.max(-1,...(a.evidence_ids||[]).map(id=>order.get(id)??-1));const points=(session.points||[]).slice().sort((a,b)=>raisedAt(a)-raisedAt(b));const agreements=(session.agreements||[]).filter(a=>a.status!=='withdrawn').sort((a,b)=>settledAt(b)-settledAt(a));renderIssues(points,agreements);$('agreementCount').textContent=agreements.length;$('agreementCount').dataset.n=agreements.length;$('agreements').innerHTML=agreements.map(agreementHTML).join('')||'<div class="empty">Terms you both explicitly accept appear here.</div>';renderTranscript();renderAnalysis();if($('recap').open)renderRecap();const st=session.status||'idle';document.querySelector('.pulse').dataset.state=session.last_error?'error':st;$('analysisStatus').textContent=`${st==='idle'?'Up to date':st[0].toUpperCase()+st.slice(1)}${session.processed_through?`, analyzed through turn ${String(session.processed_through).replace(/^u/,'')}`:', no analysis yet'}`;$('retry').hidden=!session.last_error;if(session.last_error){$('error').textContent=session.last_error;$('error').hidden=false;}else{$('error').textContent='';$('error').hidden=true;}}
+async function load(id){if(recording)await stop();stopTest();$('entrance').classList.remove('tested');session=await api(`/api/sessions/${encodeURIComponent(id)}`);$('entryNotice').hidden=true;localStorage.setItem('common-ground-session',session.id);try{history.replaceState(null,'',`/?session=${encodeURIComponent(session.id)}`);}catch{}$('setup').hidden=true;$('workspace').hidden=false;selected=0;$('textSpeaker').innerHTML=session.participants.map(name=>`<option>${esc(name)}</option>`).join('');resetTranscriptPreview();render();await checkRecovery();}
+function render(){if(!session)return;$('sessionTitle').textContent=session.participants.join(' & ');controls();const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),raisedAt=p=>Math.min(...(p.evidence_ids||[]).map(id=>order.get(id)??Infinity)),settledAt=a=>Math.max(-1,...(a.evidence_ids||[]).map(id=>order.get(id)??-1));const ledger=ledgerView(),points=ledger.points.slice().sort((a,b)=>raisedAt(a)-raisedAt(b));const agreements=ledger.agreements.slice().sort((a,b)=>settledAt(b)-settledAt(a));renderIssues(points,agreements);$('agreementCount').textContent=agreements.length;$('agreementCount').dataset.n=agreements.length;$('agreements').innerHTML=agreements.map(agreementHTML).join('')||'<div class="empty">Terms you both explicitly accept appear here.</div>';renderTranscript();renderAnalysis();if($('recap').open)renderRecap();const st=session.status||'idle';document.querySelector('.pulse').dataset.state=session.last_error?'error':st;$('analysisStatus').textContent=`${st==='idle'?'Up to date':st[0].toUpperCase()+st.slice(1)}${session.processed_through?`, analyzed through turn ${String(session.processed_through).replace(/^u/,'')}`:', no analysis yet'}`;$('retry').hidden=!session.last_error;if(session.last_error){$('error').textContent=session.last_error;$('error').hidden=false;}else{$('error').textContent='';$('error').hidden=true;}}
+// Human controls affect every view without changing the model's evidence ledger.
+function ledgerView(){
+  const controls=session.entry_controls||{},points=[],agreements=[];
+  const originalPoints=session.points||[],originalAgreements=session.agreements||[];
+  const removedAgreements=originalAgreements.filter(a=>{const c=controls[`agreement:${a.id}`]||{};return c.deleted||['left','right'].includes(c.placement);});
+  const rawLinks=issueLinks(originalPoints,originalAgreements).settles;
+  const stillSettled=new Set(originalAgreements.filter(a=>a.status!=='withdrawn'&&!removedAgreements.includes(a)).flatMap(a=>rawLinks.get(a.id)||[]));
+  const reopen=new Set(removedAgreements.flatMap(a=>rawLinks.get(a.id)||[]).filter(id=>!stillSettled.has(id)));
+  for(const [type,records] of [['point',originalPoints],['agreement',originalAgreements]])for(const original of records){
+    const c=controls[`${type}:${original.id}`]||{};
+    if(c.deleted)continue;
+    const natural=type==='agreement'?'agreed':original.speaker===session.participants[1]?'right':'left';
+    const placement=c.placement||natural;
+    if(type==='agreement'&&original.status==='withdrawn'&&!c.placement)continue;
+    const r={...original,source_type:type,completed:c.completed===true,manual_override:Object.keys(c).length>0};
+    if(placement==='agreed'){
+      agreements.push({...r,terms:original.terms||original.description,status:'current',point_ids:type==='agreement'?original.point_ids:[]});
+    }else{
+      const converted=type==='agreement',moved=!!c.placement;
+      const reopened=type==='point'&&reopen.has(r.id)&&r.status==='addressed'&&r.outcome!=='rejected';
+      points.push({...r,description:original.description||original.terms,speaker:session.participants[placement==='right'?1:0],
+        status:c.completed?'addressed':converted||moved||reopened?'unaddressed':r.status,
+        outcome:converted||moved||reopened||c.completed?null:r.outcome,
+        response_ids:converted||moved?[]:(r.response_ids||[]),contests:converted||moved?[]:r.contests});
+    }
+  }
+  const ids=new Set(points.map(p=>p.id));
+  for(const p of points)if(Array.isArray(p.contests))p.contests=p.contests.filter(id=>ids.has(id)&&points.find(q=>q.id===id).speaker!==p.speaker);
+  for(const a of agreements)if(Array.isArray(a.point_ids))a.point_ids=a.point_ids.filter(id=>ids.has(id)&&!controls[`point:${id}`]?.placement);
+  return {points,agreements};
+}
 const personName=s=>String(s).replace(/\s*\(.*\)\s*$/,'')||String(s);
 const ISSUE={partially_addressed:'Partly answered',addressed:'Answered',contested:'Contested',agreed:'Agreed'};
 
@@ -134,7 +165,7 @@ function renderIssues(points,agreements){
   [0,1].forEach(i=>{const id='AB'[i],[,name,role]=String(P[i]).match(/^(.*?)\s*(?:\((.*)\))?\s*$/);
     $(`name${id}`).textContent=name;$(`role${id}`).textContent=role||'';$(`count${id}`).textContent=points.filter(p=>side(p)===i&&open(p)).length;});
 }
-function issueHTML(p,n,state){const label=({accepted:'Accepted',rejected:'Rejected',superseded:'Replaced by agreement'})[p.outcome]||ISSUE[state],flags=reviewHTML(p);return `<article class="issue is-${esc(state)}"><span class="num">${n}</span><div class="issue-body"><button class="point-text" data-evidence="point:${esc(p.id)}" title="View evidence">${esc(p.description)}</button>${label||flags?`<div class="point-meta">${label?`<span class="status">${label}</span>`:''}${flags}</div>`:''}</div>${rowMenu('point',p.id)}</article>`;}
+function issueHTML(p,n,state){const label=p.completed?'Completed':({accepted:'Accepted',rejected:'Rejected',superseded:'Replaced by agreement'})[p.outcome]||ISSUE[state],flags=reviewHTML(p);return `<article class="issue is-${esc(state)}"><span class="num">${n}</span><div class="issue-body"><button class="point-text" data-evidence="${p.source_type||'point'}:${esc(p.id)}" title="View evidence">${esc(p.description)}</button>${label||flags?`<div class="point-meta">${label?`<span class="status">${label}</span>`:''}${flags}</div>`:''}</div>${rowMenu(p.source_type||'point',p.id)}</article>`;}
 // One hairline per turn, running from the speaker's side to where the sides meet. Golden-ratio spacing keeps
 // earlier threads exactly where they were as new turns arrive, so nothing on screen moves.
 function threadsSVG(lines){const seen=[0,0];return lines.map(({side,kind})=>{const s=(++seen[side]*.618034%1)*920,x=s<600?0:s-600,y=s<600?600-s:0;return `<line x1="${(side?1000-x:x).toFixed(1)}" y1="${y.toFixed(1)}" x2="500" y2="600" class="thread ${side?'t-b':'t-a'} ${kind||''}"/>`;}).join('');}
@@ -154,11 +185,29 @@ function renderTranscript(){
   $('transcriptCount').textContent=`${all.length} turn${all.length===1?'':'s'}${all.length&&waiting>0?` · ${waiting} waiting for analysis`:''}`;
 }
 function reviewHTML(record){return `${record.needs_review?'<span class="review" title="The model’s interpretation is provisional. Check the evidence.">Needs review</span>':''}${record.manual_override||record.corrected||session?.overrides?.[record.id]?'<span class="review corrected">Corrected by hand</span>':''}`;}
-function rowMenu(type,id){return `<details class="row-menu"><summary aria-label="More options" title="More options"><svg class="ico"><use href="#i-more"/></svg></summary><div class="menu"><button data-evidence="${type}:${esc(id)}">View evidence</button><button data-correct="${type}:${esc(id)}">${type==='point'?'Correct this point':'Correct these terms'}</button></div></details>`;}
-function agreementHTML(a){const flags=reviewHTML(a);return `<article class="agreement"><span class="num" aria-hidden="true">✓</span><div class="issue-body"><button class="point-text" data-evidence="agreement:${esc(a.id)}" title="View evidence">${esc(a.terms)}</button>${flags?`<div class="point-meta">${flags}</div>`:''}</div>${rowMenu('agreement',a.id)}</article>`;}
+function rowMenu(type,id){
+  const r=findRecord(type,id),c=session.entry_controls?.[`${type}:${id}`]||{};
+  const placement=c.placement||(type==='agreement'?'agreed':r?.speaker===session.participants[1]?'right':'left');
+  const action=(name,label,value='')=>`<button type="button" data-entry="${type}:${esc(id)}" data-action="${name}" data-value="${value}">${esc(label)}</button>`;
+  return `<details class="row-menu"><summary aria-label="More options" title="More options"><svg class="ico"><use href="#i-more"/></svg></summary><div class="menu"><button data-evidence="${type}:${esc(id)}">View evidence</button><button data-correct="${type}:${esc(id)}">${type==='point'?'Correct this point':'Correct these terms'}</button>${['left','right','agreed'].map((p,i)=>p===placement?'':action('placement',`Move to ${i===2?'Agreed':session.participants[i]}`,p)).join('')}${action('completed',c.completed?'Mark as incomplete':'Mark as completed',c.completed?'false':'true')}${action('deleted','Delete','true')}</div></details>`;
+}
+function agreementHTML(a){const flags=reviewHTML(a);return `<article class="agreement${a.completed?' is-completed':''}"><span class="num" aria-hidden="true">✓</span><div class="issue-body"><button class="point-text" data-evidence="${a.source_type||'agreement'}:${esc(a.id)}" title="View evidence">${esc(a.terms)}</button>${flags||a.completed?`<div class="point-meta">${a.completed?'<span class="status">Completed</span>':''}${flags}</div>`:''}</div>${rowMenu(a.source_type||'agreement',a.id)}</article>`;}
+let entryActionPending=false,lastDeletedEntry=null;
+async function changeEntry(type,id,changes){
+  if(entryActionPending)return;
+  entryActionPending=true;
+  const sid=session.id;
+  try{
+    await api(`/api/sessions/${sid}/entry-controls`,{method:'POST',body:JSON.stringify({target_type:type,target_id:id,changes})});
+    if(session?.id!==sid)return;
+    if(changes.deleted===true){lastDeletedEntry={sid,type,id};$('entryNotice').hidden=false;}
+    else if(changes.deleted===false){lastDeletedEntry=null;$('entryNotice').hidden=true;}
+    await refresh();
+  }finally{entryActionPending=false;}
+}
 function utteranceHTML(u,continued=false,role=''){const side=!session.participants.includes(u.speaker)?'unknown':u.speaker===session.participants[1]?'right':'left';const auto=u.speaker_source==='content_fallback'?'<span class="auto" title="Speaker inferred from wording after voice matching was uncertain. Review or correct in Details.">inferred</span>':u.speaker_source==='content'?'<span class="auto" title="Speaker worked out from what was said, not from the speaker button. Use Details to change it.">auto</span>':'';return `<article class="utterance message-${side}${continued?' continued':''}">${role?`<div class="turn-role">${role}</div>`:''}<div class="meta"><strong>${esc(shortName(u.speaker))}</strong><span>${time(u.start_ms)}</span>${auto}${u.is_introduction?'<span class="intro-tag" title="Kept in the transcript, excluded from points and agreements">Voice setup</span>':''}</div><div class="message-bubble"><p>${esc(u.text)}</p></div><details class="message-details"><summary>Details</summary><div class="meta">${esc(u.id)} · ${time(u.start_ms)}–${time(u.end_ms)}</div>${u.audio_file?`<audio controls preload="none" src="/api/sessions/${encodeURIComponent(session.id)}/audio/${encodeURIComponent(u.audio_file)}"></audio>`:''}<button class="link" data-correct="utterance:${esc(u.id)}">Edit text or speaker</button></details></article>`;}
 
-function findRecord(type,id){return (type==='point'?session.points:type==='agreement'?session.agreements:session.utterances)?.find(x=>x.id===id);}
+function findRecord(type,id){return (type==='utterance'?session.utterances:[...(session.points||[]),...(session.agreements||[])])?.find(x=>x.id===id);}
 function evidence(type,id){const record=findRecord(type,id);if(!record)return;evidenceIds=[...new Set([...(record.evidence_ids||[]),...(record.response_ids||[])])];$('evidenceTitle').textContent=record.description||record.terms||'Evidence';const rows=(session.utterances||[]).filter(u=>evidenceIds.includes(u.id));const roleOf=u=>type==='agreement'?'':(record.evidence_ids||[]).includes(u.id)?'Point raised':'Reply';$('evidenceContent').innerHTML=rows.map(u=>utteranceHTML(u,false,roleOf(u))).join('')||'<p>No supporting transcript evidence has been attached.</p>';if(type==='point'&&record.status==='unaddressed')$('evidenceContent').insertAdjacentHTML('beforeend',`<p class="muted">No addressing response identified through ${esc(session.processed_through||'the current analyzed transcript')}.</p>`);$('evidenceDialog').showModal();}
 function correct(type,id){const r=findRecord(type,id);if(!r)return;correctionTarget={type,id};$('correctionText').value=r.description||r.terms||r.text||'';$('correctionStatusLabel').hidden=type==='utterance';$('correctionSpeakerLabel').hidden=type!=='utterance';const statuses=type==='point'?['unaddressed','partially_addressed','addressed']:['current','withdrawn'];$('correctionStatus').innerHTML=statuses.map(s=>`<option value="${s}">${s.replaceAll('_',' ')}</option>`).join('');$('correctionStatus').value=r.status;$('correctionSpeaker').innerHTML=session.participants.map(s=>`<option>${esc(s)}</option>`).join('');$('correctionSpeaker').value=r.speaker;$('correctionDialog').showModal();}
 function wav(parts,rate){const samples=parts.reduce((n,p)=>n+p.length,0);const buffer=new ArrayBuffer(44+samples*2),view=new DataView(buffer);const str=(at,s)=>{for(let i=0;i<s.length;i++)view.setUint8(at+i,s.charCodeAt(i));};str(0,'RIFF');view.setUint32(4,36+samples*2,true);str(8,'WAVE');str(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);str(36,'data');view.setUint32(40,samples*2,true);let at=44;for(const part of parts)for(const sample of part){const x=Math.max(-1,Math.min(1,sample));view.setInt16(at,x<0?x*32768:x*32767,true);at+=2;}return new Blob([buffer],{type:'audio/wav'});}
@@ -253,6 +302,12 @@ const startOver=guard(async()=>{if(busy)throw Error('Finish the current operatio
 $('record').onclick=guard(start);$('pause').onclick=guard(stop);$('end').onclick=guard(async()=>{if(busy)return;await stop();if(!recording){setStage('ended');reviewRequestedFor=session.id;session.final_review_pending=true;controls();openRecap(0);await finishReview();}});$('refreshDevices').onclick=guard(devices);for(let i=0;i<2;i++)$(`speaker${i}`).onclick=guard(()=>switchSpeaker(i));
 document.addEventListener('keydown',guard(async e=>{if(!session||automaticAudio()||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea,select,[contenteditable]')||document.querySelector('dialog[open]'))return;if(e.key==='1'||e.key==='2'){e.preventDefault();await switchSpeaker(Number(e.key)-1);}}));
 document.addEventListener('click',e=>{const evidenceButton=e.target.closest('[data-evidence]'),correctionButton=e.target.closest('[data-correct]');if(evidenceButton){const [t,...ids]=evidenceButton.dataset.evidence.split(':');evidence(t,ids.join(':'));}if(correctionButton){const [t,...ids]=correctionButton.dataset.correct.split(':');correct(t,ids.join(':'));}});
+document.addEventListener('click',guard(async e=>{
+  const button=e.target.closest('[data-entry]');if(!button)return;
+  const [type,...ids]=button.dataset.entry.split(':'),field=button.dataset.action;
+  await changeEntry(type,ids.join(':'),{[field]:field==='placement'?button.dataset.value:button.dataset.value==='true'});
+}));
+$('undoEntryDelete').onclick=guard(async()=>{const d=lastDeletedEntry;if(d&&session?.id===d.sid)await changeEntry(d.type,d.id,{deleted:false});});
 // A row menu closes once one of its actions runs or the click lands elsewhere
 document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.row-menu[open]'))if(!m.contains(e.target)||e.target.closest('.menu button'))m.open=false;});
 $('closeEvidence').onclick=()=>$('evidenceDialog').close();$('closeCorrection').onclick=()=>$('correctionDialog').close();$('expandContext').onclick=()=>{const all=session.utterances||[];const indexes=new Set();all.forEach((u,i)=>{if(evidenceIds.includes(u.id))for(let j=Math.max(0,i-1);j<=Math.min(all.length-1,i+1);j++)indexes.add(j);});$('evidenceContent').innerHTML=all.filter((_,i)=>indexes.has(i)).map(u=>`<div class="ctx${evidenceIds.includes(u.id)?' cited':''}">${utteranceHTML(u)}</div>`).join('');};
@@ -384,9 +439,9 @@ function analysisData(){
   const processed=session.processed_through&&idx.has(session.processed_through)?idx.get(session.processed_through)+1:0;
   const last=Math.max(0,(processed||n)-1);
   const sideOf=name=>name===P[1]?1:0;
-  const live=(session.agreements||[]).filter(a=>a.status!=='withdrawn'),links=issueLinks(session.points||[],live),settledBy=new Map();
+  const ledger=ledgerView(),live=ledger.agreements,links=issueLinks(ledger.points,live),settledBy=new Map();
   for(const a of live)for(const id of links.settles.get(a.id)||[])settledBy.set(id,a.id);
-  const pts=(session.points||[]).map(p=>{
+  const pts=ledger.points.map(p=>{
     const ev=at(p.evidence_ids),rs=at(p.response_ids),origin=ev.length?ev[0]:0;
     const later=rs.filter(i=>i>origin),resp=later.length?later:rs;
     const side=sideOf(p.speaker);
@@ -395,7 +450,7 @@ function analysisData(){
     const byOther=resp.filter(i=>sideOf(u[i].speaker)!==side);
     return {...p,ev,rs,origin,resp,side,answeredAt,addressedAt,lag:resp.length?Math.max(0,resp[0]-origin):null,otherLag:byOther.length?Math.max(0,byOther[0]-origin):null,answeredByOther:byOther.length>0,settledBy:settledBy.get(p.id)||null,closed:p.status==='addressed'||settledBy.has(p.id),waiting:Math.max(0,n-1-origin)};
   });
-  const ags=(session.agreements||[]).filter(a=>a.status!=='withdrawn').map(a=>{const ev=at(a.evidence_ids);return {...a,ev,origin:ev.length?ev[ev.length-1]:last};}).sort((a,b)=>a.origin-b.origin);
+  const ags=ledger.agreements.map(a=>{const ev=at(a.evidence_ids);return {...a,ev,origin:ev.length?ev[ev.length-1]:last};}).sort((a,b)=>a.origin-b.origin);
   const talk=[0,0];u.forEach(x=>{talk[sideOf(x.speaker)]+=Math.max(1000,(x.end_ms||0)-(x.start_ms||0));});
   const sides=[0,1].map(s=>{const own=pts.filter(p=>p.side===s),other=pts.filter(p=>p.side!==s);const lags=other.filter(p=>p.otherLag!=null).map(p=>p.otherLag);return {name:P[s],short:shortName(P[s]),raised:own.length,addressed:own.filter(p=>p.closed).length,respondedTo:other.filter(p=>p.answeredByOther).length,otherTotal:other.length,lag:median(lags),talk:talk[s]};});
   // Competing positions that are both still open: [earlier point, the point that counters it]
@@ -592,7 +647,7 @@ function renderConvergence(d){
 function convTip(target){
   const host=$('convergence'),tip=host.querySelector('.conv-tip');if(!tip)return;
   if(!target){tip.hidden=true;return;}
-  const [type,id]=target.dataset.tip.split(':'),rec=(type==='point'?session.points:session.agreements).find(r=>r.id===id);if(!rec){tip.hidden=true;return;}
+  const [type,id]=target.dataset.tip.split(':'),rec=findRecord(type,id);if(!rec){tip.hidden=true;return;}
   const u=session.utterances||[],turn=new Map(u.map((x,k)=>[x.id,k]));
   const said=u.filter(x=>(rec.evidence_ids||[]).includes(x.id));
   const head=type==='point'?`${esc(shortName(rec.speaker))} · ${esc(rec.description)}`:`Agreed · ${esc(rec.terms)}`;
@@ -638,8 +693,8 @@ const nameRole=s=>{const [,n,r]=String(s).match(/^(.*?)\s*(?:\((.*)\))?\s*$/);re
 function recapData(){
   const order=new Map((session.utterances||[]).map((u,i)=>[u.id,i])),at=id=>order.get(id)??Infinity;
   const raised=p=>Math.min(...(p.evidence_ids||[]).map(at)),settled=a=>Math.max(-1,...(a.evidence_ids||[]).map(id=>order.get(id)??-1));
-  const points=(session.points||[]).slice().sort((a,b)=>raised(a)-raised(b));
-  const agreements=(session.agreements||[]).filter(a=>a.status!=='withdrawn').sort((a,b)=>settled(a)-settled(b));
+  const ledger=ledgerView(),points=ledger.points.slice().sort((a,b)=>raised(a)-raised(b));
+  const agreements=ledger.agreements.slice().sort((a,b)=>settled(a)-settled(b));
   const {replies,settles}=issueLinks(points,agreements),agreed=new Set([...settles.values()].flat());
   const P=session.participants,side=p=>p.speaker===P[1]?1:0,byId=new Map(points.map(p=>[p.id,p]));
   const open=points.filter(p=>!agreed.has(p.id)&&p.status!=='addressed'),openIds=new Set(open.map(p=>p.id));
@@ -669,7 +724,7 @@ function renderRecap(){
     body=`<h2 id="recapHeading">Conversation summary</h2>`+
       (incomplete?'<p class="recap-note" role="alert">This summary is incomplete. Close it and retry the saved audio or analysis before copying.</p>':'')+
       `<section class="recap-section"><h3>Agreed <span class="recap-n">${n}</span></h3>`+
-      (n?`<ol class="recap-list recap-agreed">${d.agreements.map((a,i)=>`<li style="--i:${i}"><span class="tick" aria-hidden="true">✓</span><span>${esc(a.terms)}</span></li>`).join('')}</ol>`:'<p class="recap-none">No agreements recorded.</p>')+'</section>'+
+      (n?`<ol class="recap-list recap-agreed">${d.agreements.map((a,i)=>`<li style="--i:${i}"><span class="tick" aria-hidden="true">✓</span><span>${esc(a.terms)}${a.completed?' (completed)':''}</span></li>`).join('')}</ol>`:'<p class="recap-none">No agreements recorded.</p>')+'</section>'+
       `<section class="recap-section"><h3>Still on the table <span class="recap-n open">${o}</span></h3>`+
       (o?`<div class="recap-sides">${col(d.sides[0],0)}${col(d.sides[1],1)}</div>`:'<p class="recap-none">No individual proposals remain open. Check Agreed for the terms both people accepted.</p>')+'</section>'+
       '<section class="recap-section"><button type="button" class="secondary" data-recap="analysis">View analysis →</button></section>';
@@ -679,7 +734,7 @@ function renderRecap(){
   if($('recapBody').dataset.html!==body+foot){$('recapBody').dataset.html=body+foot;$('recapBody').innerHTML=body;$('recapFoot').innerHTML=foot;}
 }
 function recapText(){
-  const d=recapData(),out=[`Common Ground · ${session.participants.join(' & ')}`,'','Agreed',...(d.agreements.length?d.agreements.map(a=>`- ${a.terms}`):['- Nothing yet']),'','Still on the table'];
+  const d=recapData(),out=[`Common Ground · ${session.participants.join(' & ')}`,'','Agreed',...(d.agreements.length?d.agreements.map(a=>`- ${a.terms}${a.completed?' (completed)':''}`):['- Nothing yet']),'','Still on the table'];
   [0,1].forEach(i=>{if(d.sides[i].length)out.push(nameRole(session.participants[i])[0],...d.sides[i].map(p=>`- ${p.description}${d.contested.has(p.id)?' (contested)':''}`));});
   if(!d.open.length)out.push('- Nothing');
   return out.join('\n');
