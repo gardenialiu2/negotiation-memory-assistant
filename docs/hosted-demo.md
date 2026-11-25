@@ -27,11 +27,11 @@ The app has no list of past sessions. A browser reopens the last session it used
 - **Data is stored on the host.** Sessions, audio recordings and model logs are saved on the Fly volume (`/data`) in Georgia's Fly account. They survive restarts and redeploys, and are deleted when the volume or app is destroyed. Anyone with the password can see every session, so don't record anything private. Use Export in a session to keep a copy.
 - **One shared password, no per-person accounts.** Everyone signed in sees the same sessions.
 - **One small machine.** One worker on a shared CPU with 1 GB of memory. That's fine for one or two groups at a time. It is not a tested classroom capacity.
-- **Storage warning.** The volume is 1 GB, and the app warns when free space is under 1 GB, so a "low on storage" banner shows on the start page. Recordings still save. Extending the volume (`fly volumes extend <id> --size 3`, about $0.30/mo more) removes the banner. Volumes can grow but not shrink.
+- **Storage.** The volume is 3 GB (extended from 1 GB on November 24, 2026, since the app warns when free space is under 1 GB). Volumes can grow (`fly volumes extend <id> --size N`) but not shrink.
 
 ## Cost
 
-About $6 a month: one always-on `shared-cpu-1x` machine with 1 GB (about $5.70), a 1 GB volume ($0.15), a free shared IPv4 address and IPv6, and outbound bandwidth at about $0.02/GB. It is deployed with high availability and autoscaling off, so Fly does not add machines. Fly has no hard spending cap. Check the Usage page in the Fly dashboard. Destroying the app stops all charges.
+About $6–7 a month: one always-on `shared-cpu-1x` machine with 1 GB (about $5.70), a 3 GB volume ($0.45), a free shared IPv4 address and IPv6, and outbound bandwidth at about $0.02/GB. It is deployed with high availability and autoscaling off, so Fly does not add machines. Fly has no hard spending cap. Check the Usage page in the Fly dashboard. Destroying the app stops all charges.
 
 ## Update it
 
@@ -55,7 +55,7 @@ To seed more examples, use `scripts/seed_demo.py <url> <casino.json> <dialogue i
 
 ## Stop it
 
-- Pause (no machine charges; the volume still bills about $0.15/mo): `fly scale count 0 --app common-ground-demo`. Resume with `fly scale count 1 --app common-ground-demo`.
+- Pause (no machine charges; the volume still bills about $0.45/mo): `fly scale count 0 --app common-ground-demo`. Resume with `fly scale count 1 --app common-ground-demo`.
 - Remove it all, **including every saved session**: export anything worth keeping first, then run `fly apps destroy common-ground-demo`.
 
 ## How it's built
