@@ -27,6 +27,7 @@ from .audio_pipeline import AudioPipelines, PIPELINES, readiness, read_wav, reco
 from .transcript_import import parse_transcript
 from .speaker_fallback import apply_fallback
 from .exports import export_status, binary_chunks
+from . import access
 
 class Point(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -300,6 +301,9 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
     public_hosts = [h.strip().lower() for h in os.getenv('ALLOWED_HOSTS', '').split(',') if h.strip()]
     if any(not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', h) or '..' in h for h in public_hosts):
         raise ValueError('ALLOWED_HOSTS must contain exact hostnames without schemes, ports or wildcards')
+    # Added before the host and origin checks, so those still run first on every request.
+    if os.getenv('APP_PASSWORD'):
+        access.install(app, os.getenv('APP_PASSWORD'))
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=local_hosts + public_hosts)
     public_origins = {'https://' + h for h in public_hosts}
     @app.middleware('http')
