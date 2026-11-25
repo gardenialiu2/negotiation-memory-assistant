@@ -1,0 +1,39 @@
+# Hosted demo for the professors. Deployed by hand from a pinned commit (see docs/hosted-demo.md);
+# there is no GitHub integration, so nothing deploys automatically from main.
+app = "common-ground-demo"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  APP_MODE = "live"
+  DATA_DIR = "/data"
+  AUDIO_PIPELINE = "local_huit"
+  ALLOWED_HOSTS = "common-ground-demo.fly.dev"
+
+# Sessions, audio and logs live on this volume and survive restarts and redeploys.
+[mounts]
+  source = "common_ground_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Always on: one machine, never stopped for idleness, never scaled out (one worker owns the files).
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/login"
+    [http_service.checks.headers]
+      Host = "common-ground-demo.fly.dev"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

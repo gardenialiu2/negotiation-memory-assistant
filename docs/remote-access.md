@@ -1,5 +1,7 @@
 # Remote access through a Cloudflare quick tunnel
 
+For the always-on, password-protected copy the professors use, see `docs/hosted-demo.md`.
+
 ## What this is
 
 On October 25, 2026, Georgia opened the app to other laptops by running a Cloudflare quick tunnel in front of her local server (commit `e1af68e` added `ALLOWED_HOSTS` for this). This is not a hosted deployment. The server, session files, and HUIT key stay on the laptop that runs it; the tunnel only forwards an HTTPS `*.trycloudflare.com` address to `127.0.0.1:8000`. When that laptop sleeps or either process stops, the address stops working. Each tunnel run gets a new random hostname, so there is no permanent URL to bookmark.
