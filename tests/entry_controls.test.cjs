@@ -53,6 +53,16 @@ test('deleting one agreement preserves settlement supported by another',()=>{
   assert.equal(view(session).points[0].status,'addressed');
 });
 
+test('Undo restores an agreement even after a model update withdrew its historical record',()=>{
+  const session=fixture();session.agreements[0].status='withdrawn';
+  session.entry_controls['agreement:a1']={placement:'agreed',deleted:true};
+  assert.equal(view(session).agreements.length,0);
+  session.entry_controls['agreement:a1'].deleted=false;
+  const restored=view(session).agreements[0];
+  assert.equal(restored.id,'a1');assert.equal(restored.status,'current');
+  assert.equal(restored.manual_override,true);
+});
+
 test('menu actions keep the original target after moving and escape participant names',()=>{
   const session=fixture();session.participants[0]='<Alex>';
   session.entry_controls['agreement:a1']={placement:'right',completed:true};
