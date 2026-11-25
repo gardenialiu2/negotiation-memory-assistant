@@ -58,7 +58,7 @@ test('issue links are read from cited turns when the model gives none',()=>{
 });
 test('recap summary lists agreements, then open points by person',()=>{
  const part=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b));
- const code=part('function issueLinks(','function renderIssues(')+part('const nameRole=','function renderRecap(')+part('function recapText(','function openRecap(');
+ const code=part('function ledgerView(','const personName=')+part('function issueLinks(','function renderIssues(')+part('const nameRole=','function renderRecap(')+part('function recapText(','function openRecap(');
  const G='Georgia (Buyer)',M='Marnie (Supplier)',P=(id,speaker,description,status,ev,rs)=>({id,speaker,description,status,evidence_ids:ev,response_ids:rs});
  const session={participants:[G,M],utterances:Array.from({length:6},(_,i)=>({id:`u${i+1}`})),agreements:[{id:'a1',terms:'Three fifty a month.',evidence_ids:['u5','u6'],status:'current'}],
   points:[P('p1',G,'Five trucks.','unaddressed',['u1'],[]),P('p2',M,'Full payment upfront.','partially_addressed',['u2'],['u3']),P('p3',G,'Half upfront.','unaddressed',['u3'],[]),
@@ -187,7 +187,7 @@ test('one recap contains agreements, open points and analysis, and waits for fin
   utterances:[{id:'u1',end_ms:1000},{id:'u2',end_ms:2000}],
   points:[{id:'p1',speaker:'Alex',description:'Include delivery',status:'unaddressed',evidence_ids:['u1'],response_ids:[]}],
   agreements:[{id:'a1',terms:'$350 per month',status:'current',evidence_ids:['u1','u2'],point_ids:[]}]};
- const code=part('function issueLinks(','function renderIssues(')+part('const nameRole=','function recapText(');
+ const code=part('function ledgerView(','const personName=')+part('function issueLinks(','function renderIssues(')+part('const nameRole=','function recapText(');
  const ctx=vm.createContext({session,$,sending:false,esc:x=>x});
  vm.runInContext(code+';renderRecap()',ctx);
  assert.match($('recapBody').innerHTML,/\$350 per month/);
@@ -238,7 +238,7 @@ test('argument analysis excludes voice introductions while transcript retains th
   {id:'u2',speaker:'Jordan',text:'My name is Jordan',start_ms:6000,end_ms:12000,is_introduction:true},
   {id:'u3',speaker:'Alex',text:'300 units?',start_ms:12000,end_ms:13000},
   {id:'u4',speaker:'Jordan',text:'Yes',start_ms:13000,end_ms:14000}],points:[],agreements:[],processed_through:'u4'};
- const code=src.slice(src.indexOf('const median='),src.indexOf('function renderAnalysis('));
+ const code=src.slice(src.indexOf('function ledgerView('),src.indexOf('const personName='))+src.slice(src.indexOf('const median='),src.indexOf('function renderAnalysis('));
  const data=vm.runInNewContext(code+';analysisData()',{session,issueLinks:()=>({replies:[],settles:new Map()})});
  assert.equal(session.utterances.length,4);assert.equal(data.n,2);
  assert.deepEqual(Array.from(data.u,u=>u.id),['u3','u4']);assert.deepEqual(Array.from(data.talk),[1000,1000]);

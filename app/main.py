@@ -17,7 +17,7 @@ from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request
 from fastapi.responses import FileResponse, StreamingResponse, JSONResponse, HTMLResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, StrictBool
 from dotenv import load_dotenv
 load_dotenv()
 from .provider import Provider, PROMPT_VERSION
@@ -75,6 +75,18 @@ class Correction(BaseModel):
     target_type: Literal['point', 'agreement', 'utterance']
     target_id: str
     changes: dict
+
+class EntryControlChanges(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    placement: Literal['left', 'right', 'agreed'] | None = None
+    completed: StrictBool = False
+    deleted: StrictBool = False
+
+class EntryControl(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    target_type: Literal['point', 'agreement']
+    target_id: str
+    changes: EntryControlChanges
 
 class ReplayInput(BaseModel):
     mode: Literal['transcript', 'audio'] = 'transcript'
@@ -798,6 +810,30 @@ def create_app(data_dir=None, provider=None, audio_pipelines=None):
                 state.pop('review_prompt_version', None)
                 return await analyze(state)
             store.log(sid,'snapshots',{'state':state,'manual_correction':True})
+            return state
+
+    @app.post('/api/sessions/{sid}/entry-controls')
+    async def control_entry(sid: str, data: EntryControl):
+        read(sid)
+        changes = data.changes.model_dump(exclude_unset=True)
+        if not changes:
+            raise HTTPException(422, 'Choose an entry action')
+        async with lock(sid):
+            state = read(sid)
+            collection = 'points' if data.target_type == 'point' else 'agreements'
+            if not any(r['id'] == data.target_id for r in state[collection]):
+                raise HTTPException(404, 'Unknown entry')
+            # Keep human organization separate from evidence-based model predictions.
+            # Analysis replaces the ledger lists, but never these durable controls.
+            key = f'{data.target_type}:{data.target_id}'
+            controls = state.setdefault('entry_controls', {})
+            before = copy.deepcopy(controls.get(key, {}))
+            controls.setdefault(key, {}).update(changes)
+            store.log(sid, 'corrections', {'target_type': data.target_type,
+                'target_id': data.target_id, 'action': 'entry_control',
+                'before': before, 'after': controls[key]})
+            store.save(state)
+            store.log(sid, 'snapshots', {'state': state, 'manual_correction': True})
             return state
 
     async def continue_replay(state):

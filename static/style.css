@@ -679,3 +679,10 @@ body:not([data-stage=entrance]) #automaticVoices{display:none!important}
 
 .message-unknown{max-width:90%;margin-inline:auto;opacity:.85}
 .message-unknown .message-bubble{background:var(--surface);border:1px dashed var(--line-strong)}
+
+/* Manual ledger actions */
+.menu{max-width:min(340px,calc(100vw - 32px))}
+.menu button{height:auto;min-height:36px;text-align:left;white-space:normal}
+.menu button[data-action="deleted"]{color:var(--danger,var(--ink))}
+.agreement.is-completed .point-text{text-decoration:line-through;color:var(--muted)}
+.entry-notice{padding:8px var(--gutter);background:var(--glass-2)}
