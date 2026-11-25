@@ -1,0 +1,5 @@
+*
+!app/
+!static/
+!requirements-lock.txt
+**/__pycache__
