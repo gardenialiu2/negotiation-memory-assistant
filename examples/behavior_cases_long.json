@@ -80,7 +80,13 @@
     "expected": {
       "original_point_status": "addressed",
       "current_agreement": "100 units Friday",
-      "note": "Drafted 2026-11-26. 'Your first offer' must resolve to turn 1 (100 units Friday), not the later net-30 suggestion. Tests memory of the original terms. Ledger prompt: short acceptances count when they answer a specific proposal."
+      "note": "Reviewed with Gardenia 2026-11-26. Alex's turn-1 offer (100 units Friday) must be accepted at the end: 'your first offer' resolves to turn 1, not the later net-30 idea. Shipping cost (raised by Jordan, answered 'we can discuss shipping later') is engaged but still open, so partially_addressed (ledger prompt: partially_addressed = engaged, issue open). Payment terms are left unchecked on purpose (Alex's net-30 answer and Jordan's 'let me think' make its status arguable).",
+      "points": [
+        {
+          "description": "shipping",
+          "status": "partially_addressed"
+        }
+      ]
     }
   },
   {
