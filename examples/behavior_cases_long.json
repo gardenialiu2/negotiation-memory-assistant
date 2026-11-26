@@ -38,7 +38,7 @@
     "expected": {
       "original_point_status": "addressed",
       "current_agreement": null,
-      "note": "Drafted 2026-11-26. The Friday question is raised in turn 1 and only answered in turn 8 after price/volume talk. Tests that an early open point is not dropped or closed by unrelated later turns. A clear rejection addresses it (ledger prompt)."
+      "note": "Drafted 2026-11-26. The Friday question is raised in turn 1 and only answered in turn 8 after price/volume talk. Tests that an early open point is not dropped or closed by unrelated later turns. A clear rejection addresses it (ledger prompt). Expectation reviewed and approved by Gardenia 2026-11-26. Scored: Friday point ends addressed, no agreement. The price/volume points are not scored (price is still open at the end)."
     }
   },
   {
@@ -114,7 +114,7 @@
     "expected": {
       "original_point_status": "addressed",
       "current_agreement": "100 units Friday free shipping",
-      "note": "Drafted 2026-11-26. Jordan's turn-2 acceptance is conditional (a new proposal). Alex later meets the condition and Jordan confirms, so the agreement includes the free-shipping term. Tests carrying a condition across turns. Expected status addressed (settled by agreement)."
+      "note": "Drafted 2026-11-26. Jordan's turn-2 acceptance is conditional (a new proposal). Alex later meets the condition and Jordan confirms, so the agreement includes the free-shipping term. Tests carrying a condition across turns. Expected status addressed (settled by agreement). Expectation reviewed and approved by Gardenia 2026-11-26."
     }
   },
   {
