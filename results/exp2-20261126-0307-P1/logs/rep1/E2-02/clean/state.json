@@ -1,0 +1,390 @@
+{
+  "id": "e61cb5c3f99943daacd1b726818044af",
+  "participants": [
+    "Priya (Caterer)",
+    "Tom (Client)"
+  ],
+  "context": "Wedding catering for a September 20 reception",
+  "mode": "live",
+  "model": "gpt-4o-mini",
+  "created_at": "2026-11-26T03:13:33.556904+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Tom (Client)",
+      "text": "Hi Priya. We're getting married on September 20 and we'd love you to cater the reception for about 100 guests.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Priya (Caterer)",
+      "text": "Congratulations! For 100 guests with our three-course menu, we charge $78 per person.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Tom (Client)",
+      "text": "That's more than we hoped. Our budget is around $60 a head.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Priya (Caterer)",
+      "text": "$60 is hard for the three-course menu. If you increase the guest count to 120, I could bring it down to $65 per person.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Tom (Client)",
+      "text": "Hmm, 120. My fiancée's family is big, so maybe. I'll have to ask her.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Priya (Caterer)",
+      "text": "Of course. What about drinks? We have a beer and wine package for $18 per person.",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Tom (Client)",
+      "text": "We'd rather bring our own wine. Is there a corkage fee?",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Priya (Caterer)",
+      "text": "For outside wine, corkage is $12 a bottle.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Tom (Client)",
+      "text": "Could you do $8 a bottle?",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Priya (Caterer)",
+      "text": "I can do $10 a bottle.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Tom (Client)",
+      "text": "Okay, $10 a bottle works for us.",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Priya (Caterer)",
+      "text": "Great. We'd also need a 30% deposit to hold the September 20 date.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    },
+    {
+      "id": "u13",
+      "speaker": "Tom (Client)",
+      "text": "Let me check the guest numbers and the deposit with my fiancée. I'll text her now.",
+      "start_ms": 12000,
+      "end_ms": 12900,
+      "audio_file": null
+    },
+    {
+      "id": "u14",
+      "speaker": "Tom (Client)",
+      "text": "Can you handle a few vegetarian and gluten-free guests?",
+      "start_ms": 13000,
+      "end_ms": 13900,
+      "audio_file": null
+    },
+    {
+      "id": "u15",
+      "speaker": "Priya (Caterer)",
+      "text": "Of course. Just mark those meals on the seating chart and we'll plate them separately.",
+      "start_ms": 14000,
+      "end_ms": 14900,
+      "audio_file": null
+    },
+    {
+      "id": "u16",
+      "speaker": "Tom (Client)",
+      "text": "Okay, she just texted back. We're keeping the list at 100 guests, so we'll need a price for 100, not 120.",
+      "start_ms": 15000,
+      "end_ms": 15900,
+      "audio_file": null
+    },
+    {
+      "id": "u17",
+      "speaker": "Priya (Caterer)",
+      "text": "Understood. For 100 guests, the best I can do on the three-course menu is $72 per person.",
+      "start_ms": 16000,
+      "end_ms": 16900,
+      "audio_file": null
+    },
+    {
+      "id": "u18",
+      "speaker": "Tom (Client)",
+      "text": "That's still above our budget. Could we drop the dessert course to get closer to $60?",
+      "start_ms": 17000,
+      "end_ms": 17900,
+      "audio_file": null
+    },
+    {
+      "id": "u19",
+      "speaker": "Priya (Caterer)",
+      "text": "Without dessert, I could do $66 per person for 100 guests. I'll send you the revised menu so you can decide.",
+      "start_ms": 18000,
+      "end_ms": 18900,
+      "audio_file": null
+    },
+    {
+      "id": "u20",
+      "speaker": "Tom (Client)",
+      "text": "Thanks. We'll come back to the deposit once the price is settled.",
+      "start_ms": 19000,
+      "end_ms": 19900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Catering for 100 guests",
+      "speaker": "Tom (Client)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1",
+        "u2"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "catering_guest_count",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Wedding date September 20",
+      "speaker": "Tom (Client)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "wedding_date",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Charge $78 per person",
+      "speaker": "Priya (Caterer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3",
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "pricing",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Budget is around $60 a head",
+      "speaker": "Tom (Client)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u3"
+      ],
+      "response_ids": [
+        "u4",
+        "u10"
+      ],
+      "contests": [],
+      "issue_id": "pricing",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p5",
+      "description": "Price of $65 per person for 120 guests",
+      "speaker": "Priya (Caterer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5",
+        "u11"
+      ],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "pricing",
+      "outcome": "superseded",
+      "needs_review": true
+    },
+    {
+      "id": "p6",
+      "description": "Drinks package for $18 per person",
+      "speaker": "Priya (Caterer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u6"
+      ],
+      "response_ids": [
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "pricing",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p7",
+      "description": "Corkage fee for bringing own wine",
+      "speaker": "Tom (Client)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [
+        "u8",
+        "u10"
+      ],
+      "contests": [],
+      "issue_id": "pricing",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p8",
+      "description": "Corkage fee of $12 a bottle",
+      "speaker": "Priya (Caterer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u8"
+      ],
+      "response_ids": [
+        "u9",
+        "u11"
+      ],
+      "contests": [
+        "p7"
+      ],
+      "issue_id": "pricing",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p9",
+      "description": "Proposal for $8 a bottle",
+      "speaker": "Tom (Client)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u9"
+      ],
+      "response_ids": [
+        "u10"
+      ],
+      "contests": [
+        "p8"
+      ],
+      "issue_id": "pricing",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p10",
+      "description": "Corkage fee of $10 a bottle",
+      "speaker": "Priya (Caterer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u10"
+      ],
+      "response_ids": [
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "pricing",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p11",
+      "description": "30% deposit to hold date",
+      "speaker": "Priya (Caterer)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u12"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "deposit",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Corkage fee of $10 a bottle",
+      "evidence_ids": [
+        "u10",
+        "u11"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p10",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u20",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}
