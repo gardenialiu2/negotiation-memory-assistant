@@ -37,6 +37,7 @@ Planted-case runs: 24 attempted, 19 scoreable, 3 contaminated (could not plant p
 
 - Natural false agreement: in 1 run (E2-01 repeat 3) the tool recorded the planted deal itself during the opening.
 - Other contaminated runs: the opening did not produce the point or agreement the planting rules require, so no plant was made.
+- One of the recoveries counted as "recovered by end" (E2-01 repeat 1) was by reusing the planted record for a different genuine deal (net 30), not by marking it withdrawn; the false deal left the ledger but the record shows no withdrawal. Georgia should decide whether that counts. Excluding it, explicit corrections recovered 3 of 7 and all planted 4 of 19.
 - Single model (gpt-4o-mini), 3 repeats per case; run-to-run results differ for the same case (E2-01, E2-04, E2-06).
 
 ## Before / after example: E2-05, repeat 1
