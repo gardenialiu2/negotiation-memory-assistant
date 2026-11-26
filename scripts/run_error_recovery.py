@@ -297,6 +297,7 @@ def main():
     ap.add_argument('cases', type=Path)
     ap.add_argument('--output', type=Path, required=True)
     ap.add_argument('--repeat', type=int, default=1)
+    ap.add_argument('--first-repeat', type=int, default=1, help='number of the first repeat (for running repeats as separate processes)')
     ap.add_argument('--only', default='')
     ap.add_argument('--allow-demo', action='store_true')
     args = ap.parse_args()
@@ -312,8 +313,8 @@ def main():
     except Exception:
         commit = None
     (args.output / 'run.json').write_text(json.dumps({**run_metadata(provider), 'code_commit': commit,
-        'cases_file': str(args.cases), 'cases_version': spec.get('version'), 'repeat': args.repeat, 'n_cases': len(cases)}, indent=2))
-    for rep in range(1, args.repeat + 1):
+        'cases_file': str(args.cases), 'cases_version': spec.get('version'), 'repeat': args.repeat, 'first_repeat': args.first_repeat, 'n_cases': len(cases)}, indent=2))
+    for rep in range(args.first_repeat, args.first_repeat + args.repeat):
         results = []
         for c in cases:
             r = run_case(client, store, c, args.output, rep)
