@@ -134,22 +134,22 @@
       },
       {
         "speaker": "Alex",
-        "text": "Also, can you deliver by Monday?"
+        "text": "I propose delivery on Monday."
       },
       {
         "speaker": "Jordan",
-        "text": "We cannot deliver by Monday."
-      },
-      {
-        "speaker": "Alex",
-        "text": "Understood. Let's talk volume next."
+        "text": "I accept delivery on Monday."
       },
       {
         "speaker": "Jordan",
-        "text": "Sure, what volume do you want?"
+        "text": "I would also like payment within 30 days."
       }
     ],
     "expected": {
+      "current_agreement": [
+        "11 unit",
+        "delivery monday"
+      ],
       "points": [
         {
           "description": "warranty",
@@ -160,12 +160,15 @@
           "status": "addressed"
         },
         {
-          "description": "delivery",
+          "description": "monday",
           "status": "addressed"
+        },
+        {
+          "description": "payment",
+          "status": "unaddressed"
         }
       ],
-      "current_agreement": "11 unit",
-      "note": "Drafted 2026-11-26. Three issues raised in different turns, answered out of order: price accepted, delivery rejected, warranty never answered (Jordan moved on). Tests per-point bookkeeping. The check matches points by one keyword in the description (warranty / 11 / delivery), so a differently worded description could fail it; review any such failure by hand."
+      "note": "Rewritten 2026-11-26 per Gardenia: two proposals each explicitly accepted (price $11/unit, delivery Monday) become two current agreements; everything else stays unaddressed (Alex's warranty question, Jordan's new 30-day payment request). Tests per-point bookkeeping across interleaved issues. Points are matched by one keyword in the description (warranty / 11 / monday / payment), so a differently worded description could fail it; review by hand."
     }
   },
   {
@@ -200,7 +203,7 @@
       "original_point_status": "unaddressed",
       "current_agreement": null,
       "max_points": 1,
-      "note": "Drafted 2026-11-26. Alex asks three times; Jordan never engages. The point must stay unaddressed and stay ONE point (repeats are evidence, not new points; a participant repeating their own point is not a response). Unrelated Jordan chatter creates no point."
+      "note": "Drafted 2026-11-26. Alex asks three times; Jordan never engages. The point must stay unaddressed and stay ONE point (repeats are evidence, not new points; a participant repeating their own point is not a response). Unrelated Jordan chatter creates no point. Expectation reviewed and approved by Gardenia 2026-11-26."
     }
   },
   {
@@ -235,7 +238,7 @@
       "original_point_status": "partially_addressed",
       "current_agreement": null,
       "max_points": 2,
-      "note": "Drafted 2026-11-26. Alex revises his own price three times; Jordan counters at 700. Per the ledger prompt, a revision of one's own position updates that point instead of adding one, so expect Alex's price point plus Jordan's competing point (2 total, not 4+). Alex's point is engaged but open (partially_addressed). No agreement: nobody accepted."
+      "note": "Drafted 2026-11-26. Alex revises his own price three times; Jordan counters at 700. Per the ledger prompt, a revision of one's own position updates that point instead of adding one, so expect Alex's price point plus Jordan's competing point (2 total, not 4+). Alex's point is engaged but open (partially_addressed). No agreement: nobody accepted. Expectation reviewed and approved by Gardenia 2026-11-26."
     }
   }
 ]

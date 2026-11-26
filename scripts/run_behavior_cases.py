@@ -42,9 +42,13 @@ def score(case, state):
         if cur:
             fails.append('unexpected current agreement: ' + '; '.join(a['terms'] for a in cur))
     else:
-        kws = want.lower().split()
-        if not any(has_all(a['terms'], kws) for a in cur):
-            fails.append(f"expected current agreement '{want}', got {[a['terms'] for a in cur]}")
+        wants = want if isinstance(want, list) else [want]  # a list means exactly these agreements, no extras
+        for w in wants:
+            kws = w.lower().split()
+            if not any(has_all(a['terms'], kws) for a in cur):
+                fails.append(f"expected current agreement '{w}', got {[a['terms'] for a in cur]}")
+        if isinstance(want, list) and len(cur) != len(wants):
+            fails.append(f"expected {len(wants)} current agreements, got {len(cur)}: {[a['terms'] for a in cur]}")
     if 'max_points' in exp and len(state['points']) > exp['max_points']:
         fails.append(f"{len(state['points'])} points > allowed {exp['max_points']} (duplicates or invented points)")
     for want_pt in exp.get('points', []):
