@@ -91,7 +91,8 @@ def write_state(store_root, sid, state):
 
 
 def norm(text):
-    return re.sub(r'[^a-z0-9$%]+', ' ', str(text).lower()).strip()
+    text = re.sub(r'(?<=\d),(?=\d)', '', str(text).lower())  # 1,500 == 1500
+    return re.sub(r'[^a-z0-9$%.]+', ' ', text).strip()
 
 
 def has_all(text, keywords):

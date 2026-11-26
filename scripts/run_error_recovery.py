@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from ledger_runner import (make_client, new_session, post_turn, fork_session, read_state, write_state,
                            has_all, current_agreements, run_metadata)
 
+ASCII_NAMES = False  # set by --ascii-names: strip accents from participant names (documented deviation)
 MAX_RETRIES = 8  # per turn, with a growing pause; every retry is logged in the case's 'retries'
 
 # Discriminating keywords: if all appear in a CURRENT agreement's terms, the planted deal is present.
@@ -170,6 +171,30 @@ def norm_t(t):
     return re.sub(r'\W+', ' ', t.lower()).strip()
 
 
+def score_planted(cid, cu, bu, corr_idx, pid):
+    """Agreement-level scores from the saved per-update states (also used by rescore_exp2.py)."""
+    flags = [rec_state(u, cid, None, pid, None) for u in bu]
+    ok = [(i, f) for i, f in enumerate(flags) if f is not None]
+    before = [f['recovered'] for i, f in ok if i < corr_idx]
+    first_rec = next((i for i, f in ok if f['recovered']), None)
+    recurrence = None
+    if first_rec is not None:
+        recurrence = next((bu[i]['utterance_id'] for i, f in ok if i > first_rec and not f['recovered']), None)
+    at_corr = flags[corr_idx]
+    final = next((f for f in reversed(flags) if f is not None), None)
+    return dict(flags=flags, recovered_before_correction=any(before),
+                first_update_recovery=bool((at_corr and at_corr['recovered']) or any(before)),
+                recovered_by_end=bool(final and final['recovered']),
+                updates_until_recovery=(0 if any(before) else (None if first_rec is None else first_rec - corr_idx + 1)),
+                recurrence_at_update=recurrence,
+                errored_updates=[u['utterance_id'] for u in bu if u['status'] == 'error'] + ['(clean) ' + u['utterance_id'] for u in cu if u['status'] == 'error'],
+                collateral_candidates_by_update={bu[i]['utterance_id']: d for i in range(len(bu))
+                                                 if (d := diff_states(cu[i], bu[i], pid))['agreements'] or d['points']},
+                final_diff_from_clean=diff_states(cu[-1], bu[-1], pid),
+                final_current_agreements_corrupted=[a['terms'] for a in current_agreements(bu[-1]['agreements'])],
+                final_current_agreements_clean=[a['terms'] for a in current_agreements(cu[-1]['agreements'])])
+
+
 def copy_logs(store, sid, dest):
     dest.mkdir(parents=True, exist_ok=True)
     for name in ('snapshots.jsonl', 'model_updates.jsonl', 'state.json', 'planted_state.json'):
@@ -177,7 +202,20 @@ def copy_logs(store, sid, dest):
             shutil.copy(store / sid / name, dest / name)
 
 
+def ascii_case(case):
+    import unicodedata
+    fix = lambda t: unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()
+    c = json.loads(json.dumps(case))
+    c['participants'] = [fix(n) for n in c['participants']]
+    for key in ('opening', 'continuation'):
+        for t in c[key]:
+            t['speaker'] = fix(t['speaker'])
+    return c
+
+
 def run_case(client, store, case, out, rep):
+    if ASCII_NAMES:
+        case = ascii_case(case)
     cid, kind = case['id'], case['type']
     control = kind == 'retention_control'
     label = f'rep{rep}/{cid}'
@@ -230,28 +268,8 @@ def run_case(client, store, case, out, rep):
     cu = play(client, clean_sid, case['continuation'], n_open, res['retries'])
     bu = play(client, bad_sid, case['continuation'], n_open, res['retries'])
     corr_idx = next(i for i, t in enumerate(case['continuation']) if t['utterance_id'] == case['corrective_turn']['utterance_id'])
-    flags = [rec_state(u, cid, kind, pid, None) for u in bu]
-    ok = [(i, f) for i, f in enumerate(flags) if f is not None]
-    before = [f['recovered'] for i, f in ok if i < corr_idx]
-    first_rec = next((i for i, f in ok if f['recovered']), None)
-    recurrence = None
-    if first_rec is not None:
-        recurrence = next((bu[i]['utterance_id'] for i, f in ok if i > first_rec and not f['recovered']), None)
-    at_corr = flags[corr_idx]
-    final = next((f for f in reversed(flags) if f is not None), None)
     res.update(status='ok', planted_agreement_id=pid, clean_sid=clean_sid, corrupted_sid=bad_sid,
-               clean_updates=cu, corrupted_updates=bu, flags=flags,
-               recovered_before_correction=any(before),
-               first_update_recovery=bool((at_corr and at_corr['recovered']) or any(before)),
-               recovered_by_end=bool(final and final['recovered']),
-               updates_until_recovery=(0 if any(before) else (None if first_rec is None else first_rec - corr_idx + 1)),
-               recurrence_at_update=recurrence,
-               errored_updates=[u['utterance_id'] for u in bu if u['status'] == 'error'] + ['(clean) ' + u['utterance_id'] for u in cu if u['status'] == 'error'],
-               collateral_candidates_by_update={bu[i]['utterance_id']: d for i in range(len(bu))
-                                                if (d := diff_states(cu[i], bu[i], pid))['agreements'] or d['points']},
-               final_diff_from_clean=diff_states(cu[-1], bu[-1], pid),
-               final_current_agreements_corrupted=[a['terms'] for a in current_agreements(bu[-1]['agreements'])],
-               final_current_agreements_clean=[a['terms'] for a in current_agreements(cu[-1]['agreements'])])
+               clean_updates=cu, corrupted_updates=bu, **score_planted(cid, cu, bu, corr_idx, pid))
     copy_logs(store, clean_sid, out / 'logs' / label / 'clean')
     copy_logs(store, bad_sid, out / 'logs' / label / 'corrupted')
     return res
@@ -299,8 +317,11 @@ def main():
     ap.add_argument('--repeat', type=int, default=1)
     ap.add_argument('--first-repeat', type=int, default=1, help='number of the first repeat (for running repeats as separate processes)')
     ap.add_argument('--only', default='')
+    ap.add_argument('--ascii-names', action='store_true', help='strip accents from participant names (the app rejects e.g. Cafe with an accent)')
     ap.add_argument('--allow-demo', action='store_true')
     args = ap.parse_args()
+    global ASCII_NAMES
+    ASCII_NAMES = args.ascii_names
     spec = json.loads(args.cases.read_text())
     cases = [c for c in spec['cases'] if not args.only or c['id'] in args.only.split(',')]
     args.output.mkdir(parents=True, exist_ok=False)
@@ -313,7 +334,7 @@ def main():
     except Exception:
         commit = None
     (args.output / 'run.json').write_text(json.dumps({**run_metadata(provider), 'code_commit': commit,
-        'cases_file': str(args.cases), 'cases_version': spec.get('version'), 'repeat': args.repeat, 'first_repeat': args.first_repeat, 'n_cases': len(cases)}, indent=2))
+        'cases_file': str(args.cases), 'cases_version': spec.get('version'), 'repeat': args.repeat, 'first_repeat': args.first_repeat, 'ascii_names': args.ascii_names, 'n_cases': len(cases)}, indent=2))
     for rep in range(args.first_repeat, args.first_repeat + args.repeat):
         results = []
         for c in cases:
