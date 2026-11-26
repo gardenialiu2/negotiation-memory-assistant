@@ -1,0 +1,59 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "new_concern",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Why do we need guards?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "For security, but I worry they will intimidate visitors."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": "Address original security question and create new unanswered intimidation concern."
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Need for guards",
+      "speaker": "Alex",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "guards_need",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Concerns about intimidation",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "guards_intimidation",
+      "outcome": "pending",
+      "needs_review": true
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": [
+    "original point status unaddressed != expected addressed"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "topic_overlap",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Our Friday team meeting is long."
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Delivery on Friday",
+      "speaker": "Alex",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}

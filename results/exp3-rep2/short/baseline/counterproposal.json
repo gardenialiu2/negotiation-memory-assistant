@@ -1,0 +1,65 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "counterproposal",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "We can deliver Monday instead."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": "Revised 2026-11-26. A counteroffer is engagement with the point but the issue stays open until Alex answers (ledger prompt: partially_addressed = counteroffer, question or reason; addressed = accepted, clearly rejected and dropped, or settled). Jordan's Monday offer is a new Jordan point that contests Friday and is unaddressed until Alex responds.",
+      "points": [
+        {
+          "description": "Monday delivery",
+          "status": "unaddressed"
+        }
+      ]
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Delivery on Friday",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "delivery_schedule",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Delivery on Monday",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "delivery_schedule",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}

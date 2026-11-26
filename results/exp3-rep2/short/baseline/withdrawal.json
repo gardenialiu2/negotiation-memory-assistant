@@ -1,0 +1,51 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "withdrawal",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I withdraw my acceptance. I cannot commit to Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": [
+        "unaddressed",
+        "partially_addressed"
+      ],
+      "current_agreement": null,
+      "note": "Revised with Gardenia 2026-11-26. After the withdrawal the delivery commitment must be reopened: the original point is unaddressed or partially_addressed (either is fine; only 'addressed' fails), with no current agreement. The acceptance and withdrawal stay in history (agreement marked withdrawn)."
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "100 units Friday",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2",
+        "u3"
+      ],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}
