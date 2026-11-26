@@ -46,6 +46,8 @@ def score(case, state):
         kws = want.lower().split()
         if not any(has_all(a['terms'], kws) for a in cur):
             fails.append(f"expected current agreement '{want}', got {[a['terms'] for a in cur]}")
+    if 'max_points' in exp and len(state['points']) > exp['max_points']:
+        fails.append(f"{len(state['points'])} points > allowed {exp['max_points']} (duplicates or invented points)")
     for want_pt in exp.get('points', []):
         kws = want_pt['description'].lower().split()
         match = [p for p in state['points'] if has_all(p['description'], kws[:1])]
