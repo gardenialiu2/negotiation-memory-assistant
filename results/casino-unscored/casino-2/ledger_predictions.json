@@ -1,0 +1,206 @@
+[
+  {
+    "checkpoint_id": "turn-4",
+    "through_utterance_id": "u4",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Bring a lot of water",
+        "speaker": "Camper B",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u3",
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_needs",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need extra water due to drought",
+        "speaker": "Camper A",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "water_needs",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-8",
+    "through_utterance_id": "u8",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Bring a lot of water",
+        "speaker": "Camper B",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u3",
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_needs",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need extra water due to drought",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "water_needs",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Firewood for 2 cases of water",
+        "speaker": "Camper A",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u6"
+        ],
+        "contests": [],
+        "issue_id": "trade_terms",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p4",
+        "description": "Request for 2 food items",
+        "speaker": "Camper B",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "trade_terms",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-12",
+    "through_utterance_id": "u12",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Bring a lot of water",
+        "speaker": "Camper B",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u3",
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_needs",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need extra water due to drought",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "water_needs",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Firewood for 2 cases of water",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u6"
+        ],
+        "contests": [],
+        "issue_id": "trade_terms",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u11"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Request for 2 food items",
+        "speaker": "Camper B",
+        "status": "addressed",
+        "evidence_ids": [
+          "u7",
+          "u10"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "trade_terms",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u10"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "2 food, 1 water, 3 firewood for 1 food, 2 water, 0 firewood",
+        "evidence_ids": [
+          "u11",
+          "u12"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p3",
+          "p4"
+        ],
+        "needs_review": false
+      }
+    ]
+  }
+]

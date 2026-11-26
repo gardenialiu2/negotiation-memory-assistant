@@ -12,7 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dotenv import load_dotenv
 load_dotenv()
 from app.provider import Provider, PROMPT_VERSION
-from app.main import validate_prediction
+sys.path.insert(0, str(Path(__file__).parent))
+from ledger_runner import analyze_with_repair
 
 
 def checkpoint_indices(n):
@@ -53,8 +54,8 @@ async def run_comparison(source, provider, output):
     results = {'ledger': [], 'baseline': []}
     for index, utterance in enumerate(utterances, 1):
         ledger['utterances'].append(copy.deepcopy(utterance))
-        raw = await provider.analyze(copy.deepcopy(ledger))
-        ledger.update(validate_prediction(raw, ledger))
+        raw = await analyze_with_repair(provider, ledger, drop_links=False)
+        ledger.update(raw)
         with (output / 'requests.jsonl').open('a') as handle:
             handle.write(json.dumps({'system': 'ledger', 'through': utterance['id'], 'raw': raw}) + '\n')
         if index not in checkpoints:
@@ -62,8 +63,8 @@ async def run_comparison(source, provider, output):
         results['ledger'].append(snapshot(ledger, index))
         baseline = dict(context=ledger['context'], participants=ledger['participants'],
                         utterances=copy.deepcopy(ledger['utterances']), points=[], agreements=[])
-        raw = await provider.analyze(copy.deepcopy(baseline))
-        baseline.update(validate_prediction(raw, baseline))
+        raw = await analyze_with_repair(provider, baseline, drop_links=False)
+        baseline.update(raw)
         results['baseline'].append(snapshot(baseline, index))
         for system, values in results.items():
             (output / f'{system}_predictions.json').write_text(json.dumps(values, indent=2))

@@ -14,8 +14,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app.main import validate_prediction, recover_response_citations, drop_invalid_links
-from ledger_runner import make_client, new_session, run_turns, read_state, has_all, current_agreements, run_metadata
+from ledger_runner import analyze_with_repair, make_client, new_session, run_turns, read_state, has_all, current_agreements, run_metadata
 
 
 def first_point(state, first_speaker):
@@ -64,20 +63,8 @@ def baseline_state(provider, case, names):
     utterances = [{'id': f'u{i}', 'speaker': t['speaker'], 'text': t['text'],
                    'start_ms': i * 1000, 'end_ms': i * 1000 + 900} for i, t in enumerate(case['turns'], 1)]
     state = dict(context=case.get('context', ''), participants=names, utterances=utterances, points=[], agreements=[])
-    request = dict(copy.deepcopy(state), context_utterances=copy.deepcopy(utterances), final_review=False)
     try:
-        raw = asyncio.run(provider.analyze(copy.deepcopy(request)))
-        try:
-            output = validate_prediction(raw, state)
-        except ValueError as invalid:
-            # Same single repair retry the ledger gets in app.main.analyze(), so both systems face equal plumbing.
-            repair = dict(copy.deepcopy(request), validation_feedback={
-                'error': str(invalid), 'rejected_output': raw,
-                'instruction': 'Return a complete corrected ledger. Use only actual supporting utterances; keep unsupported points unaddressed.'})
-            raw = asyncio.run(provider.analyze(repair))
-            conservative = recover_response_citations(raw, state)
-            drop_invalid_links(conservative)
-            output = validate_prediction(conservative, state)
+        output = asyncio.run(analyze_with_repair(provider, state))
         state.update(output)
         state['errors'] = []
     except Exception as exc:  # recorded as a failure, not hidden
