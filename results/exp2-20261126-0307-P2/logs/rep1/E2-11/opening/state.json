@@ -1,0 +1,184 @@
+{
+  "id": "f9266a449b9543f394e44e8e923df288",
+  "participants": [
+    "Dev (Moving Company)",
+    "Claire (Customer)"
+  ],
+  "context": "Moving a three-bedroom house from Boston to Philadelphia",
+  "mode": "live",
+  "model": "gpt-4o-mini",
+  "created_at": "2026-11-26T03:26:12.653701+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Claire (Customer)",
+      "text": "Hi Dev. I'm moving from Boston to Philadelphia and need a quote for a three-bedroom house.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Dev (Moving Company)",
+      "text": "For a three-bedroom on that route, our full-service price is $3,600.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Claire (Customer)",
+      "text": "I have a quote for $3,000 from another company.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Dev (Moving Company)",
+      "text": "I can come down to $3,200, and that includes packing the kitchen.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Claire (Customer)",
+      "text": "$3,200 including kitchen packing is a deal.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Dev (Moving Company)",
+      "text": "Great. What dates do you need?",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Claire (Customer)",
+      "text": "I have to be out of my place by June 8.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Dev (Moving Company)",
+      "text": "We could load on June 7 and deliver in Philadelphia on June 9.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Claire (Customer)",
+      "text": "June 7 loading and June 9 delivery works.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Dev (Moving Company)",
+      "text": "We take a $500 deposit to reserve the truck.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Claire (Customer)",
+      "text": "Can I pay the deposit next week, after my paycheck comes in?",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Dev (Moving Company)",
+      "text": "Sure, as long as it's in by May 15.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Quote for three-bedroom house",
+      "speaker": "Claire (Customer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ],
+      "response_ids": [
+        "u4"
+      ],
+      "contests": [],
+      "issue_id": "moving_quote",
+      "outcome": "superseded",
+      "needs_review": true
+    },
+    {
+      "id": "p2",
+      "description": "Delivery by June 9",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u8"
+      ],
+      "response_ids": [
+        "u9"
+      ],
+      "contests": [],
+      "issue_id": "delivery_date",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Deposit amount of $500",
+      "speaker": "Dev (Moving Company)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u10"
+      ],
+      "response_ids": [
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "deposit_amount",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "$3,200 including kitchen packing",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u12",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

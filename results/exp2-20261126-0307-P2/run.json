@@ -1,0 +1,12 @@
+{
+  "prompt_version": "ledger-v8",
+  "mode": "live",
+  "model": "gpt-4o-mini",
+  "human_corrections_used": false,
+  "warning": null,
+  "code_commit": "7f56bd2b808fa86dbf97681de19fdc056523bed7",
+  "cases_file": "examples/experiment2/cases.json",
+  "cases_version": "draft-1 (2026-11-24), for Georgia's review; not yet run",
+  "repeat": 1,
+  "n_cases": 6
+}
