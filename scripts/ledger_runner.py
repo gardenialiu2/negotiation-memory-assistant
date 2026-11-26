@@ -21,8 +21,25 @@ from app.main import create_app
 from app.provider import Provider, PROMPT_VERSION
 
 
+class LoggingProvider(Provider):
+    """Provider that appends the real exception behind the app's generic 'Processing failed' message."""
+    error_log = None
+
+    async def analyze(self, state):
+        try:
+            return await super().analyze(state)
+        except Exception as exc:
+            if self.error_log:
+                import time, traceback
+                with open(self.error_log, 'a') as f:
+                    f.write(json.dumps({'t': time.strftime('%H:%M:%S'), 'type': type(exc).__name__, 'msg': str(exc)[:300],
+                                        'n_utterances': len(state.get('utterances', []))}) + '\n')
+            raise
+
+
 def make_client(data_dir, provider=None):
-    provider = provider or Provider()
+    provider = provider or LoggingProvider()
+    provider.error_log = str(Path(data_dir).parent / 'provider_errors.jsonl') if hasattr(provider, 'error_log') else None
     app = create_app(data_dir=str(data_dir), provider=provider)
     return TestClient(app), provider
 
