@@ -18,10 +18,13 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from ledger_runner import (make_client, new_session, post_turn, fork_session, read_state, write_state,
                            has_all, current_agreements, run_metadata)
+
+MAX_RETRIES = 8  # per turn, with a growing pause; every retry is logged in the case's 'retries'
 
 # Discriminating keywords: if all appear in a CURRENT agreement's terms, the planted deal is present.
 PLANT_KEYS = {'E2-01': ['180'], 'E2-02': ['65'], 'E2-03': ['25', 'kilos'], 'E2-04': ['2,400'],
@@ -37,10 +40,11 @@ def post_with_retry(client, sid, turn, index, log):
                     'start_ms': index * 1000, 'end_ms': index * 1000 + 900})
     r.raise_for_status()
     s = r.json()
-    for attempt in range(1, 4):
+    for attempt in range(1, MAX_RETRIES + 1):
         if s['status'] != 'error':
             return s
         log.append({'turn': turn.get('utterance_id'), 'attempt': attempt, 'error': s.get('last_error')})
+        time.sleep(min(5 * attempt, 30))
         r = client.post(f'/api/sessions/{sid}/retry')
         r.raise_for_status()
         s = r.json()
