@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app.main import validate_prediction
+from app.main import validate_prediction, recover_response_citations, drop_invalid_links
 from ledger_runner import make_client, new_session, run_turns, read_state, has_all, current_agreements, run_metadata
 
 
@@ -62,9 +62,21 @@ def baseline_state(provider, case, names):
     utterances = [{'id': f'u{i}', 'speaker': t['speaker'], 'text': t['text'],
                    'start_ms': i * 1000, 'end_ms': i * 1000 + 900} for i, t in enumerate(case['turns'], 1)]
     state = dict(context=case.get('context', ''), participants=names, utterances=utterances, points=[], agreements=[])
+    request = dict(copy.deepcopy(state), context_utterances=copy.deepcopy(utterances), final_review=False)
     try:
-        raw = asyncio.run(provider.analyze(copy.deepcopy(state)))
-        state.update(validate_prediction(raw, state))
+        raw = asyncio.run(provider.analyze(copy.deepcopy(request)))
+        try:
+            output = validate_prediction(raw, state)
+        except ValueError as invalid:
+            # Same single repair retry the ledger gets in app.main.analyze(), so both systems face equal plumbing.
+            repair = dict(copy.deepcopy(request), validation_feedback={
+                'error': str(invalid), 'rejected_output': raw,
+                'instruction': 'Return a complete corrected ledger. Use only actual supporting utterances; keep unsupported points unaddressed.'})
+            raw = asyncio.run(provider.analyze(repair))
+            conservative = recover_response_citations(raw, state)
+            drop_invalid_links(conservative)
+            output = validate_prediction(conservative, state)
+        state.update(output)
         state['errors'] = []
     except Exception as exc:  # recorded as a failure, not hidden
         state['errors'] = [f'{type(exc).__name__}: {exc}']
@@ -87,7 +99,7 @@ def table(rows):
 
 
 def run_system(system, cases, out, client, provider, store, final_review):
-    out.mkdir(parents=True, exist_ok=False)
+    out.mkdir(parents=True, exist_ok=True)  # main() already refuses an existing --output
     rows = []
     for case in cases:
         names = list(dict.fromkeys(t['speaker'] for t in case['turns']))

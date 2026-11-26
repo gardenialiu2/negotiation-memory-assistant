@@ -1,0 +1,29 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "factual_answer",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "What time does the warehouse close?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "It closes at five."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [],
+  "final_agreements": [],
+  "auto_fails": [
+    "no original point found",
+    "processing error: ValidationError: 1 validation error for Prediction\ncontext_utterances\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'id': 'u1', 'speaker': ...: 2000, 'end_ms': 2900}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+  ]
+}
