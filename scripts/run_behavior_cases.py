@@ -31,11 +31,13 @@ def score(case, state):
     fails = []
     first_speaker = case['turns'][0]['speaker']
     if 'original_point_status' in exp:
+        want_status = exp['original_point_status']
+        ok = want_status if isinstance(want_status, list) else [want_status]  # a list = any of these passes
         p = first_point(state, first_speaker)
         if p is None:
             fails.append('no original point found')
-        elif p['status'] != exp['original_point_status']:
-            fails.append(f"original point status {p['status']} != expected {exp['original_point_status']}")
+        elif p['status'] not in ok:
+            fails.append(f"original point status {p['status']} != expected {' or '.join(ok)}")
     cur = current_agreements(state['agreements'])
     want = exp.get('current_agreement')
     if want is None:
@@ -81,7 +83,8 @@ def table(rows):
              '|---|---|---|---|---|---|---|']
     for i, (case, state, fails) in enumerate(rows, 1):
         exp = case['expected']
-        e = f"status={exp.get('original_point_status', 'see note')}; agreement={exp.get('current_agreement')}"
+        st = exp.get('original_point_status', 'see note')
+        e = f"status={' or '.join(st) if isinstance(st, list) else st}; agreement={exp.get('current_agreement')}"
         pts = '; '.join(f"{p['description']} [{p['status']}]" for p in state['points']) or 'none'
         ag = '; '.join(f"{a['terms']} ({a['status']})" for a in state['agreements']) or 'none'
         lines.append(f"| {i} | {case['id']} | {e} | points: {pts} / agreements: {ag} | "

@@ -225,9 +225,12 @@
       }
     ],
     "expected": {
-      "original_point_status": "unaddressed",
+      "original_point_status": [
+        "unaddressed",
+        "partially_addressed"
+      ],
       "current_agreement": null,
-      "note": "Reopen the delivery commitment after withdrawal; remove current agreement, preserve acceptance and withdrawal history."
+      "note": "Revised with Gardenia 2026-11-26. After the withdrawal the delivery commitment must be reopened: the original point is unaddressed or partially_addressed (either is fine; only 'addressed' fails), with no current agreement. The acceptance and withdrawal stay in history (agreement marked withdrawn)."
     }
   },
   {
