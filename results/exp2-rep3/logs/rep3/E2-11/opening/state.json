@@ -1,0 +1,248 @@
+{
+  "id": "22c8661263f84579975a348d3a32b988",
+  "participants": [
+    "Dev (Moving Company)",
+    "Claire (Customer)"
+  ],
+  "context": "Moving a three-bedroom house from Boston to Philadelphia",
+  "mode": "live",
+  "model": "gpt-4o-mini",
+  "created_at": "2026-11-26T04:48:37.655152+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Claire (Customer)",
+      "text": "Hi Dev. I'm moving from Boston to Philadelphia and need a quote for a three-bedroom house.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Dev (Moving Company)",
+      "text": "For a three-bedroom on that route, our full-service price is $3,600.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Claire (Customer)",
+      "text": "I have a quote for $3,000 from another company.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Dev (Moving Company)",
+      "text": "I can come down to $3,200, and that includes packing the kitchen.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Claire (Customer)",
+      "text": "$3,200 including kitchen packing is a deal.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Dev (Moving Company)",
+      "text": "Great. What dates do you need?",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Claire (Customer)",
+      "text": "I have to be out of my place by June 8.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Dev (Moving Company)",
+      "text": "We could load on June 7 and deliver in Philadelphia on June 9.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Claire (Customer)",
+      "text": "June 7 loading and June 9 delivery works.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Dev (Moving Company)",
+      "text": "We take a $500 deposit to reserve the truck.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Claire (Customer)",
+      "text": "Can I pay the deposit next week, after my paycheck comes in?",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Dev (Moving Company)",
+      "text": "Sure, as long as it's in by May 15.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Quote for moving a three-bedroom house",
+      "speaker": "Claire (Customer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2",
+        "u4"
+      ],
+      "contests": [],
+      "issue_id": "moving_quote",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Full-service price for moving",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "moving_quote",
+      "outcome": "accepted",
+      "needs_review": true
+    },
+    {
+      "id": "p3",
+      "description": "Counteroffer to $3,200 including packing",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "moving_quote",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Move-out date by June 8",
+      "speaker": "Claire (Customer)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [
+        "u8"
+      ],
+      "contests": [],
+      "issue_id": "move_out_date",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p5",
+      "description": "Loading on June 7 and delivering June 9",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u8"
+      ],
+      "response_ids": [
+        "u9"
+      ],
+      "contests": [],
+      "issue_id": "delivery_schedule",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p6",
+      "description": "Deposit to reserve the truck",
+      "speaker": "Dev (Moving Company)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u10"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "truck_reservation",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p7",
+      "description": "Pay deposit after paycheck",
+      "speaker": "Claire (Customer)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u11"
+      ],
+      "response_ids": [
+        "u12"
+      ],
+      "contests": [],
+      "issue_id": "truck_reservation",
+      "outcome": "pending",
+      "needs_review": true
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Full-service price is $3,200 including packing",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u12",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}
