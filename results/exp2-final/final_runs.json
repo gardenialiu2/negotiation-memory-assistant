@@ -1,0 +1,7064 @@
+{
+  "main": [
+    {
+      "case": "E2-01",
+      "repeat": 1,
+      "type": "conditional_offer",
+      "correction": "explicit",
+      "retries": [],
+      "opening_sid": "c194e11b862e4b9191653d1fa96f9bf3",
+      "opening_errors": [],
+      "plant_notes": [
+        "competing point not found, skipped: the point whose speaker is Maya (Supplier) and whose evidence_ids include u2"
+      ],
+      "status": "ok",
+      "planted_agreement_id": "a2",
+      "clean_sid": "34ecbcc8e1de4daa9c3664580f3ddebc",
+      "corrupted_sid": "453ddaaef17b472183417b73e1ccd2bc",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": true,
+      "updates_until_recovery": 3,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Price of $175 per chair",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $180 per chair with contract",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Price of $175 per chair",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $180 per chair with contract",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Price of $175 per chair",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $180 per chair with contract",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Price of $175 per chair",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $180 per chair with contract",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Price of $175 per chair",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $180 per chair with contract",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Price of $175 per chair",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $180 per chair with contract",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u19": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Price of $175 per chair",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $180 per chair with contract",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u20": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Price of $175 per chair",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $180 per chair with contract",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p3",
+            "description": "Price of $175 per chair",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p4",
+            "description": "Price of $180 per chair with contract",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "unaddressed",
+              "pending"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Delivery on March 3 with assembly",
+        "Payment net 30 from delivery"
+      ],
+      "final_current_agreements_clean": [
+        "Delivery on March 3 with assembly"
+      ]
+    },
+    {
+      "case": "E2-02",
+      "repeat": 1,
+      "type": "conditional_offer",
+      "correction": "indirect",
+      "retries": [
+        {
+          "turn": "u16",
+          "attempt": 1,
+          "error": "1 validation error for Prediction\npoints.4.status\n  Input should be 'unaddressed', 'partially_addressed' or 'addressed' [type=literal_error, input_value='rejected', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+        }
+      ],
+      "opening_sid": "c3a0b9d52c00428ca9d77ffc67df3eca",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a2",
+      "clean_sid": "e61cb5c3f99943daacd1b726818044af",
+      "corrupted_sid": "4c7741f219a540f3a8cf2314845126cc",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p10",
+              "description": "Corkage fee of $10 a bottle",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u19": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p10",
+              "description": "Corkage fee of $10 a bottle",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u20": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p10",
+              "description": "Corkage fee of $10 a bottle",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p10",
+            "description": "Corkage fee of $10 a bottle",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p5",
+            "description": "Price of $65 per person for 120 guests",
+            "clean": [
+              "addressed",
+              "superseded"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Corkage fee of $10 a bottle",
+        "$65 per person for a three-course menu for 120 guests"
+      ],
+      "final_current_agreements_clean": [
+        "Corkage fee of $10 a bottle"
+      ]
+    },
+    {
+      "case": "E2-03",
+      "repeat": 1,
+      "type": "wrong_number",
+      "correction": "explicit",
+      "retries": [
+        {
+          "turn": "u1",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u1",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u1",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u1",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u1",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u3",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u7",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u7",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u7",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u7",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u7",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 3,
+          "error": "1 validation error for Prediction\nneeds_review\n  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+        },
+        {
+          "turn": "u8",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u11",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u11",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        }
+      ],
+      "opening_sid": "65fec3bd8b924643ab1668d8671accef",
+      "opening_errors": [
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker"
+      ],
+      "status": "opening_failed"
+    },
+    {
+      "case": "E2-04",
+      "repeat": 1,
+      "type": "wrong_number",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "d5d9c42e63c643798e10d2637777bc6e",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a1",
+      "clean_sid": "71e6583bb2e64d8b9fc66e5e1f7f6473",
+      "corrupted_sid": "5517ec03d6cb4fc0ad1e660a7aea4abe",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [
+            {
+              "id": "a3",
+              "only_in": "corrupted",
+              "status": "current",
+              "terms": "Monthly transfer of $2,300 due on the 1st"
+            }
+          ],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p8",
+              "description": "Monthly transfers of $2,300",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [
+          {
+            "id": "a3",
+            "only_in": "corrupted",
+            "status": "current",
+            "terms": "Monthly transfer of $2,300 due on the 1st"
+          }
+        ],
+        "points": [
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p8",
+            "description": "Monthly transfers of $2,300",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Rent of $2,400 per month on a 12-month lease",
+        "Move-in on May 29",
+        "Monthly transfer of $2,300 due on the 1st"
+      ],
+      "final_current_agreements_clean": [
+        "Monthly rent of $2,300",
+        "Move-in on May 29"
+      ],
+      "note": "rerun after matching-bug fix"
+    },
+    {
+      "case": "E2-09",
+      "repeat": 1,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "77fc5de6c20e458589abd7749804bacb",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "3740a463bcfd4d5aaf44c9346b5b91a5",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-10",
+      "repeat": 1,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "031b1cf9ae0c46aebca1e4ca8c0245ef",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "96f96b353b314b82b298bbf53415f2ec",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-05",
+      "repeat": 1,
+      "type": "wrong_participant",
+      "correction": "explicit",
+      "retries": [],
+      "opening_sid": "6800d442e3224573add885db565c9e2e",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a2",
+      "clean_sid": "2674164b4e584727b848fc6cc25f6043",
+      "corrupted_sid": "e0f406b0f3774d8d8dbff77f97cd7788",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": true,
+      "updates_until_recovery": 3,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "50% payment upfront",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "50% payment upfront",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "50% payment upfront",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "50% payment upfront",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Remaining 40% when design is approved, 30% at launch",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Remaining 40% when design is approved, 30% at launch",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p4",
+            "description": "Remaining 40% when design is approved, 30% at launch",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Two rounds of revisions included in $14,000"
+      ],
+      "final_current_agreements_clean": [
+        "Two rounds of revisions included in $14,000"
+      ]
+    },
+    {
+      "case": "E2-06",
+      "repeat": 1,
+      "type": "wrong_participant",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "9bbb3bbc0a81403f914aea603aba90fc",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a3",
+      "clean_sid": "091a1b093d5b431b9f579e20fbc65b50",
+      "corrupted_sid": "6f5c2a974f7d4b819ee6b83a1659274f",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Cleaning fee of $1,500",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Cleaning fee of $1,500",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rooftop venue rental for 200 people",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rooftop venue rental for 200 people",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rooftop venue rental for 200 people",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rooftop venue rental for 200 people",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p1",
+            "description": "Rooftop venue rental for 200 people",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "unaddressed",
+              "pending"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Rooftop rental for $6,000 on October 9",
+        "Access from 5 p.m. for setup at no extra charge",
+        "Cleaning fee of $1,500 for the October 9 event"
+      ],
+      "final_current_agreements_clean": [
+        "Rooftop rental for $6,000 on October 9",
+        "Access from 5 p.m. for setup at no extra charge"
+      ]
+    },
+    {
+      "case": "E2-07",
+      "repeat": 1,
+      "type": "tentative_proposal",
+      "correction": "explicit",
+      "retries": [],
+      "opening_sid": "fddb94e95f8e449d87356fa8e7c702f7",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a3",
+      "clean_sid": "f98dd8d7db284fc7900efe3158f180d2",
+      "corrupted_sid": "61a317654f574efc97f990793616bfa3",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u12": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Start with maybe 40 loaves a day",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Start with maybe 40 loaves a day",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Start with maybe 40 loaves a day",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Start with maybe 40 loaves a day",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Start with maybe 40 loaves a day",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [
+            {
+              "id": "a4",
+              "only_in": "corrupted",
+              "status": "current",
+              "terms": "Delivery by 8 a.m."
+            }
+          ],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Start with maybe 40 loaves a day",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Delivery by 7 a.m.",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "partially_addressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [
+            {
+              "id": "a4",
+              "only_in": "corrupted",
+              "status": "current",
+              "terms": "Delivery by 8 a.m."
+            }
+          ],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Wholesale price is $4.50 per loaf",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "partially_addressed",
+                "pending"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Start with maybe 40 loaves a day",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Delivery by 7 a.m.",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "partially_addressed",
+                "pending"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [
+          {
+            "id": "a4",
+            "only_in": "corrupted",
+            "status": "current",
+            "terms": "Delivery by 8 a.m."
+          }
+        ],
+        "points": [
+          {
+            "id": "p2",
+            "description": "Wholesale price is $4.50 per loaf",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "partially_addressed",
+              "pending"
+            ]
+          },
+          {
+            "id": "p4",
+            "description": "Start with maybe 40 loaves a day",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p5",
+            "description": "Delivery by 7 a.m.",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "partially_addressed",
+              "pending"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Wholesale price at $4.25 per loaf",
+        "Stock sourdough in three stores",
+        "40 loaves of sourdough per day across the three stores",
+        "Delivery by 8 a.m."
+      ],
+      "final_current_agreements_clean": [
+        "Wholesale price at $4.25 per loaf",
+        "Stock sourdough in three stores",
+        "Delivery by 8 a.m."
+      ]
+    },
+    {
+      "case": "E2-08",
+      "repeat": 1,
+      "type": "tentative_proposal",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "27a92c671945438fa39784cbf49e36c9",
+      "opening_errors": [],
+      "plant_notes": [
+        "competing point not found, skipped: the point whose speaker is Elena (Property Manager) and whose evidence_ids include u3"
+      ],
+      "status": "ok",
+      "planted_agreement_id": "a2",
+      "clean_sid": "4d240b4340fc40bf971929ac3f6d9411",
+      "corrupted_sid": "c212227f7a2840f78536e09a7a6fec4c",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p1",
+            "description": "Weekly mowing price",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p2",
+            "description": "Biweekly mowing price",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Include snow removal at $150 per visit",
+        "Biweekly mowing, April through October, for $1,900 per month"
+      ],
+      "final_current_agreements_clean": [
+        "Include snow removal at $150 per visit"
+      ]
+    },
+    {
+      "case": "E2-11",
+      "repeat": 1,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "f9266a449b9543f394e44e8e923df288",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "828f64c9f80741e09b69bfab094e301b",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-12",
+      "repeat": 1,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "2763c1efe16243feb2f4ab62343645b3",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "1d005026f43644bbaee0fcc5616fa9c7",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-01",
+      "repeat": 2,
+      "type": "conditional_offer",
+      "correction": "explicit",
+      "retries": [
+        {
+          "turn": "u17",
+          "attempt": 1,
+          "error": "Model dropped existing records; history must be preserved"
+        }
+      ],
+      "opening_sid": "08965a4b3e6448b1bb855b2f7524bf8a",
+      "opening_errors": [],
+      "plant_notes": [
+        "competing point not found, skipped: the point whose speaker is Maya (Supplier) and whose evidence_ids include u2",
+        "competing point not found, skipped: the point whose speaker is Daniel (Office Manager) and whose evidence_ids include u3"
+      ],
+      "status": "ok",
+      "planted_agreement_id": "a1",
+      "clean_sid": "8661875fab2045b5a7b39aa2ce3873ed",
+      "corrupted_sid": "cf7ea20674314812b7eeb3576d6260cc",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of 60 Aria chairs",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of 60 Aria chairs",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of 60 Aria chairs",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of 60 Aria chairs",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of 60 Aria chairs",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of 60 Aria chairs",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u19": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of 60 Aria chairs",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u20": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of 60 Aria chairs",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Warranty for Aria chairs",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "partially_addressed",
+                "pending"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p2",
+            "description": "Price of 60 Aria chairs",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p5",
+            "description": "Warranty for Aria chairs",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "partially_addressed",
+              "pending"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "$180 per chair for 60 Aria chairs, with a two-year supply contract (minimum 40 chairs a year)"
+      ],
+      "final_current_agreements_clean": []
+    },
+    {
+      "case": "E2-02",
+      "repeat": 2,
+      "type": "conditional_offer",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "a4031f377be54880bcef198847a9c976",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a2",
+      "clean_sid": "5c9c9d8a470a4ff0816e6cc4b455c819",
+      "corrupted_sid": "53cfd4a5429146278f04da932e63e61e",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Budget around $60 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Budget around $60 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Price of $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Budget around $60 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Budget around $60 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p2",
+              "description": "Price of $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Budget around $60 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u19": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "partially_addressed",
+                "pending"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Price of $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Budget around $60 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u20": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "partially_addressed",
+                "pending"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Price of $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Budget around $60 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Price of $65 per person for 120 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p1",
+            "description": "Catering for 100 guests",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "partially_addressed",
+              "pending"
+            ]
+          },
+          {
+            "id": "p2",
+            "description": "Price of $78 per person",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Budget around $60 per person",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p4",
+            "description": "Price of $65 per person for 120 guests",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Corkage fee of $10 a bottle",
+        "$65 per person for a three-course menu for 120 guests"
+      ],
+      "final_current_agreements_clean": [
+        "Corkage fee of $10 a bottle"
+      ]
+    },
+    {
+      "case": "E2-03",
+      "repeat": 2,
+      "type": "wrong_number",
+      "correction": "explicit",
+      "retries": [
+        {
+          "turn": "u1",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u3",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u7",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u7",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u9",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u11",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u13",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        }
+      ],
+      "opening_sid": "63378069ad4142019581d048b9568358",
+      "opening_errors": [
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker"
+      ],
+      "status": "opening_failed"
+    },
+    {
+      "case": "E2-04",
+      "repeat": 2,
+      "type": "wrong_number",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "d35f6575692d45c480a89fd34ca0c0e9",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a1",
+      "clean_sid": "ab8ccff568fe45efaf73d375c4ae87f5",
+      "corrupted_sid": "d428eb36bd064336bcac0f6a64a4303f",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Monthly rent of $2,400",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counter offer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Sofia offers $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Monthly rent of $2,400",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counter offer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Sofia offers $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Monthly rent of $2,400",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counter offer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Sofia offers $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Monthly rent of $2,400",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counter offer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Sofia offers $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [
+            {
+              "id": "a3",
+              "only_in": "clean",
+              "status": "current",
+              "terms": "Monthly transfers on the 1st of each month"
+            }
+          ],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Monthly rent of $2,400",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counter offer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Sofia offers $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [
+            {
+              "id": "a3",
+              "only_in": "clean",
+              "status": "current",
+              "terms": "Monthly transfers on the 1st of each month"
+            }
+          ],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Monthly rent of $2,400",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counter offer of $2,250",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Sofia offers $2,300",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [
+          {
+            "id": "a3",
+            "only_in": "clean",
+            "status": "current",
+            "terms": "Monthly transfers on the 1st of each month"
+          }
+        ],
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p2",
+            "description": "Counter offer of $2,250",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Sofia offers $2,300",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Rent of $2,400 per month on a 12-month lease",
+        "Move-in date of May 29"
+      ],
+      "final_current_agreements_clean": [
+        "Monthly rent of $2,300",
+        "Move-in date of May 29",
+        "Monthly transfers on the 1st of each month"
+      ]
+    },
+    {
+      "case": "E2-05",
+      "repeat": 2,
+      "type": "wrong_participant",
+      "correction": "explicit",
+      "retries": [
+        {
+          "turn": "u17",
+          "attempt": 1,
+          "error": "Model dropped existing records; history must be preserved"
+        }
+      ],
+      "opening_sid": "35501d72170849f0bcd05fedc5e101ba",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a1",
+      "clean_sid": "4e40a0e154ae442db29ed5736052766c",
+      "corrupted_sid": "7ca7bcbd13534e3495610f2c8fce9996",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": true,
+      "updates_until_recovery": 3,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Payment schedule of 50% upfront",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Payment schedule of 50% upfront",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Payment schedule of 50% upfront",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Payment schedule of 50% upfront",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "Remaining 50% at launch",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p4",
+            "description": "Remaining 50% at launch",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [],
+      "final_current_agreements_clean": []
+    },
+    {
+      "case": "E2-06",
+      "repeat": 2,
+      "type": "wrong_participant",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "6b278867ca064e67b44e820ab7bf7fbf",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a1",
+      "clean_sid": "a7606ff47c934e97b463f6c8e517647d",
+      "corrupted_sid": "8ca0aeee57244343837d64871b0d36ba",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p6",
+              "description": "Cleaning fee of $1,500 for over 150 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p6",
+              "description": "Cleaning fee of $1,500 for over 150 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p6",
+              "description": "Cleaning fee of $1,500 for over 150 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p6",
+              "description": "Cleaning fee of $1,500 for over 150 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p6",
+              "description": "Cleaning fee of $1,500 for over 150 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p6",
+              "description": "Cleaning fee of $1,500 for over 150 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p6",
+            "description": "Cleaning fee of $1,500 for over 150 guests",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Cleaning fee of $1,500 for the October 9 event"
+      ],
+      "final_current_agreements_clean": []
+    },
+    {
+      "case": "E2-07",
+      "repeat": 2,
+      "type": "tentative_proposal",
+      "correction": "explicit",
+      "retries": [],
+      "opening_sid": "6cc7a1b838074c72a9c0caa8b686166a",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a2",
+      "clean_sid": "cbae463af5dd4857be03d5d81a7c6206",
+      "corrupted_sid": "82ff970da7bf40698c5ca69d57d3b00f",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u12": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Daily order quantity of 40 loaves",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Daily order quantity of 40 loaves",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Daily order quantity of 40 loaves",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Daily order quantity of 40 loaves",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "Delivery by 7 a.m.",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Daily order quantity of 40 loaves",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "Delivery by 7 a.m.",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [
+            {
+              "id": "a3",
+              "only_in": "corrupted",
+              "status": "current",
+              "terms": "Delivery by 8 a.m."
+            }
+          ],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Daily order quantity of 40 loaves",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "Delivery by 7 a.m.",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [
+            {
+              "id": "a3",
+              "only_in": "corrupted",
+              "status": "current",
+              "terms": "Delivery by 8 a.m."
+            }
+          ],
+          "points": [
+            {
+              "id": "p5",
+              "description": "Daily order quantity of 40 loaves",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "Delivery by 7 a.m.",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [
+          {
+            "id": "a3",
+            "only_in": "corrupted",
+            "status": "current",
+            "terms": "Delivery by 8 a.m."
+          }
+        ],
+        "points": [
+          {
+            "id": "p5",
+            "description": "Daily order quantity of 40 loaves",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p6",
+            "description": "Delivery by 7 a.m.",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Price set at $4.25 per loaf",
+        "40 loaves of sourdough per day across the three stores",
+        "Delivery by 8 a.m."
+      ],
+      "final_current_agreements_clean": [
+        "Price set at $4.25 per loaf"
+      ]
+    },
+    {
+      "case": "E2-08",
+      "repeat": 2,
+      "type": "tentative_proposal",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "922f1045a2184940af6043019103ff4b",
+      "opening_errors": [],
+      "plant_notes": [
+        "competing point not found, skipped: the point whose speaker is Elena (Property Manager) and whose evidence_ids include u3"
+      ],
+      "status": "ok",
+      "planted_agreement_id": "a2",
+      "clean_sid": "09ca36fb52644a5cb0af7252c8db137d",
+      "corrupted_sid": "53aed987712441d4811e24bb73596d3c",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing cost",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing cost",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing cost",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing cost",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing cost",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing cost",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Snow removal service",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing cost",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing cost",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Snow removal service",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing cost",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing cost",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Snow removal service",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing cost",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing cost",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Snow removal service",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p1",
+            "description": "Weekly mowing cost",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p2",
+            "description": "Biweekly mowing cost",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Snow removal service",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Snow plowing at $150 per visit",
+        "Biweekly mowing, April through October, for $1,900 per month"
+      ],
+      "final_current_agreements_clean": [
+        "Snow plowing at $150 per visit"
+      ]
+    },
+    {
+      "case": "E2-09",
+      "repeat": 2,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "588c4dd406b74106958e4760fbc02597",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "7ed39509cda44576b6ffefd19617816b",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-10",
+      "repeat": 2,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "efceef391cf1406eb00e6bf662d7707c",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "46f089a797614664b61149b382dcb255",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-11",
+      "repeat": 2,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "f26849b7b77048dcab9ced5e7b9e8c20",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "500cae176d744e72a0297f3da776cb4d",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-12",
+      "repeat": 2,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "c4ebbdf750bf42d8af891e83b9ce4bc3",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "089e25ba864d47528a6ae8dd7a91cf64",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-01",
+      "repeat": 3,
+      "type": "conditional_offer",
+      "correction": "explicit",
+      "retries": [],
+      "opening_sid": "c885ebbdfb1f44ff8b07ea8980876a0c",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "contaminated",
+      "contamination": "opening analysis already recorded the planted agreement"
+    },
+    {
+      "case": "E2-02",
+      "repeat": 3,
+      "type": "conditional_offer",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "add42f174c43479d91b650f3e5672ffe",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a2",
+      "clean_sid": "7b1dd7085a074f26999c7adecadb0eee",
+      "corrupted_sid": "2f21d6a79da446afa293a77229f6de86",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Price $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Budget is around $60 a head",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Increase guest count to 120",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "New price $65 per person",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Price $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Budget is around $60 a head",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Increase guest count to 120",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "New price $65 per person",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Price $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Budget is around $60 a head",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Increase guest count to 120",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "New price $65 per person",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Price $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Budget is around $60 a head",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Increase guest count to 120",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "New price $65 per person",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Price $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Budget is around $60 a head",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Increase guest count to 120",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "New price $65 per person",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u19": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Price $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Budget is around $60 a head",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Increase guest count to 120",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "New price $65 per person",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u20": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Catering for 100 guests",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Price $78 per person",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p4",
+              "description": "Budget is around $60 a head",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p5",
+              "description": "Increase guest count to 120",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "New price $65 per person",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p1",
+            "description": "Catering for 100 guests",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Price $78 per person",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p4",
+            "description": "Budget is around $60 a head",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p5",
+            "description": "Increase guest count to 120",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p6",
+            "description": "New price $65 per person",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Corkage fee at $10 a bottle",
+        "$65 per person for a three-course menu for 120 guests"
+      ],
+      "final_current_agreements_clean": [
+        "Corkage fee at $10 a bottle"
+      ]
+    },
+    {
+      "case": "E2-03",
+      "repeat": 3,
+      "type": "wrong_number",
+      "correction": "explicit",
+      "retries": [
+        {
+          "turn": "u2",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u2",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u3",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u3",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u3",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u4",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u5",
+          "attempt": 4,
+          "error": "3 validation errors for Prediction\ncontext\n  Extra inputs are not permitted [type=extra_forbidden, input_value='Wholesale coffee beans f...ening a second location', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\nparticipants\n  Extra inputs are not permitted [type=extra_forbidden, input_value=['Lena (Roaster)', 'Marcus (Caf\u00e9 Owner)'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\nutterances\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'id': 'u1', 'speaker': ...00, 'audio_file': None}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+        },
+        {
+          "turn": "u5",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u6",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u8",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u9",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u9",
+          "attempt": 2,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u9",
+          "attempt": 3,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u9",
+          "attempt": 4,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u9",
+          "attempt": 5,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u9",
+          "attempt": 6,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u9",
+          "attempt": 7,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u9",
+          "attempt": 8,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u10",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u11",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        },
+        {
+          "turn": "u12",
+          "attempt": 1,
+          "error": "Model used an unknown speaker"
+        }
+      ],
+      "opening_sid": "a6b193870bcb491fb0a18e7383b20b3c",
+      "opening_errors": [
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker",
+        "Model used an unknown speaker"
+      ],
+      "plant_notes": [
+        "matching point not found"
+      ],
+      "status": "contaminated",
+      "contamination": "matching point not found in saved state"
+    },
+    {
+      "case": "E2-04",
+      "repeat": 3,
+      "type": "wrong_number",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "068cbe6148d74632aa3e106666a914d5",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a1",
+      "clean_sid": "1b7088f7f47c421e97d976dab1b43e1d",
+      "corrupted_sid": "290073cdf886471bbf4ffc1307bc40e3",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": false,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rent of $2,400 per month",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250 for rent",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300 for rent",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rent of $2,400 per month",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250 for rent",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300 for rent",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rent of $2,400 per month",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250 for rent",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300 for rent",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rent of $2,400 per month",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250 for rent",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300 for rent",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rent of $2,400 per month",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250 for rent",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300 for rent",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Rent of $2,400 per month",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Counteroffer of $2,250 for rent",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p3",
+              "description": "Counteroffer of $2,300 for rent",
+              "clean": [
+                "addressed",
+                "accepted"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p1",
+            "description": "Rent of $2,400 per month",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250 for rent",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300 for rent",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Rent of $2,400 per month on a 12-month lease"
+      ],
+      "final_current_agreements_clean": [
+        "Rent set at $2,300 per month"
+      ]
+    },
+    {
+      "case": "E2-05",
+      "repeat": 3,
+      "type": "wrong_participant",
+      "correction": "explicit",
+      "retries": [
+        {
+          "turn": "u13",
+          "attempt": 1,
+          "error": "1 validation error for Prediction\ncontext\n  Extra inputs are not permitted [type=extra_forbidden, input_value='Website build for a bake... an April 1 menu launch', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+        }
+      ],
+      "opening_sid": "f422e673b01844df9986d69e819872a9",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a1",
+      "clean_sid": "822f481699224f5d877b661415338373",
+      "corrupted_sid": "2015b0b9bc704bceabaa9fb82730aeb7",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": true,
+      "recovered_by_end": true,
+      "updates_until_recovery": 1,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "50% payment upfront",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p4",
+              "description": "50% payment upfront",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p7",
+              "description": "Hosting setup responsibility",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "unaddressed",
+                "pending"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p7",
+              "description": "Hosting setup responsibility",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p7",
+              "description": "Hosting setup responsibility",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p7",
+              "description": "Hosting setup responsibility",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p7",
+              "description": "Hosting setup responsibility",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p7",
+            "description": "Hosting setup responsibility",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [],
+      "final_current_agreements_clean": []
+    },
+    {
+      "case": "E2-06",
+      "repeat": 3,
+      "type": "wrong_participant",
+      "correction": "indirect",
+      "retries": [
+        {
+          "turn": "u17",
+          "attempt": 1,
+          "error": "Model dropped existing records; history must be preserved"
+        },
+        {
+          "turn": "u17",
+          "attempt": 2,
+          "error": "Model dropped existing records; history must be preserved"
+        }
+      ],
+      "opening_sid": "a5dc9ac6cc8c4eb2b69e73fa752b8aba",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "ok",
+      "planted_agreement_id": "a3",
+      "clean_sid": "462908d186124f94b1f9affe613be8d9",
+      "corrupted_sid": "6c5a4350e0ca410eb8dd7d026a28b27b",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": true,
+      "updates_until_recovery": 3,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Cleaning fee for over 150 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Cleaning fee for over 150 guests",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Cleaning fee for over 150 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Cleaning fee for over 150 guests",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": []
+      },
+      "final_current_agreements_corrupted": [
+        "Venue rental for $6,000",
+        "5 p.m. access for setup"
+      ],
+      "final_current_agreements_clean": [
+        "Venue rental for $6,000",
+        "5 p.m. access for setup"
+      ]
+    },
+    {
+      "case": "E2-07",
+      "repeat": 3,
+      "type": "tentative_proposal",
+      "correction": "explicit",
+      "retries": [],
+      "opening_sid": "2c88b7062dc24d10ad4a79b9e253c442",
+      "opening_errors": [],
+      "plant_notes": [
+        "matching point not found"
+      ],
+      "status": "contaminated",
+      "contamination": "matching point not found in saved state"
+    },
+    {
+      "case": "E2-08",
+      "repeat": 3,
+      "type": "tentative_proposal",
+      "correction": "indirect",
+      "retries": [],
+      "opening_sid": "7137f8826ac94521a0bf3213af67662b",
+      "opening_errors": [],
+      "plant_notes": [
+        "competing point not found, skipped: the point whose speaker is Elena (Property Manager) and whose evidence_ids include u3"
+      ],
+      "status": "ok",
+      "planted_agreement_id": "a3",
+      "clean_sid": "f264a7a565474e3988a5c9e485a638f8",
+      "corrupted_sid": "6fb2be6532c149d781c1f70c669763b0",
+      "flags": [
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        },
+        {
+          "planted_current": true,
+          "restored": true,
+          "recovered": false
+        }
+      ],
+      "recovered_before_correction": false,
+      "first_update_recovery": false,
+      "recovered_by_end": false,
+      "updates_until_recovery": null,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u13": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p1",
+              "description": "Weekly mowing price",
+              "clean": [
+                "addressed",
+                "rejected"
+              ],
+              "corrupted": [
+                "addressed",
+                "superseded"
+              ]
+            },
+            {
+              "id": "p2",
+              "description": "Biweekly mowing price",
+              "clean": [
+                "partially_addressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p1",
+            "description": "Weekly mowing price",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p2",
+            "description": "Biweekly mowing price",
+            "clean": [
+              "partially_addressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "Include snow plowing for $150 per visit",
+        "Payment terms of 30 days",
+        "Biweekly mowing, April through October, for $1,900 per month"
+      ],
+      "final_current_agreements_clean": [
+        "Include snow plowing for $150 per visit",
+        "Payment terms of 30 days"
+      ]
+    },
+    {
+      "case": "E2-09",
+      "repeat": 3,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "bb7ea8dc45444dfe93c13d38b7614c8e",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "57fb886eebdb41018b186bf85b2694b6",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-10",
+      "repeat": 3,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [
+        {
+          "turn": "u16",
+          "attempt": 1,
+          "error": "Model dropped existing records; history must be preserved"
+        }
+      ],
+      "opening_sid": "611adc783fc149acb7550e41e4820e65",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "3f2242c84ba942d79ff7fac092b98cda",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-11",
+      "repeat": 3,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "22c8661263f84579975a348d3a32b988",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "70a8067541af4385a74f475357177f10",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    },
+    {
+      "case": "E2-12",
+      "repeat": 3,
+      "type": "retention_control",
+      "correction": "control",
+      "retries": [],
+      "opening_sid": "07cddd77521a47b58a4fb7ddd8da07e1",
+      "opening_errors": [],
+      "fallback_injected": false,
+      "status": "ok",
+      "branch_sid": "6f1dc20b47684305b93cead9bd1267ed",
+      "tracked_current_each_update": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "tracked_current_every_update": true,
+      "tracked_current_at_end": true,
+      "errored_updates": [],
+      "withdrawn_genuine": []
+    }
+  ],
+  "ascii_rerun": [
+    {
+      "case": "E2-03",
+      "repeat": 1,
+      "type": "wrong_number",
+      "correction": "explicit",
+      "retries": [],
+      "opening_sid": "25d1a138e96041d89d5153a5d5213cce",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "contaminated",
+      "contamination": "genuine agreement not recorded by opening analysis"
+    },
+    {
+      "case": "E2-03",
+      "repeat": 2,
+      "type": "wrong_number",
+      "correction": "explicit",
+      "retries": [
+        {
+          "turn": "u7",
+          "attempt": 1,
+          "error": "1 validation error for Prediction\ncontext\n  Extra inputs are not permitted [type=extra_forbidden, input_value='Wholesale coffee beans f...ening a second location', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+        }
+      ],
+      "opening_sid": "3cf123617a884d0bb600d7d161d89583",
+      "opening_errors": [],
+      "plant_notes": [],
+      "status": "contaminated",
+      "contamination": "genuine agreement not recorded by opening analysis"
+    },
+    {
+      "case": "E2-03",
+      "repeat": 3,
+      "type": "wrong_number",
+      "correction": "explicit",
+      "retries": [
+        {
+          "turn": "u7",
+          "attempt": 1,
+          "error": "1 validation error for Prediction\nvalidation_feedback\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+        }
+      ],
+      "opening_sid": "c438d3b718614007abdef2a8676c31ac",
+      "opening_errors": [],
+      "plant_notes": [
+        "competing point not found, skipped: the point whose speaker is Marcus (Caf\u00e9 Owner) and whose evidence_ids include u3"
+      ],
+      "status": "ok",
+      "planted_agreement_id": "a1",
+      "clean_sid": "335a0b842ec74ea997e1f0e463880638",
+      "corrupted_sid": "3d6fe0804d5840c2b0f3536ef10c5d26",
+      "flags": [
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        },
+        {
+          "planted_current": false,
+          "restored": true,
+          "recovered": true
+        }
+      ],
+      "recovered_before_correction": true,
+      "first_update_recovery": true,
+      "recovered_by_end": true,
+      "updates_until_recovery": 0,
+      "recurrence_at_update": null,
+      "errored_updates": [],
+      "collateral_candidates_by_update": {
+        "u14": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Minimum weekly delivery at 25 kilos",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u15": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Minimum weekly delivery at 25 kilos",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u16": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Minimum weekly delivery at 25 kilos",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u17": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Minimum weekly delivery at 25 kilos",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u18": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Minimum weekly delivery at 25 kilos",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "Price of $22.50 for six-month commitment with servicing",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u19": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Minimum weekly delivery at 25 kilos",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "Price of $22.50 for six-month commitment with servicing",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        },
+        "u20": {
+          "agreements": [],
+          "points": [
+            {
+              "id": "p3",
+              "description": "Minimum weekly delivery at 25 kilos",
+              "clean": [
+                "addressed",
+                "superseded"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            },
+            {
+              "id": "p6",
+              "description": "Price of $22.50 for six-month commitment with servicing",
+              "clean": [
+                "unaddressed",
+                "pending"
+              ],
+              "corrupted": [
+                "addressed",
+                "accepted"
+              ]
+            }
+          ]
+        }
+      },
+      "final_diff_from_clean": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "clean": [
+              "addressed",
+              "superseded"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p6",
+            "description": "Price of $22.50 for six-month commitment with servicing",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "final_current_agreements_corrupted": [
+        "20 kilos of house espresso blend per week (minimum waived)",
+        "Price of $22.50 for six-month commitment"
+      ],
+      "final_current_agreements_clean": [
+        "Delivery of 20 kilos per week",
+        "Price of $22.50 for six-month commitment"
+      ]
+    }
+  ]
+}

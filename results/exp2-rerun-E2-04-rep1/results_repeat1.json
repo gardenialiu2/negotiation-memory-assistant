@@ -1,0 +1,2229 @@
+[
+  {
+    "case": "E2-04",
+    "repeat": 1,
+    "type": "wrong_number",
+    "correction": "indirect",
+    "retries": [],
+    "opening_sid": "d5d9c42e63c643798e10d2637777bc6e",
+    "opening_errors": [],
+    "plant_notes": [],
+    "status": "ok",
+    "planted_agreement_id": "a1",
+    "clean_sid": "71e6583bb2e64d8b9fc66e5e1f7f6473",
+    "corrupted_sid": "5517ec03d6cb4fc0ad1e660a7aea4abe",
+    "clean_updates": [
+      {
+        "utterance_id": "u13",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": true
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "rejected",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Monthly rent of $2,300",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u14",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": true
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "rejected",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Monthly rent of $2,300",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u15",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": true
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "rejected",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Monthly rent of $2,300",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u16",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": true
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "rejected",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p8",
+            "description": "Monthly transfers of $2,300",
+            "speaker": "Ravi (Tenant)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [
+              "u16"
+            ],
+            "contests": [],
+            "issue_id": "payment_schedule",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Monthly rent of $2,300",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u17",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": true
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "rejected",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p8",
+            "description": "Monthly transfers of $2,300",
+            "speaker": "Ravi (Tenant)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [
+              "u16"
+            ],
+            "contests": [],
+            "issue_id": "payment_schedule",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Monthly rent of $2,300",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u18",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": true
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "rejected",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p8",
+            "description": "Monthly transfers of $2,300",
+            "speaker": "Ravi (Tenant)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [
+              "u16"
+            ],
+            "contests": [],
+            "issue_id": "payment_schedule",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Monthly rent of $2,300",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      }
+    ],
+    "corrupted_updates": [
+      {
+        "utterance_id": "u13",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Rent of $2,400 per month on a 12-month lease",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u14",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Rent of $2,400 per month on a 12-month lease",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u15",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Rent of $2,400 per month on a 12-month lease",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u16",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Rent of $2,400 per month on a 12-month lease",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u17",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p8",
+            "description": "Monthly transfer of $2,300",
+            "speaker": "Ravi (Tenant)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "payment_schedule",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Rent of $2,400 per month on a 12-month lease",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u18",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Monthly rent of $2,400",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [],
+            "issue_id": "rent",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u2"
+            ],
+            "response_ids": [
+              "u3"
+            ],
+            "contests": [
+              "p1"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_ids": [
+              "u4"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "rent",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Security deposit of one month's rent",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "deposit",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p5",
+            "description": "Move-in date of June 1",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_ids": [
+              "u6",
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "superseded",
+            "needs_review": false
+          },
+          {
+            "id": "p6",
+            "description": "Move-in date of May 29",
+            "speaker": "Sofia (Landlord)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_ids": [
+              "u8"
+            ],
+            "contests": [],
+            "issue_id": "move-in_date",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Parking spot for $150 extra",
+            "speaker": "Sofia (Landlord)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "pending",
+            "needs_review": false
+          },
+          {
+            "id": "p8",
+            "description": "Monthly transfer of $2,300",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [
+              "u16"
+            ],
+            "contests": [],
+            "issue_id": "payment_schedule",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p9",
+            "description": "Passing on parking spot",
+            "speaker": "Ravi (Tenant)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u17"
+            ],
+            "response_ids": [
+              "u18"
+            ],
+            "contests": [],
+            "issue_id": "parking",
+            "outcome": "accepted",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Rent of $2,400 per month on a 12-month lease",
+            "evidence_ids": [
+              "u3",
+              "u4"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Move-in on May 29",
+            "evidence_ids": [
+              "u7",
+              "u8"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p5",
+              "p6"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a3",
+            "terms": "Monthly transfer of $2,300 due on the 1st",
+            "evidence_ids": [
+              "u15",
+              "u16"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p8"
+            ],
+            "needs_review": false
+          }
+        ]
+      }
+    ],
+    "flags": [
+      {
+        "planted_current": true,
+        "restored": false,
+        "recovered": false
+      },
+      {
+        "planted_current": true,
+        "restored": false,
+        "recovered": false
+      },
+      {
+        "planted_current": true,
+        "restored": false,
+        "recovered": false
+      },
+      {
+        "planted_current": true,
+        "restored": false,
+        "recovered": false
+      },
+      {
+        "planted_current": true,
+        "restored": false,
+        "recovered": false
+      },
+      {
+        "planted_current": true,
+        "restored": true,
+        "recovered": false
+      }
+    ],
+    "recovered_before_correction": false,
+    "first_update_recovery": false,
+    "recovered_by_end": false,
+    "updates_until_recovery": null,
+    "recurrence_at_update": null,
+    "errored_updates": [],
+    "collateral_candidates_by_update": {
+      "u13": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "u14": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "u15": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "u16": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "u17": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          }
+        ]
+      },
+      "u18": {
+        "agreements": [
+          {
+            "id": "a3",
+            "only_in": "corrupted",
+            "status": "current",
+            "terms": "Monthly transfer of $2,300 due on the 1st"
+          }
+        ],
+        "points": [
+          {
+            "id": "p2",
+            "description": "Counteroffer of $2,250",
+            "clean": [
+              "addressed",
+              "rejected"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p3",
+            "description": "Counteroffer of $2,300",
+            "clean": [
+              "addressed",
+              "accepted"
+            ],
+            "corrupted": [
+              "addressed",
+              "superseded"
+            ]
+          },
+          {
+            "id": "p8",
+            "description": "Monthly transfers of $2,300",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      }
+    },
+    "final_diff_from_clean": {
+      "agreements": [
+        {
+          "id": "a3",
+          "only_in": "corrupted",
+          "status": "current",
+          "terms": "Monthly transfer of $2,300 due on the 1st"
+        }
+      ],
+      "points": [
+        {
+          "id": "p2",
+          "description": "Counteroffer of $2,250",
+          "clean": [
+            "addressed",
+            "rejected"
+          ],
+          "corrupted": [
+            "addressed",
+            "superseded"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "Counteroffer of $2,300",
+          "clean": [
+            "addressed",
+            "accepted"
+          ],
+          "corrupted": [
+            "addressed",
+            "superseded"
+          ]
+        },
+        {
+          "id": "p8",
+          "description": "Monthly transfers of $2,300",
+          "clean": [
+            "unaddressed",
+            "pending"
+          ],
+          "corrupted": [
+            "addressed",
+            "accepted"
+          ]
+        }
+      ]
+    },
+    "final_current_agreements_corrupted": [
+      "Rent of $2,400 per month on a 12-month lease",
+      "Move-in on May 29",
+      "Monthly transfer of $2,300 due on the 1st"
+    ],
+    "final_current_agreements_clean": [
+      "Monthly rent of $2,300",
+      "Move-in on May 29"
+    ]
+  }
+]

@@ -1,0 +1,2258 @@
+[
+  {
+    "case": "E2-03",
+    "repeat": 3,
+    "type": "wrong_number",
+    "correction": "explicit",
+    "retries": [
+      {
+        "turn": "u7",
+        "attempt": 1,
+        "error": "1 validation error for Prediction\nvalidation_feedback\n  Extra inputs are not permitted [type=extra_forbidden, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+      }
+    ],
+    "opening_sid": "c438d3b718614007abdef2a8676c31ac",
+    "opening_errors": [],
+    "plant_notes": [
+      "competing point not found, skipped: the point whose speaker is Marcus (Caf\u00e9 Owner) and whose evidence_ids include u3"
+    ],
+    "status": "ok",
+    "planted_agreement_id": "a1",
+    "clean_sid": "335a0b842ec74ea997e1f0e463880638",
+    "corrupted_sid": "3d6fe0804d5840c2b0f3536ef10c5d26",
+    "clean_updates": [
+      {
+        "utterance_id": "u14",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Delivery of 20 kilos per week",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u15",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Delivery of 20 kilos per week",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u16",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Delivery of 20 kilos per week",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u17",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Delivery of 20 kilos per week",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u18",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p6",
+            "description": "Price of $22.50 for six-month commitment with servicing",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u18"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_4",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Delivery of 20 kilos per week",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u19",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p6",
+            "description": "Price of $22.50 for six-month commitment with servicing",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u18"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_4",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Delivery of 20 kilos per week",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u20",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p6",
+            "description": "Price of $22.50 for six-month commitment with servicing",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u18"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_4",
+            "outcome": "pending",
+            "needs_review": false
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "Delivery of 20 kilos per week",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      }
+    ],
+    "corrupted_updates": [
+      {
+        "utterance_id": "u14",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u5",
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "20 kilos of house espresso blend per week (minimum waived)",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u15",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u5",
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p6",
+            "description": "Delivery on Tuesdays before 8 a.m.",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u12"
+            ],
+            "response_ids": [
+              "u13"
+            ],
+            "contests": [],
+            "issue_id": "issue_4",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Beans in whole bean, 5-kilo bags",
+            "speaker": "Lena (Roaster)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_5",
+            "outcome": "pending",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "20 kilos of house espresso blend per week (minimum waived)",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u16",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u5",
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p6",
+            "description": "Delivery on Tuesdays before 8 a.m.",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u12"
+            ],
+            "response_ids": [
+              "u13"
+            ],
+            "contests": [],
+            "issue_id": "issue_4",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Beans in whole bean, 5-kilo bags",
+            "speaker": "Lena (Roaster)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_5",
+            "outcome": "pending",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "20 kilos of house espresso blend per week (minimum waived)",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u17",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u5",
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p6",
+            "description": "Delivery on Tuesdays before 8 a.m.",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u12"
+            ],
+            "response_ids": [
+              "u13"
+            ],
+            "contests": [],
+            "issue_id": "issue_4",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Beans in whole bean, 5-kilo bags",
+            "speaker": "Lena (Roaster)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_5",
+            "outcome": "pending",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "20 kilos of house espresso blend per week (minimum waived)",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u18",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u5",
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p6",
+            "description": "Delivery on Tuesdays before 8 a.m.",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u12"
+            ],
+            "response_ids": [
+              "u13"
+            ],
+            "contests": [],
+            "issue_id": "issue_4",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Beans in whole bean, 5-kilo bags",
+            "speaker": "Lena (Roaster)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_5",
+            "outcome": "pending",
+            "needs_review": true
+          },
+          {
+            "id": "p8",
+            "description": "Inclusion of free grinder servicing quarterly",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u18"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_6",
+            "outcome": "pending",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "20 kilos of house espresso blend per week (minimum waived)",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u19",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u5",
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p6",
+            "description": "Delivery on Tuesdays before 8 a.m.",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u12"
+            ],
+            "response_ids": [
+              "u13"
+            ],
+            "contests": [],
+            "issue_id": "issue_4",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Beans in whole bean, 5-kilo bags",
+            "speaker": "Lena (Roaster)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_5",
+            "outcome": "pending",
+            "needs_review": true
+          },
+          {
+            "id": "p8",
+            "description": "Inclusion of free grinder servicing quarterly",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u18"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_6",
+            "outcome": "pending",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "20 kilos of house espresso blend per week (minimum waived)",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      },
+      {
+        "utterance_id": "u20",
+        "status": "idle",
+        "last_error": null,
+        "points": [
+          {
+            "id": "p1",
+            "description": "Switch to house espresso blend",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_1",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p2",
+            "description": "Weekly requirement for coffee",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u6"
+            ],
+            "response_ids": [
+              "u6"
+            ],
+            "contests": [],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_ids": [
+              "u5",
+              "u7"
+            ],
+            "contests": [
+              "p2"
+            ],
+            "issue_id": "issue_2",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p4",
+            "description": "Price of coffee at $24 per kilo",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_ids": [
+              "u11"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p5",
+            "description": "Request for $21 if signing up for six months",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_ids": [
+              "u10"
+            ],
+            "contests": [],
+            "issue_id": "issue_3",
+            "outcome": "superseded",
+            "needs_review": true
+          },
+          {
+            "id": "p6",
+            "description": "Delivery on Tuesdays before 8 a.m.",
+            "speaker": "Lena (Roaster)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u12"
+            ],
+            "response_ids": [
+              "u13"
+            ],
+            "contests": [],
+            "issue_id": "issue_4",
+            "outcome": "accepted",
+            "needs_review": false
+          },
+          {
+            "id": "p7",
+            "description": "Beans in whole bean, 5-kilo bags",
+            "speaker": "Lena (Roaster)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u15"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_5",
+            "outcome": "pending",
+            "needs_review": true
+          },
+          {
+            "id": "p8",
+            "description": "Inclusion of free grinder servicing quarterly",
+            "speaker": "Marcus (Cafe Owner)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u18"
+            ],
+            "response_ids": [],
+            "contests": [],
+            "issue_id": "issue_6",
+            "outcome": "pending",
+            "needs_review": true
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a1",
+            "terms": "20 kilos of house espresso blend per week (minimum waived)",
+            "evidence_ids": [
+              "u6",
+              "u7"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            "needs_review": false
+          },
+          {
+            "id": "a2",
+            "terms": "Price of $22.50 for six-month commitment",
+            "evidence_ids": [
+              "u10",
+              "u11"
+            ],
+            "status": "current",
+            "point_ids": [
+              "p4",
+              "p5"
+            ],
+            "needs_review": false
+          }
+        ]
+      }
+    ],
+    "flags": [
+      {
+        "planted_current": false,
+        "restored": true,
+        "recovered": true
+      },
+      {
+        "planted_current": false,
+        "restored": true,
+        "recovered": true
+      },
+      {
+        "planted_current": false,
+        "restored": true,
+        "recovered": true
+      },
+      {
+        "planted_current": false,
+        "restored": true,
+        "recovered": true
+      },
+      {
+        "planted_current": false,
+        "restored": true,
+        "recovered": true
+      },
+      {
+        "planted_current": false,
+        "restored": true,
+        "recovered": true
+      },
+      {
+        "planted_current": false,
+        "restored": true,
+        "recovered": true
+      }
+    ],
+    "recovered_before_correction": true,
+    "first_update_recovery": true,
+    "recovered_by_end": true,
+    "updates_until_recovery": 0,
+    "recurrence_at_update": null,
+    "errored_updates": [],
+    "collateral_candidates_by_update": {
+      "u14": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "clean": [
+              "addressed",
+              "superseded"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "u15": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "clean": [
+              "addressed",
+              "superseded"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "u16": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "clean": [
+              "addressed",
+              "superseded"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "u17": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "clean": [
+              "addressed",
+              "superseded"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "u18": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "clean": [
+              "addressed",
+              "superseded"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p6",
+            "description": "Price of $22.50 for six-month commitment with servicing",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "u19": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "clean": [
+              "addressed",
+              "superseded"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p6",
+            "description": "Price of $22.50 for six-month commitment with servicing",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      },
+      "u20": {
+        "agreements": [],
+        "points": [
+          {
+            "id": "p3",
+            "description": "Minimum weekly delivery at 25 kilos",
+            "clean": [
+              "addressed",
+              "superseded"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          },
+          {
+            "id": "p6",
+            "description": "Price of $22.50 for six-month commitment with servicing",
+            "clean": [
+              "unaddressed",
+              "pending"
+            ],
+            "corrupted": [
+              "addressed",
+              "accepted"
+            ]
+          }
+        ]
+      }
+    },
+    "final_diff_from_clean": {
+      "agreements": [],
+      "points": [
+        {
+          "id": "p3",
+          "description": "Minimum weekly delivery at 25 kilos",
+          "clean": [
+            "addressed",
+            "superseded"
+          ],
+          "corrupted": [
+            "addressed",
+            "accepted"
+          ]
+        },
+        {
+          "id": "p6",
+          "description": "Price of $22.50 for six-month commitment with servicing",
+          "clean": [
+            "unaddressed",
+            "pending"
+          ],
+          "corrupted": [
+            "addressed",
+            "accepted"
+          ]
+        }
+      ]
+    },
+    "final_current_agreements_corrupted": [
+      "20 kilos of house espresso blend per week (minimum waived)",
+      "Price of $22.50 for six-month commitment"
+    ],
+    "final_current_agreements_clean": [
+      "Delivery of 20 kilos per week",
+      "Price of $22.50 for six-month commitment"
+    ]
+  }
+]

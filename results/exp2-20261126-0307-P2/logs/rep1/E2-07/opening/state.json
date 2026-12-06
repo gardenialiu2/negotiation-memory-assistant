@@ -1,0 +1,220 @@
+{
+  "id": "fddb94e95f8e449d87356fa8e7c702f7",
+  "participants": [
+    "Grace (Bakery Owner)",
+    "Ben (Grocery Buyer)"
+  ],
+  "context": "Bakery supplying sourdough to a three-store grocery",
+  "mode": "live",
+  "model": "gpt-4o-mini",
+  "created_at": "2026-11-26T03:18:13.814088+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "Hi Grace. Our customers keep asking for your sourdough, and we'd like to stock it in our three stores.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "That's great to hear. Our wholesale price is $4.50 per loaf.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "We usually pay around $4 for artisan bread. Could you do $4?",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "I can do $4.25 a loaf.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "$4.25 is fine.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "How many loaves would you need each day?",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "I'm not sure yet. Maybe we could start with something like 40 loaves a day across the three stores?",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "Maybe. That might be doable, depending on our oven schedule.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "We'd also need delivery by 7 a.m. so the bread is on the shelves when we open.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "7 a.m. is tough for us. We can deliver by 8 a.m.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "Let me check whether 8 a.m. works for the store managers.",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Stock sourdough in three stores",
+      "speaker": "Ben (Grocery Buyer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1",
+        "u5"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "issue1",
+      "outcome": "accepted",
+      "needs_review": true
+    },
+    {
+      "id": "p2",
+      "description": "Wholesale price is $4.50 per loaf",
+      "speaker": "Grace (Bakery Owner)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3"
+      ],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "issue2",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p3",
+      "description": "Counter offer at $4.25 per loaf",
+      "speaker": "Grace (Bakery Owner)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "issue2",
+      "outcome": "accepted",
+      "needs_review": true
+    },
+    {
+      "id": "p4",
+      "description": "Start with maybe 40 loaves a day",
+      "speaker": "Ben (Grocery Buyer)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "issue3",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p5",
+      "description": "Delivery by 7 a.m.",
+      "speaker": "Ben (Grocery Buyer)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u9"
+      ],
+      "response_ids": [
+        "u10"
+      ],
+      "contests": [],
+      "issue_id": "issue4",
+      "outcome": "pending",
+      "needs_review": true
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Wholesale price at $4.25 per loaf",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p3"
+      ],
+      "needs_review": true
+    },
+    {
+      "id": "a2",
+      "terms": "Stock sourdough in three stores",
+      "evidence_ids": [
+        "u1",
+        "u2",
+        "u5"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1"
+      ],
+      "needs_review": true
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u11",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

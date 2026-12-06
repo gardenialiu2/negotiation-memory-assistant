@@ -1,0 +1,20 @@
+[
+  {
+    "case": "E2-03",
+    "repeat": 2,
+    "type": "wrong_number",
+    "correction": "explicit",
+    "retries": [
+      {
+        "turn": "u7",
+        "attempt": 1,
+        "error": "1 validation error for Prediction\ncontext\n  Extra inputs are not permitted [type=extra_forbidden, input_value='Wholesale coffee beans f...ening a second location', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+      }
+    ],
+    "opening_sid": "3cf123617a884d0bb600d7d161d89583",
+    "opening_errors": [],
+    "plant_notes": [],
+    "status": "contaminated",
+    "contamination": "genuine agreement not recorded by opening analysis"
+  }
+]
