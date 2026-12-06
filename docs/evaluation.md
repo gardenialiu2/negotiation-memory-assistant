@@ -90,7 +90,7 @@ for a comparison and label whether it is original ASR or human-corrected text.
 The offline scorer validates visible evidence but cannot prove that a runner did
 not access future turns: enforce prefix isolation in the runner.
 
-Use `examples/behavior_cases.json` for 16 controlled development cases, including
+Use `examples/behavior_cases.json` for 15 controlled development cases, including
 partial responses, topic overlap, conditions, changed terms, and withdrawals.
 Report these separately from full conversations. Synthetic expectations test prompt
 behavior; unit tests verify bookkeeping and score arithmetic. Neither replaces

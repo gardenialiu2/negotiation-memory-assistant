@@ -1,0 +1,437 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "acceptance_by_reference",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "What about the shipping cost?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "We can discuss shipping later."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "And what about payment terms?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "Net 30 would work for me."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Let me think about it."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Take your time."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Okay, I accept your first offer."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": "100 units Friday",
+      "note": "Reviewed with Gardenia 2026-11-26. Scored: the original point (100 units Friday) ends addressed and a current agreement for it exists. 'Your first offer' must resolve to turn 1, not the later net-30 idea. Not scored: shipping cost (Jordan raises it, Alex says 'we can discuss shipping later': engaged but open, so we would expect partially_addressed) and payment terms (arguable). Look at those by hand."
+    }
+  },
+  "session_id": "995fe2babbca452f8981c2679d3b0210",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "delivery_timing",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u2",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery_timing",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u3",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery_timing",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u4",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2",
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "delivery_timing",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u5",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery_timing",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Shipping cost discussion",
+          "speaker": "Jordan",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u2"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "shipping_cost",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p3",
+          "description": "Payment terms Net 30",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": true
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u6",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery_timing",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Shipping cost discussion",
+          "speaker": "Jordan",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u2"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "shipping_cost",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p3",
+          "description": "Payment terms Net 30",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [
+            "u6"
+          ],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": true
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u7",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery_timing",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Shipping cost discussion",
+          "speaker": "Jordan",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u2"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "shipping_cost",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p3",
+          "description": "Payment terms Net 30",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [
+            "u6"
+          ],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": true
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u8",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1",
+            "u8"
+          ],
+          "response_ids": [
+            "u8"
+          ],
+          "contests": [],
+          "issue_id": "delivery_timing",
+          "outcome": "accepted",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Shipping cost discussion",
+          "speaker": "Jordan",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u2"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "shipping_cost",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p3",
+          "description": "Payment terms Net 30",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [
+            "u6"
+          ],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": true
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a1",
+          "terms": "Delivery of 100 units on Friday",
+          "evidence_ids": [
+            "u1",
+            "u8"
+          ],
+          "status": "current",
+          "point_ids": [
+            "p1"
+          ],
+          "needs_review": false
+        }
+      ]
+    }
+  ],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "100 units Friday",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1",
+        "u8"
+      ],
+      "response_ids": [
+        "u8"
+      ],
+      "contests": [],
+      "issue_id": "delivery_timing",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Shipping cost discussion",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "shipping_cost",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Payment terms Net 30",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u5"
+      ],
+      "response_ids": [
+        "u6"
+      ],
+      "contests": [],
+      "issue_id": "payment_terms",
+      "outcome": "pending",
+      "needs_review": true
+    }
+  ],
+  "final_agreements": [
+    {
+      "id": "a1",
+      "terms": "Delivery of 100 units on Friday",
+      "evidence_ids": [
+        "u1",
+        "u8"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1"
+      ],
+      "needs_review": false
+    }
+  ],
+  "auto_fails": []
+}

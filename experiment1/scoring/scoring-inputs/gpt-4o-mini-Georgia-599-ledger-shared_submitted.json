@@ -1,0 +1,397 @@
+{
+  "conversation_id": "casino-599",
+  "run_id": "gpt-4o-mini/ledger",
+  "model": "gpt-4o-mini",
+  "arm": "ledger",
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Will you give me 2 packages of food and i give you 1 package of water?"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "Hello! I can give you 2 packages of food of you give me 3 packages of water"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "Let me give you 2 packages of water for 3 packages of food."
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "well, food is more valuable for me. what is your preference?"
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "Looks like we both have a high value for food. I will give you 3 packages of water and you give me 3 packages of food."
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "What is your least preference?"
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "My least preference is water."
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "I prefer water than firewood since we like cold and won't probably need it much"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "Ok, let me then give you 2 packages of firewood and 2 packages of water and you give me 2 packages of food. What about that?"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "So I get 1 food, 2 water and 2 firewood?"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "What is your take?"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "And you will get 2 food, 1 water and 1 firewood? I think it is a great deal since food is hard to find in the camp site. I don't think you want to go hunting🙂"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "🙂🙂 Sure, seems like we have a deal?"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "sounds good, my friend"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p-e9c6c97f",
+          "speaker": "Participant 1",
+          "description": "Asks for 2 food in exchange for 1 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-3abf0506",
+          "description": "Can give 2 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-8c392666",
+          "description": "Can give 3 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p-e9c6c97f",
+          "speaker": "Participant 1",
+          "description": "Asks for 2 food in exchange for 1 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-3abf0506",
+          "description": "Can give 2 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-8c392666",
+          "description": "Can give 3 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-6cb20037",
+          "speaker": "Participant 1",
+          "description": "Least prefers water",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-d87bc11d",
+          "speaker": "Participant 2",
+          "description": "Prefers water more than firewood ",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "response_evidence_ids": [
+            "u9"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "predictions": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p1",
+          "description": "2 packages of food for 1 package of water",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "contests": [],
+          "issue_id": "exchange_food_water",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u2"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "2 packages of food for 3 packages of water",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u2"
+          ],
+          "contests": [
+            "p1"
+          ],
+          "issue_id": "exchange_food_water",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u3"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "Preference for food value",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "exchange_food_water",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p4",
+          "description": "3 packages of water for 3 packages of food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "exchange_food_water",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": []
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p1",
+          "description": "2 packages of food for 1 package of water",
+          "speaker": "Participant 1",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "contests": [],
+          "issue_id": "exchange_food_water",
+          "outcome": "accepted",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u2"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "2 packages of food for 3 packages of water",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u2"
+          ],
+          "contests": [
+            "p1"
+          ],
+          "issue_id": "exchange_food_water",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u3"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "Preference for food value",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "exchange_food_water",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p4",
+          "description": "3 packages of water for 3 packages of food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "exchange_food_water",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p5",
+          "description": "2 packages of firewood and 2 packages of water for 2 packages of food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "contests": [],
+          "issue_id": "exchange_food_water",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": []
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "matches": [
+    {
+      "checkpoint_id": "turn-5",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-e9c6c97f",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-8c392666",
+          "prediction_id": "p4",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-e9c6c97f",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-8c392666",
+          "prediction_id": "p4",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "reference_annotator": "Georgia",
+  "scope": "shared_submitted",
+  "provisional": true,
+  "human_approved": false,
+  "matching_note": "reviewed means explicit AI inspection only; identity and statuses visible; raw original references remain unchanged"
+}

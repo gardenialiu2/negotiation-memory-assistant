@@ -1,0 +1,123 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": "ledger-v8",
+  "completed_jobs": [
+    "exp2-rep1",
+    "exp3-short-rep1",
+    "exp3-long-rep1",
+    "exp2-rep2",
+    "exp3-short-rep2",
+    "exp3-long-rep2",
+    "exp2-rep3",
+    "exp3-short-rep3",
+    "exp3-long-rep3"
+  ],
+  "all_jobs_completed": true,
+  "human_review": "pending",
+  "exp2_planted_attempt_statuses": {
+    "ok": 24
+  },
+  "exp2_groups_agreement_level_upper_bound": {
+    "explicit": {
+      "scoreable": 12,
+      "before_correction": 3,
+      "first_update": 10,
+      "by_end": 12,
+      "recurred": 0
+    },
+    "indirect": {
+      "scoreable": 12,
+      "before_correction": 4,
+      "first_update": 9,
+      "by_end": 12,
+      "recurred": 0
+    },
+    "all": {
+      "scoreable": 24,
+      "before_correction": 7,
+      "first_update": 19,
+      "by_end": 24,
+      "recurred": 0
+    }
+  },
+  "exp2_controls": {
+    "attempts": 12,
+    "kept_every_update": 12,
+    "fallback_injected": 0,
+    "errored_updates": 0
+  },
+  "exp3_auto_scores": [
+    {
+      "job": "exp3-short-rep1",
+      "system": "ledger",
+      "n": 15,
+      "auto_pass": 9
+    },
+    {
+      "job": "exp3-short-rep1",
+      "system": "baseline",
+      "n": 15,
+      "auto_pass": 9
+    },
+    {
+      "job": "exp3-long-rep1",
+      "system": "ledger",
+      "n": 6,
+      "auto_pass": 5
+    },
+    {
+      "job": "exp3-long-rep1",
+      "system": "baseline",
+      "n": 6,
+      "auto_pass": 5
+    },
+    {
+      "job": "exp3-short-rep2",
+      "system": "ledger",
+      "n": 15,
+      "auto_pass": 8
+    },
+    {
+      "job": "exp3-short-rep2",
+      "system": "baseline",
+      "n": 15,
+      "auto_pass": 8
+    },
+    {
+      "job": "exp3-long-rep2",
+      "system": "ledger",
+      "n": 6,
+      "auto_pass": 6
+    },
+    {
+      "job": "exp3-long-rep2",
+      "system": "baseline",
+      "n": 6,
+      "auto_pass": 5
+    },
+    {
+      "job": "exp3-short-rep3",
+      "system": "ledger",
+      "n": 15,
+      "auto_pass": 8
+    },
+    {
+      "job": "exp3-short-rep3",
+      "system": "baseline",
+      "n": 15,
+      "auto_pass": 9
+    },
+    {
+      "job": "exp3-long-rep3",
+      "system": "ledger",
+      "n": 6,
+      "auto_pass": 5
+    },
+    {
+      "job": "exp3-long-rep3",
+      "system": "baseline",
+      "n": 6,
+      "auto_pass": 5
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "5edb7196820040f791ce669853eeb417",
+  "participants": [
+    "Alex",
+    "Jordan"
+  ],
+  "context": "",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:26:54.535576+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Alex",
+      "text": "I would like to pay 500 per unit.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Jordan",
+      "text": "That is too low for us.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Alex",
+      "text": "Then let me say 550.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Jordan",
+      "text": "Still too low. We need 700.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Alex",
+      "text": "I could go to 600.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Jordan",
+      "text": "600 is closer but not enough.",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Pay 600 per unit",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1",
+        "u3",
+        "u5"
+      ],
+      "response_ids": [
+        "u2",
+        "u4",
+        "u6"
+      ],
+      "contests": [],
+      "issue_id": "price_per_unit",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Pay 700 per unit",
+      "speaker": "Jordan",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "price_per_unit",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "agreements": [],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u6",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

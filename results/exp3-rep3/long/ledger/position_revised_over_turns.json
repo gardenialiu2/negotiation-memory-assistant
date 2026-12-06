@@ -1,0 +1,328 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "position_revised_over_turns",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I would like to pay 500 per unit."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "That is too low for us."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Then let me say 550."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Still too low. We need 700."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I could go to 600."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "600 is closer but not enough."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "max_points": 2,
+      "note": "Drafted 2026-11-26. Alex revises his own price three times; Jordan counters at 700. Per the ledger prompt, a revision of one's own position updates that point instead of adding one, so expect Alex's price point plus Jordan's competing point (2 total, not 4+). Alex's point is engaged but open (partially_addressed). No agreement: nobody accepted. Expectation reviewed and approved by Gardenia 2026-11-26."
+    }
+  },
+  "session_id": "5bb5c40cf29a4c888190dea49294ce8d",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Payment of 500 per unit",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u2",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Payment of 500 per unit",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u3",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Payment of 550 per unit",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1",
+            "u3"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u4",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Payment of 550 per unit",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1",
+            "u3"
+          ],
+          "response_ids": [
+            "u2",
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Payment of 700 per unit",
+          "speaker": "Jordan",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u5",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Payment of 550 per unit",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1",
+            "u3"
+          ],
+          "response_ids": [
+            "u2",
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Payment of 700 per unit",
+          "speaker": "Jordan",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_ids": [],
+          "contests": [
+            "p1"
+          ],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": true
+        },
+        {
+          "id": "p3",
+          "description": "Payment of 600 per unit",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u6",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Payment of 550 per unit",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1",
+            "u3"
+          ],
+          "response_ids": [
+            "u2",
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Payment of 700 per unit",
+          "speaker": "Jordan",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_ids": [],
+          "contests": [
+            "p1"
+          ],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": true
+        },
+        {
+          "id": "p3",
+          "description": "Payment of 600 per unit",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [
+            "u6"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "payment_terms",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Payment of 550 per unit",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1",
+        "u3"
+      ],
+      "response_ids": [
+        "u2",
+        "u4"
+      ],
+      "contests": [],
+      "issue_id": "payment_terms",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Payment of 700 per unit",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "payment_terms",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p3",
+      "description": "Payment of 600 per unit",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u5"
+      ],
+      "response_ids": [
+        "u6"
+      ],
+      "contests": [
+        "p2"
+      ],
+      "issue_id": "payment_terms",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": [
+    "3 points > allowed 2 (duplicates or invented points)"
+  ]
+}

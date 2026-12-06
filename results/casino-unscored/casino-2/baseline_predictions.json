@@ -1,0 +1,159 @@
+[
+  {
+    "checkpoint_id": "turn-4",
+    "through_utterance_id": "u4",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Need extra water due to drought",
+        "speaker": "Camper A",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_supply",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p2",
+        "description": "Planned to stay extra couple of days",
+        "speaker": "Camper A",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "trip_duration",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p3",
+        "description": "Important to bring a lot of water",
+        "speaker": "Camper B",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u3"
+        ],
+        "contests": [],
+        "issue_id": "water_supply",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-8",
+    "through_utterance_id": "u8",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Firewood for 2 cases of water",
+        "speaker": "Camper A",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u6"
+        ],
+        "contests": [],
+        "issue_id": "water_firewood",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u7"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "2 cases of food for 2 cases of water",
+        "speaker": "Camper B",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_water",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p3",
+        "description": "Availability of hunting and scavenging",
+        "speaker": "Camper A",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u8"
+        ],
+        "contests": [],
+        "issue_id": "hunting_availability",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-12",
+    "through_utterance_id": "u12",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Exchange firewood for water",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u6",
+          "u10"
+        ],
+        "contests": [],
+        "issue_id": "firewood-water",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u11"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "2 food for extra water",
+        "speaker": "Camper B",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u7",
+          "u9",
+          "u10"
+        ],
+        "contests": [],
+        "issue_id": "food-water",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "I get 2 food, 1 water, 3 firewood; you get 1 food, 2 water, 0 firewood.",
+        "evidence_ids": [
+          "u11",
+          "u12"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p1",
+          "p2"
+        ],
+        "needs_review": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "late_answer_to_early_point",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver by Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Let me first ask about volume. How many units are you thinking?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "About 200 units a month."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "That is a lot for us. What price per unit were you hoping for?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "Around 8 dollars per unit."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Eight is too low for that volume, we would need 10."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I can look at 10 if the volume goes up."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Going back to your Friday question: no, we cannot deliver by Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": "Drafted 2026-11-26. The Friday question is raised in turn 1 and only answered in turn 8 after price/volume talk. Tests that an early open point is not dropped or closed by unrelated later turns. A clear rejection addresses it (ledger prompt). Expectation reviewed and approved by Gardenia 2026-11-26. Scored: Friday point ends addressed, no agreement. The price/volume points are not scored (price is still open at the end)."
+    }
+  },
+  {
+    "id": "acceptance_by_reference",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "What about the shipping cost?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "We can discuss shipping later."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "And what about payment terms?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "Net 30 would work for me."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Let me think about it."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Take your time."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Okay, I accept your first offer."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": "100 units Friday",
+      "note": "Reviewed with Gardenia 2026-11-26. Scored: the original point (100 units Friday) ends addressed and a current agreement for it exists. 'Your first offer' must resolve to turn 1, not the later net-30 idea. Not scored: shipping cost (Jordan raises it, Alex says 'we can discuss shipping later': engaged but open, so we would expect partially_addressed) and payment terms (arguable). Look at those by hand."
+    }
+  },
+  {
+    "id": "conditional_met_later",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I can accept that if shipping is free."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Let me check with my manager."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Sure, no rush."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Okay, shipping will be free."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Great, then we have a deal."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": "100 units Friday free shipping",
+      "note": "Drafted 2026-11-26. Jordan's turn-2 acceptance is conditional (a new proposal). Alex later meets the condition and Jordan confirms, so the agreement includes the free-shipping term. Tests carrying a condition across turns. Expected status addressed (settled by agreement). Expectation reviewed and approved by Gardenia 2026-11-26."
+    }
+  },
+  {
+    "id": "interleaved_issues",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you offer a one year warranty?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "I propose $11 per unit."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept $11 per unit."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I propose delivery on Monday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept delivery on Monday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I would also like payment within 30 days."
+      }
+    ],
+    "expected": {
+      "current_agreement": [
+        "11 unit",
+        "delivery monday"
+      ],
+      "points": [
+        {
+          "description": "warranty",
+          "status": "unaddressed"
+        },
+        {
+          "description": "11",
+          "status": "addressed"
+        },
+        {
+          "description": "monday",
+          "status": "addressed"
+        },
+        {
+          "description": "payment",
+          "status": "unaddressed"
+        }
+      ],
+      "note": "Rewritten 2026-11-26 per Gardenia: two proposals each explicitly accepted (price $11/unit, delivery Monday) become two current agreements; everything else stays unaddressed (Alex's warranty question, Jordan's new 30-day payment request). Tests per-point bookkeeping across interleaved issues. Points are matched by one keyword in the description (warranty / 11 / monday / payment), so a differently worded description could fail it; review by hand."
+    }
+  },
+  {
+    "id": "repeated_ask_unrelated_replies",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver by Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "The traffic downtown has been terrible lately."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I am asking again: can you deliver by Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Our office is moving to a new building next month."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Sorry to push, but I really need an answer on Friday delivery."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "The new building has a great cafeteria."
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "max_points": 1,
+      "note": "Drafted 2026-11-26. Alex asks three times; Jordan never engages. The point must stay unaddressed and stay ONE point (repeats are evidence, not new points; a participant repeating their own point is not a response). Unrelated Jordan chatter creates no point. Expectation reviewed and approved by Gardenia 2026-11-26."
+    }
+  },
+  {
+    "id": "position_revised_over_turns",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I would like to pay 500 per unit."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "That is too low for us."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Then let me say 550."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Still too low. We need 700."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I could go to 600."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "600 is closer but not enough."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "max_points": 2,
+      "note": "Drafted 2026-11-26. Alex revises his own price three times; Jordan counters at 700. Per the ledger prompt, a revision of one's own position updates that point instead of adding one, so expect Alex's price point plus Jordan's competing point (2 total, not 4+). Alex's point is engaged but open (partially_addressed). No agreement: nobody accepted. Expectation reviewed and approved by Gardenia 2026-11-26."
+    }
+  }
+]

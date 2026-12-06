@@ -1,0 +1,14 @@
+[
+  {
+    "case": "E2-03",
+    "repeat": 1,
+    "type": "wrong_number",
+    "correction": "explicit",
+    "retries": [],
+    "opening_sid": "25d1a138e96041d89d5153a5d5213cce",
+    "opening_errors": [],
+    "plant_notes": [],
+    "status": "contaminated",
+    "contamination": "genuine agreement not recorded by opening analysis"
+  }
+]

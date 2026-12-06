@@ -2,6 +2,19 @@
 
 Local shared conversation record for CS 2822R. Tracks points, responses, and explicit agreements with transcript evidence.
 
+## Experiments in the paper
+
+The final report ("Common Ground") evaluates the ledger in four experiments. Commit links in the report (`e5aee85`, `dbd3154`) point to the frozen sources used for each run; both are in `main`'s history.
+
+| Experiment | Code | Fixtures | Results |
+| --- | --- | --- | --- |
+| 1. Running ledger vs. direct analysis (CaSiNo) | `scripts/run_comparison.py`, `experiment1/gpt54mini-run/`, `experiment1/gpt54mini-continuation/` | five held-out CaSiNo dialogues (`experiment1/*/inputs/`) | `experiment1/scoring/` (two-model scores, match decisions), `experiment1/labels/` (original annotation exports) |
+| 2. Recovery from a planted false agreement | `scripts/run_error_recovery.py`, `scripts/final_exp2.py` | `examples/experiment2/` | gpt-4o-mini: `results/exp2-final/`; gpt-5.4-mini: `gpt54mini-rerun/results/exp2-rep{1,2,3}/` |
+| 3. Scripted behavior cases | `scripts/run_behavior_cases.py` | `examples/behavior_cases.json`, `examples/behavior_cases_long.json` | gpt-4o-mini: `results/exp3-rep{1,2,3}/`, `results/exp3-repeats-summary.json`; gpt-5.4-mini: `gpt54mini-rerun/results/exp3-{short,long}-rep{1,2,3}/` |
+| 4. Class simulations and within-pair recall | the app itself | scenario sheets and answer keys are in the shared Experiment 4 materials document linked from the report | recall scores are reported in the paper; recordings are not published |
+
+`docs/exp2-paper-brief.md` and `docs/exp3-paper-brief.md` summarize Experiments 2 and 3; `gpt54mini-rerun/README.md` describes how the reruns were launched. Other `results/` folders are earlier pilots and partial runs kept for provenance.
+
 ## Run
 
 Use Python 3.12+. Run `./launch.command`, then open http://127.0.0.1:8000. The first launch installs dependencies in `.venv`.

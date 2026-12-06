@@ -1,0 +1,665 @@
+{
+  "provisional": true,
+  "human_approved": false,
+  "coverage": [
+    {
+      "reference": "Georgia",
+      "case": "350",
+      "complete": true,
+      "submitted": 3,
+      "draft_present": false,
+      "points": 15,
+      "agreements": 1
+    },
+    {
+      "reference": "Gloria",
+      "case": "350",
+      "complete": true,
+      "submitted": 3,
+      "draft_present": false,
+      "points": 6,
+      "agreements": 2
+    },
+    {
+      "reference": "Georgia",
+      "case": "878",
+      "complete": true,
+      "submitted": 3,
+      "draft_present": false,
+      "points": 13,
+      "agreements": 0
+    },
+    {
+      "reference": "Gloria",
+      "case": "878",
+      "complete": true,
+      "submitted": 3,
+      "draft_present": false,
+      "points": 8,
+      "agreements": 1
+    },
+    {
+      "reference": "Georgia",
+      "case": "580",
+      "complete": true,
+      "submitted": 3,
+      "draft_present": false,
+      "points": 12,
+      "agreements": 1
+    },
+    {
+      "reference": "Gloria",
+      "case": "580",
+      "complete": true,
+      "submitted": 3,
+      "draft_present": false,
+      "points": 13,
+      "agreements": 4
+    },
+    {
+      "reference": "Georgia",
+      "case": "599",
+      "complete": false,
+      "submitted": 2,
+      "draft_present": true,
+      "points": 8,
+      "agreements": 0
+    },
+    {
+      "reference": "Gloria",
+      "case": "599",
+      "complete": true,
+      "submitted": 3,
+      "draft_present": false,
+      "points": 11,
+      "agreements": 1
+    },
+    {
+      "reference": "Georgia",
+      "case": "814",
+      "complete": true,
+      "submitted": 3,
+      "draft_present": false,
+      "points": 7,
+      "agreements": 1
+    },
+    {
+      "reference": "Gloria",
+      "case": "814",
+      "complete": true,
+      "submitted": 3,
+      "draft_present": false,
+      "points": 10,
+      "agreements": 1
+    }
+  ],
+  "rows": [
+    {
+      "scope": "shared_submitted",
+      "reference": "Georgia",
+      "arm": "ledger",
+      "checkpoints": 14,
+      "metrics": {
+        "point_precision": {
+          "numerator": 37,
+          "denominator": 58,
+          "value": 0.6379310344827587
+        },
+        "point_recall": {
+          "numerator": 37,
+          "denominator": 55,
+          "value": 0.6727272727272727
+        },
+        "response_status_accuracy": {
+          "numerator": 14,
+          "denominator": 37,
+          "value": 0.3783783783783784
+        },
+        "false_closure_rate": {
+          "numerator": 14,
+          "denominator": 37,
+          "value": 0.3783783783783784
+        },
+        "response_link_accuracy": {
+          "numerator": 21,
+          "denominator": 26,
+          "value": 0.8076923076923077
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "shared_submitted",
+      "reference": "Georgia",
+      "arm": "baseline",
+      "checkpoints": 14,
+      "metrics": {
+        "point_precision": {
+          "numerator": 33,
+          "denominator": 50,
+          "value": 0.66
+        },
+        "point_recall": {
+          "numerator": 33,
+          "denominator": 55,
+          "value": 0.6
+        },
+        "response_status_accuracy": {
+          "numerator": 20,
+          "denominator": 33,
+          "value": 0.6060606060606061
+        },
+        "false_closure_rate": {
+          "numerator": 4,
+          "denominator": 32,
+          "value": 0.125
+        },
+        "response_link_accuracy": {
+          "numerator": 17,
+          "denominator": 23,
+          "value": 0.7391304347826086
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "shared_submitted",
+      "reference": "Gloria",
+      "arm": "ledger",
+      "checkpoints": 14,
+      "metrics": {
+        "point_precision": {
+          "numerator": 21,
+          "denominator": 58,
+          "value": 0.3620689655172414
+        },
+        "point_recall": {
+          "numerator": 21,
+          "denominator": 43,
+          "value": 0.4883720930232558
+        },
+        "response_status_accuracy": {
+          "numerator": 12,
+          "denominator": 21,
+          "value": 0.5714285714285714
+        },
+        "false_closure_rate": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "response_link_accuracy": {
+          "numerator": 13,
+          "denominator": 20,
+          "value": 0.65
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "shared_submitted",
+      "reference": "Gloria",
+      "arm": "baseline",
+      "checkpoints": 14,
+      "metrics": {
+        "point_precision": {
+          "numerator": 19,
+          "denominator": 50,
+          "value": 0.38
+        },
+        "point_recall": {
+          "numerator": 19,
+          "denominator": 43,
+          "value": 0.4418604651162791
+        },
+        "response_status_accuracy": {
+          "numerator": 4,
+          "denominator": 19,
+          "value": 0.21052631578947367
+        },
+        "false_closure_rate": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "response_link_accuracy": {
+          "numerator": 11,
+          "denominator": 18,
+          "value": 0.6111111111111112
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "all_submitted",
+      "reference": "Georgia",
+      "arm": "ledger",
+      "checkpoints": 14,
+      "metrics": {
+        "point_precision": {
+          "numerator": 37,
+          "denominator": 58,
+          "value": 0.6379310344827587
+        },
+        "point_recall": {
+          "numerator": 37,
+          "denominator": 55,
+          "value": 0.6727272727272727
+        },
+        "response_status_accuracy": {
+          "numerator": 14,
+          "denominator": 37,
+          "value": 0.3783783783783784
+        },
+        "false_closure_rate": {
+          "numerator": 14,
+          "denominator": 37,
+          "value": 0.3783783783783784
+        },
+        "response_link_accuracy": {
+          "numerator": 21,
+          "denominator": 26,
+          "value": 0.8076923076923077
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "all_submitted",
+      "reference": "Georgia",
+      "arm": "baseline",
+      "checkpoints": 14,
+      "metrics": {
+        "point_precision": {
+          "numerator": 33,
+          "denominator": 50,
+          "value": 0.66
+        },
+        "point_recall": {
+          "numerator": 33,
+          "denominator": 55,
+          "value": 0.6
+        },
+        "response_status_accuracy": {
+          "numerator": 20,
+          "denominator": 33,
+          "value": 0.6060606060606061
+        },
+        "false_closure_rate": {
+          "numerator": 4,
+          "denominator": 32,
+          "value": 0.125
+        },
+        "response_link_accuracy": {
+          "numerator": 17,
+          "denominator": 23,
+          "value": 0.7391304347826086
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "all_submitted",
+      "reference": "Gloria",
+      "arm": "ledger",
+      "checkpoints": 15,
+      "metrics": {
+        "point_precision": {
+          "numerator": 22,
+          "denominator": 63,
+          "value": 0.3492063492063492
+        },
+        "point_recall": {
+          "numerator": 22,
+          "denominator": 48,
+          "value": 0.4583333333333333
+        },
+        "response_status_accuracy": {
+          "numerator": 13,
+          "denominator": 22,
+          "value": 0.5909090909090909
+        },
+        "false_closure_rate": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "response_link_accuracy": {
+          "numerator": 14,
+          "denominator": 21,
+          "value": 0.6666666666666666
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "all_submitted",
+      "reference": "Gloria",
+      "arm": "baseline",
+      "checkpoints": 15,
+      "metrics": {
+        "point_precision": {
+          "numerator": 20,
+          "denominator": 54,
+          "value": 0.37037037037037035
+        },
+        "point_recall": {
+          "numerator": 20,
+          "denominator": 48,
+          "value": 0.4166666666666667
+        },
+        "response_status_accuracy": {
+          "numerator": 5,
+          "denominator": 20,
+          "value": 0.25
+        },
+        "false_closure_rate": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "response_link_accuracy": {
+          "numerator": 12,
+          "denominator": 19,
+          "value": 0.631578947368421
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "include_unsubmitted_draft_sensitivity",
+      "reference": "Georgia",
+      "arm": "ledger",
+      "checkpoints": 15,
+      "metrics": {
+        "point_precision": {
+          "numerator": 39,
+          "denominator": 63,
+          "value": 0.6190476190476191
+        },
+        "point_recall": {
+          "numerator": 39,
+          "denominator": 60,
+          "value": 0.65
+        },
+        "response_status_accuracy": {
+          "numerator": 14,
+          "denominator": 39,
+          "value": 0.358974358974359
+        },
+        "false_closure_rate": {
+          "numerator": 16,
+          "denominator": 39,
+          "value": 0.41025641025641024
+        },
+        "response_link_accuracy": {
+          "numerator": 21,
+          "denominator": 27,
+          "value": 0.7777777777777778
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "include_unsubmitted_draft_sensitivity",
+      "reference": "Georgia",
+      "arm": "baseline",
+      "checkpoints": 15,
+      "metrics": {
+        "point_precision": {
+          "numerator": 35,
+          "denominator": 54,
+          "value": 0.6481481481481481
+        },
+        "point_recall": {
+          "numerator": 35,
+          "denominator": 60,
+          "value": 0.5833333333333334
+        },
+        "response_status_accuracy": {
+          "numerator": 21,
+          "denominator": 35,
+          "value": 0.6
+        },
+        "false_closure_rate": {
+          "numerator": 4,
+          "denominator": 34,
+          "value": 0.11764705882352941
+        },
+        "response_link_accuracy": {
+          "numerator": 18,
+          "denominator": 24,
+          "value": 0.75
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "include_unsubmitted_draft_sensitivity",
+      "reference": "Gloria",
+      "arm": "ledger",
+      "checkpoints": 15,
+      "metrics": {
+        "point_precision": {
+          "numerator": 22,
+          "denominator": 63,
+          "value": 0.3492063492063492
+        },
+        "point_recall": {
+          "numerator": 22,
+          "denominator": 48,
+          "value": 0.4583333333333333
+        },
+        "response_status_accuracy": {
+          "numerator": 13,
+          "denominator": 22,
+          "value": 0.5909090909090909
+        },
+        "false_closure_rate": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "response_link_accuracy": {
+          "numerator": 14,
+          "denominator": 21,
+          "value": 0.6666666666666666
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "scope": "include_unsubmitted_draft_sensitivity",
+      "reference": "Gloria",
+      "arm": "baseline",
+      "checkpoints": 15,
+      "metrics": {
+        "point_precision": {
+          "numerator": 20,
+          "denominator": 54,
+          "value": 0.37037037037037035
+        },
+        "point_recall": {
+          "numerator": 20,
+          "denominator": 48,
+          "value": 0.4166666666666667
+        },
+        "response_status_accuracy": {
+          "numerator": 5,
+          "denominator": 20,
+          "value": 0.25
+        },
+        "false_closure_rate": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "response_link_accuracy": {
+          "numerator": 12,
+          "denominator": 19,
+          "value": 0.631578947368421
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        }
+      }
+    }
+  ],
+  "flags": [
+    {
+      "case": "350",
+      "issue": "One package in Georgia versus two agreements in Gloria. Neither arm records a current final agreement; do not count addressed points as agreements."
+    },
+    {
+      "case": "350",
+      "issue": "The running ledger splits the T6 package into two points. Only its part describing the allocation offered to Participant 1 is matched to Georgia’s corresponding entry; the duplicate/partial package is not an additional true positive."
+    },
+    {
+      "case": "878",
+      "issue": "Running p2 says “Offer 2 waters for 1”, which does not preserve the conditional T3 offer of one water with a choice of two remaining items; it is left unmatched. This is an ambiguous candidate for human review."
+    },
+    {
+      "case": "878",
+      "issue": "At final baseline p2 cites both T3 and T7 but only partially describes the T7 package; it is matched conservatively to the explicit T7 offer, while its T4 response precedes that offer and fails response-link review."
+    },
+    {
+      "case": "580",
+      "issue": "Gloria’s merged food point at the later prefixes is matched to the latest all-three-food demand rather than the model’s older separate food-priority entry. Extra model entries remain unmatched."
+    },
+    {
+      "case": "580",
+      "issue": "The ledger’s “Need for firewood” by Participant 2 at T10 is not matched to Gloria’s question about how much firewood Participant 1 needs. The person whose need is asserted differs."
+    },
+    {
+      "case": "599",
+      "issue": "Gloria merges several offers. At CP1 the latest three-water/three-food offer is matched; at CP2/3 the T9 two-food/two-water/two-firewood offer is matched. Older model proposals cannot all count as matches to one merged reference point."
+    },
+    {
+      "case": "599",
+      "issue": "The ledger’s food-value point is only part of Gloria’s combined food-value plus preference-question label and is left unmatched. This composite boundary requires human review."
+    },
+    {
+      "case": "814",
+      "issue": "When the ledger combines Georgia’s T4 and T6 requests, one-to-one matching selects the latest T6 revision; the older separate label is unmatched. These labels have the same status, so this tie does not select a better status score."
+    },
+    {
+      "case": "814",
+      "issue": "At CP2 the baseline’s T4 food-for-wood/water point does not state or cite the material T6 quantities in Gloria’s merged revised request; it is left unmatched in the primary match set."
+    },
+    {
+      "case": "814",
+      "issue": "The ledger’s food-need response cites T6 before the T7 food-retention concern was raised, so response-link review fails despite the structurally permitted earlier T5 origin."
+    },
+    {
+      "case": "814",
+      "issue": "Predicted agreement “2 food, 1 water, and 1 firewood for 2 wood and 2 water” omits Participant 1’s one food and does not specify the complete correct allocation. Baseline “2 food for 1 water and 1 firewood” also differs from the final package."
+    }
+  ],
+  "limits": "AI semantic matches, raw separate annotator references, not reconciled gold. No GPT-5.4-mini held-out predictions were available. Shared checkpoints are correlated within five conversations; no significance tests."
+}

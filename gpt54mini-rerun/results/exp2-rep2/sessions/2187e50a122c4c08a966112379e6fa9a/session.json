@@ -1,0 +1,11 @@
+{
+  "id": "2187e50a122c4c08a966112379e6fa9a",
+  "participants": [
+    "Carlos (Landscaper)",
+    "Elena (Property Manager)"
+  ],
+  "context": "Seasonal landscaping contract for an apartment complex",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T22:01:16.485599+00:00"
+}

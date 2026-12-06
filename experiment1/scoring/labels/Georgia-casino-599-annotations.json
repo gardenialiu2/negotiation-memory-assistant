@@ -1,0 +1,509 @@
+{
+  "kind": "common-ground-annotations",
+  "schema_version": 1,
+  "exported_at": "2026-11-28T19:38:38.604Z",
+  "conversation_id": "casino-599",
+  "annotator": "Georgia",
+  "title": "CaSiNo 599",
+  "source_metadata": {
+    "title": "CaSiNo 599",
+    "transcript_id": "casino-599",
+    "source_revision": "sha256:d8efeb7cc2ec265d67df51fb13b4ff08127f057e2be43bfedb71d0b9bbee1361",
+    "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "annotation_purpose": "heldout"
+  },
+  "participants": [
+    "Participant 1",
+    "Participant 2"
+  ],
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Will you give me 2 packages of food and i give you 1 package of water?"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "Hello! I can give you 2 packages of food of you give me 3 packages of water"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "Let me give you 2 packages of water for 3 packages of food."
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "well, food is more valuable for me. what is your preference?"
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "Looks like we both have a high value for food. I will give you 3 packages of water and you give me 3 packages of food."
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "What is your least preference?"
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "My least preference is water."
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "I prefer water than firewood since we like cold and won't probably need it much"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "Ok, let me then give you 2 packages of firewood and 2 packages of water and you give me 2 packages of food. What about that?"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "So I get 1 food, 2 water and 2 firewood?"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "What is your take?"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "And you will get 2 food, 1 water and 1 firewood? I think it is a great deal since food is hard to find in the camp site. I don't think you want to go hunting🙂"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "🙂🙂 Sure, seems like we have a deal?"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "sounds good, my friend"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p-e9c6c97f",
+          "speaker": "Participant 1",
+          "description": "Asks for 2 food in exchange for 1 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-3abf0506",
+          "description": "Can give 2 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-8c392666",
+          "description": "Can give 3 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p-e9c6c97f",
+          "speaker": "Participant 1",
+          "description": "Asks for 2 food in exchange for 1 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-3abf0506",
+          "description": "Can give 2 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-8c392666",
+          "description": "Can give 3 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-6cb20037",
+          "speaker": "Participant 1",
+          "description": "Least prefers water",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-d87bc11d",
+          "speaker": "Participant 2",
+          "description": "Prefers water more than firewood ",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "response_evidence_ids": [
+            "u9"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "complete": false,
+  "workspace": {
+    "id": "7dddc53d-121a-4565-bbad-745272eff177",
+    "title": "CaSiNo 599",
+    "annotator": "Georgia",
+    "transcript": [
+      {
+        "id": "u1",
+        "speaker": "Participant 1",
+        "text": "Will you give me 2 packages of food and i give you 1 package of water?"
+      },
+      {
+        "id": "u2",
+        "speaker": "Participant 2",
+        "text": "Hello! I can give you 2 packages of food of you give me 3 packages of water"
+      },
+      {
+        "id": "u3",
+        "speaker": "Participant 1",
+        "text": "Let me give you 2 packages of water for 3 packages of food."
+      },
+      {
+        "id": "u4",
+        "speaker": "Participant 2",
+        "text": "well, food is more valuable for me. what is your preference?"
+      },
+      {
+        "id": "u5",
+        "speaker": "Participant 1",
+        "text": "Looks like we both have a high value for food. I will give you 3 packages of water and you give me 3 packages of food."
+      },
+      {
+        "id": "u6",
+        "speaker": "Participant 2",
+        "text": "What is your least preference?"
+      },
+      {
+        "id": "u7",
+        "speaker": "Participant 1",
+        "text": "My least preference is water."
+      },
+      {
+        "id": "u8",
+        "speaker": "Participant 2",
+        "text": "I prefer water than firewood since we like cold and won't probably need it much"
+      },
+      {
+        "id": "u9",
+        "speaker": "Participant 1",
+        "text": "Ok, let me then give you 2 packages of firewood and 2 packages of water and you give me 2 packages of food. What about that?"
+      },
+      {
+        "id": "u10",
+        "speaker": "Participant 2",
+        "text": "So I get 1 food, 2 water and 2 firewood?"
+      },
+      {
+        "id": "u11",
+        "speaker": "Participant 1",
+        "text": "What is your take?"
+      },
+      {
+        "id": "u12",
+        "speaker": "Participant 2",
+        "text": "And you will get 2 food, 1 water and 1 firewood? I think it is a great deal since food is hard to find in the camp site. I don't think you want to go hunting🙂"
+      },
+      {
+        "id": "u13",
+        "speaker": "Participant 1",
+        "text": "🙂🙂 Sure, seems like we have a deal?"
+      },
+      {
+        "id": "u14",
+        "speaker": "Participant 2",
+        "text": "sounds good, my friend"
+      }
+    ],
+    "participants": [
+      "Participant 1",
+      "Participant 2"
+    ],
+    "source_metadata": {
+      "title": "CaSiNo 599",
+      "transcript_id": "casino-599",
+      "source_revision": "sha256:d8efeb7cc2ec265d67df51fb13b4ff08127f057e2be43bfedb71d0b9bbee1361",
+      "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+      "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+      "annotation_purpose": "heldout"
+    },
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "checkpoints": [
+      5,
+      10,
+      14
+    ],
+    "snapshots": [
+      {
+        "points": [
+          {
+            "id": "p-e9c6c97f",
+            "speaker": "Participant 1",
+            "description": "Asks for 2 food in exchange for 1 water",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_evidence_ids": [
+              "u2"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-3abf0506",
+            "description": "Can give 2 water for 3 food",
+            "speaker": "Participant 1",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [
+              "u4"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-8c392666",
+            "description": "Can give 3 water for 3 food",
+            "speaker": "Participant 1",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-5",
+        "through_utterance_id": "u5",
+        "submitted_at": "2026-11-27T22:38:36.445Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-e9c6c97f",
+            "speaker": "Participant 1",
+            "description": "Asks for 2 food in exchange for 1 water",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_evidence_ids": [
+              "u2"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-3abf0506",
+            "description": "Can give 2 water for 3 food",
+            "speaker": "Participant 1",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [
+              "u4"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-8c392666",
+            "description": "Can give 3 water for 3 food",
+            "speaker": "Participant 1",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-6cb20037",
+            "speaker": "Participant 1",
+            "description": "Least prefers water",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-d87bc11d",
+            "speaker": "Participant 2",
+            "description": "Prefers water more than firewood ",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_evidence_ids": [
+              "u9"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-10",
+        "through_utterance_id": "u10",
+        "submitted_at": "2026-11-27T22:39:42.346Z"
+      }
+    ],
+    "draft": {
+      "points": [
+        {
+          "id": "p-e9c6c97f",
+          "speaker": "Participant 1",
+          "description": "Asks for 2 food in exchange for 1 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-3abf0506",
+          "description": "Can give 2 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-8c392666",
+          "description": "Can give 3 water for 3 food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-6cb20037",
+          "speaker": "Participant 1",
+          "description": "Least prefers water",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-d87bc11d",
+          "speaker": "Participant 2",
+          "description": "Prefers water more than firewood ",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "response_evidence_ids": [
+            "u9"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-c06a4800",
+          "terms": "P2 gets 1 food, 2 water, 2 firewood\nP1 gets 2 food, 1 water, 1 firewood",
+          "status": "current",
+          "evidence_ids": [
+            "u10",
+            "u12",
+            "u13"
+          ],
+          "proposal_ids": [
+            "u10",
+            "u12"
+          ],
+          "acceptance_ids": [
+            "u13"
+          ],
+          "change_ids": [],
+          "annotation_note": ""
+        }
+      ]
+    },
+    "revision": 24,
+    "created_at": "2026-11-27T22:36:05.060Z",
+    "updated_at": "2026-11-27T22:43:01.132Z"
+  },
+  "assignment_id": "cs2822-experiment-1-casino-2026-11-24",
+  "annotation_role": "heldout"
+}

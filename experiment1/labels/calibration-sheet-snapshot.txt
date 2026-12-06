@@ -1,0 +1,108 @@
+,Experiment 1 – Calibration on practice transcript 428,Unnamed: 1
+0,,"All three team members label the same practice transcript on our own, then compare, so the future transcripts can be labeled the same way."
+1,,
+2,Steps,
+3,1.,"Read the Transcript tab. It has 15 turns and three yellow stop points: after T5, after T10 and after T15."
+4,2.,"Label alone first. In the Points and Agreements tabs, fill in only the columns under your own name. Don't look at anyone else's columns until all three of us are done."
+5,3.,"At each stop point, write down every point and agreement as things stand at that turn. You can copy earlier rows down and update their status. Need more rows? Insert one inside that checkpoint."
+6,4.,"When all three are in, compare. Move rows so the same point sits on the same row in all three blocks, then set ""Do we agree?"" to yes, no or partly."
+7,5.,"For every no or partly, leave a comment on the cell (right-click > Comment) saying what you think and why. Reply to each other in the comments."
+8,6.,"Write what we settled on in ""Decision"". If the decision is a general rule, add it to the ""Rules we agreed on"" tab."
+9,7.,Still stuck after a day? Have a 15-minute call.
+10,8.,Georgia and Gloria follow the Rules tab when labeling the 5 held-out transcripts.
+11,,
+12,Labeling rules (short version),
+13,,"A Point is any real request, proposal, question or concern. For each one, write:"
+14,,•  Raised by: who brought it up (Participant 1 or Participant 2).
+15,,"•  Paraphrase: a short summary. Keep any conditions (""if …"")."
+16,,"•  Started in: the turn where it first came up, e.g. T3."
+17,,"•  Status: unaddressed, partially addressed or addressed. A clear no or a counteroffer counts as addressed."
+18,,"•  Response turns: the turns that respond to it, e.g. T4, T6."
+19,,•  Note: anything unclear or worth discussing.
+20,,Splitting and linking points:
+21,,"•  If one request has parts that could each be answered on their own, make them separate points."
+22,,"•  Saying the same thing again is the same point, not a new one."
+23,,"•  Counteroffers go on the point they answer, not a new row. See the Rules tab (updated 11/27)."
+24,,"An Agreement means both people accept the same specific terms. For each one, write:"
+25,,"•  The exact terms, the turn they were proposed, the turn they were accepted, any condition or dependency, whether it is current or withdrawn/replaced, and a note."
+26,,"•  Not agreements: ""We could …"", ""Is that a deal?"", and conditional offers nobody accepted."
+,Turn,Speaker,What they said
+0,T1,Participant 2,Hello! I want to make a purchase of some essential needs for me and my family.
+1,T2,Participant 1,"Hello, the trip sounds like it will be a lot of fun. What is the most important essential package for you and your family? I know we didnt bring a lot of food so I am looking for more of that than anything else."
+2,T3,Participant 2,Yes! Hope for lot of fun. Is there any special deal can you offer for maximum order.
+3,T4,Participant 1,What item are you looking for the most of?
+4,T5,Participant 2,Water and food is on high need than the firewood. Expect for the best combo for food and water.
+5,■ CHECKPOINT 1 — stop here and label everything up to T5,,
+6,T6,Participant 1,I brought plenty of water. I think I could give you all 3 water. Food is what I need the most of so wonder if I took 2 packages of food and left you 1?
+7,T7,Participant 2,It's better to give 2 packages on both
+8,T8,Participant 1,2 packages of both of what? Water and food?
+9,T9,Participant 2,I mean water and food
+10,T10,Participant 1,Is food something you need the most of or is it water?
+11,■ CHECKPOINT 2 — stop here and label everything up to T10,,
+12,T11,Participant 2,I need 2 packages of both food and water on each
+13,T12,Participant 1,Food is a hard one to give 2 packes of since I dont have very much and need to feed my family. We do have plenty of water though. Would you be willing to take 3 packages of water and only get 1 package of food?
+14,T13,Participant 2,Is any other item is left with you to add
+15,T14,Participant 1,"I would be willing to give you 3 water, 1 food, and 1 firewood which we be 5 packages for you. I would take 2 food and 2 firewood which would be 4 packages for me"
+16,T15,Participant 2,Someone have to be compromise and I agreed to the above said one.
+17,■ CHECKPOINT 3 — stop here and label everything up to T15,,
+,Unnamed: 0,Georgia,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5,Unnamed: 6,Gloria,Unnamed: 8,Unnamed: 9,Unnamed: 10,Unnamed: 11,Unnamed: 12,Together (after both in),Unnamed: 14
+0,Row,Raised by,Paraphrase (keep conditions),Started in (turn),Status,Response turns,Note,Raised by,Paraphrase (keep conditions),Started in (turn),Status,Response turns,Note,Do we agree?,Decision
+1,Checkpoint 1 — after T5 (everything said in T1–T5),,,,,,,,,,,,,,
+2,1.1,Participant 2,Wants to purchase essentials for self and family,T1,unaddressed,,,Participant 1,Asks which item matters most to P2,T2,addressed,T5,Same question restated at T4.,no,1.1 is a point because its extends beyond a normal pleasanty; it's establishing a need
+3,1.2,Participant 1,Asks P2 their highest priority essential,T2,addressed,T5,T4 asks question again by P1; P2 answers in T5,Participant 1,Wants more food than anything else; didn't bring much,T2,unaddressed,,,yes,
+4,1.3,Participant 1,Establishes food is thier #1 priority,T2,unaddressed,,,Participant 2,Asks for a special deal on a maximum order,T3,unaddressed,,P1's T4 follow-up question is not an answer.,yes,
+5,1.4,Participant 2,Asks for special deal,T3,unaddressed,,,Participant 2,Needs water and food most; wants the best food-and-water combo,T5,unaddressed,,Raised in the last visible turn.,yes,
+6,1.5,Participant 2,Water and food needed most (more than firewood),T5,unaddressed,,,,,,,,,,
+7,1.6,,,,,,,,,,,,,,
+8,1.7,,,,,,,,,,,,,,
+9,1.8,,,,,,,,,,,,,,
+10,Checkpoint 2 — after T10 (everything said in T1–T10),,,,,,,,,,,,,,
+11,2.1,Participant 1,"Has lots of water, so can give 3",T6,unaddressed,,,Participant 1,Asks which item matters most to P2,T2,addressed,T5,Same question restated at T4.,yes,"T6 is a counteroffer: goes under P2's T5 food-and-water point, not its own row (rule 3)"
+12,2.2,Participant 1,Needs food... so wonders to take 2 and give P2 1,T6,unaddressed,,,Participant 1,Wants more food than anything else; didn't bring much,T2,addressed,T7,"P2 asks for 2 food too (T7), so P1's food request is answered with a counter.",partly,"Clarification questioning not core to the discussion is not a point (example T8 and T9 clarifying ""both"")"
+13,2.3,Participant 2,"Would rather have 2 of ""both""",T7,unaddressed,,"T8 P1 clarifies what ""both means"". T9 P2 clarifies it means food and water.",Participant 2,Asks for a special deal on a maximum order,T3,addressed,T6,P1's offer at T6 answers it.,no,Merge counter offers into the same point 
+14,2.4,Participant 1,Is food or water higher priority?,T10,unaddressed,,,Participant 2,Needs water and food most; wants the best food-and-water combo,T5,addressed,T6,"P1 offers all 3 water and 1 food (T6). Counteroffers treated as responses, not new points; P2's demand for 2 of each (T7, T9) folded in here.",yes,
+15,2.5,,,,,,,Participant 1,Asks whether P2 needs food or water most,T10,unaddressed,,"T8 clarification question (""2 of both of what?"") answered at T9; not counted as a separate point.",yes,
+16,2.6,,,,,,,,,,,,,,
+17,2.7,,,,,,,,,,,,,,
+18,2.8,,,,,,,,,,,,,,
+19,Checkpoint 3 — after T15 (the whole conversation),,,,,,,,,,,,,,
+20,3.1,Participant 2,Reiterates T7,T11,partially addressed,T12,Acknowledge but 2 food still not budged on,Participant 1,Asks which item matters most to P2,T2,addressed,T5,Same question restated at T4.,yes,"Repeat of T7: merge into the existing row, add T11 as a response turn (rule 4)"
+21,3.2,Participant 1,Reiterates T6,T12,partially addressed,T15, Agreed upon in final compromise,Participant 1,Wants more food than anything else; didn't bring much,T2,addressed,T7,,yes,"Repeat of T6: merge into the existing row, add T12 as a response turn (rule 4)"
+22,3.3,Participant 2,Possible to get 1 other package? ,T13,addressed,T14,,Participant 2,Asks for a special deal on a maximum order,T3,addressed,T6,,yes,
+23,3.4,Participant 1,Can throw in 1 firewood,T14,addressed,T15,Agreed upon in final compromise,Participant 2,Needs water and food most; wants the best food-and-water combo,T5,addressed,"T6, T12, T14","Counteroffers (T6, T7, T12, T14) treated as responses.",yes,
+24,3.5,,,,,,,Participant 1,Asks whether P2 needs food or water most,T10,partially addressed,T11,P2 repeats wanting 2 of each but doesn't say which matters more.,yes,
+25,3.6,,,,,,,Participant 2,Asks whether P1 has another item to add to the offer,T13,addressed,T14,P1 adds 1 firewood.,yes,
+26,3.7,,,,,,,,,,,,,,
+27,3.8,,,,,,,,,,,,,,
+,Unnamed: 0,Georgia,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5,Unnamed: 6,Gloria,Unnamed: 8,Unnamed: 9,Unnamed: 10,Unnamed: 11,Unnamed: 12,Together (after all three are in),Unnamed: 14
+0,Row,Exact terms,Proposal turn,Acceptance turn,Conditions / depends on,Current?,Note,Exact terms,Proposal turn,Acceptance turn,Conditions / depends on,Current?,Note,Do we agree?,Decision
+1,Checkpoint 1 — after T5 (everything said in T1–T5),,,,,,,,,,,,,,
+2,1.1,,,,,,,,,,,,,yes,
+3,1.2,,,,,,,,,,,,,,
+4,1.3,,,,,,,,,,,,,,
+5,Checkpoint 2 — after T10 (everything said in T1–T10),,,,,,,,,,,,,,
+6,2.1,,,,,,,,,,,,T6 offer not accepted; P2 asks for 2 of each instead.,yes,
+7,2.2,,,,,,,,,,,,,,
+8,2.3,,,,,,,,,,,,,,
+9,Checkpoint 3 — after T15 (the whole conversation),,,,,,,,,,,,,,
+10,3.1,"P2 gets 5 packages (3 water, 1 food, 1 firewood)- compromising on number of food; P1 gets 4 packages (2 food, 2 firewood)",T14,T15,,current,,"P2 gets 3 water, 1 food, 1 firewood; P1 gets 2 food, 2 firewood",T14,T15,,current,"P2 accepts reluctantly (""Someone have to be compromise"") but explicitly.",yes,"P2 gets 3 water, 1 food, 1 firewood; P1 gets 2 food, 2 firewood"
+11,3.2,,,,,,,,,,,,,,
+12,3.3,,,,,,,,,,,,,,
+,#,Rule,Example turn(s),Decided by / when
+0,,,,
+1,1,"Only real points. Questions and clarifications are not points (asking what the other side wants most, asking what a word means). If a turn asks a question but also states a need, the need still counts.","T2, T4 (questions); T8-T9 (clarifying ""both"")",Full group 11/27 meeting
+2,2,"An opening line that states a real need is a point, not a pleasantry. (Reverses the earlier read; matches the model.)",T1 (P2 wants to buy essentials for self and family),Full group 11/27 meeting
+3,3,Merge counteroffers into the point they answer: list the offer under Response turns instead of making a new row. (Replaces the old rule that a materially different counteroffer is a new point.),"T6, T12, T14 answer P2's T5 food-and-water point",Full group 11/27 meeting
+4,4,Saying something again is the same point. Keep it on its original row and add the turn to Response turns; no separate 'reiterates' rows.,T11 repeats T7; T12 repeats T6,Full group 11/27 meeting
+5,5,Carry every point forward to each checkpoint and update its status; don't start fresh at a new checkpoint. The annotation app does this for you.,Checkpoints 2 and 3,Full group 11/27 meeting
+6,6,"Addressed means the other side responded, not that they accepted. Partially addressed means they acknowledged or referred back to it without fully answering it.",T7 refers back to P1's T6 offer (partially addressed),Full group 11/27 meeting
+7,7,"Longer, more descriptive paraphrases are fine. The extra detail helps explain where our labels differ from the model's.",,Full group 11/27 meeting
+8,8,"Where we have a choice, label the way the model does (GPT-5.4-mini baseline on 428), so the scores compare like with like.",,Full group 11/27 meeting
+9,Open,"OPEN: Rule 3 says merge counteroffers, but the model lists each offer as its own point and marks replaced ones 'superseded' (3 water + 1 food, then 3 water + 1 food + 1 firewood), so rules 3 and 8 conflict here. Also open: is T3 ('any special deal?') a point or a question?","T6, T12, T14; T3",Settle when Gardenia compares labels
+10,10,,,
+11,11,,,
+12,12,,,
+13,13,,,
+14,14,,,
+15,15,,,
+

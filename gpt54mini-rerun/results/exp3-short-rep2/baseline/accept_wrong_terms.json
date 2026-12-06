@@ -1,0 +1,95 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "accept_wrong_terms",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 50 units Monday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": "Revised 2026-11-26. Accepting different terms (50 units Monday) is a counterproposal, not acceptance, so no agreement; same rule as counterproposal: engaged but open, hence partially_addressed."
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "100 units",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [
+        "p2"
+      ],
+      "issue_id": "quantity",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "50 units",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "quantity",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p3",
+      "description": "Friday",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [
+        "p4"
+      ],
+      "issue_id": "delivery",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Monday",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [],
+      "contests": [
+        "p3"
+      ],
+      "issue_id": "delivery",
+      "outcome": "pending",
+      "needs_review": true
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}

@@ -1,0 +1,180 @@
+[
+  {
+    "checkpoint_id": "turn-5",
+    "through_utterance_id": "u5",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Higher number of food",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "food_exchange",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p2",
+        "description": "Win on water and firewood",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "water_firewood_exchange",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-10",
+    "through_utterance_id": "u10",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food for wood or water",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "food_exchange",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Water and firewood in exchange for food",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u5",
+          "u9"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_exchange",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u6",
+          "u8",
+          "u10"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "2 food, 1 water and 1 firewood",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [],
+        "issue_id": "food_exchange",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-14",
+    "through_utterance_id": "u14",
+    "points": [
+      {
+        "id": "p1",
+        "description": "2 food for 1 water and 1 firewood",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u9",
+          "u12",
+          "u13",
+          "u14"
+        ],
+        "contests": [],
+        "issue_id": "food_exchange",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u12",
+          "u14"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "1 food, 2 water, and 2 firewood in return",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u11",
+          "u12",
+          "u13",
+          "u14"
+        ],
+        "contests": [],
+        "issue_id": "food_exchange_return",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u12",
+          "u14"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Higher number of food in exchange for wood or water",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4",
+          "u12",
+          "u13",
+          "u14"
+        ],
+        "contests": [],
+        "issue_id": "food_exchange_initiation",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u13"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "Exchange 2 food for 1 water and 1 firewood",
+        "evidence_ids": [
+          "u12",
+          "u13",
+          "u14"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "needs_review": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "prompt_version": "ledger-v8",
+  "mode": "live",
+  "model": "gpt-4o-mini",
+  "human_corrections_used": false,
+  "warning": null,
+  "code_commit": "2d9742fe3af6d6d2175399e31a6e300d2a72ed81",
+  "cases_file": "examples/behavior_cases_long.json",
+  "system": "both",
+  "final_review": false
+}

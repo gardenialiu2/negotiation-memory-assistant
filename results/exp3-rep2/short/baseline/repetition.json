@@ -1,0 +1,42 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "repetition",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "I am asking again: can you deliver Friday?"
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": "Repeat belongs to Alex, not Jordan; preserve one point."
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Delivery by Friday",
+      "speaker": "Alex",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1",
+        "u2"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}

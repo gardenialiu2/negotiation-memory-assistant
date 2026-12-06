@@ -1,0 +1,273 @@
+[
+  {
+    "checkpoint_id": "turn-5",
+    "through_utterance_id": "u5",
+    "points": [
+      {
+        "id": "p1",
+        "description": "2 packages of food for 1 package of water",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "exchange_food_water",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u2"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "2 packages of food for 3 packages of water",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "exchange_food_water",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Preference for food value",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "exchange_food_water",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p4",
+        "description": "3 packages of water for 3 packages of food",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "exchange_food_water",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-10",
+    "through_utterance_id": "u10",
+    "points": [
+      {
+        "id": "p1",
+        "description": "2 packages of food for 1 package of water",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "exchange_food_water",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u2"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "2 packages of food for 3 packages of water",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "exchange_food_water",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Preference for food value",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "exchange_food_water",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p4",
+        "description": "3 packages of water for 3 packages of food",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "exchange_food_water",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p5",
+        "description": "2 packages of firewood and 2 packages of water for 2 packages of food",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [],
+        "issue_id": "exchange_food_water",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-14",
+    "through_utterance_id": "u14",
+    "points": [
+      {
+        "id": "p1",
+        "description": "2 packages of food for 1 package of water",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "exchange_food_water",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u2",
+          "u12"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "2 packages of food for 3 packages of water",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "exchange_food_water",
+        "outcome": "superseded",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3",
+          "u13"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Preference for food value",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "exchange_food_water",
+        "outcome": "superseded",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u13"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "3 packages of water for 3 packages of food",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u5",
+          "u12",
+          "u13"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "exchange_food_water",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u12"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "2 packages of firewood and 2 packages of water for 2 packages of food",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u9",
+          "u12",
+          "u13"
+        ],
+        "contests": [],
+        "issue_id": "exchange_food_water",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u12"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "2 packages of food for 1 package of water and 2 packages of firewood and 2 packages of water for 2 packages of food",
+        "evidence_ids": [
+          "u12",
+          "u13"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5"
+        ],
+        "needs_review": false
+      }
+    ]
+  }
+]

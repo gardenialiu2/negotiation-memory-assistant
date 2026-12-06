@@ -1,0 +1,11 @@
+{
+  "id": "1fd3bc19b0c04b779d3fbaf715f2fe5c",
+  "participants": [
+    "Maya (Supplier)",
+    "Daniel (Office Manager)"
+  ],
+  "context": "Office furniture order: 60 ergonomic chairs for a second-floor refit",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T20:36:14.800741+00:00"
+}

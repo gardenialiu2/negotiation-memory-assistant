@@ -1,0 +1,46 @@
+\paragraph{Provisional scores against the two original references}
+Both models now have complete paired outputs for all five dialogues: 15 ledger and 15 baseline checkpoints per model. We score the original references separately because their point boundaries, statuses and agreement units remain unreconciled. The primary comparison uses the same 14 submitted checkpoints for each reference, excluding the final 599 checkpoint from both reference comparisons. Georgia contributes 55 point entries and 3 agreement entries on this scope; Gloria contributes 43 and 8. Counts repeat carried-forward entries across checkpoints. The explicit one-to-one matches were made with AI assistance, with system identity and status visible, and have not been confirmed by human reviewers. These are provisional sensitivity analyses against raw labels, not final adjudicated accuracy or human-verified annotation reliability.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lllccc@{}}
+\toprule
+Model & Raw reference & System & Point precision & Point recall & Status accuracy \\
+\midrule
+4o-mini & Georgia & Ledger & 63.8\% (37/58) & 67.3\% (37/55) & 37.8\% (14/37) \\
+4o-mini & Georgia & Baseline & 66.0\% (33/50) & 60.0\% (33/55) & 60.6\% (20/33) \\
+4o-mini & Gloria & Ledger & 36.2\% (21/58) & 48.8\% (21/43) & 57.1\% (12/21) \\
+4o-mini & Gloria & Baseline & 38.0\% (19/50) & 44.2\% (19/43) & 21.1\% (4/19) \\
+5.4-mini & Georgia & Ledger & 65.7\% (46/70) & 83.6\% (46/55) & 43.5\% (20/46) \\
+5.4-mini & Georgia & Baseline & 63.3\% (38/60) & 69.1\% (38/55) & 34.2\% (13/38) \\
+5.4-mini & Gloria & Ledger & 31.4\% (22/70) & 51.2\% (22/43) & 68.2\% (15/22) \\
+5.4-mini & Gloria & Baseline & 35.0\% (21/60) & 48.8\% (21/43) & 76.2\% (16/21) \\
+\bottomrule
+\end{tabular}
+\caption{Provisional Experiment~1 scores on 14 shared submitted checkpoints across five dialogues. Models are \texttt{gpt-4o-mini} and \texttt{gpt-5.4-mini}, both using \texttt{ledger-v8}. Parentheses give numerators/denominators. Status accuracy is conditional on matched points. Semantic matches are AI-assisted and unconfirmed by humans.}
+\label{tab:e1-provisional}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+Model & Reference & System & False closure & Response links & Agreement precision & Agreement recall \\
+\midrule
+4o-mini & Georgia & Ledger & 14/37 & 21/26 & 0/3 & 0/3 \\
+4o-mini & Georgia & Baseline & 4/32 & 17/23 & 0/1 & 0/3 \\
+4o-mini & Gloria & Ledger & 2/4 & 13/20 & 0/3 & 0/8 \\
+4o-mini & Gloria & Baseline & 1/3 & 11/18 & 0/1 & 0/8 \\
+5.4-mini & Georgia & Ledger & 20/45 & 31/33 & 1/6 & 1/3 \\
+5.4-mini & Georgia & Baseline & 19/37 & 23/26 & 1/7 & 1/3 \\
+5.4-mini & Gloria & Ledger & 1/4 & 17/21 & 0/6 & 0/8 \\
+5.4-mini & Gloria & Baseline & 1/4 & 18/20 & 1/7 & 1/8 \\
+\bottomrule
+\end{tabular}
+\caption{Other provisional Experiment~1 metrics, as numerator/denominator counts on the same shared scope. Lower false closure is better; other measures increase with correct matches. Agreement nonmatches include incomplete, ambiguous and differently grouped records as well as wrong terms, so these are not all established fabricated agreements.}
+\label{tab:e1-other-metrics}
+\end{table}
+
+With GPT-5.4-mini the ledger has higher point recall against both references: 46/55 versus 38/55 for Georgia, and 22/43 versus 21/43 for Gloria. Its status accuracy is higher against Georgia (20/46 versus 13/38) but lower against Gloria (15/22 versus 16/21). The earlier GPT-4o-mini status ranking reverses in the opposite direction across references. These descriptive patterns depend on unreconciled reference and matching decisions; neither establishes a controlled advantage of persistence. The ledger also makes more calls and has a model-repair step that the single-call baseline lacks.
+
+\paragraph{Agreement terms and matching sensitivity} In GPT-5.4-mini dialogue 599, the final ledger agreement incorrectly retains the earlier 3-water/3-food exchange. The baseline instead names both parties and the correct 2-water/2-firewood-for-2-food exchange. In 814, the baseline specifies both parties' complete allocations, whereas the ledger agreement lists only 1 food, 2 water and 2 firewood without naming the recipient. In 350, the ledger specifies a combined package that matches Georgia's unit, while Gloria labels water/food and firewood separately. We do not silently count one package as two matches. Primary agreement precision on the shared scope is 1/6 against Georgia and 0/6 against Gloria for the GPT-5.4-mini ledger, and 1/7 against either reference for its baseline. These small denominators and grouping differences limit interpretation.
+
+The archived scoring package reports separately specified alternatives for resolving first-person or recipient-free agreement terms from their evidence and for crediting a component of a broader record. Those alternatives can change agreement scores without any change in model output. They do not certify omitted conditions or unsupported extra commitments. Full submitted-data results, Georgia's unsubmitted-draft sensitivity and all candidate matches remain separate from the primary table. Human reconciliation and reviewed semantic matching are still required for final accuracy claims.

@@ -1,0 +1,575 @@
+{
+  "conversation_id": "casino-878",
+  "run_id": "gpt-4o-mini/baseline",
+  "model": "gpt-4o-mini",
+  "arm": "baseline",
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "I have little babies with me. I need a lot of water. Can you give me all the 3 water?"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "No. That will not be possible because i will need a lot of it too."
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "I can then give up 1 water and you take 2 of any of the remaining that you will choose."
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "If you give me one water then i will take all the food and 2 firewood."
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "That I will need to walk away friend"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "Why walk away when we can agree? You need to consider me too."
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "You are taking almost everything. I can offer you 1 water, 2 food and 1 firewood. It is fair."
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "It's not fair. That means you take most of almost everything. Can i take 3 food, 1 water and 1 firewood?"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "I also need food please"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "Okay then. What if i give you 1 food and you give me another water? I have a condition that requires a lot of water."
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "With water, I can not do with less than 2 water. then i can give you 2 food and 2 firewood. Is that not fair enough?"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "I think that will be better. Though water is my top priority."
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "Do we have a deal?"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "It seems you are not ready to give up any more water."
+    },
+    {
+      "id": "u15",
+      "speaker": "Participant 1",
+      "text": "No. I am fair. I have taken 2 water and 1 food and 1 firewood"
+    },
+    {
+      "id": "u16",
+      "speaker": "Participant 2",
+      "text": "Okay"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-6",
+      "through_utterance_id": "u6",
+      "points": [
+        {
+          "id": "p-14e987d6",
+          "speaker": "Participant 1",
+          "description": "Wants all 3 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ],
+          "annotation_note": "Has little babies"
+        },
+        {
+          "id": "p-4cb9f16b",
+          "speaker": "Participant 1",
+          "description": "Can give up 1 water if P2 takes 2 of remaining items",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "through_utterance_id": "u11",
+      "points": [
+        {
+          "id": "p-14e987d6",
+          "speaker": "Participant 1",
+          "description": "Wants all 3 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ],
+          "annotation_note": "Has little babies"
+        },
+        {
+          "id": "p-4cb9f16b",
+          "speaker": "Participant 1",
+          "description": "Can give up 1 water if P2 takes 2 of remaining items",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4",
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-b7f8fddb",
+          "description": "Needs food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u10"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-ba5266ec",
+          "description": "Offers 1 water, 2 food, and 1 firewood",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-6eda90d0",
+          "speaker": "Participant 1",
+          "description": "Offers 2 water, 2 food, 2 firewood",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u11"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "through_utterance_id": "u16",
+      "points": [
+        {
+          "id": "p-14e987d6",
+          "speaker": "Participant 1",
+          "description": "Wants all 3 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2"
+          ],
+          "annotation_note": "Has little babies"
+        },
+        {
+          "id": "p-4cb9f16b",
+          "speaker": "Participant 1",
+          "description": "Can give up 1 water if P2 takes 2 of remaining items",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4",
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-b7f8fddb",
+          "description": "Needs food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u10"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-ba5266ec",
+          "description": "Offers 1 water, 2 food, and 1 firewood",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-6eda90d0",
+          "speaker": "Participant 1",
+          "description": "Offers 2 water, 2 food, 2 firewood",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u11"
+          ],
+          "response_evidence_ids": [
+            "u12"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-fb969454",
+          "description": "Proposes taking 2 water, 1 food, and 1 firewood",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u15"
+          ],
+          "response_evidence_ids": [
+            "u16"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "predictions": [
+    {
+      "checkpoint_id": "turn-6",
+      "through_utterance_id": "u6",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Request for 3 water",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "contests": [],
+          "issue_id": "water_request",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u2"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "Offer of 1 water for food and firewood",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "contests": [],
+          "issue_id": "water_offer",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u4"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "Counteroffer for all food and 2 firewood",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "firewood_request",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "through_utterance_id": "u11",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Request for 3 water",
+          "speaker": "Participant 1",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "contests": [],
+          "issue_id": "water_request",
+          "outcome": "rejected",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u2"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "Offer 1 water for 2 food and 2 firewood",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7",
+            "u11"
+          ],
+          "contests": [
+            "p3"
+          ],
+          "issue_id": "food_firewood_offer",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u10"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "Counteroffer of 3 food, 1 water, and 1 firewood",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "contests": [],
+          "issue_id": "food_firewood_counter",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p4",
+          "description": "Condition for needing water",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u10"
+          ],
+          "contests": [],
+          "issue_id": "water_condition",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u11"
+          ]
+        },
+        {
+          "id": "p5",
+          "description": "Need for food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "contests": [],
+          "issue_id": "food_need",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u10"
+          ]
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "through_utterance_id": "u16",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Need for 3 water",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "contests": [],
+          "issue_id": "water_need",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u2"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "Offer of 1 water and 2 food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3",
+            "u7"
+          ],
+          "contests": [],
+          "issue_id": "water_food_offer",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u4",
+            "u8"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "Condition for more food",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u10"
+          ],
+          "contests": [],
+          "issue_id": "food_condition",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u11"
+          ]
+        },
+        {
+          "id": "p4",
+          "description": "Need for at least 2 water",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u11"
+          ],
+          "contests": [],
+          "issue_id": "water_minimum",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p5",
+          "description": "Water as top priority",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u12"
+          ],
+          "contests": [],
+          "issue_id": "water_priority",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "matches": [
+    {
+      "checkpoint_id": "turn-6",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-14e987d6",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-4cb9f16b",
+          "prediction_id": "p2",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-14e987d6",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-b7f8fddb",
+          "prediction_id": "p5",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-14e987d6",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-ba5266ec",
+          "prediction_id": "p2",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "reference_annotator": "Georgia",
+  "scope": "all_submitted",
+  "provisional": true,
+  "human_approved": false,
+  "matching_note": "reviewed means explicit AI inspection only; identity and statuses visible; raw original references remain unchanged"
+}

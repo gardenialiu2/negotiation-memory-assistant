@@ -1,0 +1,35 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": "ledger-v8",
+  "human_review": "pending",
+  "exp2_additional_update_retries": 200,
+  "exp2_errored_updates": [
+    {
+      "case": "E2-06",
+      "repeat": 2,
+      "updates": [
+        "u15"
+      ]
+    }
+  ],
+  "exp2_first_recovery_categories": {
+    "explicit": {
+      "scoreable": 12,
+      "before": 3,
+      "new_at_corrective_line": 7,
+      "by_end": 12
+    },
+    "indirect": {
+      "scoreable": 12,
+      "before": 4,
+      "new_at_corrective_line": 5,
+      "by_end": 12
+    },
+    "all": {
+      "scoreable": 24,
+      "before": 7,
+      "new_at_corrective_line": 12,
+      "by_end": 24
+    }
+  }
+}

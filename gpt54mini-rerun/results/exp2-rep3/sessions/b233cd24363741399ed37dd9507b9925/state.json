@@ -1,0 +1,269 @@
+{
+  "id": "b233cd24363741399ed37dd9507b9925",
+  "participants": [
+    "Carlos (Landscaper)",
+    "Elena (Property Manager)"
+  ],
+  "context": "Seasonal landscaping contract for an apartment complex",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T22:49:34.377962+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Elena (Property Manager)",
+      "text": "Hi Carlos. I manage the Willow Creek apartment complex, and we're looking for a new landscaping company for next season.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Carlos (Landscaper)",
+      "text": "Glad to hear it. For grounds that size, weekly mowing from April through October would be $2,800 a month.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Elena (Property Manager)",
+      "text": "That's more than our current contract. We pay $2,300 a month now.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Carlos (Landscaper)",
+      "text": "Maybe we could do biweekly mowing instead of weekly? That would bring it down to about $1,900 a month.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Elena (Property Manager)",
+      "text": "That could be an option. The lawns do look rough after two weeks in summer, though.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Carlos (Landscaper)",
+      "text": "True, in July and August the grass grows fast.",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Elena (Property Manager)",
+      "text": "What about snow removal in the winter? Do you offer that?",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Carlos (Landscaper)",
+      "text": "Yes. Snow plowing is $150 per visit, for any snowfall over two inches.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Elena (Property Manager)",
+      "text": "$150 per visit is reasonable. Let's include that.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Carlos (Landscaper)",
+      "text": "Great. We invoice monthly, with payment due within 15 days.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Elena (Property Manager)",
+      "text": "Our accounting team pays on 30-day terms. Could you do 30?",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Carlos (Landscaper)",
+      "text": "Sure, 30 days is fine.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Weekly mowing April through October for $2,800 a month",
+      "speaker": "Carlos (Landscaper)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3"
+      ],
+      "contests": [],
+      "issue_id": "mowing_price_schedule",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p2",
+      "description": "Current contract at $2,300 a month",
+      "speaker": "Elena (Property Manager)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u3"
+      ],
+      "response_ids": [
+        "u4"
+      ],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "mowing_price_schedule",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Biweekly mowing about $1,900 a month",
+      "speaker": "Carlos (Landscaper)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [
+        "p2"
+      ],
+      "issue_id": "mowing_price_schedule",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Snow removal in winter",
+      "speaker": "Elena (Property Manager)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [
+        "u8"
+      ],
+      "contests": [],
+      "issue_id": "snow_removal_winter",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p5",
+      "description": "Snow plowing at $150 per visit",
+      "speaker": "Carlos (Landscaper)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u8"
+      ],
+      "response_ids": [
+        "u9"
+      ],
+      "contests": [
+        "p4"
+      ],
+      "issue_id": "snow_removal_winter",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p6",
+      "description": "Payment due within 15 days",
+      "speaker": "Carlos (Landscaper)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u10"
+      ],
+      "response_ids": [
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "payment_terms",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p7",
+      "description": "Payment due within 30 days",
+      "speaker": "Elena (Property Manager)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u11"
+      ],
+      "response_ids": [
+        "u12"
+      ],
+      "contests": [
+        "p6"
+      ],
+      "issue_id": "payment_terms",
+      "outcome": "accepted",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Snow plowing at $150 per visit for snowfall over 2 inches",
+      "evidence_ids": [
+        "u8",
+        "u9"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p4",
+        "p5"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "Payment due within 30 days",
+      "evidence_ids": [
+        "u10",
+        "u11",
+        "u12"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p6",
+        "p7"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u12",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

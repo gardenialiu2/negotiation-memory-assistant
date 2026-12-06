@@ -1,0 +1,174 @@
+{
+  "conversation_id": "casino-580",
+  "run_id": "gpt-4o-mini/baseline",
+  "checkpoint_count": 3,
+  "overall": {
+    "point_precision": {
+      "numerator": 5,
+      "denominator": 10,
+      "value": 0.5
+    },
+    "point_recall": {
+      "numerator": 5,
+      "denominator": 13,
+      "value": 0.38461538461538464
+    },
+    "response_status_accuracy": {
+      "numerator": 1,
+      "denominator": 5,
+      "value": 0.2
+    },
+    "false_closure_rate": {
+      "numerator": 1,
+      "denominator": 1,
+      "value": 1.0
+    },
+    "response_link_accuracy": {
+      "numerator": 2,
+      "denominator": 4,
+      "value": 0.5
+    },
+    "agreement_precision": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "agreement_recall": {
+      "numerator": 0,
+      "denominator": 4,
+      "value": 0.0
+    }
+  },
+  "checkpoints": [
+    {
+      "checkpoint_id": "turn-6",
+      "through_utterance_id": "u6",
+      "metrics": {
+        "point_precision": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "point_recall": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "response_status_accuracy": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "false_closure_rate": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "response_link_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "through_utterance_id": "u11",
+      "metrics": {
+        "point_precision": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "point_recall": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "response_status_accuracy": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "false_closure_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "response_link_accuracy": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "through_utterance_id": "u16",
+      "metrics": {
+        "point_precision": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "point_recall": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "response_status_accuracy": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "false_closure_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "response_link_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        }
+      }
+    }
+  ],
+  "note": "Checkpoint judgments are correlated; these are not independent conversations.",
+  "model": "gpt-4o-mini",
+  "arm": "baseline",
+  "reference": "Gloria",
+  "scope": "include_unsubmitted_draft_sensitivity",
+  "provisional": true,
+  "human_approved": false
+}

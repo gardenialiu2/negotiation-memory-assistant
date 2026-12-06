@@ -1,0 +1,671 @@
+{
+  "kind": "common-ground-annotations",
+  "schema_version": 1,
+  "exported_at": "2026-11-27T20:00:30.245Z",
+  "conversation_id": "casino-350",
+  "annotator": "Georgia",
+  "title": "CaSiNo 350",
+  "source_metadata": {
+    "title": "CaSiNo 350",
+    "transcript_id": "casino-350",
+    "source_revision": "sha256:b6e32f5fb11320b2e5499b0bdcc0a87c312ef0766ffcfa37c4c632f6fb4d0762",
+    "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "annotation_purpose": "heldout"
+  },
+  "participants": [
+    "Participant 1",
+    "Participant 2"
+  ],
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Hello?"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "Howdy"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "Hi friend"
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "Let's get to it, I could really use additional water for this camping trip. My wife is pregnant and has to drink a lot of water to stay healthy. Would you do a 2/1 split?"
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "I'm not sure if I could do that. I also need water because I get dehydrated easily. Maybe if I can get 3 food then I'll give you 2 water?"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "I can do 2 water, 1 food, 1 firewood for me and 1 water, 2 food, and 2 firewood for you. You make out with one additional piece of equipment."
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "Thank you for trying to be fair but I need an extra food, I need to maintain my blood sugar so I don't pass out while hiking ☹️"
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "I can't do zero food so looks like we are at a standstill."
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "Ok you said your wife is pregnant so it sounds like she shouldn't be exercising heavily. I'm sure if she isn't exerting herself hard she will do well with less water. Could you give me one extra water and I'll give you 2 food?"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "To recap we are at 1 water, 2 food for me and 2 water 1 food for you?"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "Yes that is correct , if that is fine with you then we can talk about the firewood.🙂"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "well since you are getting 2 water I think I should get 2 firewood"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "Ok I don't need too much firewood so that will be fine"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "Perfect, 1 water, 2 food 2 wood for me, 2 water, 1 food, 1 wood for you."
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p-6bb139f9",
+          "speaker": "Participant 2",
+          "description": "Wants additional water; proposes 2/1 split",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": "Because wife is sick"
+        },
+        {
+          "id": "p-3be62fd0",
+          "speaker": "Participant 1",
+          "description": "Also wants water; could give 2 water if receives 3 food",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": "Gets dehydrated easily "
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p-6bb139f9",
+          "speaker": "Participant 2",
+          "description": "Wants additional water; proposes 2/1 split",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u7",
+            "u9"
+          ],
+          "annotation_note": "Because wife is sick"
+        },
+        {
+          "id": "p-3be62fd0",
+          "speaker": "Participant 1",
+          "description": "Also wants water; could give 2 water if receives 3 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [
+            "u6",
+            "u8"
+          ],
+          "annotation_note": "Gets dehydrated easily "
+        },
+        {
+          "id": "p-fca24c1f",
+          "speaker": "Participant 2",
+          "description": "Can give 2 food, 2 firewood, 1 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u7"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-55846722",
+          "speaker": "Participant 1",
+          "description": "Needs 3 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-c9e8bfb1",
+          "speaker": "Participant 2",
+          "description": "Can't do 0 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "response_evidence_ids": [
+            "u9"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-b3147555",
+          "speaker": "Participant 1",
+          "description": "Could accept 1 food if given 2 water",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "through_utterance_id": "u14",
+      "points": [
+        {
+          "id": "p-6bb139f9",
+          "speaker": "Participant 2",
+          "description": "Wants additional water; proposes 2/1 split",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u7",
+            "u9"
+          ],
+          "annotation_note": "Because wife is sick"
+        },
+        {
+          "id": "p-3be62fd0",
+          "speaker": "Participant 1",
+          "description": "Also wants water; could give 2 water if receives 3 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [
+            "u6",
+            "u8"
+          ],
+          "annotation_note": "Gets dehydrated easily "
+        },
+        {
+          "id": "p-fca24c1f",
+          "speaker": "Participant 2",
+          "description": "Can give 2 food, 2 firewood, 1 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u7"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-55846722",
+          "speaker": "Participant 1",
+          "description": "Needs 3 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-c9e8bfb1",
+          "speaker": "Participant 2",
+          "description": "Can't do 0 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "response_evidence_ids": [
+            "u9"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-b3147555",
+          "speaker": "Participant 1",
+          "description": "Could accept 1 food if given 2 water",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-e2f58b72",
+          "speaker": "Participant 2",
+          "description": "If getting 2 water then needs 2 firewood",
+          "status": "addressed",
+          "evidence_ids": [
+            "u12"
+          ],
+          "response_evidence_ids": [
+            "u13"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-f87f20c5",
+          "terms": "P2: 1 water, 2 food, 2 wood\nP1: 2 water, 1 food, 1 wood",
+          "status": "current",
+          "evidence_ids": [
+            "u9",
+            "u12",
+            "u14"
+          ],
+          "proposal_ids": [
+            "u9",
+            "u12"
+          ],
+          "acceptance_ids": [
+            "u14",
+            "u12"
+          ],
+          "change_ids": [],
+          "annotation_note": ""
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "workspace": {
+    "id": "ff8eaab9-8a6c-49e0-b87b-1232785dc683",
+    "title": "CaSiNo 350",
+    "annotator": "Georgia",
+    "transcript": [
+      {
+        "id": "u1",
+        "speaker": "Participant 1",
+        "text": "Hello?"
+      },
+      {
+        "id": "u2",
+        "speaker": "Participant 2",
+        "text": "Howdy"
+      },
+      {
+        "id": "u3",
+        "speaker": "Participant 1",
+        "text": "Hi friend"
+      },
+      {
+        "id": "u4",
+        "speaker": "Participant 2",
+        "text": "Let's get to it, I could really use additional water for this camping trip. My wife is pregnant and has to drink a lot of water to stay healthy. Would you do a 2/1 split?"
+      },
+      {
+        "id": "u5",
+        "speaker": "Participant 1",
+        "text": "I'm not sure if I could do that. I also need water because I get dehydrated easily. Maybe if I can get 3 food then I'll give you 2 water?"
+      },
+      {
+        "id": "u6",
+        "speaker": "Participant 2",
+        "text": "I can do 2 water, 1 food, 1 firewood for me and 1 water, 2 food, and 2 firewood for you. You make out with one additional piece of equipment."
+      },
+      {
+        "id": "u7",
+        "speaker": "Participant 1",
+        "text": "Thank you for trying to be fair but I need an extra food, I need to maintain my blood sugar so I don't pass out while hiking ☹️"
+      },
+      {
+        "id": "u8",
+        "speaker": "Participant 2",
+        "text": "I can't do zero food so looks like we are at a standstill."
+      },
+      {
+        "id": "u9",
+        "speaker": "Participant 1",
+        "text": "Ok you said your wife is pregnant so it sounds like she shouldn't be exercising heavily. I'm sure if she isn't exerting herself hard she will do well with less water. Could you give me one extra water and I'll give you 2 food?"
+      },
+      {
+        "id": "u10",
+        "speaker": "Participant 2",
+        "text": "To recap we are at 1 water, 2 food for me and 2 water 1 food for you?"
+      },
+      {
+        "id": "u11",
+        "speaker": "Participant 1",
+        "text": "Yes that is correct , if that is fine with you then we can talk about the firewood.🙂"
+      },
+      {
+        "id": "u12",
+        "speaker": "Participant 2",
+        "text": "well since you are getting 2 water I think I should get 2 firewood"
+      },
+      {
+        "id": "u13",
+        "speaker": "Participant 1",
+        "text": "Ok I don't need too much firewood so that will be fine"
+      },
+      {
+        "id": "u14",
+        "speaker": "Participant 2",
+        "text": "Perfect, 1 water, 2 food 2 wood for me, 2 water, 1 food, 1 wood for you."
+      }
+    ],
+    "participants": [
+      "Participant 1",
+      "Participant 2"
+    ],
+    "source_metadata": {
+      "title": "CaSiNo 350",
+      "transcript_id": "casino-350",
+      "source_revision": "sha256:b6e32f5fb11320b2e5499b0bdcc0a87c312ef0766ffcfa37c4c632f6fb4d0762",
+      "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+      "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+      "annotation_purpose": "heldout"
+    },
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "checkpoints": [
+      5,
+      10,
+      14
+    ],
+    "snapshots": [
+      {
+        "points": [
+          {
+            "id": "p-6bb139f9",
+            "speaker": "Participant 2",
+            "description": "Wants additional water; proposes 2/1 split",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": "Because wife is sick"
+          },
+          {
+            "id": "p-3be62fd0",
+            "speaker": "Participant 1",
+            "description": "Also wants water; could give 2 water if receives 3 food",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": "Gets dehydrated easily "
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-5",
+        "through_utterance_id": "u5",
+        "submitted_at": "2026-11-27T19:51:12.290Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-6bb139f9",
+            "speaker": "Participant 2",
+            "description": "Wants additional water; proposes 2/1 split",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5",
+              "u7",
+              "u9"
+            ],
+            "annotation_note": "Because wife is sick"
+          },
+          {
+            "id": "p-3be62fd0",
+            "speaker": "Participant 1",
+            "description": "Also wants water; could give 2 water if receives 3 food",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_evidence_ids": [
+              "u6",
+              "u8"
+            ],
+            "annotation_note": "Gets dehydrated easily "
+          },
+          {
+            "id": "p-fca24c1f",
+            "speaker": "Participant 2",
+            "description": "Can give 2 food, 2 firewood, 1 water",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u6"
+            ],
+            "response_evidence_ids": [
+              "u7"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-55846722",
+            "speaker": "Participant 1",
+            "description": "Needs 3 food",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_evidence_ids": [
+              "u8"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-c9e8bfb1",
+            "speaker": "Participant 2",
+            "description": "Can't do 0 food",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_evidence_ids": [
+              "u9"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-b3147555",
+            "speaker": "Participant 1",
+            "description": "Could accept 1 food if given 2 water",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-10",
+        "through_utterance_id": "u10",
+        "submitted_at": "2026-11-27T19:56:30.949Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-6bb139f9",
+            "speaker": "Participant 2",
+            "description": "Wants additional water; proposes 2/1 split",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5",
+              "u7",
+              "u9"
+            ],
+            "annotation_note": "Because wife is sick"
+          },
+          {
+            "id": "p-3be62fd0",
+            "speaker": "Participant 1",
+            "description": "Also wants water; could give 2 water if receives 3 food",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u5"
+            ],
+            "response_evidence_ids": [
+              "u6",
+              "u8"
+            ],
+            "annotation_note": "Gets dehydrated easily "
+          },
+          {
+            "id": "p-fca24c1f",
+            "speaker": "Participant 2",
+            "description": "Can give 2 food, 2 firewood, 1 water",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u6"
+            ],
+            "response_evidence_ids": [
+              "u7"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-55846722",
+            "speaker": "Participant 1",
+            "description": "Needs 3 food",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_evidence_ids": [
+              "u8"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-c9e8bfb1",
+            "speaker": "Participant 2",
+            "description": "Can't do 0 food",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u8"
+            ],
+            "response_evidence_ids": [
+              "u9"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-b3147555",
+            "speaker": "Participant 1",
+            "description": "Could accept 1 food if given 2 water",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-e2f58b72",
+            "speaker": "Participant 2",
+            "description": "If getting 2 water then needs 2 firewood",
+            "status": "addressed",
+            "evidence_ids": [
+              "u12"
+            ],
+            "response_evidence_ids": [
+              "u13"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a-f87f20c5",
+            "terms": "P2: 1 water, 2 food, 2 wood\nP1: 2 water, 1 food, 1 wood",
+            "status": "current",
+            "evidence_ids": [
+              "u9",
+              "u12",
+              "u14"
+            ],
+            "proposal_ids": [
+              "u9",
+              "u12"
+            ],
+            "acceptance_ids": [
+              "u14",
+              "u12"
+            ],
+            "change_ids": [],
+            "annotation_note": ""
+          }
+        ],
+        "checkpoint_id": "turn-14",
+        "through_utterance_id": "u14",
+        "submitted_at": "2026-11-27T20:00:27.097Z"
+      }
+    ],
+    "draft": null,
+    "revision": 44,
+    "created_at": "2026-11-27T16:29:22.112Z",
+    "updated_at": "2026-11-27T20:00:27.097Z"
+  },
+  "assignment_id": "cs2822-experiment-1-casino-2026-11-24",
+  "annotation_role": "heldout"
+}

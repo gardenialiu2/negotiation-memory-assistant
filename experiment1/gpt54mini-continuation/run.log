@@ -1,0 +1,125 @@
+casino-350: offline prefix/checkpoint checks passed (no model calls).
+casino-878: offline prefix/checkpoint checks passed (no model calls).
+casino-580: offline prefix/checkpoint checks passed (no model calls).
+casino-599: offline prefix/checkpoint checks passed (no model calls).
+casino-814: offline prefix/checkpoint checks passed (no model calls).
+Model forced to gpt-5.4-mini; frozen prompt and input hashes verified. No live model requests made.
+E1 model: gpt-5.4-mini; prompt: ledger-v8; five held-out transcripts.
+casino-350: 14 turns; reusing 10 saved calls (including recorded failures).
+  New model call 1: prefix 9
+  New model call 2: prefix 10
+  New model call 3: prefix 10
+  New model call 4: prefix 11
+  New model call 5: prefix 11 (bounded repair)
+  New model call 6: prefix 12
+  New model call 7: prefix 13
+  New model call 8: prefix 14
+  New model call 9: prefix 14
+casino-350: saved ledger 3/3, baseline 3/3.
+  Recorded failures: 1 ledger updates, 0 baseline checkpoints.
+casino-878: 16 turns; reusing 0 saved calls (including recorded failures).
+  New model call 1: prefix 1
+  New model call 2: prefix 2
+  New model call 3: prefix 3
+  New model call 4: prefix 3 (bounded repair)
+  New model call 5: prefix 4
+  New model call 6: prefix 5
+  New model call 7: prefix 6
+  New model call 8: prefix 6 (bounded repair)
+  New model call 9: prefix 6
+  New model call 10: prefix 7
+  New model call 11: prefix 7 (bounded repair)
+  New model call 12: prefix 8
+  New model call 13: prefix 8 (bounded repair)
+  New model call 14: prefix 9
+  New model call 15: prefix 9 (bounded repair)
+  New model call 16: prefix 10
+  New model call 17: prefix 10 (bounded repair)
+  New model call 18: prefix 11
+  New model call 19: prefix 11 (bounded repair)
+  New model call 20: prefix 11
+  New model call 21: prefix 12
+  New model call 22: prefix 13
+  New model call 23: prefix 14
+  New model call 24: prefix 15
+  New model call 25: prefix 16
+  New model call 26: prefix 16
+casino-878: saved ledger 3/3, baseline 3/3.
+casino-580: 16 turns; reusing 0 saved calls (including recorded failures).
+  New model call 1: prefix 1
+  New model call 2: prefix 2
+  New model call 3: prefix 3
+  New model call 4: prefix 4
+  New model call 5: prefix 5
+  New model call 6: prefix 6
+  New model call 7: prefix 6
+  New model call 8: prefix 7
+  New model call 9: prefix 8
+  New model call 10: prefix 9
+  New model call 11: prefix 9 (bounded repair)
+  New model call 12: prefix 10
+  New model call 13: prefix 11
+  New model call 14: prefix 11 (bounded repair)
+  New model call 15: prefix 11
+  New model call 16: prefix 12
+  New model call 17: prefix 12 (bounded repair)
+  New model call 18: prefix 13
+  New model call 19: prefix 14
+  New model call 20: prefix 14 (bounded repair)
+  New model call 21: prefix 15
+  New model call 22: prefix 16
+  New model call 23: prefix 16 (bounded repair)
+  New model call 24: prefix 16
+casino-580: saved ledger 3/3, baseline 3/3.
+casino-599: 14 turns; reusing 0 saved calls (including recorded failures).
+  New model call 1: prefix 1
+  New model call 2: prefix 2
+  New model call 3: prefix 3
+  New model call 4: prefix 4
+  New model call 5: prefix 4 (bounded repair)
+  New model call 6: prefix 5
+  New model call 7: prefix 5 (bounded repair)
+  New model call 8: prefix 5
+  New model call 9: prefix 6
+  New model call 10: prefix 7
+  New model call 11: prefix 8
+  New model call 12: prefix 8 (bounded repair)
+  New model call 13: prefix 9
+  New model call 14: prefix 10
+  New model call 15: prefix 10
+  New model call 16: prefix 11
+  New model call 17: prefix 12
+  New model call 18: prefix 13
+  New model call 19: prefix 13 (bounded repair)
+  New model call 20: prefix 14
+  New model call 21: prefix 14
+casino-599: saved ledger 3/3, baseline 3/3.
+casino-814: 14 turns; reusing 0 saved calls (including recorded failures).
+  New model call 1: prefix 1
+  New model call 2: prefix 2
+  New model call 3: prefix 3
+  New model call 4: prefix 4
+  New model call 5: prefix 5
+  New model call 6: prefix 5
+  New model call 7: prefix 6
+  New model call 8: prefix 6 (bounded repair)
+  New model call 9: prefix 7
+  New model call 10: prefix 8
+  New model call 11: prefix 8 (bounded repair)
+  New model call 12: prefix 9
+  New model call 13: prefix 10
+  New model call 14: prefix 10
+  New model call 15: prefix 11
+  New model call 16: prefix 11 (bounded repair)
+  New model call 17: prefix 12
+  New model call 18: prefix 12 (bounded repair)
+  New model call 19: prefix 13
+  New model call 20: prefix 13 (bounded repair)
+  New model call 21: prefix 14
+  New model call 22: prefix 14
+casino-814: saved ledger 3/3, baseline 3/3.
+
+COMPLETED_WITH_VALIDATION_FAILURES: ledger 15/15, baseline 15/15.
+Recorded ledger update failures: 1
+Saved results: /Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aa70a12e9308191a7e9e16212c7b74b/output/e1-gpt54mini-continue/results
+Send this ZIP back: /Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aa70a12e9308191a7e9e16212c7b74b/output/e1-gpt54mini-continue/e1-gpt54mini-results.zip

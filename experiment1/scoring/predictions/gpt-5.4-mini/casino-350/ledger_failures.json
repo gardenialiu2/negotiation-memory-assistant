@@ -1,0 +1,9 @@
+[
+  {
+    "checkpoint_id": "turn-8",
+    "through_utterance_id": "u8",
+    "error": "A closed proposal outcome requires addressed status and response evidence",
+    "model_calls": 2,
+    "state_applied": false
+  }
+]

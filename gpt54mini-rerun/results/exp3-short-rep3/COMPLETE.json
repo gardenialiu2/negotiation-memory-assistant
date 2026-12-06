@@ -1,0 +1,6 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": "ledger-v8",
+  "source_commit": "dbd31548604fad0217b57f2518f6cf4662f027b3",
+  "human_review": "pending"
+}

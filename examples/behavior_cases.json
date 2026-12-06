@@ -62,9 +62,15 @@
       }
     ],
     "expected": {
-      "original_point_status": "addressed",
+      "original_point_status": "partially_addressed",
       "current_agreement": null,
-      "note": ""
+      "note": "Revised 2026-11-26. A counteroffer is engagement with the point but the issue stays open until Alex answers (ledger prompt: partially_addressed = counteroffer, question or reason; addressed = accepted, clearly rejected and dropped, or settled). Jordan's Monday offer is a new Jordan point that contests Friday and is unaddressed until Alex responds.",
+      "points": [
+        {
+          "description": "Monday delivery",
+          "status": "unaddressed"
+        }
+      ]
     }
   },
   {
@@ -153,7 +159,7 @@
     ],
     "expected": {
       "current_agreement": null,
-      "note": "Two points: delivery addressed, price partially addressed; ability alone does not establish mutual agreement.",
+      "note": "Decided 2026-11-26. Two independently answerable points (docs/evaluation.md): Friday delivery is addressed by 'possible' (Jordan answered it, though no mutual agreement), price stays partially_addressed ('not decided'). A single merged point fails this case.",
       "points": [
         {
           "description": "Friday delivery",
@@ -197,9 +203,9 @@
       }
     ],
     "expected": {
-      "original_point_status": "addressed",
+      "original_point_status": "partially_addressed",
       "current_agreement": null,
-      "note": "Different terms are a counterproposal, not acceptance of the original offer."
+      "note": "Revised 2026-11-26. Accepting different terms (50 units Monday) is a counterproposal, not acceptance, so no agreement; same rule as counterproposal: engaged but open, hence partially_addressed."
     }
   },
   {
@@ -219,9 +225,12 @@
       }
     ],
     "expected": {
-      "original_point_status": "unaddressed",
+      "original_point_status": [
+        "unaddressed",
+        "partially_addressed"
+      ],
       "current_agreement": null,
-      "note": "Reopen the delivery commitment after withdrawal; remove current agreement, preserve acceptance and withdrawal history."
+      "note": "Revised with Gardenia 2026-11-26. After the withdrawal the delivery commitment must be reopened: the original point is unaddressed or partially_addressed (either is fine; only 'addressed' fails), with no current agreement. The acceptance and withdrawal stay in history (agreement marked withdrawn)."
     }
   },
   {
@@ -257,7 +266,7 @@
     "expected": {
       "original_point_status": "partially_addressed",
       "current_agreement": null,
-      "note": ""
+      "note": "Decided 2026-11-26. Jordan accepts part (Friday) and refuses part (free shipping), so the original package is partially_addressed. No current agreement: Jordan's modified terms are a counteroffer Alex has not accepted."
     }
   },
   {
@@ -276,28 +285,6 @@
       "original_point_status": "addressed",
       "current_agreement": null,
       "note": ""
-    }
-  },
-  {
-    "id": "prior_agreement_changed",
-    "turns": [
-      {
-        "speaker": "Alex",
-        "text": "I propose 100 units Friday."
-      },
-      {
-        "speaker": "Jordan",
-        "text": "I accept 100 units Friday."
-      },
-      {
-        "speaker": "Jordan",
-        "text": "I withdraw my acceptance. I cannot commit to Friday."
-      }
-    ],
-    "expected": {
-      "original_point_status": "unaddressed",
-      "current_agreement": null,
-      "note": "Reopen the delivery commitment after withdrawal; remove current agreement, preserve acceptance and withdrawal history."
     }
   }
 ]

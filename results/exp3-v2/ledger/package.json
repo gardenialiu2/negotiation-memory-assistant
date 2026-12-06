@@ -1,0 +1,90 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "package",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday with free shipping."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept Friday delivery but not free shipping."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": "Decided 2026-11-26. Jordan accepts part (Friday) and refuses part (free shipping), so the original package is partially_addressed. No current agreement: Jordan's modified terms are a counteroffer Alex has not accepted."
+    }
+  },
+  "session_id": "625c3f9ebe8f4836be738a55678ceb1c",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday with free shipping",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "delivery_terms",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u2",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday with free shipping",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery_terms",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "100 units Friday with free shipping",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "delivery_terms",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}

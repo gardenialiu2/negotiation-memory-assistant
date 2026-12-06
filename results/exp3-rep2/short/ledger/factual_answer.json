@@ -1,0 +1,77 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "factual_answer",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "What time does the warehouse close?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "It closes at five."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  "session_id": "e88eb16e4d79400e94da4526cfb6c305",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u2",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Warehouse closing time",
+          "speaker": "Alex",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1",
+            "u2"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "time_info",
+          "outcome": "accepted",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Warehouse closing time",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1",
+        "u2"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "time_info",
+      "outcome": "accepted",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}

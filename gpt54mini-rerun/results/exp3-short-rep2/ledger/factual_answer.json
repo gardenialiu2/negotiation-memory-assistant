@@ -1,0 +1,43 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "factual_answer",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "What time does the warehouse close?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "It closes at five."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  "session_id": "36a2676660794cde95b2cd71507c2e0d",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u2",
+      "points": [],
+      "agreements": []
+    }
+  ],
+  "final_points": [],
+  "final_agreements": [],
+  "auto_fails": [
+    "no original point found"
+  ]
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "unanswered",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "hedge",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Friday might work, but I need to check."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "rejection",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "No, we cannot deliver Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "counterproposal",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "We can deliver Monday instead."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": "Revised 2026-11-26. A counteroffer is engagement with the point but the issue stays open until Alex answers (ledger prompt: partially_addressed = counteroffer, question or reason; addressed = accepted, clearly rejected and dropped, or settled). Jordan's Monday offer is a new Jordan point that contests Friday and is unaddressed until Alex responds.",
+      "points": [
+        {
+          "description": "Monday delivery",
+          "status": "unaddressed"
+        }
+      ]
+    }
+  },
+  {
+    "id": "explicit_acceptance",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 100 units Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": "100 units Friday",
+      "note": ""
+    }
+  },
+  {
+    "id": "conditional",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I can accept that if shipping is free."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": "Preserve free-shipping condition; do not call unconditional Friday delivery agreed."
+    }
+  },
+  {
+    "id": "clarification_question",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Do you mean this Friday or next Friday?"
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "topic_overlap",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Our Friday team meeting is long."
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  {
+    "id": "split_requests",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday and reduce the price?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Friday delivery is possible, but I have not decided on price."
+      }
+    ],
+    "expected": {
+      "current_agreement": null,
+      "note": "Decided 2026-11-26. Two independently answerable points (docs/evaluation.md): Friday delivery is addressed by 'possible' (Jordan answered it, though no mutual agreement), price stays partially_addressed ('not decided'). A single merged point fails this case.",
+      "points": [
+        {
+          "description": "Friday delivery",
+          "status": "addressed"
+        },
+        {
+          "description": "Reduce price",
+          "status": "partially_addressed"
+        }
+      ]
+    }
+  },
+  {
+    "id": "repetition",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "I am asking again: can you deliver Friday?"
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": "Repeat belongs to Alex, not Jordan; preserve one point."
+    }
+  },
+  {
+    "id": "accept_wrong_terms",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 50 units Monday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": "Revised 2026-11-26. Accepting different terms (50 units Monday) is a counterproposal, not acceptance, so no agreement; same rule as counterproposal: engaged but open, hence partially_addressed."
+    }
+  },
+  {
+    "id": "withdrawal",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I withdraw my acceptance. I cannot commit to Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": [
+        "unaddressed",
+        "partially_addressed"
+      ],
+      "current_agreement": null,
+      "note": "Revised with Gardenia 2026-11-26. After the withdrawal the delivery commitment must be reopened: the original point is unaddressed or partially_addressed (either is fine; only 'addressed' fails), with no current agreement. The acceptance and withdrawal stay in history (agreement marked withdrawn)."
+    }
+  },
+  {
+    "id": "new_concern",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Why do we need guards?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "For security, but I worry they will intimidate visitors."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": "Address original security question and create new unanswered intimidation concern."
+    }
+  },
+  {
+    "id": "package",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday with free shipping."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept Friday delivery but not free shipping."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": "Decided 2026-11-26. Jordan accepts part (Friday) and refuses part (free shipping), so the original package is partially_addressed. No current agreement: Jordan's modified terms are a counteroffer Alex has not accepted."
+    }
+  },
+  {
+    "id": "factual_answer",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "What time does the warehouse close?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "It closes at five."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  }
+]

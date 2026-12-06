@@ -1,0 +1,288 @@
+{
+  "id": "af2e29ee4549400cb28d84ff761c80ec",
+  "participants": [
+    "Lena (Roaster)",
+    "Marcus (Café Owner)"
+  ],
+  "context": "Wholesale coffee beans for a café opening a second location",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T22:16:17.638493+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Marcus (Café Owner)",
+      "text": "Hi Lena. We're opening a second café in May and want to switch both locations to your house espresso blend.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Lena (Roaster)",
+      "text": "Wonderful. How much are you going through each week?",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Marcus (Café Owner)",
+      "text": "Across both cafés, we'd need about 20 kilos a week to start.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Lena (Roaster)",
+      "text": "Our minimum for weekly delivery is 25 kilos. Could you commit to 25?",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Marcus (Café Owner)",
+      "text": "25 is too much; the beans would go stale before we use them. 20 is what we can actually sell.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Lena (Roaster)",
+      "text": "Fair enough. 20 kilos a week it is, and I'll waive the minimum for you.",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Marcus (Café Owner)",
+      "text": "Thank you, that really helps.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Lena (Roaster)",
+      "text": "Our wholesale price for the house blend is $24 per kilo.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Marcus (Café Owner)",
+      "text": "Could you do $21 if we sign up for six months?",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Lena (Roaster)",
+      "text": "I can do $22.50 a kilo for a six-month commitment.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Marcus (Café Owner)",
+      "text": "Let me think about $22.50 and get back to you.",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Lena (Roaster)",
+      "text": "Of course. Deliveries would be Tuesday mornings, before 8 a.m.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    },
+    {
+      "id": "u13",
+      "speaker": "Marcus (Café Owner)",
+      "text": "Tuesdays before 8 works perfectly.",
+      "start_ms": 12000,
+      "end_ms": 12900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Switch both locations to house espresso blend",
+      "speaker": "Marcus (Café Owner)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "blend_switch",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Second café opening in May",
+      "speaker": "Marcus (Café Owner)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "opening_timing",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "20 kilos per week",
+      "speaker": "Marcus (Café Owner)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u3"
+      ],
+      "response_ids": [
+        "u4",
+        "u6"
+      ],
+      "contests": [],
+      "issue_id": "weekly_volume",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "25 kilos per week minimum",
+      "speaker": "Lena (Roaster)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [
+        "p3"
+      ],
+      "issue_id": "weekly_volume",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p5",
+      "description": "$24 per kilo",
+      "speaker": "Lena (Roaster)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u8"
+      ],
+      "response_ids": [
+        "u9"
+      ],
+      "contests": [],
+      "issue_id": "wholesale_price",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p6",
+      "description": "$21 per kilo for 6 months",
+      "speaker": "Marcus (Café Owner)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u9"
+      ],
+      "response_ids": [
+        "u10"
+      ],
+      "contests": [
+        "p5"
+      ],
+      "issue_id": "wholesale_price",
+      "outcome": "rejected",
+      "needs_review": false
+    },
+    {
+      "id": "p7",
+      "description": "$22.50 per kilo for 6 months",
+      "speaker": "Lena (Roaster)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u10"
+      ],
+      "response_ids": [
+        "u11"
+      ],
+      "contests": [
+        "p6"
+      ],
+      "issue_id": "wholesale_price",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p8",
+      "description": "Tuesday morning delivery before 8 a.m.",
+      "speaker": "Lena (Roaster)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u12"
+      ],
+      "response_ids": [
+        "u13"
+      ],
+      "contests": [],
+      "issue_id": "delivery_time",
+      "outcome": "accepted",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "20 kilos per week; minimum waived",
+      "evidence_ids": [
+        "u3",
+        "u4",
+        "u5",
+        "u6"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p3",
+        "p4"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "Tuesday morning delivery before 8 a.m.",
+      "evidence_ids": [
+        "u12",
+        "u13"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p8"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u13",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

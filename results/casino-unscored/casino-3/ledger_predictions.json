@@ -1,0 +1,258 @@
+[
+  {
+    "checkpoint_id": "turn-4",
+    "through_utterance_id": "u4",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Request for 3 packages of food",
+        "speaker": "Camper B",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "food_request",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p2",
+        "description": "Give all the food for all the firewood",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_exchange",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Split the water packages",
+        "speaker": "Camper A",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_split",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "Camper A gives all the food for all the firewood",
+        "evidence_ids": [
+          "u2",
+          "u3"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p1",
+          "p2"
+        ],
+        "needs_review": false
+      }
+    ]
+  },
+  {
+    "checkpoint_id": "turn-8",
+    "through_utterance_id": "u8",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Request for 3 packages of food",
+        "speaker": "Camper B",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "food_request",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p2",
+        "description": "Give all the food for all the firewood",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_exchange",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Split the water packages",
+        "speaker": "Camper A",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_split",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p4",
+        "description": "Take 1 package of water",
+        "speaker": "Camper B",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "water_split",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u6"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "Camper A gives all the food for all the firewood",
+        "evidence_ids": [
+          "u2",
+          "u3"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p1",
+          "p2"
+        ],
+        "needs_review": false
+      }
+    ]
+  },
+  {
+    "checkpoint_id": "turn-12",
+    "through_utterance_id": "u12",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Request for 3 packages of food",
+        "speaker": "Camper B",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "food_request",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p2",
+        "description": "Give all the food for all the firewood",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_exchange",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Split the water packages",
+        "speaker": "Camper A",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_split",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Take 1 package of water",
+        "speaker": "Camper B",
+        "status": "addressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "water_split",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u6"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "Camper A gives all the food for all the firewood",
+        "evidence_ids": [
+          "u2",
+          "u3"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p1",
+          "p2"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "a2",
+        "terms": "Camper B takes 1 package of water",
+        "evidence_ids": [
+          "u5",
+          "u6"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p3",
+          "p4"
+        ],
+        "needs_review": false
+      }
+    ]
+  }
+]

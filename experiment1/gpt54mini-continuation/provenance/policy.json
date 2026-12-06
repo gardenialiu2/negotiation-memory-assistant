@@ -1,0 +1,13 @@
+{
+  "runner_revision": "e1-continue-on-validation-failure-v1",
+  "original_run": "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aa70a12e9308191a7e9e16212c7b74b/output/e1-gpt54mini",
+  "seed_attempt": "20261129T012758261210Z",
+  "seed_source": "earliest original attempt, including both failed turn-8 outputs",
+  "seed_calls": 10,
+  "network_failures": "stop and resume; no automatic request retry",
+  "validation_failures": "one bounded repair; if still invalid, log failure and carry forward last valid ledger with stale-state checkpoint markers; continue to next utterance",
+  "baseline": "one call per checkpoint; invalid checkpoints logged and omitted, same as original",
+  "core_app_changes": false,
+  "human_labels_read": false,
+  "warning": "Separate runner revision; retain original aborts and extra retry calls in reporting."
+}

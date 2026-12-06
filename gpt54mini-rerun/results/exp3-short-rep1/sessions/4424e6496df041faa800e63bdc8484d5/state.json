@@ -1,0 +1,69 @@
+{
+  "id": "4424e6496df041faa800e63bdc8484d5",
+  "participants": [
+    "Alex",
+    "Jordan"
+  ],
+  "context": "",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:25:16.904684+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Alex",
+      "text": "What time does the warehouse close?",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Jordan",
+      "text": "It closes at five.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Warehouse closing time",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "warehouse_hours",
+      "outcome": "accepted",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Warehouse closes at 5",
+      "evidence_ids": [
+        "u1",
+        "u2"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u2",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

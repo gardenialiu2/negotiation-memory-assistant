@@ -1,0 +1,8 @@
+{"time": "2026-11-26T21:25:51.315119+00:00", "id": "u1", "speaker": "Alex", "text": "Can you deliver by Friday?", "start_ms": 0, "end_ms": 900, "audio_file": null}
+{"time": "2026-11-26T21:25:52.837654+00:00", "id": "u2", "speaker": "Jordan", "text": "Let me first ask about volume. How many units are you thinking?", "start_ms": 1000, "end_ms": 1900, "audio_file": null}
+{"time": "2026-11-26T21:25:54.286421+00:00", "id": "u3", "speaker": "Alex", "text": "About 200 units a month.", "start_ms": 2000, "end_ms": 2900, "audio_file": null}
+{"time": "2026-11-26T21:25:55.895263+00:00", "id": "u4", "speaker": "Jordan", "text": "That is a lot for us. What price per unit were you hoping for?", "start_ms": 3000, "end_ms": 3900, "audio_file": null}
+{"time": "2026-11-26T21:25:57.797795+00:00", "id": "u5", "speaker": "Alex", "text": "Around 8 dollars per unit.", "start_ms": 4000, "end_ms": 4900, "audio_file": null}
+{"time": "2026-11-26T21:25:59.729940+00:00", "id": "u6", "speaker": "Jordan", "text": "Eight is too low for that volume, we would need 10.", "start_ms": 5000, "end_ms": 5900, "audio_file": null}
+{"time": "2026-11-26T21:26:01.851014+00:00", "id": "u7", "speaker": "Alex", "text": "I can look at 10 if the volume goes up.", "start_ms": 6000, "end_ms": 6900, "audio_file": null}
+{"time": "2026-11-26T21:26:04.103530+00:00", "id": "u8", "speaker": "Jordan", "text": "Going back to your Friday question: no, we cannot deliver by Friday.", "start_ms": 7000, "end_ms": 7900, "audio_file": null}

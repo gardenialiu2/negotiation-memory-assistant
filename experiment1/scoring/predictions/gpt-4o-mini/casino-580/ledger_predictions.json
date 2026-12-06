@@ -1,0 +1,257 @@
+[
+  {
+    "checkpoint_id": "turn-6",
+    "through_utterance_id": "u6",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food is important due to spoilage",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u3"
+        ],
+        "contests": [],
+        "issue_id": "issue1",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need for water",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "issue2",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-11",
+    "through_utterance_id": "u11",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food is important due to spoilage",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u3"
+        ],
+        "contests": [],
+        "issue_id": "issue1",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need for water",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "issue2",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5",
+          "u7"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Exchange of food for water",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [],
+        "issue_id": "issue3",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u8"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Take all 3 food packages",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [],
+        "issue_id": "issue4",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p5",
+        "description": "Need for firewood",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u10"
+        ],
+        "contests": [],
+        "issue_id": "issue5",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p6",
+        "description": "Desire for 2 units of firewood",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u11"
+        ],
+        "contests": [
+          "p5"
+        ],
+        "issue_id": "issue6",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-16",
+    "through_utterance_id": "u16",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food is important due to spoilage",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u3"
+        ],
+        "contests": [],
+        "issue_id": "issue1",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need for water",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "issue2",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5",
+          "u7"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Exchange of food for water",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [],
+        "issue_id": "issue3",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u8"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Take all 3 food packages",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [],
+        "issue_id": "issue4",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u12"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "Need for firewood",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u10"
+        ],
+        "contests": [],
+        "issue_id": "issue5",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p6",
+        "description": "Desire for 2 units of firewood",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u11"
+        ],
+        "contests": [
+          "p5"
+        ],
+        "issue_id": "issue6",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "Participant 1 takes all 3 food packages; Participant 2 gets 2 packs of firewood",
+        "evidence_ids": [
+          "u12",
+          "u13"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p4"
+        ],
+        "needs_review": true
+      }
+    ]
+  }
+]

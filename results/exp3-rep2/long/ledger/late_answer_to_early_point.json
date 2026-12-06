@@ -1,0 +1,506 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "late_answer_to_early_point",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver by Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Let me first ask about volume. How many units are you thinking?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "About 200 units a month."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "That is a lot for us. What price per unit were you hoping for?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "Around 8 dollars per unit."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Eight is too low for that volume, we would need 10."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I can look at 10 if the volume goes up."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Going back to your Friday question: no, we cannot deliver by Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": "Drafted 2026-11-26. The Friday question is raised in turn 1 and only answered in turn 8 after price/volume talk. Tests that an early open point is not dropped or closed by unrelated later turns. A clear rejection addresses it (ledger prompt). Expectation reviewed and approved by Gardenia 2026-11-26. Scored: Friday point ends addressed, no agreement. The price/volume points are not scored (price is still open at the end)."
+    }
+  },
+  "session_id": "055a113a556e407f814c835b3ba72e0d",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u2",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u3",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Volume of 200 units a month",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "volume",
+          "outcome": "pending",
+          "needs_review": true
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u4",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Volume of 200 units a month",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "volume",
+          "outcome": "pending",
+          "needs_review": true
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u5",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Volume of 200 units a month",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "volume",
+          "outcome": "pending",
+          "needs_review": true
+        },
+        {
+          "id": "p3",
+          "description": "Price of $8 per unit",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "price",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u6",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Volume of 200 units a month",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "volume",
+          "outcome": "pending",
+          "needs_review": true
+        },
+        {
+          "id": "p3",
+          "description": "Price of $8 per unit",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [
+            "u6"
+          ],
+          "contests": [],
+          "issue_id": "price",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u7",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Volume of 200 units a month",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "volume",
+          "outcome": "pending",
+          "needs_review": true
+        },
+        {
+          "id": "p3",
+          "description": "Price of $8 per unit",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [
+            "u6"
+          ],
+          "contests": [
+            "p4"
+          ],
+          "issue_id": "price",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p4",
+          "description": "Price of $10 per unit",
+          "speaker": "Jordan",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_ids": [
+            "u7"
+          ],
+          "contests": [
+            "p3"
+          ],
+          "issue_id": "price",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u8",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u8"
+          ],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "rejected",
+          "needs_review": false
+        },
+        {
+          "id": "p2",
+          "description": "Volume of 200 units a month",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "volume",
+          "outcome": "pending",
+          "needs_review": true
+        },
+        {
+          "id": "p3",
+          "description": "Price of $8 per unit",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_ids": [
+            "u6"
+          ],
+          "contests": [
+            "p4"
+          ],
+          "issue_id": "price",
+          "outcome": "pending",
+          "needs_review": false
+        },
+        {
+          "id": "p4",
+          "description": "Price of $10 per unit",
+          "speaker": "Jordan",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_ids": [
+            "u7"
+          ],
+          "contests": [
+            "p3"
+          ],
+          "issue_id": "price",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Delivery by Friday",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u8"
+      ],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "rejected",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Volume of 200 units a month",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u3"
+      ],
+      "response_ids": [
+        "u4"
+      ],
+      "contests": [],
+      "issue_id": "volume",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p3",
+      "description": "Price of $8 per unit",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u5"
+      ],
+      "response_ids": [
+        "u6"
+      ],
+      "contests": [
+        "p4"
+      ],
+      "issue_id": "price",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Price of $10 per unit",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u6"
+      ],
+      "response_ids": [
+        "u7"
+      ],
+      "contests": [
+        "p3"
+      ],
+      "issue_id": "price",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}

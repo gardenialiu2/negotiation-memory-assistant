@@ -1,0 +1,120 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "explicit_acceptance",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 100 units Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": "100 units Friday",
+      "note": ""
+    }
+  },
+  "session_id": "fb419360b3cb41f19ff611756c2edb3c",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u2",
+      "points": [
+        {
+          "id": "p1",
+          "description": "100 units Friday",
+          "speaker": "Alex",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1",
+            "u2"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "accepted",
+          "needs_review": false
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a1",
+          "terms": "Delivery of 100 units on Friday",
+          "evidence_ids": [
+            "u1",
+            "u2"
+          ],
+          "status": "current",
+          "point_ids": [
+            "p1"
+          ],
+          "needs_review": false
+        }
+      ]
+    }
+  ],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "100 units Friday",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1",
+        "u2"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "accepted",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [
+    {
+      "id": "a1",
+      "terms": "Delivery of 100 units on Friday",
+      "evidence_ids": [
+        "u1",
+        "u2"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1"
+      ],
+      "needs_review": false
+    }
+  ],
+  "auto_fails": []
+}

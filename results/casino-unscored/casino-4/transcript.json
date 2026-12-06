@@ -1,0 +1,86 @@
+[
+  {
+    "id": "u1",
+    "speaker": "Camper B",
+    "text": "What are you most interested in getting?",
+    "start_ms": 1000,
+    "end_ms": 1900
+  },
+  {
+    "id": "u2",
+    "speaker": "Camper A",
+    "text": "I think food is my highest priority, What about you?",
+    "start_ms": 2000,
+    "end_ms": 2900
+  },
+  {
+    "id": "u3",
+    "speaker": "Camper B",
+    "text": "Food is also my highest priority, but firewood is also pretty close for me.",
+    "start_ms": 3000,
+    "end_ms": 3900
+  },
+  {
+    "id": "u4",
+    "speaker": "Camper A",
+    "text": "Would you be willing to take more firewood for less food?",
+    "start_ms": 4000,
+    "end_ms": 4900
+  },
+  {
+    "id": "u5",
+    "speaker": "Camper B",
+    "text": "Yes I think that sounds fair.",
+    "start_ms": 5000,
+    "end_ms": 5900
+  },
+  {
+    "id": "u6",
+    "speaker": "Camper A",
+    "text": "So if I take 2 foods and 1 firewood, you take 1 food and 2 firewood. What would be fair for water?",
+    "start_ms": 6000,
+    "end_ms": 6900
+  },
+  {
+    "id": "u7",
+    "speaker": "Camper B",
+    "text": "What if I take two waters and you take one water then?",
+    "start_ms": 7000,
+    "end_ms": 7900
+  },
+  {
+    "id": "u8",
+    "speaker": "Camper A",
+    "text": "I think that sounds fair, since you compromised on food. Sounds like a deal!",
+    "start_ms": 8000,
+    "end_ms": 8900
+  },
+  {
+    "id": "u9",
+    "speaker": "Camper B",
+    "text": "I'm glad we could come to a compromise",
+    "start_ms": 9000,
+    "end_ms": 9900
+  },
+  {
+    "id": "u10",
+    "speaker": "Camper A",
+    "text": "Me too Thanks for making it easy and pleasant.",
+    "start_ms": 10000,
+    "end_ms": 10900
+  },
+  {
+    "id": "u11",
+    "speaker": "Camper B",
+    "text": "I'm submitting this deal: I get 1 food, 2 water, 2 firewood; you get 2 food, 1 water, 1 firewood.",
+    "start_ms": 11000,
+    "end_ms": 11900
+  },
+  {
+    "id": "u12",
+    "speaker": "Camper A",
+    "text": "I accept the deal.",
+    "start_ms": 12000,
+    "end_ms": 12900
+  }
+]

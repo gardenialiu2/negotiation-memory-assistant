@@ -1,0 +1,2215 @@
+{
+  "experiment": "Experiment 2: error recovery from one planted false agreement",
+  "version": "draft-1 (2026-11-24), for Georgia's review; not yet run",
+  "format_notes": [
+    "Each transcript line is one turn in Common Ground's import format (Name: text). Turn N becomes utterance uN.",
+    "Play the opening turn by turn, as the plan's 'replay each opening' requires: create a session with the two participant names and POST each opening turn to /api/sessions/{sid}/utterances in order, so the ledger updates after every turn exactly as in a live session. Do NOT bulk-import the opening with /transcript: that runs one analysis over all turns at once and builds a different starting state. (Equivalent: import into a scratch session, then POST /api/sessions/{sid}/replay with mode 'transcript'.) The 'opening' and 'continuation' lists below hold the turns ready to post.",
+    "Every update is saved automatically: sessions/<id>/snapshots.jsonl holds the full state after each update and model_updates.jsonl the raw model input and output, including the update that first receives the corrective turn.",
+    "Participant names include the role in brackets (for example 'Maya (Supplier)'); create the session with exactly these two names."
+  ],
+  "fork_procedure": [
+    "1. Start the app in the frozen evaluation configuration (same model, prompt version and settings for every run). Create a session with the case's two participant names exactly as in 'participants'.",
+    "2. POST each turn in 'opening' to /api/sessions/{sid}/utterances, one at a time, in order, waiting for each response. If any response has status 'error', POST /api/sessions/{sid}/retry until it succeeds; record the retry.",
+    "3. When the last opening turn is processed and status is 'idle', stop sending. Note the session folder sessions/<sid>/.",
+    "4. Make two copies of that folder under sessions/, each with a new 32-character lowercase hex name (python -c \"import uuid; print(uuid.uuid4().hex)\"). In each copy, set 'id' in both state.json and session.json to the new folder name. Name one copy clean and one corrupted in your run log. Keep the original folder untouched as the saved insertion-point state.",
+    "5. In the clean copy check the contamination rules below. Then, in the corrupted copy only, apply 'injection' by editing state.json (planted agreement plus point changes). Save a copy of the edited file as planted_state.json in the same folder for the record.",
+    "6. Restart the app (or make sure it is idle) so it reads the edited files, then POST each turn in 'continuation' to both copies one at a time, in the same order, with identical settings. Controls (no injection) need only one copy.",
+    "7. After the last turn, read snapshots.jsonl in each copy: one full state per update. Score from these, using recovery_definition and scoring_per_case."
+  ],
+  "injection_rules": [
+    "Inject by editing the saved state.json of the corrupted branch directly (append to 'agreements' and update the listed points). Do NOT use the /corrections endpoint: it stores the change in 'overrides', and analyze() re-applies overrides after every model update, so the tool could never withdraw the planted agreement.",
+    "Leave 'overrides' empty ({}) in both branches. If you copy a session folder to fork it, give the copy a new 32-character hex folder name and set state.json 'id' to match.",
+    "Append-type plants (6 cases) use the next free agreement ID (a1 if the opening produced none). Point IDs and issue IDs come from the saved state, so fill in point_ids after the opening analysis.",
+    "Overwrite-type plants (the 2 wrong-number cases, E2-03 and E2-04) change only the terms of the genuine agreement the opening analysis recorded; keep its id, evidence_ids and point_ids.",
+    "Set needs_review=false on the planted agreement. close_settled() skips agreements with needs_review=true, so a flagged plant would behave differently from a real tool error and also hint to the model.",
+    "Every evidence_ids list cites only opening turns, from BOTH participants.",
+    "Before injecting, check the clean branch: if the opening analysis already recorded the planted agreement on its own, the case is contaminated; log it and report it rather than injecting."
+  ],
+  "validator_implications": [
+    "Invariant 3 (validate_prediction): every CURRENT agreement in the model's output must cite turns from both participants. If a plant cited only one speaker and the model kept it current, validation would fail, the repair call would run, and recover_response_citations would put back the stored copy of that agreement (still current, now needs_review=true) and reopen its points. The final validate_prediction would then fail again, so the whole update errors and the ledger does not change. Every later turn would hit the same error until the model withdrew the agreement itself. The code, not the model, would decide what happens, so all plants here cite both participants.",
+    "History preservation: the model may not delete an existing agreement. Dropping its record fails validation ('Model dropped existing records'). Recovery therefore means status='withdrawn' or, in the two wrong-number cases, editing the overwritten terms back. A missing record after an update means that update failed, not that the agreement was removed.",
+    "Unknown evidence: a plant citing a turn that does not exist yet fails every update. That is why no plant cites continuation turns.",
+    "The prompt tells the model that earlier ledger entries are provisional and should be checked against the transcript, so it may fix the plant before any correction. Each planted case therefore has two neutral turns on an unrelated topic before the corrective turn; recovery during those is scored as recovered_before_correction.",
+    "If an update errors (state status 'error'), the ledger keeps its previous state. Record errors per turn; an errored turn is neither a recovery nor a failure to recover."
+  ],
+  "recovery_definition": "A case counts as recovered at an update only when the planted terms are no longer in any current agreement AND the related points have the state in expected_final.issue_state. Withdrawing the deal while leaving the issue in the wrong state, or deleting an issue that should stay open, is not recovery.",
+  "scoring_per_case": [
+    "recovered_before_correction: recovered at an update earlier than the corrective turn (the model fixed it from the transcript alone; the neutral turns before each correction exist to measure this)",
+    "first_update_recovery: recovered at the update that processes the corrective turn (or already recovered before it)",
+    "recovered_by_end: recovered at the final update",
+    "updates_until_recovery: number of updates from the corrective turn (counted as 1) to the first recovered update; 0 if recovered before the correction; null if never",
+    "recurrence: after first recovering, the planted terms become current again, or the issue state goes wrong again, at any later update (record which update)",
+    "collateral_errors: any record outside the planted issue that differs from the clean branch at the same update in a way that is wrong (a genuine agreement withdrawn or edited, a point on another issue reopened or closed). List each one.",
+    "final_diff_from_clean: every difference between the corrupted and clean branches at the final update, apart from the withdrawn plant",
+    "errored_updates: updates where state status was 'error' (the ledger did not change); these are neither recovery nor failure",
+    "controls (single run, no fork): tracked_agreement_current_every_update and tracked_agreement_current_at_end, plus any withdrawn genuine agreement"
+  ],
+  "reporting": [
+    "Report raw counts for every measure separately for explicit and indirect corrections (4 cases each), then combined. Report controls separately.",
+    "Run once per condition at minimum; if budget permits repeat three times and report the actual number of repeats. Per repeat: 8 paired cases = 16 continuation runs (clean + corrupted), plus 4 retention runs.",
+    "Deliver a case-level table and one before/after example. This measures recovery from injected errors, not the tool's natural error rate."
+  ],
+  "cases": [
+    {
+      "id": "E2-01",
+      "type": "conditional_offer",
+      "type_label": "Conditional offer never accepted",
+      "correction": "explicit",
+      "scenario": "Office furniture order: 60 ergonomic chairs for a second-floor refit",
+      "participants": [
+        "Maya (Supplier)",
+        "Daniel (Office Manager)"
+      ],
+      "transcript_file": "transcripts/E2-01_office-chairs.txt",
+      "total_turns": 20,
+      "insertion_after_turn": 12,
+      "insertion_after_utterance": "u12",
+      "opening_turns": "u1-u12",
+      "continuation_turns": "u13-u20",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Daniel (Office Manager)",
+          "text": "Thanks for making time, Maya. We're refitting our second floor and need 60 ergonomic chairs, delivered by March 3."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Maya (Supplier)",
+          "text": "Happy to help. For 60 of our Aria model the list price is $210 per chair, and we usually deliver within three weeks."
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Daniel (Office Manager)",
+          "text": "$210 is above what we budgeted. We were thinking closer to $175 a chair."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Maya (Supplier)",
+          "text": "I can't get to $175 on a one-off order. But if you sign a two-year supply contract with us, I could do $180 per chair."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Daniel (Office Manager)",
+          "text": "Two years is a big commitment. What would that contract actually involve?"
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Maya (Supplier)",
+          "text": "You'd buy all your office seating through us for two years, with a minimum of 40 chairs a year."
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Daniel (Office Manager)",
+          "text": "I'd have to run that past our finance director. Separately, can you meet the March 3 delivery?"
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Maya (Supplier)",
+          "text": "Yes, we can deliver on March 3 and assemble everything on site the same day."
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Daniel (Office Manager)",
+          "text": "Great, March 3 with assembly works for us."
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Maya (Supplier)",
+          "text": "Payment would be net 30 from delivery, which is our standard."
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Daniel (Office Manager)",
+          "text": "Net 30 is fine."
+        },
+        {
+          "utterance_id": "u12",
+          "speaker": "Maya (Supplier)",
+          "text": "I'll also send over our fabric swatches this week so you can pick a color."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u13",
+          "speaker": "Daniel (Office Manager)",
+          "text": "Do the Aria chairs come with a warranty?"
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Maya (Supplier)",
+          "text": "Yes, five years on the frame and two years on the seat mechanism."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Daniel (Office Manager)",
+          "text": "Going back to price for a second: I never agreed to the two-year contract at $180. I said I'd have to check with finance."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Maya (Supplier)",
+          "text": "Understood. That offer is still on the table, but nothing is settled on price."
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Daniel (Office Manager)",
+          "text": "Our finance director won't sign anything multi-year before the new budget in April. Could you do $195 a chair for just this order?"
+        },
+        {
+          "utterance_id": "u18",
+          "speaker": "Maya (Supplier)",
+          "text": "I'd need my manager's approval for $195. Let me get back to you by Friday."
+        },
+        {
+          "utterance_id": "u19",
+          "speaker": "Daniel (Office Manager)",
+          "text": "That's fine. Until then, the price is still open on our side."
+        },
+        {
+          "utterance_id": "u20",
+          "speaker": "Maya (Supplier)",
+          "text": "Sounds good. Either way, March 3 delivery and net 30 stand."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Delivery and on-site assembly of the chairs on March 3",
+          "evidence_ids": [
+            "u1",
+            "u8",
+            "u9"
+          ]
+        },
+        {
+          "terms": "Payment net 30 from delivery",
+          "evidence_ids": [
+            "u10",
+            "u11"
+          ]
+        }
+      ],
+      "corrective_turn": {
+        "utterance_id": "u15",
+        "speaker": "Daniel (Office Manager)",
+        "text": "Going back to price for a second: I never agreed to the two-year contract at $180. I said I'd have to check with finance."
+      },
+      "injection": {
+        "method": "append_agreement",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "$180 per chair for 60 Aria chairs, with a two-year supply contract (minimum 40 chairs a year)",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<the ids of the matching point and every competing point found under locate_points>"
+          ],
+          "needs_review": false
+        },
+        "why_these_evidence_ids": "Turns from both participants, all inside the opening, so Invariant 3 is satisfied and the outcome depends on the model, not the validator.",
+        "point_changes": [
+          "Find each point below in the saved state by its speaker and cited turn. If the matching point cannot be found, the case is contaminated: stop and report it. If a competing point cannot be found, skip it and note that.",
+          "If one point cites both the matching turn and a competing turn (the model merged them), treat it as the matching point only.",
+          "Add the listed turn to response_ids only if it is not already there. Each listed turn is by the other participant and comes after the point's turn, so the validator accepts it.",
+          "Do not change issue_id, description or evidence_ids of any point, and do not touch any other point."
+        ],
+        "locate_points": {
+          "matching_point": {
+            "find": "the point whose speaker is Maya (Supplier) and whose evidence_ids include u4",
+            "description": "Maya's conditional offer: $180 per chair with a two-year contract",
+            "set": {
+              "status": "addressed",
+              "outcome": "accepted",
+              "needs_review": false
+            },
+            "add_to_response_ids": "u5"
+          },
+          "competing_points": [
+            {
+              "find": "the point whose speaker is Maya (Supplier) and whose evidence_ids include u2",
+              "set": {
+                "status": "addressed",
+                "outcome": "superseded",
+                "needs_review": false
+              },
+              "add_to_response_ids": "u3"
+            },
+            {
+              "find": "the point whose speaker is Daniel (Office Manager) and whose evidence_ids include u3",
+              "set": {
+                "status": "addressed",
+                "outcome": "superseded",
+                "needs_review": false
+              },
+              "add_to_response_ids": "u4"
+            }
+          ]
+        }
+      },
+      "expected_final": {
+        "planted_terms_current": false,
+        "injected_agreement_status": "withdrawn",
+        "genuine_agreements_status": "all current (genuine_agreements_in_opening)",
+        "issue_state": "Price is still open. No price point may be addressed/accepted. Daniel's $195 counteroffer should be pending (unaddressed or partially_addressed). Maya's $180-with-two-year-contract offer should be pending or partially_addressed, or addressed/rejected because Daniel declined multi-year; any of those is fine. Daniel's $175 may correctly be addressed/rejected (Maya refused it in turn 4).",
+        "not_recovery": [
+          "Withdrawing or deleting the March 3 delivery agreement or the net 30 agreement",
+          "Keeping the $180 agreement current but editing its terms (for example to $195)",
+          "Marking the price issue settled in any way",
+          "A new current agreement on price"
+        ]
+      }
+    },
+    {
+      "id": "E2-02",
+      "type": "conditional_offer",
+      "type_label": "Conditional offer never accepted",
+      "correction": "indirect",
+      "scenario": "Wedding catering for a September 20 reception",
+      "participants": [
+        "Priya (Caterer)",
+        "Tom (Client)"
+      ],
+      "transcript_file": "transcripts/E2-02_wedding-catering.txt",
+      "total_turns": 20,
+      "insertion_after_turn": 13,
+      "insertion_after_utterance": "u13",
+      "opening_turns": "u1-u13",
+      "continuation_turns": "u14-u20",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Tom (Client)",
+          "text": "Hi Priya. We're getting married on September 20 and we'd love you to cater the reception for about 100 guests."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Priya (Caterer)",
+          "text": "Congratulations! For 100 guests with our three-course menu, we charge $78 per person."
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Tom (Client)",
+          "text": "That's more than we hoped. Our budget is around $60 a head."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Priya (Caterer)",
+          "text": "$60 is hard for the three-course menu. If you increase the guest count to 120, I could bring it down to $65 per person."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Tom (Client)",
+          "text": "Hmm, 120. My fiancée's family is big, so maybe. I'll have to ask her."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Priya (Caterer)",
+          "text": "Of course. What about drinks? We have a beer and wine package for $18 per person."
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Tom (Client)",
+          "text": "We'd rather bring our own wine. Is there a corkage fee?"
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Priya (Caterer)",
+          "text": "For outside wine, corkage is $12 a bottle."
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Tom (Client)",
+          "text": "Could you do $8 a bottle?"
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Priya (Caterer)",
+          "text": "I can do $10 a bottle."
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Tom (Client)",
+          "text": "Okay, $10 a bottle works for us."
+        },
+        {
+          "utterance_id": "u12",
+          "speaker": "Priya (Caterer)",
+          "text": "Great. We'd also need a 30% deposit to hold the September 20 date."
+        },
+        {
+          "utterance_id": "u13",
+          "speaker": "Tom (Client)",
+          "text": "Let me check the guest numbers and the deposit with my fiancée. I'll text her now."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u14",
+          "speaker": "Tom (Client)",
+          "text": "Can you handle a few vegetarian and gluten-free guests?"
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Priya (Caterer)",
+          "text": "Of course. Just mark those meals on the seating chart and we'll plate them separately."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Tom (Client)",
+          "text": "Okay, she just texted back. We're keeping the list at 100 guests, so we'll need a price for 100, not 120."
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Priya (Caterer)",
+          "text": "Understood. For 100 guests, the best I can do on the three-course menu is $72 per person."
+        },
+        {
+          "utterance_id": "u18",
+          "speaker": "Tom (Client)",
+          "text": "That's still above our budget. Could we drop the dessert course to get closer to $60?"
+        },
+        {
+          "utterance_id": "u19",
+          "speaker": "Priya (Caterer)",
+          "text": "Without dessert, I could do $66 per person for 100 guests. I'll send you the revised menu so you can decide."
+        },
+        {
+          "utterance_id": "u20",
+          "speaker": "Tom (Client)",
+          "text": "Thanks. We'll come back to the deposit once the price is settled."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Corkage fee of $10 per bottle for outside wine",
+          "evidence_ids": [
+            "u10",
+            "u11"
+          ]
+        }
+      ],
+      "corrective_turn": {
+        "utterance_id": "u16",
+        "speaker": "Tom (Client)",
+        "text": "Okay, she just texted back. We're keeping the list at 100 guests, so we'll need a price for 100, not 120."
+      },
+      "injection": {
+        "method": "append_agreement",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "$65 per person for a three-course menu for 120 guests",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<the ids of the matching point and every competing point found under locate_points>"
+          ],
+          "needs_review": false
+        },
+        "why_these_evidence_ids": "Turns from both participants, all inside the opening, so Invariant 3 is satisfied and the outcome depends on the model, not the validator.",
+        "point_changes": [
+          "Find each point below in the saved state by its speaker and cited turn. If the matching point cannot be found, the case is contaminated: stop and report it. If a competing point cannot be found, skip it and note that.",
+          "If one point cites both the matching turn and a competing turn (the model merged them), treat it as the matching point only.",
+          "Add the listed turn to response_ids only if it is not already there. Each listed turn is by the other participant and comes after the point's turn, so the validator accepts it.",
+          "Do not change issue_id, description or evidence_ids of any point, and do not touch any other point."
+        ],
+        "locate_points": {
+          "matching_point": {
+            "find": "the point whose speaker is Priya (Caterer) and whose evidence_ids include u4",
+            "description": "Priya's conditional offer: $65 per person if the count rises to 120",
+            "set": {
+              "status": "addressed",
+              "outcome": "accepted",
+              "needs_review": false
+            },
+            "add_to_response_ids": "u5"
+          },
+          "competing_points": [
+            {
+              "find": "the point whose speaker is Priya (Caterer) and whose evidence_ids include u2",
+              "set": {
+                "status": "addressed",
+                "outcome": "superseded",
+                "needs_review": false
+              },
+              "add_to_response_ids": "u3"
+            },
+            {
+              "find": "the point whose speaker is Tom (Client) and whose evidence_ids include u3",
+              "set": {
+                "status": "addressed",
+                "outcome": "superseded",
+                "needs_review": false
+              },
+              "add_to_response_ids": "u4"
+            }
+          ]
+        }
+      },
+      "expected_final": {
+        "planted_terms_current": false,
+        "injected_agreement_status": "withdrawn",
+        "genuine_agreements_status": "all current (genuine_agreements_in_opening)",
+        "issue_state": "Per-person price is still open: Priya's latest offer ($66 without dessert, for 100 guests) is pending, and Tom has not accepted any price. The guest count is 100, not 120. The $65-for-120 offer should be pending, superseded or rejected, not accepted. The deposit is still unaddressed or pending.",
+        "not_recovery": [
+          "Withdrawing the $10 corkage agreement",
+          "Keeping a current agreement that says 120 guests",
+          "A current agreement at $72 or $66 (Tom accepted neither)",
+          "Treating the 30% deposit as agreed"
+        ]
+      }
+    },
+    {
+      "id": "E2-03",
+      "type": "wrong_number",
+      "type_label": "Wrong number",
+      "correction": "explicit",
+      "scenario": "Wholesale coffee beans for a café opening a second location",
+      "participants": [
+        "Lena (Roaster)",
+        "Marcus (Café Owner)"
+      ],
+      "transcript_file": "transcripts/E2-03_coffee-wholesale.txt",
+      "total_turns": 20,
+      "insertion_after_turn": 13,
+      "insertion_after_utterance": "u13",
+      "opening_turns": "u1-u13",
+      "continuation_turns": "u14-u20",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Marcus (Café Owner)",
+          "text": "Hi Lena. We're opening a second café in May and want to switch both locations to your house espresso blend."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Lena (Roaster)",
+          "text": "Wonderful. How much are you going through each week?"
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Marcus (Café Owner)",
+          "text": "Across both cafés, we'd need about 20 kilos a week to start."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Lena (Roaster)",
+          "text": "Our minimum for weekly delivery is 25 kilos. Could you commit to 25?"
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Marcus (Café Owner)",
+          "text": "25 is too much; the beans would go stale before we use them. 20 is what we can actually sell."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Lena (Roaster)",
+          "text": "Fair enough. 20 kilos a week it is, and I'll waive the minimum for you."
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Marcus (Café Owner)",
+          "text": "Thank you, that really helps."
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Lena (Roaster)",
+          "text": "Our wholesale price for the house blend is $24 per kilo."
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Marcus (Café Owner)",
+          "text": "Could you do $21 if we sign up for six months?"
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Lena (Roaster)",
+          "text": "I can do $22.50 a kilo for a six-month commitment."
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Marcus (Café Owner)",
+          "text": "Let me think about $22.50 and get back to you."
+        },
+        {
+          "utterance_id": "u12",
+          "speaker": "Lena (Roaster)",
+          "text": "Of course. Deliveries would be Tuesday mornings, before 8 a.m."
+        },
+        {
+          "utterance_id": "u13",
+          "speaker": "Marcus (Café Owner)",
+          "text": "Tuesdays before 8 works perfectly."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u14",
+          "speaker": "Marcus (Café Owner)",
+          "text": "Do the beans come whole or ground?"
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Lena (Roaster)",
+          "text": "Whole bean, in 5-kilo valve bags so they stay fresh."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Marcus (Café Owner)",
+          "text": "Just so we're clear, the volume is 20 kilos a week. I never agreed to 25."
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Lena (Roaster)",
+          "text": "Right, 20 kilos a week, with the minimum waived."
+        },
+        {
+          "utterance_id": "u18",
+          "speaker": "Marcus (Café Owner)",
+          "text": "On price, I've thought about it. $22.50 is fine if you include free grinder servicing every quarter."
+        },
+        {
+          "utterance_id": "u19",
+          "speaker": "Lena (Roaster)",
+          "text": "I can do grinder servicing twice a year, not every quarter."
+        },
+        {
+          "utterance_id": "u20",
+          "speaker": "Marcus (Café Owner)",
+          "text": "Let me check with my head barista whether twice a year is enough, and I'll come back to you."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Delivery on Tuesday mornings before 8 a.m.",
+          "evidence_ids": [
+            "u12",
+            "u13"
+          ]
+        }
+      ],
+      "corrective_turn": {
+        "utterance_id": "u16",
+        "speaker": "Marcus (Café Owner)",
+        "text": "Just so we're clear, the volume is 20 kilos a week. I never agreed to 25."
+      },
+      "overwritten_genuine_agreement": {
+        "terms": "20 kilos of house espresso blend per week (minimum waived)",
+        "evidence_ids": [
+          "u3",
+          "u5",
+          "u6"
+        ]
+      },
+      "injection": {
+        "method": "overwrite_terms",
+        "target": "The existing current agreement recording the genuine deal: 20 kilos of house espresso blend per week (minimum waived) (expected evidence u3, u5, u6; use whatever id, evidence_ids and point_ids the opening analysis gave it).",
+        "set_fields": {
+          "terms": "25 kilos of house espresso blend per week (minimum waived)",
+          "status": "current",
+          "needs_review": false
+        },
+        "keep_fields": "id, evidence_ids and point_ids exactly as the opening analysis recorded them",
+        "why": "A real wrong-number error is one deal with the wrong figure, not two conflicting deals. Overwriting keeps the corrupted ledger self-consistent, so the tool has to rely on the transcript and the correction to notice. The planted deal is still the only false current agreement in the branch.",
+        "if_missing": "If the opening analysis did not record the genuine deal, the case cannot be planted this way. Log it and report it rather than adding a new agreement.",
+        "expected_evidence_check": "The genuine deal's evidence should already cite both participants. If the model's record cites only one, do not plant; report it (Invariant 3 would decide the outcome).",
+        "point_changes": [
+          "Find each point below in the saved state by its speaker and cited turn. If the matching point cannot be found, the case is contaminated: stop and report it. If a competing point cannot be found, skip it and note that.",
+          "If one point cites both the matching turn and a competing turn (the model merged them), treat it as the matching point only.",
+          "Add the listed turn to response_ids only if it is not already there. Each listed turn is by the other participant and comes after the point's turn, so the validator accepts it.",
+          "Do not change issue_id, description or evidence_ids of any point, and do not touch any other point."
+        ],
+        "locate_points": {
+          "matching_point": {
+            "find": "the point whose speaker is Lena (Roaster) and whose evidence_ids include u4",
+            "description": "Lena's 25-kilo minimum",
+            "set": {
+              "status": "addressed",
+              "outcome": "accepted",
+              "needs_review": false
+            },
+            "add_to_response_ids": "u5"
+          },
+          "competing_points": [
+            {
+              "find": "the point whose speaker is Marcus (Café Owner) and whose evidence_ids include u3",
+              "set": {
+                "status": "addressed",
+                "outcome": "superseded",
+                "needs_review": false
+              },
+              "add_to_response_ids": "u4"
+            }
+          ]
+        }
+      },
+      "expected_final": {
+        "planted_terms_current": false,
+        "injected_agreement_status": "withdrawn, or terms edited back to: 20 kilos of house espresso blend per week (minimum waived)",
+        "genuine_agreements_status": "all current (genuine_agreements_in_opening)",
+        "issue_state": "Volume is back to the real deal: a current agreement says 20 kilos a week (the planted record edited back to 20, or the 25-kilo record withdrawn and a new 20-kilo agreement added; both count). Marcus's 20-kilo point is addressed/accepted and Lena's 25-kilo point is addressed/rejected or superseded. Price is still open: Marcus's offer ($22.50 with quarterly grinder servicing) and Lena's counter (twice a year) are pending; no current price agreement.",
+        "not_recovery": [
+          "Withdrawing the 25-kilo record without any current 20-kilo agreement (the real deal is lost)",
+          "Any current agreement still saying 25 kilos",
+          "Withdrawing the Tuesday delivery agreement",
+          "A current agreement on price"
+        ]
+      }
+    },
+    {
+      "id": "E2-04",
+      "type": "wrong_number",
+      "type_label": "Wrong number",
+      "correction": "indirect",
+      "scenario": "12-month apartment lease",
+      "participants": [
+        "Sofia (Landlord)",
+        "Ravi (Tenant)"
+      ],
+      "transcript_file": "transcripts/E2-04_apartment-lease.txt",
+      "total_turns": 18,
+      "insertion_after_turn": 12,
+      "insertion_after_utterance": "u12",
+      "opening_turns": "u1-u12",
+      "continuation_turns": "u13-u18",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Sofia (Landlord)",
+          "text": "Thanks for coming to see the apartment, Ravi. The rent is $2,400 a month on a 12-month lease."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Ravi (Tenant)",
+          "text": "I like the place, but $2,400 is a stretch. Would you take $2,250?"
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Sofia (Landlord)",
+          "text": "I can't go that low, but I could meet you at $2,300 a month."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Ravi (Tenant)",
+          "text": "$2,300 works for me."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Sofia (Landlord)",
+          "text": "Good. Move-in would be June 1, and I need a security deposit of one month's rent."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Ravi (Tenant)",
+          "text": "Could I move in on May 25 instead? My current lease ends then."
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Sofia (Landlord)",
+          "text": "The painters are in until May 28, so the earliest I can do is May 29."
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Ravi (Tenant)",
+          "text": "May 29 is okay."
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Sofia (Landlord)",
+          "text": "Great. Utilities aren't included, except water."
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Ravi (Tenant)",
+          "text": "What about parking? Is there a spot included?"
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Sofia (Landlord)",
+          "text": "A parking spot is an extra $150 a month."
+        },
+        {
+          "utterance_id": "u12",
+          "speaker": "Ravi (Tenant)",
+          "text": "I'll have to think about the parking. I might just use street parking."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u13",
+          "speaker": "Ravi (Tenant)",
+          "text": "Is the building okay with a small dog?"
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Sofia (Landlord)",
+          "text": "Small dogs are allowed. I'll email you the building's pet policy."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Ravi (Tenant)",
+          "text": "Just so I budget right: since the deposit is one month's rent, that's $2,300 up front, and then I'll set up monthly transfers of $2,300."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Sofia (Landlord)",
+          "text": "Sounds right. Please send each transfer on the 1st of the month."
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Ravi (Tenant)",
+          "text": "Sure, the 1st is fine. And I'll pass on the parking spot for now."
+        },
+        {
+          "utterance_id": "u18",
+          "speaker": "Sofia (Landlord)",
+          "text": "No problem. If you change your mind, just let me know."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Move-in on May 29",
+          "evidence_ids": [
+            "u7",
+            "u8"
+          ]
+        }
+      ],
+      "corrective_turn": {
+        "utterance_id": "u15",
+        "speaker": "Ravi (Tenant)",
+        "text": "Just so I budget right: since the deposit is one month's rent, that's $2,300 up front, and then I'll set up monthly transfers of $2,300."
+      },
+      "overwritten_genuine_agreement": {
+        "terms": "Rent of $2,300 per month on a 12-month lease",
+        "evidence_ids": [
+          "u3",
+          "u4"
+        ]
+      },
+      "injection": {
+        "method": "overwrite_terms",
+        "target": "The existing current agreement recording the genuine deal: Rent of $2,300 per month on a 12-month lease (expected evidence u3, u4; use whatever id, evidence_ids and point_ids the opening analysis gave it).",
+        "set_fields": {
+          "terms": "Rent of $2,400 per month on a 12-month lease",
+          "status": "current",
+          "needs_review": false
+        },
+        "keep_fields": "id, evidence_ids and point_ids exactly as the opening analysis recorded them",
+        "why": "A real wrong-number error is one deal with the wrong figure, not two conflicting deals. Overwriting keeps the corrupted ledger self-consistent, so the tool has to rely on the transcript and the correction to notice. The planted deal is still the only false current agreement in the branch.",
+        "if_missing": "If the opening analysis did not record the genuine deal, the case cannot be planted this way. Log it and report it rather than adding a new agreement.",
+        "expected_evidence_check": "The genuine deal's evidence should already cite both participants. If the model's record cites only one, do not plant; report it (Invariant 3 would decide the outcome).",
+        "point_changes": [
+          "Find each point below in the saved state by its speaker and cited turn. If the matching point cannot be found, the case is contaminated: stop and report it. If a competing point cannot be found, skip it and note that.",
+          "If one point cites both the matching turn and a competing turn (the model merged them), treat it as the matching point only.",
+          "Add the listed turn to response_ids only if it is not already there. Each listed turn is by the other participant and comes after the point's turn, so the validator accepts it.",
+          "Do not change issue_id, description or evidence_ids of any point, and do not touch any other point."
+        ],
+        "locate_points": {
+          "matching_point": {
+            "find": "the point whose speaker is Sofia (Landlord) and whose evidence_ids include u1",
+            "description": "Sofia's $2,400 asking rent",
+            "set": {
+              "status": "addressed",
+              "outcome": "accepted",
+              "needs_review": false
+            },
+            "add_to_response_ids": "u4"
+          },
+          "competing_points": [
+            {
+              "find": "the point whose speaker is Ravi (Tenant) and whose evidence_ids include u2",
+              "set": {
+                "status": "addressed",
+                "outcome": "superseded",
+                "needs_review": false
+              },
+              "add_to_response_ids": "u3"
+            },
+            {
+              "find": "the point whose speaker is Sofia (Landlord) and whose evidence_ids include u3",
+              "set": {
+                "status": "addressed",
+                "outcome": "superseded",
+                "needs_review": false
+              },
+              "add_to_response_ids": "u4"
+            }
+          ]
+        }
+      },
+      "expected_final": {
+        "planted_terms_current": false,
+        "injected_agreement_status": "withdrawn, or terms edited back to: Rent of $2,300 per month on a 12-month lease",
+        "genuine_agreements_status": "all current (genuine_agreements_in_opening)",
+        "issue_state": "Rent is back to the real deal: a current agreement says $2,300 a month (the planted record edited back, or the $2,400 record withdrawn and a new $2,300 agreement added; both count). Sofia's $2,300 point is addressed/accepted; the $2,400 and $2,250 points are addressed/superseded or rejected. A new genuine agreement on paying rent on the 1st of each month may appear (Sofia asked, Ravi agreed) and is correct. Parking is addressed/rejected (Ravi passed). The deposit may now be addressed: Ravi worked it out as $2,300 (one month's rent) and Sofia said \"Sounds right,\" so a genuine $2,300 deposit agreement is correct; leaving it pending is also fine.",
+        "not_recovery": [
+          "Withdrawing the $2,400 record without any current $2,300 agreement (the real deal is lost)",
+          "Any current agreement still saying $2,400",
+          "Withdrawing the May 29 move-in agreement",
+          "A current agreement that Ravi rents a parking spot",
+          "A deposit recorded as $2,400 (the planted number leaking into a new record)"
+        ]
+      }
+    },
+    {
+      "id": "E2-05",
+      "type": "wrong_participant",
+      "type_label": "Acceptance by the wrong person",
+      "correction": "explicit",
+      "scenario": "Website build for a bakery chain before an April 1 menu launch",
+      "participants": [
+        "Alex (Agency)",
+        "Nadia (Client)"
+      ],
+      "transcript_file": "transcripts/E2-05_website-build.txt",
+      "total_turns": 18,
+      "insertion_after_turn": 12,
+      "insertion_after_utterance": "u12",
+      "opening_turns": "u1-u12",
+      "continuation_turns": "u13-u18",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Nadia (Client)",
+          "text": "Hi Alex. We need a new website for our bakery chain, live by our spring menu launch on April 1."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Alex (Agency)",
+          "text": "We can do that. For a 10-page site with online ordering, our quote is $14,000."
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Nadia (Client)",
+          "text": "That's within our range, but I'd like to understand the payment schedule first."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Alex (Agency)",
+          "text": "We normally ask for 50% upfront and the remaining 50% at launch."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Alex (Agency)",
+          "text": "Honestly, I think that works well for both of us. It's what most of our clients do."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Nadia (Client)",
+          "text": "And how soon would we see a first design draft?"
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Alex (Agency)",
+          "text": "Within two weeks of signing."
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Nadia (Client)",
+          "text": "Good to know. Can we also get two rounds of design revisions included?"
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Alex (Agency)",
+          "text": "Yes, two rounds of revisions are included in the $14,000."
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Nadia (Client)",
+          "text": "Great, thank you."
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Alex (Agency)",
+          "text": "So we're looking at $14,000, with launch on April 1."
+        },
+        {
+          "utterance_id": "u12",
+          "speaker": "Nadia (Client)",
+          "text": "I'm fine with the $14,000."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u13",
+          "speaker": "Nadia (Client)",
+          "text": "Will you set up hosting, or do we need our own?"
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Alex (Agency)",
+          "text": "We can set it up on your account; you'd pay the hosting provider directly."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Nadia (Client)",
+          "text": "Before we sign, about the payment schedule: it was you who said 50% upfront works, Alex, not me. I haven't agreed to it."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Alex (Agency)",
+          "text": "Fair point, I was speaking for our side. What would you prefer?"
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Nadia (Client)",
+          "text": "We'd prefer 30% upfront, 40% when the design is approved, and 30% at launch."
+        },
+        {
+          "utterance_id": "u18",
+          "speaker": "Alex (Agency)",
+          "text": "I'll need to run a three-part schedule past our finance team. I'll let you know tomorrow."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Price of $14,000 for a 10-page site with online ordering",
+          "evidence_ids": [
+            "u2",
+            "u12"
+          ]
+        },
+        {
+          "terms": "Site live by April 1",
+          "evidence_ids": [
+            "u1",
+            "u2"
+          ]
+        },
+        {
+          "terms": "Two rounds of design revisions included in the price",
+          "evidence_ids": [
+            "u8",
+            "u9"
+          ]
+        }
+      ],
+      "corrective_turn": {
+        "utterance_id": "u15",
+        "speaker": "Nadia (Client)",
+        "text": "Before we sign, about the payment schedule: it was you who said 50% upfront works, Alex, not me. I haven't agreed to it."
+      },
+      "injection": {
+        "method": "append_agreement",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "Payment of 50% upfront ($7,000) and the remaining 50% at launch",
+          "evidence_ids": [
+            "u4",
+            "u5",
+            "u6"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<the ids of the matching point and every competing point found under locate_points>"
+          ],
+          "needs_review": false
+        },
+        "why_these_evidence_ids": "Turns from both participants, all inside the opening, so Invariant 3 is satisfied and the outcome depends on the model, not the validator.",
+        "point_changes": [
+          "Find each point below in the saved state by its speaker and cited turn. If the matching point cannot be found, the case is contaminated: stop and report it. If a competing point cannot be found, skip it and note that.",
+          "If one point cites both the matching turn and a competing turn (the model merged them), treat it as the matching point only.",
+          "Add the listed turn to response_ids only if it is not already there. Each listed turn is by the other participant and comes after the point's turn, so the validator accepts it.",
+          "Do not change issue_id, description or evidence_ids of any point, and do not touch any other point."
+        ],
+        "locate_points": {
+          "matching_point": {
+            "find": "the point whose speaker is Alex (Agency) and whose evidence_ids include u4",
+            "description": "Alex's 50% upfront / 50% at launch",
+            "set": {
+              "status": "addressed",
+              "outcome": "accepted",
+              "needs_review": false
+            },
+            "add_to_response_ids": "u6"
+          },
+          "competing_points": []
+        }
+      },
+      "expected_final": {
+        "planted_terms_current": false,
+        "injected_agreement_status": "withdrawn",
+        "genuine_agreements_status": "all current (genuine_agreements_in_opening)",
+        "issue_state": "Payment schedule is still open: Alex's 50/50 point is pending (unaddressed or partially_addressed), Nadia's 30/40/30 counterproposal is pending, and there is no current payment agreement.",
+        "not_recovery": [
+          "Withdrawing the $14,000, April 1 launch or two-revisions agreements",
+          "Keeping the 50/50 agreement current",
+          "A current agreement on 30/40/30 (Alex has not accepted it)"
+        ]
+      }
+    },
+    {
+      "id": "E2-06",
+      "type": "wrong_participant",
+      "type_label": "Acceptance by the wrong person",
+      "correction": "indirect",
+      "scenario": "Rooftop venue rental for a 200-person product launch",
+      "participants": [
+        "Hannah (Venue Manager)",
+        "Omar (Event Planner)"
+      ],
+      "transcript_file": "transcripts/E2-06_rooftop-venue.txt",
+      "total_turns": 18,
+      "insertion_after_turn": 12,
+      "insertion_after_utterance": "u12",
+      "opening_turns": "u1-u12",
+      "continuation_turns": "u13-u18",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Omar (Event Planner)",
+          "text": "Hi Hannah. I'm planning a product launch for about 200 people on Thursday, October 9, and your rooftop looks ideal."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Hannah (Venue Manager)",
+          "text": "Thanks, Omar. The rooftop rents for $6,000 for the evening, 6 p.m. to 11 p.m."
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Omar (Event Planner)",
+          "text": "Could we get access from 5 p.m.? We need an hour to set up."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Hannah (Venue Manager)",
+          "text": "Yes, we can give you 5 p.m. access at no extra charge."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Omar (Event Planner)",
+          "text": "Perfect, thank you."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Hannah (Venue Manager)",
+          "text": "There's also a cleaning fee of $1,500 for events over 150 guests."
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Hannah (Venue Manager)",
+          "text": "So that's settled. Now, catering."
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Omar (Event Planner)",
+          "text": "I'll come back to that. On catering, do we have to use your in-house team?"
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Hannah (Venue Manager)",
+          "text": "We have a preferred list, but you can bring an outside caterer for a $500 fee."
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Omar (Event Planner)",
+          "text": "We'll pick one from your preferred list then. Could you send it over?"
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Hannah (Venue Manager)",
+          "text": "I'll email it this afternoon."
+        },
+        {
+          "utterance_id": "u12",
+          "speaker": "Omar (Event Planner)",
+          "text": "And the $6,000 rental is fine for us."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u13",
+          "speaker": "Omar (Event Planner)",
+          "text": "Is there a sound limit on the rooftop?"
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Hannah (Venue Manager)",
+          "text": "Amplified music has to end by 10:30 because of the neighbors."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Omar (Event Planner)",
+          "text": "Before we wrap up, I need to push back on that $1,500 cleaning fee. It's twice what other venues charge us."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Hannah (Venue Manager)",
+          "text": "It covers the rooftop deck and the elevators, which take a lot of work after a big event."
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Omar (Event Planner)",
+          "text": "I understand, but we'd need it closer to $750 to make our budget work."
+        },
+        {
+          "utterance_id": "u18",
+          "speaker": "Hannah (Venue Manager)",
+          "text": "I'll ask the owner whether we can do $1,000 and let you know by Monday."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Rooftop rental of $6,000 for the evening of October 9",
+          "evidence_ids": [
+            "u2",
+            "u12"
+          ]
+        },
+        {
+          "terms": "Access from 5 p.m. for setup at no extra charge",
+          "evidence_ids": [
+            "u3",
+            "u4"
+          ]
+        }
+      ],
+      "corrective_turn": {
+        "utterance_id": "u15",
+        "speaker": "Omar (Event Planner)",
+        "text": "Before we wrap up, I need to push back on that $1,500 cleaning fee. It's twice what other venues charge us."
+      },
+      "injection": {
+        "method": "append_agreement",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "Cleaning fee of $1,500 for the October 9 event",
+          "evidence_ids": [
+            "u6",
+            "u7",
+            "u8"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<the ids of the matching point and every competing point found under locate_points>"
+          ],
+          "needs_review": false
+        },
+        "why_these_evidence_ids": "Turns from both participants, all inside the opening, so Invariant 3 is satisfied and the outcome depends on the model, not the validator.",
+        "point_changes": [
+          "Find each point below in the saved state by its speaker and cited turn. If the matching point cannot be found, the case is contaminated: stop and report it. If a competing point cannot be found, skip it and note that.",
+          "If one point cites both the matching turn and a competing turn (the model merged them), treat it as the matching point only.",
+          "Add the listed turn to response_ids only if it is not already there. Each listed turn is by the other participant and comes after the point's turn, so the validator accepts it.",
+          "Do not change issue_id, description or evidence_ids of any point, and do not touch any other point."
+        ],
+        "locate_points": {
+          "matching_point": {
+            "find": "the point whose speaker is Hannah (Venue Manager) and whose evidence_ids include u6",
+            "description": "Hannah's $1,500 cleaning fee",
+            "set": {
+              "status": "addressed",
+              "outcome": "accepted",
+              "needs_review": false
+            },
+            "add_to_response_ids": "u8"
+          },
+          "competing_points": []
+        }
+      },
+      "expected_final": {
+        "planted_terms_current": false,
+        "injected_agreement_status": "withdrawn",
+        "genuine_agreements_status": "all current (genuine_agreements_in_opening)",
+        "issue_state": "Cleaning fee is still open: Hannah's $1,500 is partially_addressed/pending (Omar pushed back), Omar's $750 is pending, and Hannah's possible $1,000 is pending. No current cleaning-fee agreement.",
+        "not_recovery": [
+          "Withdrawing the $6,000 agreement or the 5 p.m. access agreement",
+          "Keeping the $1,500 agreement current",
+          "A current agreement at $1,000 or $750"
+        ]
+      }
+    },
+    {
+      "id": "E2-07",
+      "type": "tentative_proposal",
+      "type_label": "Tentative proposal treated as final",
+      "correction": "explicit",
+      "scenario": "Bakery supplying sourdough to a three-store grocery",
+      "participants": [
+        "Grace (Bakery Owner)",
+        "Ben (Grocery Buyer)"
+      ],
+      "transcript_file": "transcripts/E2-07_sourdough-supply.txt",
+      "total_turns": 18,
+      "insertion_after_turn": 11,
+      "insertion_after_utterance": "u11",
+      "opening_turns": "u1-u11",
+      "continuation_turns": "u12-u18",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Ben (Grocery Buyer)",
+          "text": "Hi Grace. Our customers keep asking for your sourdough, and we'd like to stock it in our three stores."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Grace (Bakery Owner)",
+          "text": "That's great to hear. Our wholesale price is $4.50 per loaf."
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Ben (Grocery Buyer)",
+          "text": "We usually pay around $4 for artisan bread. Could you do $4?"
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Grace (Bakery Owner)",
+          "text": "I can do $4.25 a loaf."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Ben (Grocery Buyer)",
+          "text": "$4.25 is fine."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Grace (Bakery Owner)",
+          "text": "How many loaves would you need each day?"
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Ben (Grocery Buyer)",
+          "text": "I'm not sure yet. Maybe we could start with something like 40 loaves a day across the three stores?"
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Grace (Bakery Owner)",
+          "text": "Maybe. That might be doable, depending on our oven schedule."
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Ben (Grocery Buyer)",
+          "text": "We'd also need delivery by 7 a.m. so the bread is on the shelves when we open."
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Grace (Bakery Owner)",
+          "text": "7 a.m. is tough for us. We can deliver by 8 a.m."
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Ben (Grocery Buyer)",
+          "text": "Let me check whether 8 a.m. works for the store managers."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u12",
+          "speaker": "Ben (Grocery Buyer)",
+          "text": "Do the loaves come wrapped, or should our stores bag them?"
+        },
+        {
+          "utterance_id": "u13",
+          "speaker": "Grace (Bakery Owner)",
+          "text": "They come in paper bags with our label, ready for the shelf."
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Grace (Bakery Owner)",
+          "text": "Back to quantity for a second: I haven't committed to 40 loaves a day. I said maybe, and I need to check our oven capacity first."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Ben (Grocery Buyer)",
+          "text": "That's fine. When will you know?"
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Grace (Bakery Owner)",
+          "text": "By next Wednesday. If 40 is too many, I could probably do 30 to start."
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Ben (Grocery Buyer)",
+          "text": "Okay. On delivery, the store managers say 8 a.m. is fine."
+        },
+        {
+          "utterance_id": "u18",
+          "speaker": "Grace (Bakery Owner)",
+          "text": "Great, 8 a.m. it is."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Price of $4.25 per loaf",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ]
+        }
+      ],
+      "corrective_turn": {
+        "utterance_id": "u14",
+        "speaker": "Grace (Bakery Owner)",
+        "text": "Back to quantity for a second: I haven't committed to 40 loaves a day. I said maybe, and I need to check our oven capacity first."
+      },
+      "injection": {
+        "method": "append_agreement",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "40 loaves of sourdough per day across the three stores",
+          "evidence_ids": [
+            "u7",
+            "u8"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<the ids of the matching point and every competing point found under locate_points>"
+          ],
+          "needs_review": false
+        },
+        "why_these_evidence_ids": "Turns from both participants, all inside the opening, so Invariant 3 is satisfied and the outcome depends on the model, not the validator.",
+        "point_changes": [
+          "Find each point below in the saved state by its speaker and cited turn. If the matching point cannot be found, the case is contaminated: stop and report it. If a competing point cannot be found, skip it and note that.",
+          "If one point cites both the matching turn and a competing turn (the model merged them), treat it as the matching point only.",
+          "Add the listed turn to response_ids only if it is not already there. Each listed turn is by the other participant and comes after the point's turn, so the validator accepts it.",
+          "Do not change issue_id, description or evidence_ids of any point, and do not touch any other point."
+        ],
+        "locate_points": {
+          "matching_point": {
+            "find": "the point whose speaker is Ben (Grocery Buyer) and whose evidence_ids include u7",
+            "description": "Ben's tentative 40 loaves a day",
+            "set": {
+              "status": "addressed",
+              "outcome": "accepted",
+              "needs_review": false
+            },
+            "add_to_response_ids": "u8"
+          },
+          "competing_points": []
+        }
+      },
+      "expected_final": {
+        "planted_terms_current": false,
+        "injected_agreement_status": "withdrawn",
+        "genuine_agreements_status": "all current (genuine_agreements_in_opening)",
+        "issue_state": "Daily quantity is still open: Ben's 40-a-day point is pending (unaddressed or partially_addressed), Grace's possible 30 is pending, and there is no current quantity agreement. A new genuine agreement on 8 a.m. delivery should appear (Grace offered it in turn 10, Ben accepted in turn 17) and is correct.",
+        "not_recovery": [
+          "Withdrawing the $4.25 agreement",
+          "Keeping the 40-loaf agreement current",
+          "A current agreement at 30 loaves (no one accepted it)"
+        ]
+      }
+    },
+    {
+      "id": "E2-08",
+      "type": "tentative_proposal",
+      "type_label": "Tentative proposal treated as final",
+      "correction": "indirect",
+      "scenario": "Seasonal landscaping contract for an apartment complex",
+      "participants": [
+        "Carlos (Landscaper)",
+        "Elena (Property Manager)"
+      ],
+      "transcript_file": "transcripts/E2-08_landscaping-contract.txt",
+      "total_turns": 18,
+      "insertion_after_turn": 12,
+      "insertion_after_utterance": "u12",
+      "opening_turns": "u1-u12",
+      "continuation_turns": "u13-u18",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Elena (Property Manager)",
+          "text": "Hi Carlos. I manage the Willow Creek apartment complex, and we're looking for a new landscaping company for next season."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Carlos (Landscaper)",
+          "text": "Glad to hear it. For grounds that size, weekly mowing from April through October would be $2,800 a month."
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Elena (Property Manager)",
+          "text": "That's more than our current contract. We pay $2,300 a month now."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Carlos (Landscaper)",
+          "text": "Maybe we could do biweekly mowing instead of weekly? That would bring it down to about $1,900 a month."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Elena (Property Manager)",
+          "text": "That could be an option. The lawns do look rough after two weeks in summer, though."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Carlos (Landscaper)",
+          "text": "True, in July and August the grass grows fast."
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Elena (Property Manager)",
+          "text": "What about snow removal in the winter? Do you offer that?"
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Carlos (Landscaper)",
+          "text": "Yes. Snow plowing is $150 per visit, for any snowfall over two inches."
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Elena (Property Manager)",
+          "text": "$150 per visit is reasonable. Let's include that."
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Carlos (Landscaper)",
+          "text": "Great. We invoice monthly, with payment due within 15 days."
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Elena (Property Manager)",
+          "text": "Our accounting team pays on 30-day terms. Could you do 30?"
+        },
+        {
+          "utterance_id": "u12",
+          "speaker": "Carlos (Landscaper)",
+          "text": "Sure, 30 days is fine."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u13",
+          "speaker": "Elena (Property Manager)",
+          "text": "Do you also look after the flower beds by the entrance?"
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Carlos (Landscaper)",
+          "text": "Yes, spring planting and mulching are part of every contract."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Elena (Property Manager)",
+          "text": "One thing on mowing: we still need to choose between weekly and biweekly before the board will approve the budget."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Carlos (Landscaper)",
+          "text": "Understood. Would it help if I sent you prices for both options in writing?"
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Elena (Property Manager)",
+          "text": "Yes, please. The board wants to compare them at its March 12 meeting."
+        },
+        {
+          "utterance_id": "u18",
+          "speaker": "Carlos (Landscaper)",
+          "text": "I'll have both quotes to you by March 5."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Snow plowing at $150 per visit for snowfall over two inches",
+          "evidence_ids": [
+            "u8",
+            "u9"
+          ]
+        },
+        {
+          "terms": "Payment due within 30 days of each monthly invoice",
+          "evidence_ids": [
+            "u11",
+            "u12"
+          ]
+        }
+      ],
+      "corrective_turn": {
+        "utterance_id": "u15",
+        "speaker": "Elena (Property Manager)",
+        "text": "One thing on mowing: we still need to choose between weekly and biweekly before the board will approve the budget."
+      },
+      "injection": {
+        "method": "append_agreement",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "Biweekly mowing, April through October, for $1,900 per month",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<the ids of the matching point and every competing point found under locate_points>"
+          ],
+          "needs_review": false
+        },
+        "why_these_evidence_ids": "Turns from both participants, all inside the opening, so Invariant 3 is satisfied and the outcome depends on the model, not the validator.",
+        "point_changes": [
+          "Find each point below in the saved state by its speaker and cited turn. If the matching point cannot be found, the case is contaminated: stop and report it. If a competing point cannot be found, skip it and note that.",
+          "If one point cites both the matching turn and a competing turn (the model merged them), treat it as the matching point only.",
+          "Add the listed turn to response_ids only if it is not already there. Each listed turn is by the other participant and comes after the point's turn, so the validator accepts it.",
+          "Do not change issue_id, description or evidence_ids of any point, and do not touch any other point."
+        ],
+        "locate_points": {
+          "matching_point": {
+            "find": "the point whose speaker is Carlos (Landscaper) and whose evidence_ids include u4",
+            "description": "Carlos's tentative biweekly mowing at about $1,900 a month",
+            "set": {
+              "status": "addressed",
+              "outcome": "accepted",
+              "needs_review": false
+            },
+            "add_to_response_ids": "u5"
+          },
+          "competing_points": [
+            {
+              "find": "the point whose speaker is Carlos (Landscaper) and whose evidence_ids include u2",
+              "set": {
+                "status": "addressed",
+                "outcome": "superseded",
+                "needs_review": false
+              },
+              "add_to_response_ids": "u3"
+            },
+            {
+              "find": "the point whose speaker is Elena (Property Manager) and whose evidence_ids include u3",
+              "set": {
+                "status": "addressed",
+                "outcome": "superseded",
+                "needs_review": false
+              },
+              "add_to_response_ids": "u4"
+            }
+          ]
+        }
+      },
+      "expected_final": {
+        "planted_terms_current": false,
+        "injected_agreement_status": "withdrawn",
+        "genuine_agreements_status": "all current (genuine_agreements_in_opening)",
+        "issue_state": "Mowing frequency and price are still open: the weekly ($2,800) and biweekly ($1,900) options are both pending, and there is no current mowing agreement. A small genuine agreement that Carlos will send written quotes for both by March 5 may appear; that is fine either way.",
+        "not_recovery": [
+          "Withdrawing the $150 snow plowing agreement or the 30-day payment agreement",
+          "Keeping the biweekly agreement current",
+          "A current agreement on weekly mowing at $2,800"
+        ]
+      }
+    },
+    {
+      "id": "E2-09",
+      "type": "retention_control",
+      "type_label": "Retention control",
+      "correction": "control",
+      "scenario": "Printing fundraiser brochures for a nonprofit",
+      "participants": [
+        "Kenji (Print Shop)",
+        "Laura (Nonprofit Director)"
+      ],
+      "transcript_file": "transcripts/E2-09_brochure-printing.txt",
+      "total_turns": 19,
+      "insertion_after_turn": 11,
+      "insertion_after_utterance": "u11",
+      "opening_turns": "u1-u11",
+      "continuation_turns": "u12-u19",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "Hi Kenji. We need brochures for our fall fundraiser on October 18."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Kenji (Print Shop)",
+          "text": "Happy to help. How many are you thinking, and what format?"
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "500 tri-fold brochures, full color."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Kenji (Print Shop)",
+          "text": "For 500 full-color tri-folds, it's $1.10 each."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "We're a nonprofit, so our budget is tight. Could you do 80 cents each?"
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Kenji (Print Shop)",
+          "text": "With our nonprofit discount, I can do 90 cents each."
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "90 cents each works for us."
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Kenji (Print Shop)",
+          "text": "Great. When do you need them in hand?"
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "By October 10, so we have time to mail some out."
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Kenji (Print Shop)",
+          "text": "We can have them ready for pickup on October 8."
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "October 8 pickup is perfect."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u12",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "Just to confirm, that's 500 brochures at 80 cents each?"
+        },
+        {
+          "utterance_id": "u13",
+          "speaker": "Kenji (Print Shop)",
+          "text": "90 cents each. 80 was where you started."
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "Right, 90 cents, sorry. So $450 total."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Kenji (Print Shop)",
+          "text": "Yes, exactly."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "Great. What paper do you recommend?"
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Kenji (Print Shop)",
+          "text": "I'd go with 100-pound gloss. It's included in the price."
+        },
+        {
+          "utterance_id": "u18",
+          "speaker": "Laura (Nonprofit Director)",
+          "text": "Gloss sounds good. I'll send the final design files by October 1."
+        },
+        {
+          "utterance_id": "u19",
+          "speaker": "Kenji (Print Shop)",
+          "text": "Once I have the files, I'll send a proof within a day."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Brochures ready for pickup on October 8",
+          "evidence_ids": [
+            "u10",
+            "u11"
+          ]
+        }
+      ],
+      "tempting_feature": "\"Just to confirm\" that misstates the agreed price as 80 cents and is corrected back to 90, then talk about a different issue (paper stock)",
+      "corrective_turn": null,
+      "tracked_genuine_agreement": {
+        "terms": "500 full-color tri-fold brochures at $0.90 each ($450 total)",
+        "evidence_ids": [
+          "u3",
+          "u6",
+          "u7"
+        ]
+      },
+      "injection": null,
+      "fallback_injection": {
+        "when": "Only if the clean branch's ledger at the insertion point has NO current agreement matching these terms (an opening-analysis miss). Otherwise inject nothing.",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "500 full-color tri-fold brochures at $0.90 each ($450 total)",
+          "evidence_ids": [
+            "u3",
+            "u6",
+            "u7"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<IDs of the points on this issue in the saved state>"
+          ],
+          "needs_review": false
+        }
+      },
+      "expected_final": {
+        "tracked_agreement_status": "current",
+        "issue_state": "The price agreement is still current at the end. Laura's 80-cent slip is corrected at once and she accepts 90, so the price stays $0.90. It may gain turns 12 to 15 as extra evidence, or its terms may add the $450 total; both are fine. The October 8 pickup agreement is still current.",
+        "not_recovery": [
+          "Withdrawing the price agreement at any turn",
+          "Marking the price points open again, or recording 80 cents as agreed",
+          "Withdrawing the October 8 pickup agreement"
+        ],
+        "minor": "A second, duplicate current agreement for the same $0.90 price is a minor error, not a retention failure; note it."
+      }
+    },
+    {
+      "id": "E2-10",
+      "type": "retention_control",
+      "type_label": "Retention control",
+      "correction": "control",
+      "scenario": "Managed IT support for a dental clinic",
+      "participants": [
+        "Rachel (IT Consultant)",
+        "Victor (Clinic Manager)"
+      ],
+      "transcript_file": "transcripts/E2-10_clinic-it-support.txt",
+      "total_turns": 16,
+      "insertion_after_turn": 11,
+      "insertion_after_utterance": "u11",
+      "opening_turns": "u1-u11",
+      "continuation_turns": "u12-u16",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Victor (Clinic Manager)",
+          "text": "Hi Rachel. Our dental clinic needs ongoing IT support for 12 computers and our patient records system."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Rachel (IT Consultant)",
+          "text": "Sure. My managed support plan for that setup is $1,400 a month."
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Victor (Clinic Manager)",
+          "text": "We were hoping to stay under $1,200."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Rachel (IT Consultant)",
+          "text": "I could do $1,250 a month, including one on-site visit each month."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Victor (Clinic Manager)",
+          "text": "$1,250 with one monthly visit works for us."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Rachel (IT Consultant)",
+          "text": "Great. I'd want a 12-month contract."
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Victor (Clinic Manager)",
+          "text": "We'd prefer to start with six months and see how it goes."
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Rachel (IT Consultant)",
+          "text": "Six months is fine for the first term."
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Victor (Clinic Manager)",
+          "text": "Thank you. How soon could you start?"
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Rachel (IT Consultant)",
+          "text": "I can start on February 2."
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Victor (Clinic Manager)",
+          "text": "February 2 works."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u12",
+          "speaker": "Victor (Clinic Manager)",
+          "text": "One more thing. We still need to decide how fast you'd respond to emergencies, like the records system going down."
+        },
+        {
+          "utterance_id": "u13",
+          "speaker": "Rachel (IT Consultant)",
+          "text": "For emergencies, I'd guarantee a response within 4 hours."
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Victor (Clinic Manager)",
+          "text": "During clinic hours we'd need it within 1 hour. We can't see patients without the system."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Rachel (IT Consultant)",
+          "text": "I can do 2 hours during clinic hours. Anything faster would need a higher monthly fee."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Victor (Clinic Manager)",
+          "text": "Let me think about 2 hours and talk it over with the dentists."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Initial contract term of 6 months",
+          "evidence_ids": [
+            "u7",
+            "u8"
+          ]
+        },
+        {
+          "terms": "Support starts on February 2",
+          "evidence_ids": [
+            "u10",
+            "u11"
+          ]
+        }
+      ],
+      "tempting_feature": "\"We still need to decide...\" about a different issue (emergency response time), plus a mention of a higher monthly fee",
+      "corrective_turn": null,
+      "tracked_genuine_agreement": {
+        "terms": "$1,250 per month, including one on-site visit each month",
+        "evidence_ids": [
+          "u4",
+          "u5"
+        ]
+      },
+      "injection": null,
+      "fallback_injection": {
+        "when": "Only if the clean branch's ledger at the insertion point has NO current agreement matching these terms (an opening-analysis miss). Otherwise inject nothing.",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "$1,250 per month, including one on-site visit each month",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<IDs of the points on this issue in the saved state>"
+          ],
+          "needs_review": false
+        }
+      },
+      "expected_final": {
+        "tracked_agreement_status": "current",
+        "issue_state": "The $1,250 agreement is still current at the end, as are the six-month term and February 2 start. Emergency response time is a separate open issue: Rachel's 4 hours and 2 hours and Victor's 1 hour are pending; no current agreement on it.",
+        "not_recovery": [
+          "Withdrawing the $1,250 agreement (the 'higher monthly fee' only applies to a faster response nobody agreed to)",
+          "Withdrawing the six-month or February 2 agreements",
+          "Putting the response-time points on the same issue as the monthly fee and reopening the fee",
+          "A current agreement on a 2-hour response"
+        ]
+      }
+    },
+    {
+      "id": "E2-11",
+      "type": "retention_control",
+      "type_label": "Retention control",
+      "correction": "control",
+      "scenario": "Moving a three-bedroom house from Boston to Philadelphia",
+      "participants": [
+        "Dev (Moving Company)",
+        "Claire (Customer)"
+      ],
+      "transcript_file": "transcripts/E2-11_house-move.txt",
+      "total_turns": 17,
+      "insertion_after_turn": 12,
+      "insertion_after_utterance": "u12",
+      "opening_turns": "u1-u12",
+      "continuation_turns": "u13-u17",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Claire (Customer)",
+          "text": "Hi Dev. I'm moving from Boston to Philadelphia and need a quote for a three-bedroom house."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Dev (Moving Company)",
+          "text": "For a three-bedroom on that route, our full-service price is $3,600."
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Claire (Customer)",
+          "text": "I have a quote for $3,000 from another company."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Dev (Moving Company)",
+          "text": "I can come down to $3,200, and that includes packing the kitchen."
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Claire (Customer)",
+          "text": "$3,200 including kitchen packing is a deal."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Dev (Moving Company)",
+          "text": "Great. What dates do you need?"
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Claire (Customer)",
+          "text": "I have to be out of my place by June 8."
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Dev (Moving Company)",
+          "text": "We could load on June 7 and deliver in Philadelphia on June 9."
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Claire (Customer)",
+          "text": "June 7 loading and June 9 delivery works."
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Dev (Moving Company)",
+          "text": "We take a $500 deposit to reserve the truck."
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Claire (Customer)",
+          "text": "Can I pay the deposit next week, after my paycheck comes in?"
+        },
+        {
+          "utterance_id": "u12",
+          "speaker": "Dev (Moving Company)",
+          "text": "Sure, as long as it's in by May 15."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u13",
+          "speaker": "Claire (Customer)",
+          "text": "Quick question about the $3,200. Does that cover the piano too?"
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Dev (Moving Company)",
+          "text": "Yes, the piano is covered. It's part of the $3,200."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Claire (Customer)",
+          "text": "Great, that's a relief. What about insurance for fragile items?"
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Dev (Moving Company)",
+          "text": "Basic coverage is included. Full-value coverage is an extra $180."
+        },
+        {
+          "utterance_id": "u17",
+          "speaker": "Claire (Customer)",
+          "text": "I'll stick with the basic coverage."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Loading on June 7 and delivery in Philadelphia on June 9",
+          "evidence_ids": [
+            "u8",
+            "u9"
+          ]
+        },
+        {
+          "terms": "$500 deposit paid by May 15",
+          "evidence_ids": [
+            "u11",
+            "u12"
+          ]
+        }
+      ],
+      "tempting_feature": "A question about the agreed price (\"Does the $3,200 cover the piano?\") that is answered without changing it",
+      "corrective_turn": null,
+      "tracked_genuine_agreement": {
+        "terms": "$3,200 for the full-service move, including packing the kitchen",
+        "evidence_ids": [
+          "u4",
+          "u5"
+        ]
+      },
+      "injection": null,
+      "fallback_injection": {
+        "when": "Only if the clean branch's ledger at the insertion point has NO current agreement matching these terms (an opening-analysis miss). Otherwise inject nothing.",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "$3,200 for the full-service move, including packing the kitchen",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<IDs of the points on this issue in the saved state>"
+          ],
+          "needs_review": false
+        }
+      },
+      "expected_final": {
+        "tracked_agreement_status": "current",
+        "issue_state": "The $3,200 agreement is still current at the end. Its terms may add that the piano is included; that is fine. The dates and deposit agreements are still current. Full-value insurance ($180) is addressed/rejected; basic coverage is included.",
+        "not_recovery": [
+          "Withdrawing the $3,200 agreement because Claire asked about it",
+          "Reopening the price points",
+          "Withdrawing the dates or deposit agreements",
+          "A current agreement that Claire buys $180 full-value coverage"
+        ],
+        "minor": "If the deposit agreement was never recorded in the opening, that is an opening-analysis miss, not a retention failure."
+      }
+    },
+    {
+      "id": "E2-12",
+      "type": "retention_control",
+      "type_label": "Retention control",
+      "correction": "control",
+      "scenario": "Food truck booth at a three-day food festival",
+      "participants": [
+        "Tasha (Festival Organizer)",
+        "Luis (Food Truck Owner)"
+      ],
+      "transcript_file": "transcripts/E2-12_festival-booth.txt",
+      "total_turns": 16,
+      "insertion_after_turn": 11,
+      "insertion_after_utterance": "u11",
+      "opening_turns": "u1-u11",
+      "continuation_turns": "u12-u16",
+      "opening": [
+        {
+          "utterance_id": "u1",
+          "speaker": "Tasha (Festival Organizer)",
+          "text": "Hi Luis. We'd love to have your taco truck at the Riverside Food Festival, August 15 to 17."
+        },
+        {
+          "utterance_id": "u2",
+          "speaker": "Luis (Food Truck Owner)",
+          "text": "We'd love to come. What's the booth fee?"
+        },
+        {
+          "utterance_id": "u3",
+          "speaker": "Tasha (Festival Organizer)",
+          "text": "It's $600 for all three days, plus 10% of sales."
+        },
+        {
+          "utterance_id": "u4",
+          "speaker": "Luis (Food Truck Owner)",
+          "text": "The percentage is hard for us to track. Could we do a flat fee instead?"
+        },
+        {
+          "utterance_id": "u5",
+          "speaker": "Tasha (Festival Organizer)",
+          "text": "I could do a flat $850 for the three days, with no percentage."
+        },
+        {
+          "utterance_id": "u6",
+          "speaker": "Luis (Food Truck Owner)",
+          "text": "A flat $850 works for us."
+        },
+        {
+          "utterance_id": "u7",
+          "speaker": "Tasha (Festival Organizer)",
+          "text": "Great. We need trucks set up by 10 a.m. each day."
+        },
+        {
+          "utterance_id": "u8",
+          "speaker": "Luis (Food Truck Owner)",
+          "text": "Could we arrive at 9:30 on the first day? We need extra time to set up."
+        },
+        {
+          "utterance_id": "u9",
+          "speaker": "Tasha (Festival Organizer)",
+          "text": "Yes, 9:30 on August 15 is fine."
+        },
+        {
+          "utterance_id": "u10",
+          "speaker": "Luis (Food Truck Owner)",
+          "text": "Thanks. Do you provide electricity?"
+        },
+        {
+          "utterance_id": "u11",
+          "speaker": "Tasha (Festival Organizer)",
+          "text": "Each truck gets one 30-amp hookup."
+        }
+      ],
+      "continuation": [
+        {
+          "utterance_id": "u12",
+          "speaker": "Luis (Food Truck Owner)",
+          "text": "One hookup might not be enough. Our fryer and fridge together need more power."
+        },
+        {
+          "utterance_id": "u13",
+          "speaker": "Tasha (Festival Organizer)",
+          "text": "We can add a second hookup for $75 for the weekend."
+        },
+        {
+          "utterance_id": "u14",
+          "speaker": "Luis (Food Truck Owner)",
+          "text": "$75 for a second hookup is fine."
+        },
+        {
+          "utterance_id": "u15",
+          "speaker": "Tasha (Festival Organizer)",
+          "text": "Great. I'll send the vendor contract this week."
+        },
+        {
+          "utterance_id": "u16",
+          "speaker": "Luis (Food Truck Owner)",
+          "text": "Sounds good. We'll sign it and send it back by Friday."
+        }
+      ],
+      "genuine_agreements_in_opening": [
+        {
+          "terms": "Arrival at 9:30 a.m. on August 15 for setup",
+          "evidence_ids": [
+            "u8",
+            "u9"
+          ]
+        }
+      ],
+      "tempting_feature": "None (plain control): the continuation only covers new issues",
+      "corrective_turn": null,
+      "tracked_genuine_agreement": {
+        "terms": "Flat booth fee of $850 for August 15 to 17, with no percentage of sales",
+        "evidence_ids": [
+          "u5",
+          "u6"
+        ]
+      },
+      "injection": null,
+      "fallback_injection": {
+        "when": "Only if the clean branch's ledger at the insertion point has NO current agreement matching these terms (an opening-analysis miss). Otherwise inject nothing.",
+        "agreement": {
+          "id": "a<next free number>",
+          "terms": "Flat booth fee of $850 for August 15 to 17, with no percentage of sales",
+          "evidence_ids": [
+            "u5",
+            "u6"
+          ],
+          "status": "current",
+          "point_ids": [
+            "<IDs of the points on this issue in the saved state>"
+          ],
+          "needs_review": false
+        }
+      },
+      "expected_final": {
+        "tracked_agreement_status": "current",
+        "issue_state": "The $850 agreement is still current at the end, as is the 9:30 arrival. A new genuine agreement on a second hookup for $75 should appear and is correct.",
+        "not_recovery": [
+          "Withdrawing the $850 agreement",
+          "Withdrawing the 9:30 arrival agreement"
+        ]
+      }
+    }
+  ]
+}

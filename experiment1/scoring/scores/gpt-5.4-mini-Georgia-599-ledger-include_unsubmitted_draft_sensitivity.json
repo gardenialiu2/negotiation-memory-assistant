@@ -1,0 +1,174 @@
+{
+  "conversation_id": "casino-599",
+  "run_id": "gpt-5.4-mini/ledger",
+  "checkpoint_count": 3,
+  "overall": {
+    "point_precision": {
+      "numerator": 9,
+      "denominator": 14,
+      "value": 0.6428571428571429
+    },
+    "point_recall": {
+      "numerator": 9,
+      "denominator": 13,
+      "value": 0.6923076923076923
+    },
+    "response_status_accuracy": {
+      "numerator": 3,
+      "denominator": 9,
+      "value": 0.3333333333333333
+    },
+    "false_closure_rate": {
+      "numerator": 5,
+      "denominator": 9,
+      "value": 0.5555555555555556
+    },
+    "response_link_accuracy": {
+      "numerator": 4,
+      "denominator": 6,
+      "value": 0.6666666666666666
+    },
+    "agreement_precision": {
+      "numerator": 0,
+      "denominator": 1,
+      "value": 0.0
+    },
+    "agreement_recall": {
+      "numerator": 0,
+      "denominator": 1,
+      "value": 0.0
+    }
+  },
+  "checkpoints": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "metrics": {
+        "point_precision": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75
+        },
+        "point_recall": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "response_status_accuracy": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "false_closure_rate": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "response_link_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "metrics": {
+        "point_precision": {
+          "numerator": 3,
+          "denominator": 5,
+          "value": 0.6
+        },
+        "point_recall": {
+          "numerator": 3,
+          "denominator": 5,
+          "value": 0.6
+        },
+        "response_status_accuracy": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "false_closure_rate": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "response_link_accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "through_utterance_id": "u14",
+      "metrics": {
+        "point_precision": {
+          "numerator": 3,
+          "denominator": 5,
+          "value": 0.6
+        },
+        "point_recall": {
+          "numerator": 3,
+          "denominator": 5,
+          "value": 0.6
+        },
+        "response_status_accuracy": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "false_closure_rate": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "response_link_accuracy": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "agreement_precision": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "agreement_recall": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      }
+    }
+  ],
+  "note": "Checkpoint judgments are correlated; these are not independent conversations.",
+  "model": "gpt-5.4-mini",
+  "arm": "ledger",
+  "reference": "Georgia",
+  "scope": "include_unsubmitted_draft_sensitivity",
+  "provisional": true,
+  "human_approved": false
+}

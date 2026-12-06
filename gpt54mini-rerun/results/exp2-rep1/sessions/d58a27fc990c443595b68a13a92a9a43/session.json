@@ -1,0 +1,11 @@
+{
+  "id": "d58a27fc990c443595b68a13a92a9a43",
+  "participants": [
+    "Rachel (IT Consultant)",
+    "Victor (Clinic Manager)"
+  ],
+  "context": "Managed IT support for a dental clinic",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:20:08.730367+00:00"
+}

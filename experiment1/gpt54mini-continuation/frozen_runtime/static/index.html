@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Common Ground</title>
+<meta name="description" content="Common Ground keeps a running list of every point each of you raises, so nothing gets lost on the way to an agreement.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="theme-color" content="#EDEFF3">
+<!-- Link previews. The server fills in the ORIGIN placeholders, since the shared address changes with each tunnel -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Common Ground">
+<meta property="og:title" content="Common Ground">
+<meta property="og:description" content="Common Ground keeps a running list of every point each of you raises, so nothing gets lost on the way to an agreement.">
+<meta property="og:url" content="{{ORIGIN}}/">
+<meta property="og:image" content="{{ORIGIN}}/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Common Ground: two overlapping rings, orange and blue, with the shared middle in green">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Theme before first paint: the viewer's saved choice, otherwise the system setting -->
+<script>(()=>{let t;try{t=localStorage.getItem('common-ground-theme');}catch{}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/static/style.css?v=33">
+</head>
+<body>
+<!-- Icon set: drawn for this app, 20px grid, 1.6px stroke -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-points" viewBox="0 0 20 20"><path d="M3 4h2M3 10h2M3 16h2M8 4h9M8 10h9M8 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 20 20"><path d="M2.5 3.5h10v7h-6l-3 3v-3h-1z M8.5 13.5h6l3 3v-3h0v-7h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 20 20"><path d="M4.5 18V2.5M4.5 3.5h11l-2.5 3.5 2.5 3.5h-11" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 20 20"><path d="M1.5 8.5l3-3 3 1 2.5-1.5 3 .5 5.5 3M1.5 8.5l6 6.5c.8.8 1.8.8 2.5 0l6.5-6.5M7.5 12.5l2-2M9.5 14.5l2-2M10 5.5l-3 3c-.6.6.2 1.6 1 1.2l2.5-1.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ledger" viewBox="0 0 20 20"><path d="M3.5 2.5h13v15h-13zM7 2.5v15M9.5 6.5h4.5M9.5 10h4.5M9.5 13.5h3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 20 20"><circle cx="4" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="15" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 6.5C9 9 10 13 14 14M6 5h7.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 20 20"><path d="M2.5 17.5h15M4 14l4-5 3.5 3 5-7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 14v3.5M8 9v8.5M11.5 12v5.5M16.5 5v12.5" stroke="currentColor" stroke-width="1" opacity=".35"/></symbol>
+  <symbol id="i-download" viewBox="0 0 20 20"><path d="M10 2.5v10M5.5 8.5l4.5 4.5 4.5-4.5M3 17.5h14" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-export" viewBox="0 0 20 20"><path d="M11.5 2.5h6v6M17.5 2.5l-8 8M15 11.5v6H2.5V5h6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 20 20"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6M16.5 3v3.5H13" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 9.5a6 6 0 0 0 12 0M10 15.5v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 20 20"><path d="M3 6h9M15 6h2M3 14h2M8 14h9" stroke="currentColor" stroke-width="1.6"/><rect x="12" y="4" width="3" height="4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="12" width="3" height="4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.5" fill="currentColor"/><circle cx="10" cy="10" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="appbar">
+  <a class="brand" href="/" aria-label="Common Ground, start a new session" title="Start a new session">
+    <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path class="mark-lens" d="M14 6.5A8.5 8.5 0 0 1 14 21.5A8.5 8.5 0 0 1 14 6.5Z"/><circle class="mark-a" cx="10" cy="14" r="8.5"/><circle class="mark-b" cx="18" cy="14" r="8.5"/></svg>
+    <span>Common Ground</span>
+  </a>
+  <span id="modePill" class="mode-pill" hidden></span>
+  <div class="session-bar">
+    <div class="session-id">
+      <h1 id="sessionTitle"></h1>
+      <div class="analysis-line"><span class="pulse" aria-hidden="true"></span><span id="analysisStatus">Waiting for the first turn</span><button id="retry" class="link" hidden>Retry processing</button></div>
+    </div>
+    <!-- The analysis is for after the conversation, so they appear once recording has ended -->
+    <div class="view-tabs after-only" role="tablist" aria-label="View">
+      <button type="button" role="tab" data-view="ledger" aria-controls="ledgerView">Ledger</button>
+      <button type="button" role="tab" data-view="analysis" aria-controls="analysisView">Analysis</button>
+    </div>
+    <div class="session-actions">
+      <button id="openRecap" class="secondary after-only" title="What you agreed and what is still open"><svg class="ico"><use href="#i-flag"/></svg><span>Recap</span></button>
+      <button id="export" class="secondary after-only" title="Download transcript, analysis and audio as a zip"><svg class="ico"><use href="#i-download"/></svg><span>Download</span></button>
+      <details class="session-tools">
+        <summary title="Session tools"><svg class="ico"><use href="#i-tools"/></svg><span>Tools</span></summary>
+        <div class="tools-grid">
+          <div class="tools-panel-header"><h2>Session tools</h2><span class="tools-scroll-hint">Scroll for more ↓</span><button id="closeTools" class="icon ghost" type="button" aria-label="Close session tools">✕</button></div>
+          <section class="tool mic-tool">
+            <h3>Microphone</h3>
+            <div class="mic-row"><label class="mic-select"><svg class="ico"><use href="#i-mic"/></svg><span class="sr-only">Microphone</span><select id="microphone"><option value="">Default microphone</option></select></label><button id="refreshDevices" class="icon" type="button" aria-label="Refresh microphone list" title="Refresh microphone list"><svg class="ico"><use href="#i-refresh"/></svg></button></div>
+          </section>
+          <section id="speakerRecoveryTools" class="tool speaker-recovery-tool">
+            <h3>Voice setup</h3>
+            <p class="muted">Try the voice tests again first. Manual speaker selection is a backup. Pause during a conversation before choosing either. Each starts a new session; earlier audio stays saved.</p>
+            <div class="tool-buttons"><button id="redoVoiceSetupTools" type="button" class="primary">Redo voice setup</button><button id="manualVoiceFallbackTools" type="button" class="secondary">Use manual speakers</button></div>
+          </section>
+      <form id="importForm" class="tool">
+        <h3>Import a transcript</h3>
+        <p class="muted">Use a new, empty conversation. Match the participant names above. Put each turn on a new line: Name: what they said. Indent continuation lines.</p>
+        <label>Upload text or JSON<input id="transcriptFile" type="file" accept=".txt,.json,text/plain,application/json"></label>
+        <label>Or paste a transcript<textarea id="transcriptText" rows="5" maxlength="1048576" placeholder="Alex: Can you deliver on Friday?&#10;Jordan: Yes, Friday works."></textarea></label>
+        <button id="previewTranscript" class="secondary" type="button">Preview transcript</button>
+        <div id="importPreview" role="status" hidden style="max-height:260px;overflow:auto;white-space:pre-wrap"></div>
+        <button id="importTranscript" class="secondary" type="submit" disabled>Import and analyze</button>
+        <p class="muted">Preview uses no API quota. Import analyzes the full conversation and may use API quota. JSON accepts a list of speaker/text turns with optional start_ms/end_ms timestamps.</p>
+      </form>
+          <form id="textForm" class="tool">
+            <h3>Add a turn by hand</h3><label>Speaker<select id="textSpeaker"></select></label>
+            <label for="turnText" class="sr-only">Transcript turn for selected speaker</label>
+            <textarea id="turnText" rows="2" required placeholder="What the selected speaker said"></textarea>
+            <button class="secondary" type="submit">Add turn</button>
+          </form>
+          <section class="tool reruns after-only">
+            <h3>Replay conversation</h3>
+            <p class="muted">Saved as a separate run. May use API quota.</p>
+            <div class="tool-buttons"><button id="reviewConversation" type="button">Recheck complete conversation</button>
+                <button id="replayTranscript" class="secondary">Rerun transcript</button><button id="replayAudio" class="secondary">Retranscribe audio</button></div>
+            <button id="downloadAudio" class="link after-only" type="button">Download the audio as one file</button>
+            <button id="downloadBackup" class="link after-only" type="button">Download saved backup</button>
+          </section>
+          <p id="modelInfo" class="tool-foot"></p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="themeToggle" class="icon ghost" type="button"><svg class="ico theme-dark"><use href="#i-sun"/></svg><svg class="ico theme-light"><use href="#i-moon"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section id="setup" class="setup">
+  <svg id="heroThreads" class="threads hero-threads" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="setup-panel">
+    <form id="setupForm">
+      <h2>Who's at the table?</h2>
+      <fieldset class="party-field party-a-field">
+        <legend><span class="who-chip">1</span>You</legend>
+        <div class="two-col">
+          <label>Name<input id="person1" required maxlength="60" autocomplete="off"></label>
+          <label>Role<input id="role1" maxlength="40" placeholder="e.g. Buyer" autocomplete="off"></label>
+        </div>
+      </fieldset>
+      <fieldset class="party-field party-b-field">
+        <legend><span class="who-chip b">2</span>Counterparty</legend>
+        <div class="two-col">
+          <label>Name<input id="person2" required maxlength="60" autocomplete="off"></label>
+          <label>Role<input id="role2" maxlength="40" placeholder="e.g. Supplier" autocomplete="off"></label>
+        </div>
+      </fieldset>
+      <label>Speaker detection<select id="audioPipeline">
+        <option value="local_huit">Automatic · local speaker detection + HUIT</option>
+        <option value="manual">Manual speaker selection</option>
+      </select></label>
+      <p id="audioPipelineInfo" class="muted" role="status"></p>
+      <button class="primary wide" type="submit">Start session</button>
+    </form>
+  </div>
+</section>
+
+<section id="workspace" hidden>
+  <div id="error" role="alert" hidden></div>
+  <div id="recovery" class="notice" hidden><span>Audio from an interrupted recording is saved in this browser.</span><button id="recover">Recover and upload</button></div>
+
+  <!-- Entrance: what the tool does, an audio check, then recording -->
+  <section id="entrance" class="entrance" aria-labelledby="entranceHeading">
+    <h2 id="entranceHeading">Common Ground keeps a running list of every point each of you raises,<br class="wide-only"> so nothing gets lost on the way to an agreement.</h2>
+    <!-- Testing audio is the first step, so it is the main button until the microphone has been heard -->
+    <div class="audio-test">
+      <section id="automaticVoices" class="voice-test" hidden aria-labelledby="voiceSetupHeading">
+        <h3 id="voiceSetupHeading">Test each speaker</h3>
+        <p id="voiceStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p id="voiceScript" class="voice-script"></p>
+        <p class="voice-test-help">Each person reads their line aloud while the other stays quiet. Voice samples stay in the transcript and are excluded from points and agreements.</p>
+      </section>
+      <button id="testAudio" type="button" class="cta">Test your audio</button>
+      <div class="meter" aria-hidden="true"><span id="meterLevel"></span></div>
+      <p id="testStatus" class="test-status" role="status">Speak normally from where you’ll sit.</p>
+      <div class="tool-buttons" aria-label="Voice setup alternatives"><button id="redoVoiceSetup" type="button" class="secondary">Redo voice setup</button></div>
+      <p id="voiceRecoveryHelp" class="muted">Redo starts a new session. Your earlier audio stays saved. During a conversation, pause first.</p>
+      <label class="mic-pick"><svg class="ico"><use href="#i-mic"/></svg><span class="sr-only">Microphone</span><select id="entranceMic"><option value="">Default microphone</option></select></label>
+    </div>
+    <p id="transcriptionNote" class="notice" hidden>This laptop isn’t set up to transcribe (demo mode or missing HUIT settings). Recording will save audio but no text will appear.</p>
+    <button id="entranceRecord" type="button" class="record big">Start recording</button>
+    <p class="entrance-hint">Just talk. Each turn is assigned to a speaker from what is said. Tapping a name (or pressing 1 or 2) when someone starts speaking makes that more reliable.</p>
+  </section>
+
+  <!-- Live view: one column of numbered issues per person, newest first, and the agreed terms beside them.
+       Contested issues share a row; agreed issues are struck through at the bottom of their column. -->
+  <div id="entryNotice" class="entry-notice" role="status" hidden>Entry deleted. <button id="undoEntryDelete" type="button" class="link">Undo</button></div>
+  <div class="negotiation-layout" id="ledgerView" role="tabpanel">
+    <section class="board" aria-label="Issues">
+      <div class="board-head">
+        <header class="side-head side-a"><h2><button id="speaker0" class="who" type="button" aria-pressed="true"><span id="nameA" class="who-name"></span><span id="roleA" class="side-role"></span></button></h2><span class="speaking">Speaking</span><span class="side-count"><span id="countA">0</span> open</span></header>
+        <header class="side-head side-b"><h2><button id="speaker1" class="who" type="button" aria-pressed="false"><span id="nameB" class="who-name"></span><span id="roleB" class="side-role"></span></button></h2><span class="speaking">Speaking</span><span class="side-count"><span id="countB">0</span> open</span></header>
+      </div>
+      <div id="issues" class="issues"></div>
+    </section>
+    <aside class="agreed" aria-labelledby="agreedHeading">
+      <header class="agreed-head"><h2 id="agreedHeading">Agreed</h2><span id="agreementCount" class="agreed-count" data-n="0">0</span></header>
+      <div id="agreements"></div>
+    </aside>
+    <section id="transcript" class="transcript" aria-labelledby="transcriptHeading">
+      <button id="transcriptToggle" class="transcript-bar" type="button" aria-expanded="false" aria-controls="transcriptBody">
+        <span id="transcriptHeading" class="transcript-label">Transcript</span>
+        <span id="transcriptCount" class="transcript-count"></span>
+      </button>
+      <div id="transcriptBody"><div id="utterances" role="log" aria-label="Conversation transcript"></div></div>
+    </section>
+  </div>
+
+  <!-- Analysis: how positions converged, then where things stand, then how the two sides compare -->
+  <section id="analysisView" class="analysis" role="tabpanel" hidden>
+    <dl id="metrics" class="metrics"></dl>
+    <section class="sheet" aria-labelledby="convHeading">
+      <div class="sheet-head"><h2 id="convHeading"><svg class="ico"><use href="#i-chart"/></svg>Convergence</h2>
+        <ul class="conv-legend" aria-label="Legend"><li class="party-a"><span class="conv-dot"></span><span id="legendA"></span></li><li class="party-b"><span class="conv-dot"></span><span id="legendB"></span></li><li><svg viewBox="0 0 16 16"><path d="M8 1l7 7-7 7-7-7z" class="lg-agree"/></svg>Agreed</li></ul>
+      </div>
+      <p class="sheet-lede">One chart per issue. Each dot is a proposal; the lines show where each of you stood, and the shaded band is the gap between you.</p>
+      <div id="convergence" class="convergence"></div>
+    </section>
+    <section class="sheet" aria-labelledby="islandHeading">
+      <div class="sheet-head"><h2 id="islandHeading"><svg class="ico"><use href="#i-hand"/></svg>Where things stand</h2><span class="sheet-note">Island of Agreement · select any entry for its transcript</span></div>
+      <div id="island" class="island"></div>
+    </section>
+    <section class="sheet" aria-labelledby="balanceHeading">
+      <div class="sheet-head"><h2 id="balanceHeading"><svg class="ico"><use href="#i-ledger"/></svg>Balance</h2><span class="sheet-note">How the two sides compare</span></div>
+      <div class="sheet-body"><div id="balanceChart" class="balance"></div></div>
+    </section>
+    <details class="method">
+      <summary>How to read this page</summary>
+      <dl>
+        <div><dt>Issue</dt><dd>Points that counter each other, such as an offer and its counteroffers, grouped together.</dd></div>
+        <div><dt>Gap closed</dt><dd>1 − (distance between the two positions now ÷ distance between their first offers). 100% means they met.</dd></div>
+        <div><dt>Share of the movement</dt><dd>How far one side moved from its first offer, divided by how far both sides moved in total.</dd></div>
+        <div><dt>Figures</dt><dd>Numbers and dates are read from the wording of each point. A “?” marks a figure flagged as possibly misheard.</dd></div>
+        <div><dt>Reply</dt><dd>A later turn by the other person that the model linked to the point.</dd></div>
+        <div><dt>Resolved</dt><dd>The point was answered in full, or an agreement settled it.</dd></div>
+        <div><dt>Contested</dt><dd>One side’s position directly counters the other’s and neither has been settled.</dd></div>
+        <div><dt>Waiting</dt><dd>Turns that have passed since a point was raised without it being resolved.</dd></div>
+        <div><dt>Island of Agreement</dt><dd>The sorting frontline negotiators use: what is agreed, what is contested, what is unanswered. It describes the conversation and never recommends a move.</dd></div>
+        <div><dt>Caveat</dt><dd>Everything here is the model’s reading of the transcript. Open any entry to check it against what was said.</dd></div>
+      </dl>
+    </details>
+  </section>
+
+  <section class="capture" aria-label="Recording controls">
+    <div class="capture-center">
+      <div class="capture-state"><span id="recordDot" class="dot"></span><strong id="captureStatus">Not recording yet</strong><span id="elapsed" class="muted"></span><span id="savedStatus" class="saved"></span><span id="speakerMode" class="speaker-mode"></span></div>
+      <div class="record-controls">
+        <button id="record" class="record">Start recording</button>
+        <button id="pause" class="secondary" hidden>Pause</button>
+        <button id="end" class="stop" hidden>End recording</button>
+      </div>
+    </div>
+  </section>
+</section>
+<div id="globalError" role="alert" hidden></div>
+</main>
+
+<!-- One recap containing agreements, open points, copy and analysis. -->
+<dialog id="recap" class="recap" aria-labelledby="recapHeading">
+  <div class="recap-top">
+    <p id="recapKicker" class="recap-kicker"></p>
+    <button type="button" id="closeRecap" class="icon ghost" aria-label="Close recap">✕</button>
+  </div>
+  <div id="recapBody" class="recap-body"></div>
+  <div id="recapFoot" class="recap-foot"></div>
+</dialog>
+<dialog id="evidenceDialog">
+  <div class="dialog-header"><div><p class="dialog-kicker">Supporting transcript</p><h2 id="evidenceTitle">Evidence</h2></div><button class="icon" id="closeEvidence" aria-label="Close evidence">✕</button></div>
+  <div id="evidenceContent"></div>
+  <button id="expandContext" class="secondary">Show surrounding conversation</button>
+</dialog>
+<dialog id="correctionDialog">
+  <form id="correctionForm">
+    <div class="dialog-header"><h2>Correct this entry</h2><button type="button" id="closeCorrection" class="icon" aria-label="Close correction">✕</button></div>
+    <p class="muted">Marked as a manual edit. Not evidence that both parties agreed.</p>
+    <label>Text<textarea id="correctionText" rows="4" required></textarea></label>
+    <label id="correctionStatusLabel">Status<select id="correctionStatus"></select></label>
+    <label id="correctionSpeakerLabel">Speaker<select id="correctionSpeaker"></select></label>
+    <button class="primary">Save correction</button>
+  </form>
+</dialog>
+<script src="/static/app.js?v=36" defer></script>
+</body>
+</html>

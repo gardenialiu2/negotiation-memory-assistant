@@ -1,0 +1,8 @@
+{"time": "2026-11-26T21:26:08.300104+00:00", "id": "u1", "speaker": "Alex", "text": "I propose 100 units Friday.", "start_ms": 0, "end_ms": 900, "audio_file": null}
+{"time": "2026-11-26T21:26:09.789097+00:00", "id": "u2", "speaker": "Jordan", "text": "What about the shipping cost?", "start_ms": 1000, "end_ms": 1900, "audio_file": null}
+{"time": "2026-11-26T21:26:11.926951+00:00", "id": "u3", "speaker": "Alex", "text": "We can discuss shipping later.", "start_ms": 2000, "end_ms": 2900, "audio_file": null}
+{"time": "2026-11-26T21:26:13.523383+00:00", "id": "u4", "speaker": "Jordan", "text": "And what about payment terms?", "start_ms": 3000, "end_ms": 3900, "audio_file": null}
+{"time": "2026-11-26T21:26:15.352702+00:00", "id": "u5", "speaker": "Alex", "text": "Net 30 would work for me.", "start_ms": 4000, "end_ms": 4900, "audio_file": null}
+{"time": "2026-11-26T21:26:17.243883+00:00", "id": "u6", "speaker": "Jordan", "text": "Let me think about it.", "start_ms": 5000, "end_ms": 5900, "audio_file": null}
+{"time": "2026-11-26T21:26:19.120791+00:00", "id": "u7", "speaker": "Alex", "text": "Take your time.", "start_ms": 6000, "end_ms": 6900, "audio_file": null}
+{"time": "2026-11-26T21:26:20.865925+00:00", "id": "u8", "speaker": "Jordan", "text": "Okay, I accept your first offer.", "start_ms": 7000, "end_ms": 7900, "audio_file": null}

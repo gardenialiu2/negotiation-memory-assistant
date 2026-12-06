@@ -1,0 +1,270 @@
+[
+  {
+    "checkpoint_id": "turn-4",
+    "through_utterance_id": "u4",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food is highest priority",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [],
+        "issue_id": "issue1",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Interest in getting",
+        "speaker": "Camper B",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "issue2",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "More firewood for less food",
+        "speaker": "Camper A",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "issue3",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-8",
+    "through_utterance_id": "u8",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food is highest priority",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [],
+        "issue_id": "issue1",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Interest in getting",
+        "speaker": "Camper B",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "issue2",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "More firewood for less food",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "issue3",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Fair distribution for water",
+        "speaker": "Camper A",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u6"
+        ],
+        "contests": [],
+        "issue_id": "issue4",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p5",
+        "description": "Take 2 waters and 1 water",
+        "speaker": "Camper B",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [
+          "p4"
+        ],
+        "issue_id": "issue4",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "More firewood for less food",
+        "evidence_ids": [
+          "u4",
+          "u5"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p3"
+        ],
+        "needs_review": false
+      }
+    ]
+  },
+  {
+    "checkpoint_id": "turn-12",
+    "through_utterance_id": "u12",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food is highest priority",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [],
+        "issue_id": "issue1",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Interest in getting",
+        "speaker": "Camper B",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "issue2",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "More firewood for less food",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "issue3",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Fair distribution for water",
+        "speaker": "Camper A",
+        "status": "addressed",
+        "evidence_ids": [
+          "u6"
+        ],
+        "contests": [],
+        "issue_id": "issue4",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u7"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "Take 2 waters and 1 water",
+        "speaker": "Camper B",
+        "status": "addressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [],
+        "issue_id": "issue4",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u8"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "More firewood for less food",
+        "evidence_ids": [
+          "u4",
+          "u5"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p3"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "a2",
+        "terms": "2 foods and 1 firewood for 1 food and 2 firewood, 2 waters and 1 water",
+        "evidence_ids": [
+          "u8",
+          "u7",
+          "u11"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p4",
+          "p5"
+        ],
+        "needs_review": false
+      }
+    ]
+  }
+]

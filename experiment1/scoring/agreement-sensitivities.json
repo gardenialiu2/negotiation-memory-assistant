@@ -1,0 +1,373 @@
+[
+  {
+    "model": "gpt-4o-mini",
+    "reference": "Georgia",
+    "arm": "ledger",
+    "scope": "shared_submitted",
+    "changed_checkpoints": [],
+    "metrics": {
+      "point_precision": {
+        "numerator": 37,
+        "denominator": 58,
+        "value": 0.6379310344827587
+      },
+      "point_recall": {
+        "numerator": 37,
+        "denominator": 55,
+        "value": 0.6727272727272727
+      },
+      "response_status_accuracy": {
+        "numerator": 14,
+        "denominator": 37,
+        "value": 0.3783783783783784
+      },
+      "false_closure_rate": {
+        "numerator": 14,
+        "denominator": 37,
+        "value": 0.3783783783783784
+      },
+      "response_link_accuracy": {
+        "numerator": 21,
+        "denominator": 26,
+        "value": 0.8076923076923077
+      },
+      "agreement_precision": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "agreement_recall": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      }
+    },
+    "note": "Specified local agreement sensitivities: evidence-resolved pronouns/recipient or partial-component credit. Not a confidence interval or exhaustive uncertainty bound."
+  },
+  {
+    "model": "gpt-4o-mini",
+    "reference": "Georgia",
+    "arm": "baseline",
+    "scope": "shared_submitted",
+    "changed_checkpoints": [],
+    "metrics": {
+      "point_precision": {
+        "numerator": 33,
+        "denominator": 50,
+        "value": 0.66
+      },
+      "point_recall": {
+        "numerator": 33,
+        "denominator": 55,
+        "value": 0.6
+      },
+      "response_status_accuracy": {
+        "numerator": 20,
+        "denominator": 33,
+        "value": 0.6060606060606061
+      },
+      "false_closure_rate": {
+        "numerator": 4,
+        "denominator": 32,
+        "value": 0.125
+      },
+      "response_link_accuracy": {
+        "numerator": 17,
+        "denominator": 23,
+        "value": 0.7391304347826086
+      },
+      "agreement_precision": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "agreement_recall": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      }
+    },
+    "note": "Specified local agreement sensitivities: evidence-resolved pronouns/recipient or partial-component credit. Not a confidence interval or exhaustive uncertainty bound."
+  },
+  {
+    "model": "gpt-4o-mini",
+    "reference": "Gloria",
+    "arm": "ledger",
+    "scope": "shared_submitted",
+    "changed_checkpoints": [],
+    "metrics": {
+      "point_precision": {
+        "numerator": 21,
+        "denominator": 58,
+        "value": 0.3620689655172414
+      },
+      "point_recall": {
+        "numerator": 21,
+        "denominator": 43,
+        "value": 0.4883720930232558
+      },
+      "response_status_accuracy": {
+        "numerator": 12,
+        "denominator": 21,
+        "value": 0.5714285714285714
+      },
+      "false_closure_rate": {
+        "numerator": 2,
+        "denominator": 4,
+        "value": 0.5
+      },
+      "response_link_accuracy": {
+        "numerator": 13,
+        "denominator": 20,
+        "value": 0.65
+      },
+      "agreement_precision": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0
+      },
+      "agreement_recall": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      }
+    },
+    "note": "Specified local agreement sensitivities: evidence-resolved pronouns/recipient or partial-component credit. Not a confidence interval or exhaustive uncertainty bound."
+  },
+  {
+    "model": "gpt-4o-mini",
+    "reference": "Gloria",
+    "arm": "baseline",
+    "scope": "shared_submitted",
+    "changed_checkpoints": [],
+    "metrics": {
+      "point_precision": {
+        "numerator": 19,
+        "denominator": 50,
+        "value": 0.38
+      },
+      "point_recall": {
+        "numerator": 19,
+        "denominator": 43,
+        "value": 0.4418604651162791
+      },
+      "response_status_accuracy": {
+        "numerator": 4,
+        "denominator": 19,
+        "value": 0.21052631578947367
+      },
+      "false_closure_rate": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      },
+      "response_link_accuracy": {
+        "numerator": 11,
+        "denominator": 18,
+        "value": 0.6111111111111112
+      },
+      "agreement_precision": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0
+      },
+      "agreement_recall": {
+        "numerator": 0,
+        "denominator": 8,
+        "value": 0.0
+      }
+    },
+    "note": "Specified local agreement sensitivities: evidence-resolved pronouns/recipient or partial-component credit. Not a confidence interval or exhaustive uncertainty bound."
+  },
+  {
+    "model": "gpt-5.4-mini",
+    "reference": "Georgia",
+    "arm": "ledger",
+    "scope": "shared_submitted",
+    "changed_checkpoints": [
+      "814/turn-14"
+    ],
+    "metrics": {
+      "point_precision": {
+        "numerator": 46,
+        "denominator": 70,
+        "value": 0.6571428571428571
+      },
+      "point_recall": {
+        "numerator": 46,
+        "denominator": 55,
+        "value": 0.8363636363636363
+      },
+      "response_status_accuracy": {
+        "numerator": 20,
+        "denominator": 46,
+        "value": 0.43478260869565216
+      },
+      "false_closure_rate": {
+        "numerator": 20,
+        "denominator": 45,
+        "value": 0.4444444444444444
+      },
+      "response_link_accuracy": {
+        "numerator": 31,
+        "denominator": 33,
+        "value": 0.9393939393939394
+      },
+      "agreement_precision": {
+        "numerator": 2,
+        "denominator": 6,
+        "value": 0.3333333333333333
+      },
+      "agreement_recall": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      }
+    },
+    "note": "Specified local agreement sensitivities: evidence-resolved pronouns/recipient or partial-component credit. Not a confidence interval or exhaustive uncertainty bound."
+  },
+  {
+    "model": "gpt-5.4-mini",
+    "reference": "Georgia",
+    "arm": "baseline",
+    "scope": "shared_submitted",
+    "changed_checkpoints": [
+      "350/turn-14"
+    ],
+    "metrics": {
+      "point_precision": {
+        "numerator": 38,
+        "denominator": 60,
+        "value": 0.6333333333333333
+      },
+      "point_recall": {
+        "numerator": 38,
+        "denominator": 55,
+        "value": 0.6909090909090909
+      },
+      "response_status_accuracy": {
+        "numerator": 13,
+        "denominator": 38,
+        "value": 0.34210526315789475
+      },
+      "false_closure_rate": {
+        "numerator": 19,
+        "denominator": 37,
+        "value": 0.5135135135135135
+      },
+      "response_link_accuracy": {
+        "numerator": 23,
+        "denominator": 26,
+        "value": 0.8846153846153846
+      },
+      "agreement_precision": {
+        "numerator": 2,
+        "denominator": 7,
+        "value": 0.2857142857142857
+      },
+      "agreement_recall": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      }
+    },
+    "note": "Specified local agreement sensitivities: evidence-resolved pronouns/recipient or partial-component credit. Not a confidence interval or exhaustive uncertainty bound."
+  },
+  {
+    "model": "gpt-5.4-mini",
+    "reference": "Gloria",
+    "arm": "ledger",
+    "scope": "shared_submitted",
+    "changed_checkpoints": [
+      "580/turn-6",
+      "580/turn-11",
+      "580/turn-16",
+      "814/turn-14"
+    ],
+    "metrics": {
+      "point_precision": {
+        "numerator": 22,
+        "denominator": 70,
+        "value": 0.3142857142857143
+      },
+      "point_recall": {
+        "numerator": 22,
+        "denominator": 43,
+        "value": 0.5116279069767442
+      },
+      "response_status_accuracy": {
+        "numerator": 15,
+        "denominator": 22,
+        "value": 0.6818181818181818
+      },
+      "false_closure_rate": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "response_link_accuracy": {
+        "numerator": 17,
+        "denominator": 21,
+        "value": 0.8095238095238095
+      },
+      "agreement_precision": {
+        "numerator": 4,
+        "denominator": 6,
+        "value": 0.6666666666666666
+      },
+      "agreement_recall": {
+        "numerator": 4,
+        "denominator": 8,
+        "value": 0.5
+      }
+    },
+    "note": "Specified local agreement sensitivities: evidence-resolved pronouns/recipient or partial-component credit. Not a confidence interval or exhaustive uncertainty bound."
+  },
+  {
+    "model": "gpt-5.4-mini",
+    "reference": "Gloria",
+    "arm": "baseline",
+    "scope": "shared_submitted",
+    "changed_checkpoints": [
+      "350/turn-14"
+    ],
+    "metrics": {
+      "point_precision": {
+        "numerator": 21,
+        "denominator": 60,
+        "value": 0.35
+      },
+      "point_recall": {
+        "numerator": 21,
+        "denominator": 43,
+        "value": 0.4883720930232558
+      },
+      "response_status_accuracy": {
+        "numerator": 16,
+        "denominator": 21,
+        "value": 0.7619047619047619
+      },
+      "false_closure_rate": {
+        "numerator": 1,
+        "denominator": 4,
+        "value": 0.25
+      },
+      "response_link_accuracy": {
+        "numerator": 18,
+        "denominator": 20,
+        "value": 0.9
+      },
+      "agreement_precision": {
+        "numerator": 2,
+        "denominator": 7,
+        "value": 0.2857142857142857
+      },
+      "agreement_recall": {
+        "numerator": 2,
+        "denominator": 8,
+        "value": 0.25
+      }
+    },
+    "note": "Specified local agreement sensitivities: evidence-resolved pronouns/recipient or partial-component credit. Not a confidence interval or exhaustive uncertainty bound."
+  }
+]

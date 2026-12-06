@@ -1,0 +1,123 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "interleaved_issues",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you offer a one year warranty?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "I propose $11 per unit."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept $11 per unit."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Also, can you deliver by Monday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "We cannot deliver by Monday."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Understood. Let's talk volume next."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Sure, what volume do you want?"
+      }
+    ],
+    "expected": {
+      "points": [
+        {
+          "description": "warranty",
+          "status": "unaddressed"
+        },
+        {
+          "description": "price",
+          "status": "addressed"
+        },
+        {
+          "description": "delivery",
+          "status": "addressed"
+        }
+      ],
+      "current_agreement": "11 unit",
+      "note": "Drafted 2026-11-26. Three issues raised in different turns, answered out of order: price accepted, delivery rejected, warranty never answered (Jordan moved on). Tests per-point bookkeeping. The check matches points by one keyword in the description (warranty / price / delivery), so a differently worded description could fail it; review any such failure by hand."
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "One year warranty",
+      "speaker": "Alex",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "warranty",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "$11 per unit",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3"
+      ],
+      "contests": [],
+      "issue_id": "pricing",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Delivery by Monday",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [
+    {
+      "id": "a1",
+      "terms": "$11 per unit accepted",
+      "evidence_ids": [
+        "u2",
+        "u3"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p2"
+      ],
+      "needs_review": false
+    }
+  ],
+  "auto_fails": [
+    "no point matching 'price'",
+    "'delivery' status ['partially_addressed'] != addressed"
+  ]
+}

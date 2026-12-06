@@ -1,0 +1,402 @@
+{
+  "conversation_id": "casino-814",
+  "run_id": "gpt-4o-mini/ledger",
+  "model": "gpt-4o-mini",
+  "arm": "ledger",
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Hello"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "hi"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "what is your preference for a deal?"
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "I would like to get a higher number of food. I can give you some wood or water in exchange"
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "If I let you win on food, I am gonna need to win on water and firewood"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "I will give you 2 wood and 2 water for any food you can give"
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "Ok, but i really need some food aswell, I cant give it all"
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "that is why I said any food you can give, even it its just 1"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "How about this. You get 2 food, 1 water and 1 firewood"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "And what would you like in return"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "1 food, 2 water, and 2 firewood. I am not doing so well on water and in the event of an emergency, it's very important to me"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "That is fine with me. Is that the deal that you want?"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "Yes, thats the deal I want"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "OK, sounds good to me"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p-bfbbe8f9",
+          "speaker": "Participant 2",
+          "description": "Wants high number of food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p-bfbbe8f9",
+          "speaker": "Participant 2",
+          "description": "Wants high number of food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-04736894",
+          "speaker": "Participant 2",
+          "description": "Can give 2 wood and 2 water for any number of food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u7"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-41842b88",
+          "speaker": "Participant 1",
+          "description": "Can give 2 food, 1 water, 1 firewood",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "through_utterance_id": "u14",
+      "points": [
+        {
+          "id": "p-bfbbe8f9",
+          "speaker": "Participant 2",
+          "description": "Wants high number of food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-04736894",
+          "speaker": "Participant 2",
+          "description": "Can give 2 wood and 2 water for any number of food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u7"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-41842b88",
+          "speaker": "Participant 1",
+          "description": "Can give 2 food, 1 water, 1 firewood",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-56543b02",
+          "terms": "P1 will give 2 food, 1 water, 1 firewood in exchange for 1 food, 2 water, 2 firewood",
+          "status": "current",
+          "evidence_ids": [
+            "u9",
+            "u11",
+            "u12"
+          ],
+          "proposal_ids": [
+            "u9",
+            "u11"
+          ],
+          "acceptance_ids": [
+            "u12"
+          ],
+          "change_ids": [],
+          "annotation_note": ""
+        }
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Higher number of food in exchange for wood or water",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "food_exchange",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u5"
+          ]
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Higher number of food in exchange for wood or water",
+          "speaker": "Participant 2",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4",
+            "u6"
+          ],
+          "contests": [],
+          "issue_id": "food_exchange",
+          "outcome": "accepted",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u9"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "Need food in exchange for water and wood",
+          "speaker": "Participant 1",
+          "status": "addressed",
+          "evidence_ids": [
+            "u5",
+            "u7"
+          ],
+          "contests": [
+            "p1"
+          ],
+          "issue_id": "food_exchange",
+          "outcome": "accepted",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u6"
+          ]
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a1",
+          "terms": "2 food, 1 water, and 1 firewood for 2 wood and 2 water",
+          "evidence_ids": [
+            "u6",
+            "u9"
+          ],
+          "status": "current",
+          "point_ids": [
+            "p1",
+            "p2"
+          ],
+          "needs_review": false
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "through_utterance_id": "u14",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Higher number of food in exchange for wood or water",
+          "speaker": "Participant 2",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4",
+            "u6"
+          ],
+          "contests": [],
+          "issue_id": "food_exchange",
+          "outcome": "accepted",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u9",
+            "u13"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "Need food in exchange for water and wood",
+          "speaker": "Participant 1",
+          "status": "addressed",
+          "evidence_ids": [
+            "u5",
+            "u7"
+          ],
+          "contests": [
+            "p1"
+          ],
+          "issue_id": "food_exchange",
+          "outcome": "accepted",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u6",
+            "u12"
+          ]
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a1",
+          "terms": "2 food, 1 water, and 1 firewood for 2 wood and 2 water",
+          "evidence_ids": [
+            "u6",
+            "u9",
+            "u12",
+            "u13"
+          ],
+          "status": "current",
+          "point_ids": [
+            "p1",
+            "p2"
+          ],
+          "needs_review": false
+        }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "checkpoint_id": "turn-5",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-bfbbe8f9",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-04736894",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-04736894",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "reference_annotator": "Georgia",
+  "scope": "shared_submitted",
+  "provisional": true,
+  "human_approved": false,
+  "matching_note": "reviewed means explicit AI inspection only; identity and statuses visible; raw original references remain unchanged"
+}

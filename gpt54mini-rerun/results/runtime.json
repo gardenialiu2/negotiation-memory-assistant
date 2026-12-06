@@ -1,0 +1,16 @@
+{
+  "python": "3.12.3 (v3.12.3:f6650f9ad7, Apr  9 2024, 08:18:47) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "model": "gpt-5.4-mini",
+  "prompt_version": "ledger-v8",
+  "packages": {
+    "fastapi": "0.162.0",
+    "starlette": "1.9.0",
+    "pydantic": "2.14.1",
+    "httpx": "0.28.1",
+    "python-dotenv": "1.2.4"
+  },
+  "source_commits": {
+    "exp2": "e5aee857d5ca6d34655bf92339b0f0c619cfdbb5",
+    "exp3": "dbd31548604fad0217b57f2518f6cf4662f027b3"
+  }
+}

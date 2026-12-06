@@ -1,0 +1,16 @@
+{
+  "status": "blocked",
+  "model": "gpt-5.4-mini",
+  "started_at": "2026-11-29T02:08:02.247321+00:00",
+  "human_labels_read": false,
+  "scores_available": false,
+  "conversations": [],
+  "current": {
+    "conversation_id": "casino-350",
+    "new_calls_this_attempt": 2,
+    "reused_calls": 8
+  },
+  "failed_conversation": "casino-350",
+  "error_type": "ValueError",
+  "error": "Connection/validation failed; original attempt saved. Re-run the same command to resume successful applied updates."
+}

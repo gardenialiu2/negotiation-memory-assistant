@@ -1,0 +1,11 @@
+{
+  "python": "3.12.3 (v3.12.3:f6650f9ad7, Apr  9 2024, 08:18:47) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "dependencies": {
+    "httpx": "0.28.1",
+    "fastapi": "0.162.0",
+    "pydantic": "2.14.1",
+    "python-dotenv": "1.2.4",
+    "starlette": "1.9.0"
+  },
+  "recorded_at": "2026-11-29T02:08:02.245409+00:00"
+}

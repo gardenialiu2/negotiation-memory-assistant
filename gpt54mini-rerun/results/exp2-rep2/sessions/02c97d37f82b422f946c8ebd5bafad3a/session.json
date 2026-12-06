@@ -1,0 +1,11 @@
+{
+  "id": "02c97d37f82b422f946c8ebd5bafad3a",
+  "participants": [
+    "Sofia (Landlord)",
+    "Ravi (Tenant)"
+  ],
+  "context": "12-month apartment lease",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:48:51.477566+00:00"
+}
