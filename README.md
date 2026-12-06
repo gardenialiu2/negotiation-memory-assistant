@@ -13,7 +13,7 @@ The final report ("Common Ground") evaluates the ledger in four experiments. Com
 | 3. Scripted behavior cases | `scripts/run_behavior_cases.py` | `examples/behavior_cases.json`, `examples/behavior_cases_long.json` | gpt-4o-mini: `results/exp3-rep{1,2,3}/`, `results/exp3-repeats-summary.json`; gpt-5.4-mini: `gpt54mini-rerun/results/exp3-{short,long}-rep{1,2,3}/` |
 | 4. Class simulations and within-pair recall | the app itself | scenario sheets and answer keys are in the shared Experiment 4 materials document linked from the report | recall scores are reported in the paper; recordings are not published |
 
-`docs/exp2-paper-brief.md` and `docs/exp3-paper-brief.md` summarize Experiments 2 and 3; `gpt54mini-rerun/README.md` describes how the reruns were launched. Other `results/` folders are earlier pilots and partial runs kept for provenance.
+`docs/exp2-paper-brief.md` and `docs/exp3-paper-brief.md` summarize Experiments 2 and 3; `gpt54mini-rerun/README.md` describes how the reruns were launched. `results/README.md` explains each results folder; earlier Experiment 3 pilots are in `results/pilots/`.
 
 ## Run
 

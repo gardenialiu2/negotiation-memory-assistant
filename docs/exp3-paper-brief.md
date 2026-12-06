@@ -83,8 +83,8 @@ Earlier single-run conclusions that did NOT hold up under repeats: the withdrawa
 so do not call it a real bug.
 
 Earlier, smaller runs (single run each, kept in the repo; use only for the points in section 5):
-`results/exp3-v2/ledger` (ledger 10/15), `results/exp3-v2-baseline` (baseline 10/15),
-`results/exp3-long-pilot` (3/6 each). `results/exp3-20261126-0149/` is the original pre-revision run: do not cite.
+`results/pilots/exp3-v2/ledger` (ledger 10/15), `results/pilots/exp3-v2-baseline` (baseline 10/15),
+`results/pilots/exp3-long-pilot` (3/6 each). `results/pilots/exp3-20261126-0149/` is the original pre-revision run: do not cite.
 
 ## 5. Principles and mechanisms to write up (each tied to a concrete case)
 
@@ -93,7 +93,7 @@ Earlier, smaller runs (single run each, kept in the repo; use only for the point
    My first baseline had no repair step and scored 6/15; with the same single retry it scored 10/15.
    Three of the first baseline's failures were plumbing rejections, not wrong judgments. The offline comparison
    script also crashed on all three CaSiNo dialogues before it got the retry. Evidence: commit `de5e64f`,
-   `results/exp3-v2/baseline` (unfair pass) vs `results/exp3-v2-baseline`.
+   `results/pilots/exp3-v2/baseline` (unfair pass) vs `results/pilots/exp3-v2-baseline`.
 2. Persistent state helps. Case `acceptance_by_reference` (8 turns): Alex proposes 100 units Friday (t1); later
    Jordan says "Okay, I accept your first offer" (t8). The ledger's stored t1 point lets it create the agreement
    (3/3); the one-shot baseline created it 1/3. Per-turn trace (ledger, rep 1): the "100 units Friday" point is
