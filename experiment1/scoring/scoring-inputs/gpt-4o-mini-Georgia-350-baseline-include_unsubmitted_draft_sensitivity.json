@@ -1,0 +1,606 @@
+{
+  "conversation_id": "casino-350",
+  "run_id": "gpt-4o-mini/baseline",
+  "model": "gpt-4o-mini",
+  "arm": "baseline",
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Hello?"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "Howdy"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "Hi friend"
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "Let's get to it, I could really use additional water for this camping trip. My wife is pregnant and has to drink a lot of water to stay healthy. Would you do a 2/1 split?"
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "I'm not sure if I could do that. I also need water because I get dehydrated easily. Maybe if I can get 3 food then I'll give you 2 water?"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "I can do 2 water, 1 food, 1 firewood for me and 1 water, 2 food, and 2 firewood for you. You make out with one additional piece of equipment."
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "Thank you for trying to be fair but I need an extra food, I need to maintain my blood sugar so I don't pass out while hiking ☹️"
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "I can't do zero food so looks like we are at a standstill."
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "Ok you said your wife is pregnant so it sounds like she shouldn't be exercising heavily. I'm sure if she isn't exerting herself hard she will do well with less water. Could you give me one extra water and I'll give you 2 food?"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "To recap we are at 1 water, 2 food for me and 2 water 1 food for you?"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "Yes that is correct , if that is fine with you then we can talk about the firewood.🙂"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "well since you are getting 2 water I think I should get 2 firewood"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "Ok I don't need too much firewood so that will be fine"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "Perfect, 1 water, 2 food 2 wood for me, 2 water, 1 food, 1 wood for you."
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p-6bb139f9",
+          "speaker": "Participant 2",
+          "description": "Wants additional water; proposes 2/1 split",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": "Because wife is sick"
+        },
+        {
+          "id": "p-3be62fd0",
+          "speaker": "Participant 1",
+          "description": "Also wants water; could give 2 water if receives 3 food",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": "Gets dehydrated easily "
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p-6bb139f9",
+          "speaker": "Participant 2",
+          "description": "Wants additional water; proposes 2/1 split",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u7",
+            "u9"
+          ],
+          "annotation_note": "Because wife is sick"
+        },
+        {
+          "id": "p-3be62fd0",
+          "speaker": "Participant 1",
+          "description": "Also wants water; could give 2 water if receives 3 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [
+            "u6",
+            "u8"
+          ],
+          "annotation_note": "Gets dehydrated easily "
+        },
+        {
+          "id": "p-fca24c1f",
+          "speaker": "Participant 2",
+          "description": "Can give 2 food, 2 firewood, 1 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u7"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-55846722",
+          "speaker": "Participant 1",
+          "description": "Needs 3 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-c9e8bfb1",
+          "speaker": "Participant 2",
+          "description": "Can't do 0 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "response_evidence_ids": [
+            "u9"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-b3147555",
+          "speaker": "Participant 1",
+          "description": "Could accept 1 food if given 2 water",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "through_utterance_id": "u14",
+      "points": [
+        {
+          "id": "p-6bb139f9",
+          "speaker": "Participant 2",
+          "description": "Wants additional water; proposes 2/1 split",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u7",
+            "u9"
+          ],
+          "annotation_note": "Because wife is sick"
+        },
+        {
+          "id": "p-3be62fd0",
+          "speaker": "Participant 1",
+          "description": "Also wants water; could give 2 water if receives 3 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "response_evidence_ids": [
+            "u6",
+            "u8"
+          ],
+          "annotation_note": "Gets dehydrated easily "
+        },
+        {
+          "id": "p-fca24c1f",
+          "speaker": "Participant 2",
+          "description": "Can give 2 food, 2 firewood, 1 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u7"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-55846722",
+          "speaker": "Participant 1",
+          "description": "Needs 3 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-c9e8bfb1",
+          "speaker": "Participant 2",
+          "description": "Can't do 0 food",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "response_evidence_ids": [
+            "u9"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-b3147555",
+          "speaker": "Participant 1",
+          "description": "Could accept 1 food if given 2 water",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-e2f58b72",
+          "speaker": "Participant 2",
+          "description": "If getting 2 water then needs 2 firewood",
+          "status": "addressed",
+          "evidence_ids": [
+            "u12"
+          ],
+          "response_evidence_ids": [
+            "u13"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-f87f20c5",
+          "terms": "P2: 1 water, 2 food, 2 wood\nP1: 2 water, 1 food, 1 wood",
+          "status": "current",
+          "evidence_ids": [
+            "u9",
+            "u12",
+            "u14"
+          ],
+          "proposal_ids": [
+            "u9",
+            "u12"
+          ],
+          "acceptance_ids": [
+            "u14",
+            "u12"
+          ],
+          "change_ids": [],
+          "annotation_note": ""
+        }
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Water 2/1 split",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "water_split",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u5"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "Water for food deal",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "contests": [
+            "p1"
+          ],
+          "issue_id": "food_water_deal",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": []
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Split of water and food",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "water_food_split",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u5"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "Extra food needed",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "contests": [
+            "p1"
+          ],
+          "issue_id": "extra_food",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u8"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "Request for extra water",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "contests": [],
+          "issue_id": "extra_water",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "through_utterance_id": "u14",
+      "points": [
+        {
+          "id": "p1",
+          "description": "2/1 split of water and food",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "issue1",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p2",
+          "description": "3 food for 2 water",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "contests": [
+            "p1"
+          ],
+          "issue_id": "issue1",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u6"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "1 water, 2 food for Participant 2",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u6",
+            "u10"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "issue1",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u11"
+          ]
+        },
+        {
+          "id": "p4",
+          "description": "Extra food needed for blood sugar",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "contests": [],
+          "issue_id": "issue1",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u8"
+          ]
+        },
+        {
+          "id": "p5",
+          "description": "1 extra water for 2 food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "contests": [],
+          "issue_id": "issue1",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u12"
+          ]
+        },
+        {
+          "id": "p6",
+          "description": "Firewood exchange terms",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u12"
+          ],
+          "contests": [],
+          "issue_id": "issue2",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "matches": [
+    {
+      "checkpoint_id": "turn-5",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-6bb139f9",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-3be62fd0",
+          "prediction_id": "p2",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-6bb139f9",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-55846722",
+          "prediction_id": "p2",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-b3147555",
+          "prediction_id": "p3",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-6bb139f9",
+          "prediction_id": "p1",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-3be62fd0",
+          "prediction_id": "p2",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-55846722",
+          "prediction_id": "p4",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-b3147555",
+          "prediction_id": "p5",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-e2f58b72",
+          "prediction_id": "p6",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "reference_annotator": "Georgia",
+  "scope": "include_unsubmitted_draft_sensitivity",
+  "provisional": true,
+  "human_approved": false,
+  "matching_note": "reviewed means explicit AI inspection only; identity and statuses visible; raw original references remain unchanged"
+}

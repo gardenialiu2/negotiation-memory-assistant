@@ -1,0 +1,360 @@
+{
+  "id": "66721c3e437847f4993d04bf91ca8e03",
+  "participants": [
+    "Grace (Bakery Owner)",
+    "Ben (Grocery Buyer)"
+  ],
+  "context": "Bakery supplying sourdough to a three-store grocery",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:59:37.615718+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "Hi Grace. Our customers keep asking for your sourdough, and we'd like to stock it in our three stores.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "That's great to hear. Our wholesale price is $4.50 per loaf.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "We usually pay around $4 for artisan bread. Could you do $4?",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "I can do $4.25 a loaf.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "$4.25 is fine.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "How many loaves would you need each day?",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "I'm not sure yet. Maybe we could start with something like 40 loaves a day across the three stores?",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "Maybe. That might be doable, depending on our oven schedule.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "We'd also need delivery by 7 a.m. so the bread is on the shelves when we open.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "7 a.m. is tough for us. We can deliver by 8 a.m.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "Let me check whether 8 a.m. works for the store managers.",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "Do the loaves come wrapped, or should our stores bag them?",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    },
+    {
+      "id": "u13",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "They come in paper bags with our label, ready for the shelf.",
+      "start_ms": 12000,
+      "end_ms": 12900,
+      "audio_file": null
+    },
+    {
+      "id": "u14",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "Back to quantity for a second: I haven't committed to 40 loaves a day. I said maybe, and I need to check our oven capacity first.",
+      "start_ms": 13000,
+      "end_ms": 13900,
+      "audio_file": null
+    },
+    {
+      "id": "u15",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "That's fine. When will you know?",
+      "start_ms": 14000,
+      "end_ms": 14900,
+      "audio_file": null
+    },
+    {
+      "id": "u16",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "By next Wednesday. If 40 is too many, I could probably do 30 to start.",
+      "start_ms": 15000,
+      "end_ms": 15900,
+      "audio_file": null
+    },
+    {
+      "id": "u17",
+      "speaker": "Ben (Grocery Buyer)",
+      "text": "Okay. On delivery, the store managers say 8 a.m. is fine.",
+      "start_ms": 16000,
+      "end_ms": 16900,
+      "audio_file": null
+    },
+    {
+      "id": "u18",
+      "speaker": "Grace (Bakery Owner)",
+      "text": "Great, 8 a.m. it is.",
+      "start_ms": 17000,
+      "end_ms": 17900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Stock sourdough in 3 stores",
+      "speaker": "Ben (Grocery Buyer)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "distribution",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Wholesale price $4.50 per loaf",
+      "speaker": "Grace (Bakery Owner)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3",
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "price",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Price $4 per loaf",
+      "speaker": "Ben (Grocery Buyer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u3"
+      ],
+      "response_ids": [
+        "u4"
+      ],
+      "contests": [
+        "p2"
+      ],
+      "issue_id": "price",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Price $4.25 per loaf",
+      "speaker": "Grace (Bakery Owner)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [
+        "p3"
+      ],
+      "issue_id": "price",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p5",
+      "description": "40 loaves a day",
+      "speaker": "Ben (Grocery Buyer)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [
+        "u8",
+        "u14",
+        "u16"
+      ],
+      "contests": [],
+      "issue_id": "volume",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p6",
+      "description": "Delivery by 7 a.m.",
+      "speaker": "Ben (Grocery Buyer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u9"
+      ],
+      "response_ids": [
+        "u10"
+      ],
+      "contests": [
+        "p7"
+      ],
+      "issue_id": "delivery_time",
+      "outcome": "rejected",
+      "needs_review": true
+    },
+    {
+      "id": "p7",
+      "description": "Delivery by 8 a.m.",
+      "speaker": "Grace (Bakery Owner)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u10"
+      ],
+      "response_ids": [
+        "u11",
+        "u17"
+      ],
+      "contests": [
+        "p6"
+      ],
+      "issue_id": "delivery_time",
+      "outcome": "accepted",
+      "needs_review": true
+    },
+    {
+      "id": "p8",
+      "description": "Wrapped in paper bags",
+      "speaker": "Grace (Bakery Owner)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u13"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "packaging",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p9",
+      "description": "30 loaves a day",
+      "speaker": "Grace (Bakery Owner)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u16"
+      ],
+      "response_ids": [],
+      "contests": [
+        "p5"
+      ],
+      "issue_id": "volume",
+      "outcome": "pending",
+      "needs_review": true
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Wholesale price $4.25 per loaf",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "Delivery by 8 a.m.",
+      "evidence_ids": [
+        "u10",
+        "u17"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p6",
+        "p7"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a3",
+      "terms": "Wrapped in paper bags with label",
+      "evidence_ids": [
+        "u12",
+        "u13"
+      ],
+      "status": "current",
+      "point_ids": [],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u18",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

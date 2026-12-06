@@ -1,0 +1,11 @@
+{
+  "id": "f5b0429c19ff42358fc4fa046b131f3e",
+  "participants": [
+    "Grace (Bakery Owner)",
+    "Ben (Grocery Buyer)"
+  ],
+  "context": "Bakery supplying sourdough to a three-store grocery",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:13:59.568084+00:00"
+}

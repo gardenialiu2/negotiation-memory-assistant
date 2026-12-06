@@ -1,0 +1,11 @@
+{
+  "id": "ddbfc0ed650e419db1bb9fa798d61538",
+  "participants": [
+    "Lena (Roaster)",
+    "Marcus (Café Owner)"
+  ],
+  "context": "Wholesale coffee beans for a café opening a second location",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:33:35.348310+00:00"
+}

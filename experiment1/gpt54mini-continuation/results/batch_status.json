@@ -1,0 +1,83 @@
+{
+  "status": "completed_with_validation_failures",
+  "model": "gpt-5.4-mini",
+  "started_at": "2026-11-29T02:56:26.480306+00:00",
+  "human_labels_read": false,
+  "scores_available": false,
+  "conversations": [
+    {
+      "conversation_id": "casino-350",
+      "status": "completed_with_validation_failures",
+      "model": "gpt-5.4-mini",
+      "output_path": "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aa70a12e9308191a7e9e16212c7b74b/output/e1-gpt54mini-continue/results/casino-350/attempts/20261129T025626480916Z/output",
+      "ledger_checkpoints": 3,
+      "baseline_checkpoints": 3,
+      "baseline_failures": [],
+      "ledger_failures": [
+        {
+          "checkpoint_id": "turn-8",
+          "through_utterance_id": "u8",
+          "error": "A closed proposal outcome requires addressed status and response evidence",
+          "model_calls": 2,
+          "state_applied": false
+        }
+      ],
+      "new_calls": 9,
+      "cached_calls": 10,
+      "completed_at": "2026-11-29T02:56:50.205707+00:00"
+    },
+    {
+      "conversation_id": "casino-878",
+      "status": "completed",
+      "model": "gpt-5.4-mini",
+      "output_path": "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aa70a12e9308191a7e9e16212c7b74b/output/e1-gpt54mini-continue/results/casino-878/attempts/20261129T025650269744Z/output",
+      "ledger_checkpoints": 3,
+      "baseline_checkpoints": 3,
+      "baseline_failures": [],
+      "ledger_failures": [],
+      "new_calls": 26,
+      "cached_calls": 0,
+      "completed_at": "2026-11-29T02:57:49.172647+00:00"
+    },
+    {
+      "conversation_id": "casino-580",
+      "status": "completed",
+      "model": "gpt-5.4-mini",
+      "output_path": "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aa70a12e9308191a7e9e16212c7b74b/output/e1-gpt54mini-continue/results/casino-580/attempts/20261129T025749252341Z/output",
+      "ledger_checkpoints": 3,
+      "baseline_checkpoints": 3,
+      "baseline_failures": [],
+      "ledger_failures": [],
+      "new_calls": 24,
+      "cached_calls": 0,
+      "completed_at": "2026-11-29T02:58:33.639501+00:00"
+    },
+    {
+      "conversation_id": "casino-599",
+      "status": "completed",
+      "model": "gpt-5.4-mini",
+      "output_path": "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aa70a12e9308191a7e9e16212c7b74b/output/e1-gpt54mini-continue/results/casino-599/attempts/20261129T025833723325Z/output",
+      "ledger_checkpoints": 3,
+      "baseline_checkpoints": 3,
+      "baseline_failures": [],
+      "ledger_failures": [],
+      "new_calls": 21,
+      "cached_calls": 0,
+      "completed_at": "2026-11-29T02:59:14.353982+00:00"
+    },
+    {
+      "conversation_id": "casino-814",
+      "status": "completed",
+      "model": "gpt-5.4-mini",
+      "output_path": "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aa70a12e9308191a7e9e16212c7b74b/output/e1-gpt54mini-continue/results/casino-814/attempts/20261129T025914444167Z/output",
+      "ledger_checkpoints": 3,
+      "baseline_checkpoints": 3,
+      "baseline_failures": [],
+      "ledger_failures": [],
+      "new_calls": 22,
+      "cached_calls": 0,
+      "completed_at": "2026-11-29T02:59:58.275413+00:00"
+    }
+  ],
+  "finished_at": "2026-11-29T02:59:58.402453+00:00"
+}

@@ -1,0 +1,555 @@
+{
+  "kind": "common-ground-annotations",
+  "schema_version": 1,
+  "exported_at": "2026-11-26T00:56:45.868Z",
+  "conversation_id": "casino-814",
+  "annotator": "Gloria",
+  "title": "CaSiNo 814",
+  "source_metadata": {
+    "title": "CaSiNo 814",
+    "transcript_id": "casino-814",
+    "source_revision": "sha256:ac4eda59509644d818071e862de19c7802b5b5f7cf277e2f97dd107ad1850254",
+    "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "annotation_purpose": "heldout"
+  },
+  "participants": [
+    "Participant 1",
+    "Participant 2"
+  ],
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Hello"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "hi"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "what is your preference for a deal?"
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "I would like to get a higher number of food. I can give you some wood or water in exchange"
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "If I let you win on food, I am gonna need to win on water and firewood"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "I will give you 2 wood and 2 water for any food you can give"
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "Ok, but i really need some food aswell, I cant give it all"
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "that is why I said any food you can give, even it its just 1"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "How about this. You get 2 food, 1 water and 1 firewood"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "And what would you like in return"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "1 food, 2 water, and 2 firewood. I am not doing so well on water and in the event of an emergency, it's very important to me"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "That is fine with me. Is that the deal that you want?"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "Yes, thats the deal I want"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "OK, sounds good to me"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p-814a",
+          "speaker": "Participant 1",
+          "description": "Asks what P2 wants in a deal",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-814b",
+          "speaker": "Participant 2",
+          "description": "Wants more food; offers some wood or water in exchange",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": "P1's T5 conditional counter (water and firewood for P1 if P2 gets food) answers in principle but commits to no amounts."
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p-814a",
+          "speaker": "Participant 1",
+          "description": "Asks what P2 wants in a deal",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-814b",
+          "speaker": "Participant 2",
+          "description": "Wants more food; offers wood/water in exchange (revised at T6: 2 wood + 2 water for any food)",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4",
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u7",
+            "u9"
+          ],
+          "annotation_note": "P1's T9 offer gives P2 2 food but doesn't say what P1 gets in return, so still partial."
+        },
+        {
+          "id": "p-814c",
+          "speaker": "Participant 1",
+          "description": "Needs some food too; can't give it all away",
+          "status": "addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-814d",
+          "speaker": "Participant 2",
+          "description": "Asks what P1 wants in return",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u10"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "through_utterance_id": "u14",
+      "points": [
+        {
+          "id": "p-814a",
+          "speaker": "Participant 1",
+          "description": "Asks what P2 wants in a deal",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-814b",
+          "speaker": "Participant 2",
+          "description": "Wants more food; offers wood/water in exchange (revised at T6: 2 wood + 2 water for any food)",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4",
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u7",
+            "u9",
+            "u11"
+          ],
+          "annotation_note": "P1's T9 and T11 together give the full offer."
+        },
+        {
+          "id": "p-814c",
+          "speaker": "Participant 1",
+          "description": "Needs some food too; can't give it all away",
+          "status": "addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-814d",
+          "speaker": "Participant 2",
+          "description": "Asks what P1 wants in return",
+          "status": "addressed",
+          "evidence_ids": [
+            "u10"
+          ],
+          "response_evidence_ids": [
+            "u11"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-814a",
+          "terms": "P2 gets 2 food, 1 water, 1 firewood; P1 gets 1 food, 2 water, 2 firewood",
+          "status": "current",
+          "proposal_ids": [
+            "u9",
+            "u11"
+          ],
+          "acceptance_ids": [
+            "u14"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "T12 says 'fine' but then asks a question, so treated as a check; T13 P1 confirms; T14 is P2's acceptance.",
+          "evidence_ids": [
+            "u9",
+            "u11",
+            "u14"
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "workspace": {
+    "id": "11f5192f-e25f-4565-9ae1-a66ddd34478f",
+    "title": "CaSiNo 814",
+    "annotator": "Gloria",
+    "transcript": [
+      {
+        "id": "u1",
+        "speaker": "Participant 1",
+        "text": "Hello"
+      },
+      {
+        "id": "u2",
+        "speaker": "Participant 2",
+        "text": "hi"
+      },
+      {
+        "id": "u3",
+        "speaker": "Participant 1",
+        "text": "what is your preference for a deal?"
+      },
+      {
+        "id": "u4",
+        "speaker": "Participant 2",
+        "text": "I would like to get a higher number of food. I can give you some wood or water in exchange"
+      },
+      {
+        "id": "u5",
+        "speaker": "Participant 1",
+        "text": "If I let you win on food, I am gonna need to win on water and firewood"
+      },
+      {
+        "id": "u6",
+        "speaker": "Participant 2",
+        "text": "I will give you 2 wood and 2 water for any food you can give"
+      },
+      {
+        "id": "u7",
+        "speaker": "Participant 1",
+        "text": "Ok, but i really need some food aswell, I cant give it all"
+      },
+      {
+        "id": "u8",
+        "speaker": "Participant 2",
+        "text": "that is why I said any food you can give, even it its just 1"
+      },
+      {
+        "id": "u9",
+        "speaker": "Participant 1",
+        "text": "How about this. You get 2 food, 1 water and 1 firewood"
+      },
+      {
+        "id": "u10",
+        "speaker": "Participant 2",
+        "text": "And what would you like in return"
+      },
+      {
+        "id": "u11",
+        "speaker": "Participant 1",
+        "text": "1 food, 2 water, and 2 firewood. I am not doing so well on water and in the event of an emergency, it's very important to me"
+      },
+      {
+        "id": "u12",
+        "speaker": "Participant 2",
+        "text": "That is fine with me. Is that the deal that you want?"
+      },
+      {
+        "id": "u13",
+        "speaker": "Participant 1",
+        "text": "Yes, thats the deal I want"
+      },
+      {
+        "id": "u14",
+        "speaker": "Participant 2",
+        "text": "OK, sounds good to me"
+      }
+    ],
+    "participants": [
+      "Participant 1",
+      "Participant 2"
+    ],
+    "source_metadata": {
+      "title": "CaSiNo 814",
+      "transcript_id": "casino-814",
+      "source_revision": "sha256:ac4eda59509644d818071e862de19c7802b5b5f7cf277e2f97dd107ad1850254",
+      "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+      "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+      "annotation_purpose": "heldout"
+    },
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "checkpoints": [
+      5,
+      10,
+      14
+    ],
+    "snapshots": [
+      {
+        "points": [
+          {
+            "id": "p-814a",
+            "speaker": "Participant 1",
+            "description": "Asks what P2 wants in a deal",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [
+              "u4"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-814b",
+            "speaker": "Participant 2",
+            "description": "Wants more food; offers some wood or water in exchange",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5"
+            ],
+            "annotation_note": "P1's T5 conditional counter (water and firewood for P1 if P2 gets food) answers in principle but commits to no amounts."
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-5",
+        "through_utterance_id": "u5",
+        "submitted_at": "2026-11-26T00:54:39.648Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-814a",
+            "speaker": "Participant 1",
+            "description": "Asks what P2 wants in a deal",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [
+              "u4"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-814b",
+            "speaker": "Participant 2",
+            "description": "Wants more food; offers wood/water in exchange (revised at T6: 2 wood + 2 water for any food)",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_evidence_ids": [
+              "u5",
+              "u7",
+              "u9"
+            ],
+            "annotation_note": "P1's T9 offer gives P2 2 food but doesn't say what P1 gets in return, so still partial."
+          },
+          {
+            "id": "p-814c",
+            "speaker": "Participant 1",
+            "description": "Needs some food too; can't give it all away",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_evidence_ids": [
+              "u8"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-814d",
+            "speaker": "Participant 2",
+            "description": "Asks what P1 wants in return",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u10"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-10",
+        "through_utterance_id": "u10",
+        "submitted_at": "2026-11-26T00:56:03.010Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-814a",
+            "speaker": "Participant 1",
+            "description": "Asks what P2 wants in a deal",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [
+              "u4"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-814b",
+            "speaker": "Participant 2",
+            "description": "Wants more food; offers wood/water in exchange (revised at T6: 2 wood + 2 water for any food)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4",
+              "u6"
+            ],
+            "response_evidence_ids": [
+              "u5",
+              "u7",
+              "u9",
+              "u11"
+            ],
+            "annotation_note": "P1's T9 and T11 together give the full offer."
+          },
+          {
+            "id": "p-814c",
+            "speaker": "Participant 1",
+            "description": "Needs some food too; can't give it all away",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_evidence_ids": [
+              "u8"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-814d",
+            "speaker": "Participant 2",
+            "description": "Asks what P1 wants in return",
+            "status": "addressed",
+            "evidence_ids": [
+              "u10"
+            ],
+            "response_evidence_ids": [
+              "u11"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a-814a",
+            "terms": "P2 gets 2 food, 1 water, 1 firewood; P1 gets 1 food, 2 water, 2 firewood",
+            "status": "current",
+            "proposal_ids": [
+              "u9",
+              "u11"
+            ],
+            "acceptance_ids": [
+              "u14"
+            ],
+            "change_ids": [],
+            "conditions": "",
+            "annotation_note": "T12 says 'fine' but then asks a question, so treated as a check; T13 P1 confirms; T14 is P2's acceptance.",
+            "evidence_ids": [
+              "u9",
+              "u11",
+              "u14"
+            ]
+          }
+        ],
+        "checkpoint_id": "turn-14",
+        "through_utterance_id": "u14",
+        "submitted_at": "2026-11-26T00:56:45.819Z"
+      }
+    ],
+    "draft": null,
+    "revision": 3,
+    "created_at": "2026-11-26T00:53:58.626Z",
+    "updated_at": "2026-11-26T00:56:45.819Z"
+  },
+  "assignment_id": "cs2822-experiment-1-casino-2026-11-24",
+  "annotation_role": "heldout"
+}

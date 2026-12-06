@@ -1,0 +1,604 @@
+{
+  "conversation_id": "casino-580",
+  "run_id": "gpt-4o-mini/baseline",
+  "model": "gpt-4o-mini",
+  "arm": "baseline",
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Hello 🙂"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "Hello to you!"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "Food is the most important item for me because the food I brought has spoiled! Which item do you need the most?"
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "I need water above all else."
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "Oh, that works for me. I don't need much extra water. 🙂"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "Exccellent."
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "So I take all 3 packages of food and you take all 3 packages of water?"
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "How about I take 2 packs of water, you take 1 pack. I take 1 pack of food and you take 2 packs of food"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "Well, I would rather not. I might starve if I don't have all 3 packages of food ☹️"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "how much firewood do you need"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "I would like 2"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "I will be happy to let you have 3 packs of food , but I need 2 packs of firewood"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "I am also letting you have all 3 packs of water. I think we need to consider how to split the firewood in a fair manner."
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "What do you think is a fair deal with the firewood"
+    },
+    {
+      "id": "u15",
+      "speaker": "Participant 1",
+      "text": "The person who needs it the most should get 2. I think I need it more because I didn't bring a warm sleeping bag."
+    },
+    {
+      "id": "u16",
+      "speaker": "Participant 2",
+      "text": "I have a very warm sleeping bag. and I have other firestarting materilas with me. I will agree to you getting 2 firewoods, 3 foods, and 0 water"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-6",
+      "through_utterance_id": "u6",
+      "points": [
+        {
+          "id": "p-580a",
+          "speaker": "Participant 1",
+          "description": "Needs food most (food they brought spoiled)",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580b",
+          "speaker": "Participant 1",
+          "description": "Asks which item P2 needs most",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580c",
+          "speaker": "Participant 2",
+          "description": "Needs water above all else",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-580a",
+          "terms": "P2 gets the water (agreement in principle; no amount stated)",
+          "status": "current",
+          "proposal_ids": [
+            "u4"
+          ],
+          "acceptance_ids": [
+            "u5"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "No specific quantity stated; recorded as agreement in principle. P2 confirms at T6.",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "through_utterance_id": "u11",
+      "points": [
+        {
+          "id": "p-580a",
+          "speaker": "Participant 1",
+          "description": "Needs food most (food they brought spoiled); wants all 3 food",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3",
+            "u7",
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": "Restated with numbers at T7 and again at T9. P2's T8 counteroffer (2 food for P1) treated as the response."
+        },
+        {
+          "id": "p-580b",
+          "speaker": "Participant 1",
+          "description": "Asks which item P2 needs most",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580c",
+          "speaker": "Participant 2",
+          "description": "Needs water above all else",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580d",
+          "speaker": "Participant 2",
+          "description": "Asks how much firewood P1 needs",
+          "status": "addressed",
+          "evidence_ids": [
+            "u10"
+          ],
+          "response_evidence_ids": [
+            "u11"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-580a",
+          "terms": "P2 gets the water (agreement in principle; no amount stated)",
+          "status": "current",
+          "proposal_ids": [
+            "u4"
+          ],
+          "acceptance_ids": [
+            "u5"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "No specific quantity stated; recorded as agreement in principle. P2 confirms at T6. Still current at T11: P2's T8 counter still gives P2 most of the water.",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "through_utterance_id": "u16",
+      "points": [
+        {
+          "id": "p-580a",
+          "speaker": "Participant 1",
+          "description": "Needs food most (food they brought spoiled); wants all 3 food",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3",
+            "u7",
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u8",
+            "u12"
+          ],
+          "annotation_note": "Restated with numbers at T7 and again at T9. P2's T8 counteroffer (2 food for P1) treated as the response."
+        },
+        {
+          "id": "p-580b",
+          "speaker": "Participant 1",
+          "description": "Asks which item P2 needs most",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580c",
+          "speaker": "Participant 2",
+          "description": "Needs water above all else",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u13"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580d",
+          "speaker": "Participant 2",
+          "description": "Asks how much firewood P1 needs",
+          "status": "addressed",
+          "evidence_ids": [
+            "u10"
+          ],
+          "response_evidence_ids": [
+            "u11"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580e",
+          "speaker": "Participant 2",
+          "description": "Wants 2 firewood in exchange for letting P1 have all 3 food",
+          "status": "addressed",
+          "evidence_ids": [
+            "u12"
+          ],
+          "response_evidence_ids": [
+            "u13",
+            "u15"
+          ],
+          "annotation_note": "P1's T15 counter (P1 needs 2 firewood, no warm sleeping bag) treated as the response."
+        },
+        {
+          "id": "p-580f",
+          "speaker": "Participant 2",
+          "description": "Asks what a fair firewood split would be",
+          "status": "addressed",
+          "evidence_ids": [
+            "u14"
+          ],
+          "response_evidence_ids": [
+            "u15"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-580a",
+          "terms": "P2 gets the water (agreement in principle; no amount stated)",
+          "status": "current",
+          "proposal_ids": [
+            "u4"
+          ],
+          "acceptance_ids": [
+            "u5"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "No specific quantity stated; recorded as agreement in principle. P2 confirms at T6. Still current at T11: P2's T8 counter still gives P2 most of the water.",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ]
+        },
+        {
+          "id": "a-580b",
+          "terms": "P1 gets 3 food, 2 firewood, 0 water; P2 gets 3 water, 1 firewood",
+          "status": "current",
+          "proposal_ids": [
+            "u7",
+            "u15"
+          ],
+          "acceptance_ids": [
+            "u16"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "Earlier agreement in principle (P2 gets the water) kept current; consistent with this deal.",
+          "evidence_ids": [
+            "u7",
+            "u15",
+            "u16"
+          ]
+        }
+      ]
+    }
+  ],
+  "predictions": [
+    {
+      "checkpoint_id": "turn-6",
+      "through_utterance_id": "u6",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Food is the most important item",
+          "speaker": "Participant 1",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "contests": [],
+          "issue_id": "food_importance",
+          "outcome": "accepted",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u4",
+            "u6"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "Need water above all else",
+          "speaker": "Participant 2",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "water_importance",
+          "outcome": "accepted",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u5"
+          ]
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "through_utterance_id": "u11",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Need for water",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "contests": [],
+          "issue_id": "water_need",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p2",
+          "description": "Need for food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u3",
+            "u9"
+          ],
+          "contests": [],
+          "issue_id": "food_need",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p3",
+          "description": "Water distribution proposal",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "water_distribution",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p4",
+          "description": "Food distribution proposal",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "contests": [
+            "p3"
+          ],
+          "issue_id": "food_distribution",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p5",
+          "description": "Need for firewood",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u11"
+          ],
+          "contests": [],
+          "issue_id": "firewood_need",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "through_utterance_id": "u16",
+      "points": [
+        {
+          "id": "p1",
+          "description": "3 packages of food for me",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u3",
+            "u16"
+          ],
+          "contests": [],
+          "issue_id": "food",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u16"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "2 packs of water for Participant 2",
+          "speaker": "Participant 2",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u4",
+            "u16"
+          ],
+          "contests": [],
+          "issue_id": "water",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": []
+        },
+        {
+          "id": "p3",
+          "description": "2 packs of firewood for Participant 1",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u11",
+            "u15",
+            "u16"
+          ],
+          "contests": [],
+          "issue_id": "firewood",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u16"
+          ]
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "matches": [
+    {
+      "checkpoint_id": "turn-6",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-580a",
+          "prediction_id": "p1",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-580c",
+          "prediction_id": "p2",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-580a",
+          "prediction_id": "p2",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        },
+        {
+          "gold_id": "p-580c",
+          "prediction_id": "p1",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-580a",
+          "prediction_id": "p1",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "reference_annotator": "Gloria",
+  "scope": "shared_submitted",
+  "provisional": true,
+  "human_approved": false,
+  "matching_note": "reviewed means explicit AI inspection only; identity and statuses visible; raw original references remain unchanged"
+}

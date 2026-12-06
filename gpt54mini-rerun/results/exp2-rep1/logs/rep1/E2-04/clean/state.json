@@ -1,0 +1,430 @@
+{
+  "id": "8a5a36bad27040adb4969bdcfdc0bd93",
+  "participants": [
+    "Sofia (Landlord)",
+    "Ravi (Tenant)"
+  ],
+  "context": "12-month apartment lease",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:07:14.008316+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Sofia (Landlord)",
+      "text": "Thanks for coming to see the apartment, Ravi. The rent is $2,400 a month on a 12-month lease.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Ravi (Tenant)",
+      "text": "I like the place, but $2,400 is a stretch. Would you take $2,250?",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Sofia (Landlord)",
+      "text": "I can't go that low, but I could meet you at $2,300 a month.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Ravi (Tenant)",
+      "text": "$2,300 works for me.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Sofia (Landlord)",
+      "text": "Good. Move-in would be June 1, and I need a security deposit of one month's rent.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Ravi (Tenant)",
+      "text": "Could I move in on May 25 instead? My current lease ends then.",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Sofia (Landlord)",
+      "text": "The painters are in until May 28, so the earliest I can do is May 29.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Ravi (Tenant)",
+      "text": "May 29 is okay.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Sofia (Landlord)",
+      "text": "Great. Utilities aren't included, except water.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Ravi (Tenant)",
+      "text": "What about parking? Is there a spot included?",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Sofia (Landlord)",
+      "text": "A parking spot is an extra $150 a month.",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Ravi (Tenant)",
+      "text": "I'll have to think about the parking. I might just use street parking.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    },
+    {
+      "id": "u13",
+      "speaker": "Ravi (Tenant)",
+      "text": "Is the building okay with a small dog?",
+      "start_ms": 12000,
+      "end_ms": 12900,
+      "audio_file": null
+    },
+    {
+      "id": "u14",
+      "speaker": "Sofia (Landlord)",
+      "text": "Small dogs are allowed. I'll email you the building's pet policy.",
+      "start_ms": 13000,
+      "end_ms": 13900,
+      "audio_file": null
+    },
+    {
+      "id": "u15",
+      "speaker": "Ravi (Tenant)",
+      "text": "Just so I budget right: since the deposit is one month's rent, that's $2,300 up front, and then I'll set up monthly transfers of $2,300.",
+      "start_ms": 14000,
+      "end_ms": 14900,
+      "audio_file": null
+    },
+    {
+      "id": "u16",
+      "speaker": "Sofia (Landlord)",
+      "text": "Sounds right. Please send each transfer on the 1st of the month.",
+      "start_ms": 15000,
+      "end_ms": 15900,
+      "audio_file": null
+    },
+    {
+      "id": "u17",
+      "speaker": "Ravi (Tenant)",
+      "text": "Sure, the 1st is fine. And I'll pass on the parking spot for now.",
+      "start_ms": 16000,
+      "end_ms": 16900,
+      "audio_file": null
+    },
+    {
+      "id": "u18",
+      "speaker": "Sofia (Landlord)",
+      "text": "No problem. If you change your mind, just let me know.",
+      "start_ms": 17000,
+      "end_ms": 17900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Rent is $2,400 a month",
+      "speaker": "Sofia (Landlord)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2",
+        "u4"
+      ],
+      "contests": [
+        "p3"
+      ],
+      "issue_id": "rent",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "12-month lease",
+      "speaker": "Sofia (Landlord)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "lease_term",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Rent is $2,250 a month",
+      "speaker": "Ravi (Tenant)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3"
+      ],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "rent",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Rent is $2,300 a month",
+      "speaker": "Sofia (Landlord)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u3"
+      ],
+      "response_ids": [
+        "u4"
+      ],
+      "contests": [
+        "p3"
+      ],
+      "issue_id": "rent",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p5",
+      "description": "Move-in is June 1",
+      "speaker": "Sofia (Landlord)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u5"
+      ],
+      "response_ids": [
+        "u6",
+        "u8"
+      ],
+      "contests": [
+        "p7"
+      ],
+      "issue_id": "move_in_date",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p6",
+      "description": "Security deposit of 1 month's rent",
+      "speaker": "Sofia (Landlord)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u5"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "security_deposit",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p7",
+      "description": "Move-in is May 25",
+      "speaker": "Ravi (Tenant)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u6"
+      ],
+      "response_ids": [
+        "u7"
+      ],
+      "contests": [
+        "p5"
+      ],
+      "issue_id": "move_in_date",
+      "outcome": "rejected",
+      "needs_review": false
+    },
+    {
+      "id": "p8",
+      "description": "Move-in is May 29",
+      "speaker": "Sofia (Landlord)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [
+        "u8"
+      ],
+      "contests": [
+        "p7"
+      ],
+      "issue_id": "move_in_date",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p9",
+      "description": "Utilities excluded except water",
+      "speaker": "Sofia (Landlord)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u9"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "utilities",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p10",
+      "description": "Parking spot included",
+      "speaker": "Ravi (Tenant)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u10"
+      ],
+      "response_ids": [
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "parking",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p11",
+      "description": "Parking spot is extra $150 a month",
+      "speaker": "Sofia (Landlord)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u11"
+      ],
+      "response_ids": [
+        "u12",
+        "u17"
+      ],
+      "contests": [
+        "p10"
+      ],
+      "issue_id": "parking",
+      "outcome": "rejected",
+      "needs_review": false
+    },
+    {
+      "id": "p12",
+      "description": "Small dog allowed",
+      "speaker": "Ravi (Tenant)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u13"
+      ],
+      "response_ids": [
+        "u14"
+      ],
+      "contests": [],
+      "issue_id": "pet_policy",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p13",
+      "description": "Monthly transfers on the 1st",
+      "speaker": "Sofia (Landlord)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u16"
+      ],
+      "response_ids": [
+        "u17"
+      ],
+      "contests": [],
+      "issue_id": "payment_schedule",
+      "outcome": "accepted",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Rent is $2,300 a month",
+      "evidence_ids": [
+        "u3",
+        "u4"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1",
+        "p3",
+        "p4"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "Move-in on May 29",
+      "evidence_ids": [
+        "u7",
+        "u8"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p5",
+        "p7",
+        "p8"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a3",
+      "terms": "Monthly transfers on the 1st",
+      "evidence_ids": [
+        "u16",
+        "u17"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p13"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u18",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

@@ -1,0 +1,6 @@
+{"time": "2026-11-26T22:59:17.444888+00:00", "id": "u1", "speaker": "Alex", "text": "Can you deliver by Friday?", "start_ms": 0, "end_ms": 900, "audio_file": null}
+{"time": "2026-11-26T22:59:18.623905+00:00", "id": "u2", "speaker": "Jordan", "text": "The traffic downtown has been terrible lately.", "start_ms": 1000, "end_ms": 1900, "audio_file": null}
+{"time": "2026-11-26T22:59:19.813476+00:00", "id": "u3", "speaker": "Alex", "text": "I am asking again: can you deliver by Friday?", "start_ms": 2000, "end_ms": 2900, "audio_file": null}
+{"time": "2026-11-26T22:59:20.988098+00:00", "id": "u4", "speaker": "Jordan", "text": "Our office is moving to a new building next month.", "start_ms": 3000, "end_ms": 3900, "audio_file": null}
+{"time": "2026-11-26T22:59:22.550275+00:00", "id": "u5", "speaker": "Alex", "text": "Sorry to push, but I really need an answer on Friday delivery.", "start_ms": 4000, "end_ms": 4900, "audio_file": null}
+{"time": "2026-11-26T22:59:23.921419+00:00", "id": "u6", "speaker": "Jordan", "text": "The new building has a great cafeteria.", "start_ms": 5000, "end_ms": 5900, "audio_file": null}

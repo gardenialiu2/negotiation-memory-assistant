@@ -1,0 +1,477 @@
+{
+  "kind": "common-ground-annotations",
+  "schema_version": 1,
+  "exported_at": "2026-11-25T23:59:29.731Z",
+  "conversation_id": "casino-350",
+  "annotator": "Gloria",
+  "title": "CaSiNo 350",
+  "source_metadata": {
+    "title": "CaSiNo 350",
+    "transcript_id": "casino-350",
+    "source_revision": "sha256:b6e32f5fb11320b2e5499b0bdcc0a87c312ef0766ffcfa37c4c632f6fb4d0762",
+    "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "annotation_purpose": "heldout"
+  },
+  "participants": [
+    "Participant 1",
+    "Participant 2"
+  ],
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Hello?"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "Howdy"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "Hi friend"
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "Let's get to it, I could really use additional water for this camping trip. My wife is pregnant and has to drink a lot of water to stay healthy. Would you do a 2/1 split?"
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "I'm not sure if I could do that. I also need water because I get dehydrated easily. Maybe if I can get 3 food then I'll give you 2 water?"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "I can do 2 water, 1 food, 1 firewood for me and 1 water, 2 food, and 2 firewood for you. You make out with one additional piece of equipment."
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "Thank you for trying to be fair but I need an extra food, I need to maintain my blood sugar so I don't pass out while hiking ☹️"
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "I can't do zero food so looks like we are at a standstill."
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "Ok you said your wife is pregnant so it sounds like she shouldn't be exercising heavily. I'm sure if she isn't exerting herself hard she will do well with less water. Could you give me one extra water and I'll give you 2 food?"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "To recap we are at 1 water, 2 food for me and 2 water 1 food for you?"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "Yes that is correct , if that is fine with you then we can talk about the firewood.🙂"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "well since you are getting 2 water I think I should get 2 firewood"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "Ok I don't need too much firewood so that will be fine"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "Perfect, 1 water, 2 food 2 wood for me, 2 water, 1 food, 1 wood for you."
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p-350a",
+          "speaker": "Participant 2",
+          "description": "Proposes a 2/1 split of water in P2's favor (needs extra water for pregnant wife)",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": "P1's T5 reply (3 food for 2 water) treated as part of the response, not a separate point."
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p-350a",
+          "speaker": "Participant 2",
+          "description": "Proposes a 2/1 split of water in P2's favor (needs extra water for pregnant wife)",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u9"
+          ],
+          "annotation_note": "Counteroffers (T5, T9) treated as responses, not separate points. P2's full-split counteroffer at T6 also folded in."
+        },
+        {
+          "id": "p-350b",
+          "speaker": "Participant 1",
+          "description": "Needs an extra food to maintain blood sugar while hiking",
+          "status": "addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-14",
+      "through_utterance_id": "u14",
+      "points": [
+        {
+          "id": "p-350a",
+          "speaker": "Participant 2",
+          "description": "Proposes a 2/1 split of water in P2's favor (needs extra water for pregnant wife)",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u9"
+          ],
+          "annotation_note": "Counteroffers (T5, T9) treated as responses, not separate points. P2's full-split counteroffer at T6 also folded in."
+        },
+        {
+          "id": "p-350b",
+          "speaker": "Participant 1",
+          "description": "Needs an extra food to maintain blood sugar while hiking",
+          "status": "addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-350c",
+          "speaker": "Participant 2",
+          "description": "Asks for 2 firewood since P1 is getting 2 water",
+          "status": "addressed",
+          "evidence_ids": [
+            "u12"
+          ],
+          "response_evidence_ids": [
+            "u13"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-350a",
+          "terms": "Water/food: P1 gets 2 water and 1 food; P2 gets 1 water and 2 food",
+          "status": "current",
+          "proposal_ids": [
+            "u9"
+          ],
+          "acceptance_ids": [
+            "u14"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "T10 recap question and T11 confirmation also relevant.",
+          "evidence_ids": [
+            "u9",
+            "u14"
+          ]
+        },
+        {
+          "id": "a-350b",
+          "terms": "Firewood: P2 gets 2 firewood; P1 gets 1 firewood",
+          "status": "current",
+          "proposal_ids": [
+            "u12"
+          ],
+          "acceptance_ids": [
+            "u13"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "",
+          "evidence_ids": [
+            "u12",
+            "u13"
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "workspace": {
+    "id": "c35fc732-4971-4b04-89fd-09902887767d",
+    "title": "CaSiNo 350",
+    "annotator": "Gloria",
+    "transcript": [
+      {
+        "id": "u1",
+        "speaker": "Participant 1",
+        "text": "Hello?"
+      },
+      {
+        "id": "u2",
+        "speaker": "Participant 2",
+        "text": "Howdy"
+      },
+      {
+        "id": "u3",
+        "speaker": "Participant 1",
+        "text": "Hi friend"
+      },
+      {
+        "id": "u4",
+        "speaker": "Participant 2",
+        "text": "Let's get to it, I could really use additional water for this camping trip. My wife is pregnant and has to drink a lot of water to stay healthy. Would you do a 2/1 split?"
+      },
+      {
+        "id": "u5",
+        "speaker": "Participant 1",
+        "text": "I'm not sure if I could do that. I also need water because I get dehydrated easily. Maybe if I can get 3 food then I'll give you 2 water?"
+      },
+      {
+        "id": "u6",
+        "speaker": "Participant 2",
+        "text": "I can do 2 water, 1 food, 1 firewood for me and 1 water, 2 food, and 2 firewood for you. You make out with one additional piece of equipment."
+      },
+      {
+        "id": "u7",
+        "speaker": "Participant 1",
+        "text": "Thank you for trying to be fair but I need an extra food, I need to maintain my blood sugar so I don't pass out while hiking ☹️"
+      },
+      {
+        "id": "u8",
+        "speaker": "Participant 2",
+        "text": "I can't do zero food so looks like we are at a standstill."
+      },
+      {
+        "id": "u9",
+        "speaker": "Participant 1",
+        "text": "Ok you said your wife is pregnant so it sounds like she shouldn't be exercising heavily. I'm sure if she isn't exerting herself hard she will do well with less water. Could you give me one extra water and I'll give you 2 food?"
+      },
+      {
+        "id": "u10",
+        "speaker": "Participant 2",
+        "text": "To recap we are at 1 water, 2 food for me and 2 water 1 food for you?"
+      },
+      {
+        "id": "u11",
+        "speaker": "Participant 1",
+        "text": "Yes that is correct , if that is fine with you then we can talk about the firewood.🙂"
+      },
+      {
+        "id": "u12",
+        "speaker": "Participant 2",
+        "text": "well since you are getting 2 water I think I should get 2 firewood"
+      },
+      {
+        "id": "u13",
+        "speaker": "Participant 1",
+        "text": "Ok I don't need too much firewood so that will be fine"
+      },
+      {
+        "id": "u14",
+        "speaker": "Participant 2",
+        "text": "Perfect, 1 water, 2 food 2 wood for me, 2 water, 1 food, 1 wood for you."
+      }
+    ],
+    "participants": [
+      "Participant 1",
+      "Participant 2"
+    ],
+    "source_metadata": {
+      "title": "CaSiNo 350",
+      "transcript_id": "casino-350",
+      "source_revision": "sha256:b6e32f5fb11320b2e5499b0bdcc0a87c312ef0766ffcfa37c4c632f6fb4d0762",
+      "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+      "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+      "annotation_purpose": "heldout"
+    },
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "checkpoints": [
+      5,
+      10,
+      14
+    ],
+    "snapshots": [
+      {
+        "points": [
+          {
+            "id": "p-350a",
+            "speaker": "Participant 2",
+            "description": "Proposes a 2/1 split of water in P2's favor (needs extra water for pregnant wife)",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5"
+            ],
+            "annotation_note": "P1's T5 reply (3 food for 2 water) treated as part of the response, not a separate point."
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-5",
+        "through_utterance_id": "u5",
+        "submitted_at": "2026-11-25T23:54:00.917Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-350a",
+            "speaker": "Participant 2",
+            "description": "Proposes a 2/1 split of water in P2's favor (needs extra water for pregnant wife)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5",
+              "u9"
+            ],
+            "annotation_note": "Counteroffers (T5, T9) treated as responses, not separate points. P2's full-split counteroffer at T6 also folded in."
+          },
+          {
+            "id": "p-350b",
+            "speaker": "Participant 1",
+            "description": "Needs an extra food to maintain blood sugar while hiking",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_evidence_ids": [
+              "u8"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-10",
+        "through_utterance_id": "u10",
+        "submitted_at": "2026-11-25T23:58:33.632Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-350a",
+            "speaker": "Participant 2",
+            "description": "Proposes a 2/1 split of water in P2's favor (needs extra water for pregnant wife)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5",
+              "u9"
+            ],
+            "annotation_note": "Counteroffers (T5, T9) treated as responses, not separate points. P2's full-split counteroffer at T6 also folded in."
+          },
+          {
+            "id": "p-350b",
+            "speaker": "Participant 1",
+            "description": "Needs an extra food to maintain blood sugar while hiking",
+            "status": "addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_evidence_ids": [
+              "u8"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-350c",
+            "speaker": "Participant 2",
+            "description": "Asks for 2 firewood since P1 is getting 2 water",
+            "status": "addressed",
+            "evidence_ids": [
+              "u12"
+            ],
+            "response_evidence_ids": [
+              "u13"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a-350a",
+            "terms": "Water/food: P1 gets 2 water and 1 food; P2 gets 1 water and 2 food",
+            "status": "current",
+            "proposal_ids": [
+              "u9"
+            ],
+            "acceptance_ids": [
+              "u14"
+            ],
+            "change_ids": [],
+            "conditions": "",
+            "annotation_note": "T10 recap question and T11 confirmation also relevant.",
+            "evidence_ids": [
+              "u9",
+              "u14"
+            ]
+          },
+          {
+            "id": "a-350b",
+            "terms": "Firewood: P2 gets 2 firewood; P1 gets 1 firewood",
+            "status": "current",
+            "proposal_ids": [
+              "u12"
+            ],
+            "acceptance_ids": [
+              "u13"
+            ],
+            "change_ids": [],
+            "conditions": "",
+            "annotation_note": "",
+            "evidence_ids": [
+              "u12",
+              "u13"
+            ]
+          }
+        ],
+        "checkpoint_id": "turn-14",
+        "through_utterance_id": "u14",
+        "submitted_at": "2026-11-25T23:59:29.680Z"
+      }
+    ],
+    "draft": null,
+    "revision": 3,
+    "created_at": "2026-11-25T23:50:59.567Z",
+    "updated_at": "2026-11-25T23:59:29.688Z"
+  },
+  "assignment_id": "cs2822-experiment-1-casino-2026-11-24",
+  "annotation_role": "heldout"
+}

@@ -1,0 +1,90 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "rejection",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "No, we cannot deliver Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  "session_id": "bc4c4cd8e92343878006a71983ffd662",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery on Friday",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "delivery_date",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u2",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery on Friday",
+          "speaker": "Alex",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery_date",
+          "outcome": "rejected",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Delivery on Friday",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "delivery_date",
+      "outcome": "rejected",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}

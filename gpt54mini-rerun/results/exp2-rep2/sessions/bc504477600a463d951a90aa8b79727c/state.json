@@ -1,0 +1,324 @@
+{
+  "id": "bc504477600a463d951a90aa8b79727c",
+  "participants": [
+    "Alex (Agency)",
+    "Nadia (Client)"
+  ],
+  "context": "Website build for a bakery chain before an April 1 menu launch",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:51:49.623005+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Nadia (Client)",
+      "text": "Hi Alex. We need a new website for our bakery chain, live by our spring menu launch on April 1.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Alex (Agency)",
+      "text": "We can do that. For a 10-page site with online ordering, our quote is $14,000.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Nadia (Client)",
+      "text": "That's within our range, but I'd like to understand the payment schedule first.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Alex (Agency)",
+      "text": "We normally ask for 50% upfront and the remaining 50% at launch.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Alex (Agency)",
+      "text": "Honestly, I think that works well for both of us. It's what most of our clients do.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Nadia (Client)",
+      "text": "And how soon would we see a first design draft?",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Alex (Agency)",
+      "text": "Within two weeks of signing.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Nadia (Client)",
+      "text": "Good to know. Can we also get two rounds of design revisions included?",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Alex (Agency)",
+      "text": "Yes, two rounds of revisions are included in the $14,000.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Nadia (Client)",
+      "text": "Great, thank you.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Alex (Agency)",
+      "text": "So we're looking at $14,000, with launch on April 1.",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Nadia (Client)",
+      "text": "I'm fine with the $14,000.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    },
+    {
+      "id": "u13",
+      "speaker": "Nadia (Client)",
+      "text": "Will you set up hosting, or do we need our own?",
+      "start_ms": 12000,
+      "end_ms": 12900,
+      "audio_file": null
+    },
+    {
+      "id": "u14",
+      "speaker": "Alex (Agency)",
+      "text": "We can set it up on your account; you'd pay the hosting provider directly.",
+      "start_ms": 13000,
+      "end_ms": 13900,
+      "audio_file": null
+    },
+    {
+      "id": "u15",
+      "speaker": "Nadia (Client)",
+      "text": "Before we sign, about the payment schedule: it was you who said 50% upfront works, Alex, not me. I haven't agreed to it.",
+      "start_ms": 14000,
+      "end_ms": 14900,
+      "audio_file": null
+    },
+    {
+      "id": "u16",
+      "speaker": "Alex (Agency)",
+      "text": "Fair point, I was speaking for our side. What would you prefer?",
+      "start_ms": 15000,
+      "end_ms": 15900,
+      "audio_file": null
+    },
+    {
+      "id": "u17",
+      "speaker": "Nadia (Client)",
+      "text": "We'd prefer 30% upfront, 40% when the design is approved, and 30% at launch.",
+      "start_ms": 16000,
+      "end_ms": 16900,
+      "audio_file": null
+    },
+    {
+      "id": "u18",
+      "speaker": "Alex (Agency)",
+      "text": "I'll need to run a three-part schedule past our finance team. I'll let you know tomorrow.",
+      "start_ms": 17000,
+      "end_ms": 17900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Website live by April 1",
+      "speaker": "Nadia (Client)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2",
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "delivery_date",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "10-page site with online ordering for $14,000",
+      "speaker": "Alex (Agency)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2",
+        "u11"
+      ],
+      "response_ids": [
+        "u12"
+      ],
+      "contests": [],
+      "issue_id": "scope_price",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "50% upfront and 50% at launch",
+      "speaker": "Alex (Agency)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "response_ids": [
+        "u15",
+        "u17"
+      ],
+      "contests": [],
+      "issue_id": "payment_schedule",
+      "outcome": "rejected",
+      "needs_review": true
+    },
+    {
+      "id": "p4",
+      "description": "First design draft within 2 weeks of signing",
+      "speaker": "Alex (Agency)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "draft_timing",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p5",
+      "description": "Two rounds of design revisions included",
+      "speaker": "Nadia (Client)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u8"
+      ],
+      "response_ids": [
+        "u9"
+      ],
+      "contests": [],
+      "issue_id": "revisions",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p6",
+      "description": "Hosting setup on client's account",
+      "speaker": "Nadia (Client)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u13",
+        "u14"
+      ],
+      "response_ids": [
+        "u14"
+      ],
+      "contests": [],
+      "issue_id": "hosting",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p7",
+      "description": "30% upfront, 40% at approval, 30% at launch",
+      "speaker": "Nadia (Client)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u17"
+      ],
+      "response_ids": [
+        "u18"
+      ],
+      "contests": [
+        "p3"
+      ],
+      "issue_id": "payment_schedule",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Two rounds of design revisions included in the $14,000",
+      "evidence_ids": [
+        "u8",
+        "u9"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p5"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "10-page site with online ordering for $14,000",
+      "evidence_ids": [
+        "u2",
+        "u12"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p2"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a3",
+      "terms": "Website live on April 1",
+      "evidence_ids": [
+        "u1",
+        "u11"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u18",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

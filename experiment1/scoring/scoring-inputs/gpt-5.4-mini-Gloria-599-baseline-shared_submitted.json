@@ -1,0 +1,380 @@
+{
+  "conversation_id": "casino-599",
+  "run_id": "gpt-5.4-mini/baseline",
+  "model": "gpt-5.4-mini",
+  "arm": "baseline",
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Will you give me 2 packages of food and i give you 1 package of water?"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "Hello! I can give you 2 packages of food of you give me 3 packages of water"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "Let me give you 2 packages of water for 3 packages of food."
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "well, food is more valuable for me. what is your preference?"
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "Looks like we both have a high value for food. I will give you 3 packages of water and you give me 3 packages of food."
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "What is your least preference?"
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "My least preference is water."
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "I prefer water than firewood since we like cold and won't probably need it much"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "Ok, let me then give you 2 packages of firewood and 2 packages of water and you give me 2 packages of food. What about that?"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "So I get 1 food, 2 water and 2 firewood?"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "What is your take?"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "And you will get 2 food, 1 water and 1 firewood? I think it is a great deal since food is hard to find in the camp site. I don't think you want to go hunting🙂"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "🙂🙂 Sure, seems like we have a deal?"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "sounds good, my friend"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p-599a",
+          "speaker": "Participant 1",
+          "description": "Proposes trading water for food (2 food for 1 water; revised at T3 and T5)",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1",
+            "u3",
+            "u5"
+          ],
+          "response_evidence_ids": [
+            "u2",
+            "u4"
+          ],
+          "annotation_note": "P1's own revised offers (T3, T5) added as evidence; P2's T2 counter treated as a response."
+        },
+        {
+          "id": "p-599b",
+          "speaker": "Participant 2",
+          "description": "Values food more and asks P1's preference",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": "Statement and question kept as one point."
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p-599a",
+          "speaker": "Participant 1",
+          "description": "Proposes trading water for food (revised at T3, T5, T9)",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1",
+            "u3",
+            "u5",
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u2",
+            "u4",
+            "u10"
+          ],
+          "annotation_note": "P1's own revised offers (T3, T5) added as evidence; P2's T2 counter treated as a response."
+        },
+        {
+          "id": "p-599b",
+          "speaker": "Participant 2",
+          "description": "Values food more and asks P1's preference",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": "Statement and question kept as one point."
+        },
+        {
+          "id": "p-599c",
+          "speaker": "Participant 2",
+          "description": "Asks which item P1 wants least",
+          "status": "addressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u7"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-599d",
+          "speaker": "Participant 2",
+          "description": "Prefers water over firewood; won't need much firewood",
+          "status": "addressed",
+          "evidence_ids": [
+            "u8"
+          ],
+          "response_evidence_ids": [
+            "u9"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "predictions": [
+    {
+      "checkpoint_id": "turn-5",
+      "through_utterance_id": "u5",
+      "points": [
+        {
+          "id": "p1",
+          "description": "2 packages of food for 1 package of water",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "food-water-exchange",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u2"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "2 packages of food for 3 packages of water",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u2"
+          ],
+          "contests": [
+            "p1",
+            "p3"
+          ],
+          "issue_id": "food-water-exchange",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u3",
+            "u5"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "3 packages of food for 2 packages of water",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "food-water-exchange",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u4"
+          ]
+        },
+        {
+          "id": "p4",
+          "description": "3 packages of food for 3 packages of water",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "food-water-exchange",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": []
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "through_utterance_id": "u10",
+      "points": [
+        {
+          "id": "p1",
+          "description": "2 packages of food for 1 package of water",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "food-water-trade",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u2",
+            "u10"
+          ]
+        },
+        {
+          "id": "p2",
+          "description": "2 packages of food for 3 packages of water",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u2"
+          ],
+          "contests": [
+            "p1",
+            "p3",
+            "p4"
+          ],
+          "issue_id": "food-water-trade",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u3"
+          ]
+        },
+        {
+          "id": "p3",
+          "description": "3 packages of water for 3 packages of food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u5"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "food-water-trade",
+          "outcome": "pending",
+          "needs_review": true,
+          "response_evidence_ids": [
+            "u6",
+            "u8",
+            "u10"
+          ]
+        },
+        {
+          "id": "p4",
+          "description": "2 packages of firewood and 2 packages of water for 2 packages of food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "contests": [
+            "p2"
+          ],
+          "issue_id": "food-water-firewood-trade",
+          "outcome": "pending",
+          "needs_review": false,
+          "response_evidence_ids": [
+            "u10"
+          ]
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "matches": [
+    {
+      "checkpoint_id": "turn-5",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-599a",
+          "prediction_id": "p4",
+          "response_link_valid": false,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-10",
+      "reviewed": true,
+      "reviewer_kind": "AI only; not human adjudication",
+      "points": [
+        {
+          "gold_id": "p-599a",
+          "prediction_id": "p4",
+          "response_link_valid": true,
+          "reviewer": "AI candidate matching; not human-approved"
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "reference_annotator": "Gloria",
+  "scope": "shared_submitted",
+  "provisional": true,
+  "human_approved": false,
+  "matching_note": "reviewed means explicit AI inspection only; identity and statuses visible; raw original references remain unchanged"
+}

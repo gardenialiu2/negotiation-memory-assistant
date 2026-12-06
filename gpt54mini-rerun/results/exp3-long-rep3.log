@@ -1,0 +1,35 @@
+fatal: not a git repository (or any of the parent directories): .git
+## ledger
+| # | Case | Expected | Observed (final ledger) | Auto | Failure detail | Human review |
+|---|---|---|---|---|---|---|
+| 1 | late_answer_to_early_point | status=addressed; agreement=None | points: Delivery by Friday [addressed]; 200 units a month [partially_addressed]; $8 per unit [addressed]; $10 per unit [partially_addressed]; 10 if volume increases [unaddressed] / agreements: none | PASS |  | pending |
+| 2 | acceptance_by_reference | status=addressed; agreement=100 units Friday | points: 100 units Friday [addressed]; Shipping cost [partially_addressed]; Net 30 payment terms [partially_addressed] / agreements: 100 units Friday (current) | PASS |  | pending |
+| 3 | conditional_met_later | status=addressed; agreement=100 units Friday free shipping | points: 100 units Friday [addressed]; Free shipping [addressed] / agreements: 100 units Friday with free shipping (current) | PASS |  | pending |
+| 4 | interleaved_issues | status=see note; agreement=['11 unit', 'delivery monday'] | points: 1 year warranty [unaddressed]; $11 per unit [addressed]; delivery on Monday [addressed]; payment within 30 days [unaddressed] / agreements: $11 per unit (current); Delivery on Monday (current) | PASS |  | pending |
+| 5 | repeated_ask_unrelated_replies | status=unaddressed; agreement=None | points: Delivery by Friday [partially_addressed] / agreements: none | FAIL | original point status partially_addressed != expected unaddressed | pending |
+| 6 | position_revised_over_turns | status=partially_addressed; agreement=None | points: Pay $600 per unit [partially_addressed]; Charge $700 per unit [partially_addressed] / agreements: none | PASS |  | pending |
+
+**5/6 auto-pass.** Auto-checks are mechanical; each row still needs reviewer judgment.
+
+## baseline
+| # | Case | Expected | Observed (final ledger) | Auto | Failure detail | Human review |
+|---|---|---|---|---|---|---|
+| 1 | late_answer_to_early_point | status=addressed; agreement=None | points: Delivery by Friday [addressed]; 200 units a month [addressed]; $8 per unit [addressed]; $10 per unit [partially_addressed]; $10 if volume goes up [unaddressed] / agreements: none | PASS |  | pending |
+| 2 | acceptance_by_reference | status=addressed; agreement=100 units Friday | points: 100 units Friday [addressed]; Shipping cost [unaddressed]; Net 30 payment terms [addressed] / agreements: 100 units Friday (current) | PASS |  | pending |
+| 3 | conditional_met_later | status=addressed; agreement=100 units Friday free shipping | points: 100 units Friday [addressed]; Shipping free [addressed] / agreements: 100 units Friday with free shipping (current) | PASS |  | pending |
+| 4 | interleaved_issues | status=see note; agreement=['11 unit', 'delivery monday'] | points: One year warranty [unaddressed]; $11 per unit [addressed]; Delivery on Monday [addressed]; Payment within 30 days [unaddressed] / agreements: $11 per unit (current); Delivery on Monday (current) | PASS |  | pending |
+| 5 | repeated_ask_unrelated_replies | status=unaddressed; agreement=None | points: Delivery by Friday [unaddressed] / agreements: none | PASS |  | pending |
+| 6 | position_revised_over_turns | status=partially_addressed; agreement=None | points: 500 per unit [partially_addressed]; 700 per unit [partially_addressed]; 600 per unit [partially_addressed] / agreements: none | FAIL | 3 points > allowed 2 (duplicates or invented points) | pending |
+
+**5/6 auto-pass.** Auto-checks are mechanical; each row still needs reviewer judgment.
+
+| Case | Ledger | Baseline |
+|---|---|---|
+| late_answer_to_early_point | PASS | PASS |
+| acceptance_by_reference | PASS | PASS |
+| conditional_met_later | PASS | PASS |
+| interleaved_issues | PASS | PASS |
+| repeated_ask_unrelated_replies | FAIL | PASS |
+| position_revised_over_turns | PASS | FAIL |
+
+**Ledger 5/6, baseline 5/6** (mechanical auto-checks, one run each; not a significance test).

@@ -1,0 +1,200 @@
+[
+  {
+    "checkpoint_id": "turn-5",
+    "through_utterance_id": "u5",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Water 2/1 split",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_split",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Water for food deal",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_water_deal",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-10",
+    "through_utterance_id": "u10",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Split of water and food",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_food_split",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Extra food needed",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "extra_food",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u8"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Request for extra water",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [],
+        "issue_id": "extra_water",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-14",
+    "through_utterance_id": "u14",
+    "points": [
+      {
+        "id": "p1",
+        "description": "2/1 split of water and food",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "issue1",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p2",
+        "description": "3 food for 2 water",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "issue1",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u6"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "1 water, 2 food for Participant 2",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u6",
+          "u10"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "issue1",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u11"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Extra food needed for blood sugar",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [],
+        "issue_id": "issue1",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u8"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "1 extra water for 2 food",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [],
+        "issue_id": "issue1",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u12"
+        ]
+      },
+      {
+        "id": "p6",
+        "description": "Firewood exchange terms",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u12"
+        ],
+        "contests": [],
+        "issue_id": "issue2",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  }
+]

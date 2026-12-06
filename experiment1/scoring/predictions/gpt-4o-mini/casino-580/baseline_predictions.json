@@ -1,0 +1,181 @@
+[
+  {
+    "checkpoint_id": "turn-6",
+    "through_utterance_id": "u6",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food is the most important item",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u3"
+        ],
+        "contests": [],
+        "issue_id": "food_importance",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u4",
+          "u6"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need water above all else",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_importance",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-11",
+    "through_utterance_id": "u11",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Need for water",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_need",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p2",
+        "description": "Need for food",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u3",
+          "u9"
+        ],
+        "contests": [],
+        "issue_id": "food_need",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p3",
+        "description": "Water distribution proposal",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u8"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "water_distribution",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p4",
+        "description": "Food distribution proposal",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "food_distribution",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p5",
+        "description": "Need for firewood",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u11"
+        ],
+        "contests": [],
+        "issue_id": "firewood_need",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-16",
+    "through_utterance_id": "u16",
+    "points": [
+      {
+        "id": "p1",
+        "description": "3 packages of food for me",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u3",
+          "u16"
+        ],
+        "contests": [],
+        "issue_id": "food",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u16"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "2 packs of water for Participant 2",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4",
+          "u16"
+        ],
+        "contests": [],
+        "issue_id": "water",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p3",
+        "description": "2 packs of firewood for Participant 1",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u11",
+          "u15",
+          "u16"
+        ],
+        "contests": [],
+        "issue_id": "firewood",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u16"
+        ]
+      }
+    ],
+    "agreements": []
+  }
+]

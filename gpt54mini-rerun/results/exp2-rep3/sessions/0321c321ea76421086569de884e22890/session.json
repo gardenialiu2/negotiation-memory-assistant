@@ -1,0 +1,11 @@
+{
+  "id": "0321c321ea76421086569de884e22890",
+  "participants": [
+    "Hannah (Venue Manager)",
+    "Omar (Event Planner)"
+  ],
+  "context": "Rooftop venue rental for a 200-person product launch",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T22:43:08.573283+00:00"
+}

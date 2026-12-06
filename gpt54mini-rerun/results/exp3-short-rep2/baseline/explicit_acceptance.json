@@ -1,0 +1,40 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "explicit_acceptance",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 100 units Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": "100 units Friday",
+      "note": ""
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [],
+  "final_agreements": [
+    {
+      "id": "a1",
+      "terms": "100 units on Friday",
+      "evidence_ids": [
+        "u1",
+        "u2"
+      ],
+      "status": "current",
+      "point_ids": [],
+      "needs_review": false
+    }
+  ],
+  "auto_fails": [
+    "no original point found"
+  ]
+}

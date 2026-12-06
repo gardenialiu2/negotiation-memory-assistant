@@ -1,0 +1,103 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "position_revised_over_turns",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I would like to pay 500 per unit."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "That is too low for us."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Then let me say 550."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Still too low. We need 700."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I could go to 600."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "600 is closer but not enough."
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "max_points": 2,
+      "note": "Drafted 2026-11-26. Alex revises his own price three times; Jordan counters at 700. Per the ledger prompt, a revision of one's own position updates that point instead of adding one, so expect Alex's price point plus Jordan's competing point (2 total, not 4+). Alex's point is engaged but open (partially_addressed). No agreement: nobody accepted. Expectation reviewed and approved by Gardenia 2026-11-26."
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Pay 500 per unit",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2",
+        "u4",
+        "u6"
+      ],
+      "contests": [
+        "p2"
+      ],
+      "issue_id": "price_per_unit",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Need 700 per unit",
+      "speaker": "Jordan",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [
+        "p1",
+        "p3"
+      ],
+      "issue_id": "price_per_unit",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Pay 600 per unit",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u5"
+      ],
+      "response_ids": [
+        "u6"
+      ],
+      "contests": [
+        "p2"
+      ],
+      "issue_id": "price_per_unit",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": [
+    "3 points > allowed 2 (duplicates or invented points)"
+  ]
+}

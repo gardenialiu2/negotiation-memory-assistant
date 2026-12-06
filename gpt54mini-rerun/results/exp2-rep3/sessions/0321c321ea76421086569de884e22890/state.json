@@ -1,0 +1,337 @@
+{
+  "id": "0321c321ea76421086569de884e22890",
+  "participants": [
+    "Hannah (Venue Manager)",
+    "Omar (Event Planner)"
+  ],
+  "context": "Rooftop venue rental for a 200-person product launch",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T22:43:08.573283+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Omar (Event Planner)",
+      "text": "Hi Hannah. I'm planning a product launch for about 200 people on Thursday, October 9, and your rooftop looks ideal.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Hannah (Venue Manager)",
+      "text": "Thanks, Omar. The rooftop rents for $6,000 for the evening, 6 p.m. to 11 p.m.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Omar (Event Planner)",
+      "text": "Could we get access from 5 p.m.? We need an hour to set up.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Hannah (Venue Manager)",
+      "text": "Yes, we can give you 5 p.m. access at no extra charge.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Omar (Event Planner)",
+      "text": "Perfect, thank you.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Hannah (Venue Manager)",
+      "text": "There's also a cleaning fee of $1,500 for events over 150 guests.",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Hannah (Venue Manager)",
+      "text": "So that's settled. Now, catering.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Omar (Event Planner)",
+      "text": "I'll come back to that. On catering, do we have to use your in-house team?",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Hannah (Venue Manager)",
+      "text": "We have a preferred list, but you can bring an outside caterer for a $500 fee.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Omar (Event Planner)",
+      "text": "We'll pick one from your preferred list then. Could you send it over?",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Hannah (Venue Manager)",
+      "text": "I'll email it this afternoon.",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Omar (Event Planner)",
+      "text": "And the $6,000 rental is fine for us.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    },
+    {
+      "id": "u13",
+      "speaker": "Omar (Event Planner)",
+      "text": "Is there a sound limit on the rooftop?",
+      "start_ms": 12000,
+      "end_ms": 12900,
+      "audio_file": null
+    },
+    {
+      "id": "u14",
+      "speaker": "Hannah (Venue Manager)",
+      "text": "Amplified music has to end by 10:30 because of the neighbors.",
+      "start_ms": 13000,
+      "end_ms": 13900,
+      "audio_file": null
+    },
+    {
+      "id": "u15",
+      "speaker": "Omar (Event Planner)",
+      "text": "Before we wrap up, I need to push back on that $1,500 cleaning fee. It's twice what other venues charge us.",
+      "start_ms": 14000,
+      "end_ms": 14900,
+      "audio_file": null
+    },
+    {
+      "id": "u16",
+      "speaker": "Hannah (Venue Manager)",
+      "text": "It covers the rooftop deck and the elevators, which take a lot of work after a big event.",
+      "start_ms": 15000,
+      "end_ms": 15900,
+      "audio_file": null
+    },
+    {
+      "id": "u17",
+      "speaker": "Omar (Event Planner)",
+      "text": "I understand, but we'd need it closer to $750 to make our budget work.",
+      "start_ms": 16000,
+      "end_ms": 16900,
+      "audio_file": null
+    },
+    {
+      "id": "u18",
+      "speaker": "Hannah (Venue Manager)",
+      "text": "I'll ask the owner whether we can do $1,000 and let you know by Monday.",
+      "start_ms": 17000,
+      "end_ms": 17900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Rooftop rental for $6000",
+      "speaker": "Hannah (Venue Manager)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u12"
+      ],
+      "contests": [],
+      "issue_id": "price",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Rental from 6 p.m. to 11 p.m.",
+      "speaker": "Hannah (Venue Manager)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u12"
+      ],
+      "contests": [],
+      "issue_id": "time_window",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Launch for about 200 people on Oct 9",
+      "speaker": "Omar (Event Planner)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "event_details",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Access from 5 p.m.",
+      "speaker": "Omar (Event Planner)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u3"
+      ],
+      "response_ids": [
+        "u4"
+      ],
+      "contests": [
+        "p2"
+      ],
+      "issue_id": "setup_access",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p5",
+      "description": "Cleaning fee of $1500 for over 150 guests",
+      "speaker": "Hannah (Venue Manager)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u6"
+      ],
+      "response_ids": [
+        "u15",
+        "u17"
+      ],
+      "contests": [],
+      "issue_id": "cleaning_fee",
+      "outcome": "superseded",
+      "needs_review": true
+    },
+    {
+      "id": "p6",
+      "description": "Outside caterer for $500 fee",
+      "speaker": "Hannah (Venue Manager)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u9"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "catering_fee",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p7",
+      "description": "Preferred caterer list",
+      "speaker": "Hannah (Venue Manager)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u9"
+      ],
+      "response_ids": [
+        "u10"
+      ],
+      "contests": [],
+      "issue_id": "catering_choice",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p8",
+      "description": "Amplified music ends by 10:30",
+      "speaker": "Hannah (Venue Manager)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u14"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "sound_limit",
+      "outcome": "pending",
+      "needs_review": true
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Rooftop rental from 5 p.m. to 11 p.m. for $6000",
+      "evidence_ids": [
+        "u2",
+        "u3",
+        "u4",
+        "u12"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1",
+        "p2",
+        "p4"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "Use preferred caterer list",
+      "evidence_ids": [
+        "u9",
+        "u10"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p7"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a3",
+      "terms": "Cleaning fee of $1000",
+      "evidence_ids": [
+        "u6",
+        "u17",
+        "u18"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p5"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u18",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

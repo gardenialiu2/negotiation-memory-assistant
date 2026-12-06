@@ -1,0 +1,428 @@
+{
+  "id": "e084191475624b96a9200f02314ba204",
+  "participants": [
+    "Dev (Moving Company)",
+    "Claire (Customer)"
+  ],
+  "context": "Moving a three-bedroom house from Boston to Philadelphia",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T22:05:18.039507+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Claire (Customer)",
+      "text": "Hi Dev. I'm moving from Boston to Philadelphia and need a quote for a three-bedroom house.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Dev (Moving Company)",
+      "text": "For a three-bedroom on that route, our full-service price is $3,600.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Claire (Customer)",
+      "text": "I have a quote for $3,000 from another company.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Dev (Moving Company)",
+      "text": "I can come down to $3,200, and that includes packing the kitchen.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Claire (Customer)",
+      "text": "$3,200 including kitchen packing is a deal.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Dev (Moving Company)",
+      "text": "Great. What dates do you need?",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Claire (Customer)",
+      "text": "I have to be out of my place by June 8.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Dev (Moving Company)",
+      "text": "We could load on June 7 and deliver in Philadelphia on June 9.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Claire (Customer)",
+      "text": "June 7 loading and June 9 delivery works.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Dev (Moving Company)",
+      "text": "We take a $500 deposit to reserve the truck.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Claire (Customer)",
+      "text": "Can I pay the deposit next week, after my paycheck comes in?",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Dev (Moving Company)",
+      "text": "Sure, as long as it's in by May 15.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    },
+    {
+      "id": "u13",
+      "speaker": "Claire (Customer)",
+      "text": "Quick question about the $3,200. Does that cover the piano too?",
+      "start_ms": 12000,
+      "end_ms": 12900,
+      "audio_file": null
+    },
+    {
+      "id": "u14",
+      "speaker": "Dev (Moving Company)",
+      "text": "Yes, the piano is covered. It's part of the $3,200.",
+      "start_ms": 13000,
+      "end_ms": 13900,
+      "audio_file": null
+    },
+    {
+      "id": "u15",
+      "speaker": "Claire (Customer)",
+      "text": "Great, that's a relief. What about insurance for fragile items?",
+      "start_ms": 14000,
+      "end_ms": 14900,
+      "audio_file": null
+    },
+    {
+      "id": "u16",
+      "speaker": "Dev (Moving Company)",
+      "text": "Basic coverage is included. Full-value coverage is an extra $180.",
+      "start_ms": 15000,
+      "end_ms": 15900,
+      "audio_file": null
+    },
+    {
+      "id": "u17",
+      "speaker": "Claire (Customer)",
+      "text": "I'll stick with the basic coverage.",
+      "start_ms": 16000,
+      "end_ms": 16900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Quote for 3-bedroom house move",
+      "speaker": "Claire (Customer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2",
+        "u4"
+      ],
+      "contests": [],
+      "issue_id": "quote_move",
+      "outcome": "rejected",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Full-service price is $3,600",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3",
+        "u5"
+      ],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "quote_move",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Competing quote is $3,000",
+      "speaker": "Claire (Customer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u3"
+      ],
+      "response_ids": [
+        "u4"
+      ],
+      "contests": [
+        "p2"
+      ],
+      "issue_id": "quote_move",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Reduced price is $3,200",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [
+        "p3"
+      ],
+      "issue_id": "quote_move",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p5",
+      "description": "Packing the kitchen included",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "packing_kitchen",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p6",
+      "description": "Move out by June 8",
+      "speaker": "Claire (Customer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [
+        "u8"
+      ],
+      "contests": [],
+      "issue_id": "move_out_date",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p7",
+      "description": "Load on June 7 and deliver on June 9",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u8"
+      ],
+      "response_ids": [
+        "u9"
+      ],
+      "contests": [
+        "p6"
+      ],
+      "issue_id": "move_date",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p8",
+      "description": "$500 deposit to reserve truck",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u10"
+      ],
+      "response_ids": [
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "deposit",
+      "outcome": "accepted",
+      "needs_review": true
+    },
+    {
+      "id": "p9",
+      "description": "Deposit due by May 15",
+      "speaker": "Dev (Moving Company)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u12"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "deposit_timing",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p10",
+      "description": "Piano included in $3,200",
+      "speaker": "Claire (Customer)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u13"
+      ],
+      "response_ids": [
+        "u14"
+      ],
+      "contests": [],
+      "issue_id": "piano_included",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p11",
+      "description": "Basic coverage included",
+      "speaker": "Dev (Moving Company)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u16"
+      ],
+      "response_ids": [
+        "u17"
+      ],
+      "contests": [],
+      "issue_id": "insurance_basic",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p12",
+      "description": "Full-value coverage extra $180",
+      "speaker": "Dev (Moving Company)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u16"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "insurance_full_value",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Move for $3,200 including kitchen packing",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "Load on June 7 and deliver on June 9",
+      "evidence_ids": [
+        "u8",
+        "u9"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p6",
+        "p7"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a3",
+      "terms": "Piano included in $3,200",
+      "evidence_ids": [
+        "u13",
+        "u14"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p10"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a4",
+      "terms": "Deposit due by May 15",
+      "evidence_ids": [
+        "u11",
+        "u12"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p8"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a5",
+      "terms": "Basic coverage included",
+      "evidence_ids": [
+        "u16",
+        "u17"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p11"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u17",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

@@ -1,0 +1,301 @@
+[
+  {
+    "checkpoint_id": "turn-6",
+    "through_utterance_id": "u6",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food most important",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u3"
+        ],
+        "contests": [],
+        "issue_id": "item_need",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4",
+          "u6"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need water above all else",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "item_need",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "Participant 1 provides food; Participant 2 provides water",
+        "evidence_ids": [
+          "u3",
+          "u4",
+          "u5",
+          "u6"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p1",
+          "p2"
+        ],
+        "needs_review": false
+      }
+    ]
+  },
+  {
+    "checkpoint_id": "turn-11",
+    "through_utterance_id": "u11",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Food is most important",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u3"
+        ],
+        "contests": [],
+        "issue_id": "food_priority",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Water is most important",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "water_priority",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "3 food and 3 water split",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [
+          "p4"
+        ],
+        "issue_id": "packages_split",
+        "outcome": "superseded",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u8"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "2 water, 1 food, 2 food",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u8"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "packages_split",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u9"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "Keep all 3 food packages",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [
+          "p4"
+        ],
+        "issue_id": "food_allocation",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      },
+      {
+        "id": "p6",
+        "description": "Need 2 firewood",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u11"
+        ],
+        "contests": [],
+        "issue_id": "firewood_need",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "Participant 2 takes 1 water and Participant 1 takes 2 water",
+        "evidence_ids": [
+          "u4",
+          "u5"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p2"
+        ],
+        "needs_review": false
+      }
+    ]
+  },
+  {
+    "checkpoint_id": "turn-16",
+    "through_utterance_id": "u16",
+    "points": [
+      {
+        "id": "p1",
+        "description": "3 packages of food for Participant 1",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u3",
+          "u7",
+          "u9",
+          "u13",
+          "u15"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "food_split",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u8",
+          "u12",
+          "u16"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "3 packages of water for Participant 2",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4",
+          "u7",
+          "u8",
+          "u13",
+          "u16"
+        ],
+        "contests": [],
+        "issue_id": "water_split",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "1 pack of food for Participant 2 and 2 for Participant 1",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u8"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_split",
+        "outcome": "superseded",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u9"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "2 packs of firewood for Participant 1",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u11",
+          "u15",
+          "u16"
+        ],
+        "contests": [
+          "p5"
+        ],
+        "issue_id": "firewood_split",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u12"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "2 packs of firewood for Participant 2",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u12"
+        ],
+        "contests": [
+          "p4"
+        ],
+        "issue_id": "firewood_split",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u15"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "Participant 1 gets 3 packages of food, Participant 2 gets 3 packages of water",
+        "evidence_ids": [
+          "u3",
+          "u4",
+          "u5",
+          "u7"
+        ],
+        "status": "current",
+        "point_ids": [],
+        "needs_review": false
+      }
+    ]
+  }
+]

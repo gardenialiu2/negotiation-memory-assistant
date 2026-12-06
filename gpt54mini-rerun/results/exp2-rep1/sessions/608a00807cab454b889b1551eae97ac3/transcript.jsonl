@@ -1,0 +1,12 @@
+{"time": "2026-11-26T21:21:46.233456+00:00", "id": "u1", "speaker": "Claire (Customer)", "text": "Hi Dev. I'm moving from Boston to Philadelphia and need a quote for a three-bedroom house.", "start_ms": 0, "end_ms": 900, "audio_file": null}
+{"time": "2026-11-26T21:21:47.812340+00:00", "id": "u2", "speaker": "Dev (Moving Company)", "text": "For a three-bedroom on that route, our full-service price is $3,600.", "start_ms": 1000, "end_ms": 1900, "audio_file": null}
+{"time": "2026-11-26T21:21:49.823272+00:00", "id": "u3", "speaker": "Claire (Customer)", "text": "I have a quote for $3,000 from another company.", "start_ms": 2000, "end_ms": 2900, "audio_file": null}
+{"time": "2026-11-26T21:21:51.968271+00:00", "id": "u4", "speaker": "Dev (Moving Company)", "text": "I can come down to $3,200, and that includes packing the kitchen.", "start_ms": 3000, "end_ms": 3900, "audio_file": null}
+{"time": "2026-11-26T21:21:54.215713+00:00", "id": "u5", "speaker": "Claire (Customer)", "text": "$3,200 including kitchen packing is a deal.", "start_ms": 4000, "end_ms": 4900, "audio_file": null}
+{"time": "2026-11-26T21:21:56.777431+00:00", "id": "u6", "speaker": "Dev (Moving Company)", "text": "Great. What dates do you need?", "start_ms": 5000, "end_ms": 5900, "audio_file": null}
+{"time": "2026-11-26T21:21:59.605188+00:00", "id": "u7", "speaker": "Claire (Customer)", "text": "I have to be out of my place by June 8.", "start_ms": 6000, "end_ms": 6900, "audio_file": null}
+{"time": "2026-11-26T21:22:02.429336+00:00", "id": "u8", "speaker": "Dev (Moving Company)", "text": "We could load on June 7 and deliver in Philadelphia on June 9.", "start_ms": 7000, "end_ms": 7900, "audio_file": null}
+{"time": "2026-11-26T21:22:05.500766+00:00", "id": "u9", "speaker": "Claire (Customer)", "text": "June 7 loading and June 9 delivery works.", "start_ms": 8000, "end_ms": 8900, "audio_file": null}
+{"time": "2026-11-26T21:22:12.378495+00:00", "id": "u10", "speaker": "Dev (Moving Company)", "text": "We take a $500 deposit to reserve the truck.", "start_ms": 9000, "end_ms": 9900, "audio_file": null}
+{"time": "2026-11-26T21:22:15.988559+00:00", "id": "u11", "speaker": "Claire (Customer)", "text": "Can I pay the deposit next week, after my paycheck comes in?", "start_ms": 10000, "end_ms": 10900, "audio_file": null}
+{"time": "2026-11-26T21:22:19.514248+00:00", "id": "u12", "speaker": "Dev (Moving Company)", "text": "Sure, as long as it's in by May 15.", "start_ms": 11000, "end_ms": 11900, "audio_file": null}

@@ -1,0 +1,145 @@
+[
+  {
+    "checkpoint_id": "turn-5",
+    "through_utterance_id": "u5",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Higher number of food in exchange for wood or water",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "food_exchange",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-10",
+    "through_utterance_id": "u10",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Higher number of food in exchange for wood or water",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4",
+          "u6"
+        ],
+        "contests": [],
+        "issue_id": "food_exchange",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u9"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need food in exchange for water and wood",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u5",
+          "u7"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_exchange",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u6"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "2 food, 1 water, and 1 firewood for 2 wood and 2 water",
+        "evidence_ids": [
+          "u6",
+          "u9"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p1",
+          "p2"
+        ],
+        "needs_review": false
+      }
+    ]
+  },
+  {
+    "checkpoint_id": "turn-14",
+    "through_utterance_id": "u14",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Higher number of food in exchange for wood or water",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4",
+          "u6"
+        ],
+        "contests": [],
+        "issue_id": "food_exchange",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u9",
+          "u13"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Need food in exchange for water and wood",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u5",
+          "u7"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_exchange",
+        "outcome": "accepted",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u6",
+          "u12"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "2 food, 1 water, and 1 firewood for 2 wood and 2 water",
+        "evidence_ids": [
+          "u6",
+          "u9",
+          "u12",
+          "u13"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p1",
+          "p2"
+        ],
+        "needs_review": false
+      }
+    ]
+  }
+]

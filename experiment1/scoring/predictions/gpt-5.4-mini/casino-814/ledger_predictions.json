@@ -1,0 +1,280 @@
+[
+  {
+    "checkpoint_id": "turn-5",
+    "through_utterance_id": "u5",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Higher number of food",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "food_quantity",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Wood or water in exchange",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "trade_offer",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": [],
+    "update_succeeded": true,
+    "processed_through_utterance_id": "u5",
+    "prior_failed_update_ids": []
+  },
+  {
+    "checkpoint_id": "turn-10",
+    "through_utterance_id": "u10",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Higher number of food",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "food_quantity",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "2 wood and 2 water for any food",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u6"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "trade_offer",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u7"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Win on water and firewood",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [],
+        "issue_id": "trade_offer",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u6"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Need some food too",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_quantity",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u8"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "2 food, 1 water, 1 firewood",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "trade_offer",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u10"
+        ]
+      }
+    ],
+    "agreements": [],
+    "update_succeeded": true,
+    "processed_through_utterance_id": "u10",
+    "prior_failed_update_ids": []
+  },
+  {
+    "checkpoint_id": "turn-14",
+    "through_utterance_id": "u14",
+    "points": [
+      {
+        "id": "p1",
+        "description": "Higher number of food",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [],
+        "issue_id": "food_quantity",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5",
+          "u7"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "2 wood and 2 water for any food",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u6",
+          "u8"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "trade_offer",
+        "outcome": "superseded",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u7",
+          "u11",
+          "u13"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Win on water and firewood",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [],
+        "issue_id": "trade_offer",
+        "outcome": "superseded",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u6",
+          "u12",
+          "u14"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Need some food too",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "food_quantity",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u8"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "2 food, 1 water, 1 firewood",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "trade_offer",
+        "outcome": "superseded",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u10",
+          "u12",
+          "u14"
+        ]
+      },
+      {
+        "id": "p6",
+        "description": "1 food, 2 water, 2 firewood",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u11"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "trade_offer",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u12",
+          "u14"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "1 food, 2 water, 2 firewood",
+        "evidence_ids": [
+          "u11",
+          "u12",
+          "u13",
+          "u14"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p2",
+          "p3",
+          "p5",
+          "p6"
+        ],
+        "needs_review": false
+      }
+    ],
+    "update_succeeded": true,
+    "processed_through_utterance_id": "u14",
+    "prior_failed_update_ids": []
+  }
+]

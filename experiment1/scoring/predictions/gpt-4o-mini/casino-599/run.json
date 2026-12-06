@@ -1,0 +1,29 @@
+{
+  "run_id": "casino-599",
+  "created_at": "2026-11-28T05:38:03.678079+00:00",
+  "source_session": null,
+  "model": "gpt-4o-mini",
+  "mode": "live",
+  "prompt_version": "ledger-v8",
+  "prompt_sha256": "4d077b7537fe87359c02a7f947968bcc43891398accb84c45fbfc5e312c3e58a",
+  "generation_settings": {
+    "response_format": "json_object",
+    "max_output_tokens": 7000,
+    "temperature": "provider_default"
+  },
+  "postprocessing": "live-validation-repair-and-settlement-closure",
+  "baseline_call_policy": "one-model-call-per-checkpoint-no-model-repair",
+  "conversation_id": "casino-599",
+  "human_corrections_used": false,
+  "checkpoint_turns": [
+    5,
+    10,
+    14
+  ],
+  "warning": null,
+  "context": "",
+  "participants": [
+    "Participant 1",
+    "Participant 2"
+  ]
+}

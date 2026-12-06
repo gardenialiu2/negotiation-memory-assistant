@@ -1,0 +1,6 @@
+{"time": "2026-11-26T22:59:06.674743+00:00", "id": "u1", "speaker": "Alex", "text": "Can you offer a one year warranty?", "start_ms": 0, "end_ms": 900, "audio_file": null}
+{"time": "2026-11-26T22:59:07.922644+00:00", "id": "u2", "speaker": "Alex", "text": "I propose $11 per unit.", "start_ms": 1000, "end_ms": 1900, "audio_file": null}
+{"time": "2026-11-26T22:59:09.396025+00:00", "id": "u3", "speaker": "Jordan", "text": "I accept $11 per unit.", "start_ms": 2000, "end_ms": 2900, "audio_file": null}
+{"time": "2026-11-26T22:59:11.045248+00:00", "id": "u4", "speaker": "Alex", "text": "I propose delivery on Monday.", "start_ms": 3000, "end_ms": 3900, "audio_file": null}
+{"time": "2026-11-26T22:59:12.890183+00:00", "id": "u5", "speaker": "Jordan", "text": "I accept delivery on Monday.", "start_ms": 4000, "end_ms": 4900, "audio_file": null}
+{"time": "2026-11-26T22:59:14.708978+00:00", "id": "u6", "speaker": "Jordan", "text": "I would also like payment within 30 days.", "start_ms": 5000, "end_ms": 5900, "audio_file": null}

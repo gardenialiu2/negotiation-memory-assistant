@@ -9,3 +9,10 @@ sessions/
 output/
 *.log
 .DS_Store
+
+# Keep the raw run records the paper cites (output folders and logs) in the experiment archives.
+!gpt54mini-rerun/**/output/
+!gpt54mini-rerun/**/*.log
+!experiment1/**/output/
+!experiment1/**/*.log
+!gpt54mini-rerun/**/sessions/

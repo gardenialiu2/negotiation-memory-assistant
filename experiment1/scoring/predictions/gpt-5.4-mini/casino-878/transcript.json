@@ -1,0 +1,82 @@
+[
+  {
+    "id": "u1",
+    "speaker": "Participant 1",
+    "text": "I have little babies with me. I need a lot of water. Can you give me all the 3 water?"
+  },
+  {
+    "id": "u2",
+    "speaker": "Participant 2",
+    "text": "No. That will not be possible because i will need a lot of it too."
+  },
+  {
+    "id": "u3",
+    "speaker": "Participant 1",
+    "text": "I can then give up 1 water and you take 2 of any of the remaining that you will choose."
+  },
+  {
+    "id": "u4",
+    "speaker": "Participant 2",
+    "text": "If you give me one water then i will take all the food and 2 firewood."
+  },
+  {
+    "id": "u5",
+    "speaker": "Participant 1",
+    "text": "That I will need to walk away friend"
+  },
+  {
+    "id": "u6",
+    "speaker": "Participant 2",
+    "text": "Why walk away when we can agree? You need to consider me too."
+  },
+  {
+    "id": "u7",
+    "speaker": "Participant 1",
+    "text": "You are taking almost everything. I can offer you 1 water, 2 food and 1 firewood. It is fair."
+  },
+  {
+    "id": "u8",
+    "speaker": "Participant 2",
+    "text": "It's not fair. That means you take most of almost everything. Can i take 3 food, 1 water and 1 firewood?"
+  },
+  {
+    "id": "u9",
+    "speaker": "Participant 1",
+    "text": "I also need food please"
+  },
+  {
+    "id": "u10",
+    "speaker": "Participant 2",
+    "text": "Okay then. What if i give you 1 food and you give me another water? I have a condition that requires a lot of water."
+  },
+  {
+    "id": "u11",
+    "speaker": "Participant 1",
+    "text": "With water, I can not do with less than 2 water. then i can give you 2 food and 2 firewood. Is that not fair enough?"
+  },
+  {
+    "id": "u12",
+    "speaker": "Participant 2",
+    "text": "I think that will be better. Though water is my top priority."
+  },
+  {
+    "id": "u13",
+    "speaker": "Participant 1",
+    "text": "Do we have a deal?"
+  },
+  {
+    "id": "u14",
+    "speaker": "Participant 2",
+    "text": "It seems you are not ready to give up any more water."
+  },
+  {
+    "id": "u15",
+    "speaker": "Participant 1",
+    "text": "No. I am fair. I have taken 2 water and 1 food and 1 firewood"
+  },
+  {
+    "id": "u16",
+    "speaker": "Participant 2",
+    "text": "Okay"
+  }
+]

@@ -1,0 +1,256 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": "ledger-v8",
+  "repeats": 3,
+  "human_review": "pending",
+  "source_commits": {
+    "exp2": "e5aee857d5ca6d34655bf92339b0f0c619cfdbb5",
+    "exp3": "dbd31548604fad0217b57f2518f6cf4662f027b3"
+  },
+  "files": [
+    {
+      "path": "exp2-source/scripts/run_error_recovery.py",
+      "git_blob": "a626922613b47fd3a6e2cee1af71397732805585"
+    },
+    {
+      "path": "exp2-source/scripts/ledger_runner.py",
+      "git_blob": "ac5e269b809e000242f0cb93e9aa1e8719217532"
+    },
+    {
+      "path": "exp2-source/scripts/merge_exp2.py",
+      "git_blob": "a4187f2e7f2015f0ce7dd889441407d793875b85"
+    },
+    {
+      "path": "exp2-source/examples/experiment2/cases.json",
+      "git_blob": "7aa03437bb303e6bfd30e898c524c35de5fc31a8"
+    },
+    {
+      "path": "exp2-source/examples/experiment2/README.txt",
+      "git_blob": "57c59a76e2a846bb5a5557843d312ae2fa18f624"
+    },
+    {
+      "path": "exp2-source/app/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "exp2-source/app/access.py",
+      "git_blob": "2794b481d7bef1fde7ab4a2e942c704b895a0df0"
+    },
+    {
+      "path": "exp2-source/app/audio_pipeline.py",
+      "git_blob": "bf9889bb3490808f8089ad2235458f6783f52f29"
+    },
+    {
+      "path": "exp2-source/app/evaluation.py",
+      "git_blob": "879c8629af15a551b5d4fbb9eb737427ddf79480"
+    },
+    {
+      "path": "exp2-source/app/exports.py",
+      "git_blob": "80fc1f1981da3ff91630021bbbc96a75137fd858"
+    },
+    {
+      "path": "exp2-source/app/live_queue.py",
+      "git_blob": "812a74913038cdc9a7f9122bb61555288beaab11"
+    },
+    {
+      "path": "exp2-source/app/main.py",
+      "git_blob": "a2e800099519c8f90e11224e293f48a47ce5a286"
+    },
+    {
+      "path": "exp2-source/app/manual_controls.py",
+      "git_blob": "66b529ffce30fcfad95bc37a82a036a6590200b9"
+    },
+    {
+      "path": "exp2-source/app/provider.py",
+      "git_blob": "b2c5b3d94f9e6e451d366f0a911de97dfb0606cd"
+    },
+    {
+      "path": "exp2-source/app/speaker_fallback.py",
+      "git_blob": "d5c24fd0c68aacbd30a7d8b7ce926e484c8a372f"
+    },
+    {
+      "path": "exp2-source/app/store.py",
+      "git_blob": "6a05768a8a157c8620d38ff6f91a15693f98f1f9"
+    },
+    {
+      "path": "exp2-source/app/transcript_import.py",
+      "git_blob": "c04d8a78593c834bd7fbcc2ad1ea7b5b5b5a34a3"
+    },
+    {
+      "path": "exp2-source/requirements-lock.txt",
+      "git_blob": "8d3f701935f64bfae9f5ef97f4305f31f57ca0aa"
+    },
+    {
+      "path": "exp2-source/requirements.txt",
+      "git_blob": "f4b69cd93ef9eba998ea79dd6828be4b4faaf1d4"
+    },
+    {
+      "path": "exp2-source/static/app.js",
+      "git_blob": "95489f2b27a2d45673c15f27574f538f3bc0133b"
+    },
+    {
+      "path": "exp2-source/static/apple-touch-icon.png",
+      "git_blob": "7fb618c2fa30394b5bb7435cd331997001a7bc09"
+    },
+    {
+      "path": "exp2-source/static/favicon-32.png",
+      "git_blob": "e1ec3350624e5fe373872e5d922001ca828c3c8f"
+    },
+    {
+      "path": "exp2-source/static/favicon.svg",
+      "git_blob": "66743ea327c4d092aa2dae00a63e2c10a3d657ca"
+    },
+    {
+      "path": "exp2-source/static/index.html",
+      "git_blob": "f1ec28345494a02dc014cc75032b9ad6b3562fec"
+    },
+    {
+      "path": "exp2-source/static/og.png",
+      "git_blob": "f008d320223a09db8567455129e3a622ba9f9aed"
+    },
+    {
+      "path": "exp2-source/static/recorder-worklet.js",
+      "git_blob": "93336d0c3371d6e47af5653fe674c4e08246c602"
+    },
+    {
+      "path": "exp2-source/static/style.css",
+      "git_blob": "fd1486a044b299da2e16ced500a508ae2aac6b28"
+    },
+    {
+      "path": "exp3-source/scripts/run_behavior_cases.py",
+      "git_blob": "e728d354d0fe74f923aa9bd113b91c28933d2c16"
+    },
+    {
+      "path": "exp3-source/scripts/ledger_runner.py",
+      "git_blob": "14ef5e8a3e51d6baea92c6e788b01ad6cf1139ad"
+    },
+    {
+      "path": "exp3-source/examples/behavior_cases.json",
+      "git_blob": "23a2db082fa6051df3218881542fb56caac8d03c"
+    },
+    {
+      "path": "exp3-source/examples/behavior_cases_long.json",
+      "git_blob": "762981d903002cd929935d9938312b8c6a29d12c"
+    },
+    {
+      "path": "exp3-source/docs/exp3-paper-brief.md",
+      "git_blob": "9015c613cf07bf667ecbd13358d1c84b2382e555"
+    },
+    {
+      "path": "exp3-source/app/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "exp3-source/app/access.py",
+      "git_blob": "2794b481d7bef1fde7ab4a2e942c704b895a0df0"
+    },
+    {
+      "path": "exp3-source/app/audio_pipeline.py",
+      "git_blob": "bf9889bb3490808f8089ad2235458f6783f52f29"
+    },
+    {
+      "path": "exp3-source/app/evaluation.py",
+      "git_blob": "879c8629af15a551b5d4fbb9eb737427ddf79480"
+    },
+    {
+      "path": "exp3-source/app/exports.py",
+      "git_blob": "80fc1f1981da3ff91630021bbbc96a75137fd858"
+    },
+    {
+      "path": "exp3-source/app/live_queue.py",
+      "git_blob": "812a74913038cdc9a7f9122bb61555288beaab11"
+    },
+    {
+      "path": "exp3-source/app/main.py",
+      "git_blob": "a2e800099519c8f90e11224e293f48a47ce5a286"
+    },
+    {
+      "path": "exp3-source/app/manual_controls.py",
+      "git_blob": "66b529ffce30fcfad95bc37a82a036a6590200b9"
+    },
+    {
+      "path": "exp3-source/app/provider.py",
+      "git_blob": "b2c5b3d94f9e6e451d366f0a911de97dfb0606cd"
+    },
+    {
+      "path": "exp3-source/app/speaker_fallback.py",
+      "git_blob": "d5c24fd0c68aacbd30a7d8b7ce926e484c8a372f"
+    },
+    {
+      "path": "exp3-source/app/store.py",
+      "git_blob": "6a05768a8a157c8620d38ff6f91a15693f98f1f9"
+    },
+    {
+      "path": "exp3-source/app/transcript_import.py",
+      "git_blob": "c04d8a78593c834bd7fbcc2ad1ea7b5b5b5a34a3"
+    },
+    {
+      "path": "exp3-source/requirements-lock.txt",
+      "git_blob": "8d3f701935f64bfae9f5ef97f4305f31f57ca0aa"
+    },
+    {
+      "path": "exp3-source/requirements.txt",
+      "git_blob": "f4b69cd93ef9eba998ea79dd6828be4b4faaf1d4"
+    },
+    {
+      "path": "exp3-source/static/app.js",
+      "git_blob": "95489f2b27a2d45673c15f27574f538f3bc0133b"
+    },
+    {
+      "path": "exp3-source/static/apple-touch-icon.png",
+      "git_blob": "7fb618c2fa30394b5bb7435cd331997001a7bc09"
+    },
+    {
+      "path": "exp3-source/static/favicon-32.png",
+      "git_blob": "e1ec3350624e5fe373872e5d922001ca828c3c8f"
+    },
+    {
+      "path": "exp3-source/static/favicon.svg",
+      "git_blob": "66743ea327c4d092aa2dae00a63e2c10a3d657ca"
+    },
+    {
+      "path": "exp3-source/static/index.html",
+      "git_blob": "f1ec28345494a02dc014cc75032b9ad6b3562fec"
+    },
+    {
+      "path": "exp3-source/static/og.png",
+      "git_blob": "f008d320223a09db8567455129e3a622ba9f9aed"
+    },
+    {
+      "path": "exp3-source/static/recorder-worklet.js",
+      "git_blob": "93336d0c3371d6e47af5653fe674c4e08246c602"
+    },
+    {
+      "path": "exp3-source/static/style.css",
+      "git_blob": "fd1486a044b299da2e16ced500a508ae2aac6b28"
+    }
+  ],
+  "protocol": {
+    "exp2": {
+      "cases": 12,
+      "ascii_names": false,
+      "score": "agreement-level upper bound",
+      "app_error_retry_policy": "unchanged frozen runner"
+    },
+    "exp3": {
+      "short_cases": 15,
+      "long_cases": 6,
+      "systems": [
+        "ledger",
+        "baseline"
+      ],
+      "validation_repair_calls": 1,
+      "final_review": false
+    }
+  },
+  "reserved_dialogues_excluded": [
+    428,
+    350,
+    878,
+    580,
+    599,
+    814,
+    479,
+    733
+  ]
+}

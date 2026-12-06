@@ -1,0 +1,765 @@
+{
+  "kind": "common-ground-annotations",
+  "schema_version": 1,
+  "exported_at": "2026-11-26T00:52:01.659Z",
+  "conversation_id": "casino-580",
+  "annotator": "Gloria",
+  "title": "CaSiNo 580",
+  "source_metadata": {
+    "title": "CaSiNo 580",
+    "transcript_id": "casino-580",
+    "source_revision": "sha256:1c41cc390b6f44e7aacce0ca9bc022823a664bba64a64eb2cf10284e7fc79ae1",
+    "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "annotation_purpose": "heldout"
+  },
+  "participants": [
+    "Participant 1",
+    "Participant 2"
+  ],
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Hello 🙂"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "Hello to you!"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "Food is the most important item for me because the food I brought has spoiled! Which item do you need the most?"
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "I need water above all else."
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "Oh, that works for me. I don't need much extra water. 🙂"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "Exccellent."
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "So I take all 3 packages of food and you take all 3 packages of water?"
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "How about I take 2 packs of water, you take 1 pack. I take 1 pack of food and you take 2 packs of food"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "Well, I would rather not. I might starve if I don't have all 3 packages of food ☹️"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "how much firewood do you need"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "I would like 2"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "I will be happy to let you have 3 packs of food , but I need 2 packs of firewood"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "I am also letting you have all 3 packs of water. I think we need to consider how to split the firewood in a fair manner."
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "What do you think is a fair deal with the firewood"
+    },
+    {
+      "id": "u15",
+      "speaker": "Participant 1",
+      "text": "The person who needs it the most should get 2. I think I need it more because I didn't bring a warm sleeping bag."
+    },
+    {
+      "id": "u16",
+      "speaker": "Participant 2",
+      "text": "I have a very warm sleeping bag. and I have other firestarting materilas with me. I will agree to you getting 2 firewoods, 3 foods, and 0 water"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-6",
+      "through_utterance_id": "u6",
+      "points": [
+        {
+          "id": "p-580a",
+          "speaker": "Participant 1",
+          "description": "Needs food most (food they brought spoiled)",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580b",
+          "speaker": "Participant 1",
+          "description": "Asks which item P2 needs most",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580c",
+          "speaker": "Participant 2",
+          "description": "Needs water above all else",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-580a",
+          "terms": "P2 gets the water (agreement in principle; no amount stated)",
+          "status": "current",
+          "proposal_ids": [
+            "u4"
+          ],
+          "acceptance_ids": [
+            "u5"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "No specific quantity stated; recorded as agreement in principle. P2 confirms at T6.",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "through_utterance_id": "u11",
+      "points": [
+        {
+          "id": "p-580a",
+          "speaker": "Participant 1",
+          "description": "Needs food most (food they brought spoiled); wants all 3 food",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3",
+            "u7",
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": "Restated with numbers at T7 and again at T9. P2's T8 counteroffer (2 food for P1) treated as the response."
+        },
+        {
+          "id": "p-580b",
+          "speaker": "Participant 1",
+          "description": "Asks which item P2 needs most",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580c",
+          "speaker": "Participant 2",
+          "description": "Needs water above all else",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580d",
+          "speaker": "Participant 2",
+          "description": "Asks how much firewood P1 needs",
+          "status": "addressed",
+          "evidence_ids": [
+            "u10"
+          ],
+          "response_evidence_ids": [
+            "u11"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-580a",
+          "terms": "P2 gets the water (agreement in principle; no amount stated)",
+          "status": "current",
+          "proposal_ids": [
+            "u4"
+          ],
+          "acceptance_ids": [
+            "u5"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "No specific quantity stated; recorded as agreement in principle. P2 confirms at T6. Still current at T11: P2's T8 counter still gives P2 most of the water.",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "through_utterance_id": "u16",
+      "points": [
+        {
+          "id": "p-580a",
+          "speaker": "Participant 1",
+          "description": "Needs food most (food they brought spoiled); wants all 3 food",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3",
+            "u7",
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u8",
+            "u12"
+          ],
+          "annotation_note": "Restated with numbers at T7 and again at T9. P2's T8 counteroffer (2 food for P1) treated as the response."
+        },
+        {
+          "id": "p-580b",
+          "speaker": "Participant 1",
+          "description": "Asks which item P2 needs most",
+          "status": "addressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [
+            "u4"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580c",
+          "speaker": "Participant 2",
+          "description": "Needs water above all else",
+          "status": "addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5",
+            "u13"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580d",
+          "speaker": "Participant 2",
+          "description": "Asks how much firewood P1 needs",
+          "status": "addressed",
+          "evidence_ids": [
+            "u10"
+          ],
+          "response_evidence_ids": [
+            "u11"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-580e",
+          "speaker": "Participant 2",
+          "description": "Wants 2 firewood in exchange for letting P1 have all 3 food",
+          "status": "addressed",
+          "evidence_ids": [
+            "u12"
+          ],
+          "response_evidence_ids": [
+            "u13",
+            "u15"
+          ],
+          "annotation_note": "P1's T15 counter (P1 needs 2 firewood, no warm sleeping bag) treated as the response."
+        },
+        {
+          "id": "p-580f",
+          "speaker": "Participant 2",
+          "description": "Asks what a fair firewood split would be",
+          "status": "addressed",
+          "evidence_ids": [
+            "u14"
+          ],
+          "response_evidence_ids": [
+            "u15"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-580a",
+          "terms": "P2 gets the water (agreement in principle; no amount stated)",
+          "status": "current",
+          "proposal_ids": [
+            "u4"
+          ],
+          "acceptance_ids": [
+            "u5"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "No specific quantity stated; recorded as agreement in principle. P2 confirms at T6. Still current at T11: P2's T8 counter still gives P2 most of the water.",
+          "evidence_ids": [
+            "u4",
+            "u5"
+          ]
+        },
+        {
+          "id": "a-580b",
+          "terms": "P1 gets 3 food, 2 firewood, 0 water; P2 gets 3 water, 1 firewood",
+          "status": "current",
+          "proposal_ids": [
+            "u7",
+            "u15"
+          ],
+          "acceptance_ids": [
+            "u16"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "Earlier agreement in principle (P2 gets the water) kept current; consistent with this deal.",
+          "evidence_ids": [
+            "u7",
+            "u15",
+            "u16"
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "workspace": {
+    "id": "81e5adaf-b06c-4926-9c78-e9d8b91bd42e",
+    "title": "CaSiNo 580",
+    "annotator": "Gloria",
+    "transcript": [
+      {
+        "id": "u1",
+        "speaker": "Participant 1",
+        "text": "Hello 🙂"
+      },
+      {
+        "id": "u2",
+        "speaker": "Participant 2",
+        "text": "Hello to you!"
+      },
+      {
+        "id": "u3",
+        "speaker": "Participant 1",
+        "text": "Food is the most important item for me because the food I brought has spoiled! Which item do you need the most?"
+      },
+      {
+        "id": "u4",
+        "speaker": "Participant 2",
+        "text": "I need water above all else."
+      },
+      {
+        "id": "u5",
+        "speaker": "Participant 1",
+        "text": "Oh, that works for me. I don't need much extra water. 🙂"
+      },
+      {
+        "id": "u6",
+        "speaker": "Participant 2",
+        "text": "Exccellent."
+      },
+      {
+        "id": "u7",
+        "speaker": "Participant 1",
+        "text": "So I take all 3 packages of food and you take all 3 packages of water?"
+      },
+      {
+        "id": "u8",
+        "speaker": "Participant 2",
+        "text": "How about I take 2 packs of water, you take 1 pack. I take 1 pack of food and you take 2 packs of food"
+      },
+      {
+        "id": "u9",
+        "speaker": "Participant 1",
+        "text": "Well, I would rather not. I might starve if I don't have all 3 packages of food ☹️"
+      },
+      {
+        "id": "u10",
+        "speaker": "Participant 2",
+        "text": "how much firewood do you need"
+      },
+      {
+        "id": "u11",
+        "speaker": "Participant 1",
+        "text": "I would like 2"
+      },
+      {
+        "id": "u12",
+        "speaker": "Participant 2",
+        "text": "I will be happy to let you have 3 packs of food , but I need 2 packs of firewood"
+      },
+      {
+        "id": "u13",
+        "speaker": "Participant 1",
+        "text": "I am also letting you have all 3 packs of water. I think we need to consider how to split the firewood in a fair manner."
+      },
+      {
+        "id": "u14",
+        "speaker": "Participant 2",
+        "text": "What do you think is a fair deal with the firewood"
+      },
+      {
+        "id": "u15",
+        "speaker": "Participant 1",
+        "text": "The person who needs it the most should get 2. I think I need it more because I didn't bring a warm sleeping bag."
+      },
+      {
+        "id": "u16",
+        "speaker": "Participant 2",
+        "text": "I have a very warm sleeping bag. and I have other firestarting materilas with me. I will agree to you getting 2 firewoods, 3 foods, and 0 water"
+      }
+    ],
+    "participants": [
+      "Participant 1",
+      "Participant 2"
+    ],
+    "source_metadata": {
+      "title": "CaSiNo 580",
+      "transcript_id": "casino-580",
+      "source_revision": "sha256:1c41cc390b6f44e7aacce0ca9bc022823a664bba64a64eb2cf10284e7fc79ae1",
+      "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+      "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+      "annotation_purpose": "heldout"
+    },
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "checkpoints": [
+      6,
+      11,
+      16
+    ],
+    "snapshots": [
+      {
+        "points": [
+          {
+            "id": "p-580a",
+            "speaker": "Participant 1",
+            "description": "Needs food most (food they brought spoiled)",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-580b",
+            "speaker": "Participant 1",
+            "description": "Asks which item P2 needs most",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [
+              "u4"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-580c",
+            "speaker": "Participant 2",
+            "description": "Needs water above all else",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a-580a",
+            "terms": "P2 gets the water (agreement in principle; no amount stated)",
+            "status": "current",
+            "proposal_ids": [
+              "u4"
+            ],
+            "acceptance_ids": [
+              "u5"
+            ],
+            "change_ids": [],
+            "conditions": "",
+            "annotation_note": "No specific quantity stated; recorded as agreement in principle. P2 confirms at T6.",
+            "evidence_ids": [
+              "u4",
+              "u5"
+            ]
+          }
+        ],
+        "checkpoint_id": "turn-6",
+        "through_utterance_id": "u6",
+        "submitted_at": "2026-11-26T00:49:20.913Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-580a",
+            "speaker": "Participant 1",
+            "description": "Needs food most (food they brought spoiled); wants all 3 food",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u7",
+              "u9"
+            ],
+            "response_evidence_ids": [
+              "u8"
+            ],
+            "annotation_note": "Restated with numbers at T7 and again at T9. P2's T8 counteroffer (2 food for P1) treated as the response."
+          },
+          {
+            "id": "p-580b",
+            "speaker": "Participant 1",
+            "description": "Asks which item P2 needs most",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [
+              "u4"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-580c",
+            "speaker": "Participant 2",
+            "description": "Needs water above all else",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-580d",
+            "speaker": "Participant 2",
+            "description": "Asks how much firewood P1 needs",
+            "status": "addressed",
+            "evidence_ids": [
+              "u10"
+            ],
+            "response_evidence_ids": [
+              "u11"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a-580a",
+            "terms": "P2 gets the water (agreement in principle; no amount stated)",
+            "status": "current",
+            "proposal_ids": [
+              "u4"
+            ],
+            "acceptance_ids": [
+              "u5"
+            ],
+            "change_ids": [],
+            "conditions": "",
+            "annotation_note": "No specific quantity stated; recorded as agreement in principle. P2 confirms at T6. Still current at T11: P2's T8 counter still gives P2 most of the water.",
+            "evidence_ids": [
+              "u4",
+              "u5"
+            ]
+          }
+        ],
+        "checkpoint_id": "turn-11",
+        "through_utterance_id": "u11",
+        "submitted_at": "2026-11-26T00:50:09.147Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-580a",
+            "speaker": "Participant 1",
+            "description": "Needs food most (food they brought spoiled); wants all 3 food",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3",
+              "u7",
+              "u9"
+            ],
+            "response_evidence_ids": [
+              "u8",
+              "u12"
+            ],
+            "annotation_note": "Restated with numbers at T7 and again at T9. P2's T8 counteroffer (2 food for P1) treated as the response."
+          },
+          {
+            "id": "p-580b",
+            "speaker": "Participant 1",
+            "description": "Asks which item P2 needs most",
+            "status": "addressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [
+              "u4"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-580c",
+            "speaker": "Participant 2",
+            "description": "Needs water above all else",
+            "status": "addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5",
+              "u13"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-580d",
+            "speaker": "Participant 2",
+            "description": "Asks how much firewood P1 needs",
+            "status": "addressed",
+            "evidence_ids": [
+              "u10"
+            ],
+            "response_evidence_ids": [
+              "u11"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-580e",
+            "speaker": "Participant 2",
+            "description": "Wants 2 firewood in exchange for letting P1 have all 3 food",
+            "status": "addressed",
+            "evidence_ids": [
+              "u12"
+            ],
+            "response_evidence_ids": [
+              "u13",
+              "u15"
+            ],
+            "annotation_note": "P1's T15 counter (P1 needs 2 firewood, no warm sleeping bag) treated as the response."
+          },
+          {
+            "id": "p-580f",
+            "speaker": "Participant 2",
+            "description": "Asks what a fair firewood split would be",
+            "status": "addressed",
+            "evidence_ids": [
+              "u14"
+            ],
+            "response_evidence_ids": [
+              "u15"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a-580a",
+            "terms": "P2 gets the water (agreement in principle; no amount stated)",
+            "status": "current",
+            "proposal_ids": [
+              "u4"
+            ],
+            "acceptance_ids": [
+              "u5"
+            ],
+            "change_ids": [],
+            "conditions": "",
+            "annotation_note": "No specific quantity stated; recorded as agreement in principle. P2 confirms at T6. Still current at T11: P2's T8 counter still gives P2 most of the water.",
+            "evidence_ids": [
+              "u4",
+              "u5"
+            ]
+          },
+          {
+            "id": "a-580b",
+            "terms": "P1 gets 3 food, 2 firewood, 0 water; P2 gets 3 water, 1 firewood",
+            "status": "current",
+            "proposal_ids": [
+              "u7",
+              "u15"
+            ],
+            "acceptance_ids": [
+              "u16"
+            ],
+            "change_ids": [],
+            "conditions": "",
+            "annotation_note": "Earlier agreement in principle (P2 gets the water) kept current; consistent with this deal.",
+            "evidence_ids": [
+              "u7",
+              "u15",
+              "u16"
+            ]
+          }
+        ],
+        "checkpoint_id": "turn-16",
+        "through_utterance_id": "u16",
+        "submitted_at": "2026-11-26T00:52:01.591Z"
+      }
+    ],
+    "draft": null,
+    "revision": 3,
+    "created_at": "2026-11-26T00:44:31.646Z",
+    "updated_at": "2026-11-26T00:52:01.595Z"
+  },
+  "assignment_id": "cs2822-experiment-1-casino-2026-11-24",
+  "annotation_role": "heldout"
+}

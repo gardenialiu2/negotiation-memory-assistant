@@ -1,0 +1,395 @@
+{
+  "id": "d58a27fc990c443595b68a13a92a9a43",
+  "participants": [
+    "Rachel (IT Consultant)",
+    "Victor (Clinic Manager)"
+  ],
+  "context": "Managed IT support for a dental clinic",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:20:08.730367+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Victor (Clinic Manager)",
+      "text": "Hi Rachel. Our dental clinic needs ongoing IT support for 12 computers and our patient records system.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Rachel (IT Consultant)",
+      "text": "Sure. My managed support plan for that setup is $1,400 a month.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Victor (Clinic Manager)",
+      "text": "We were hoping to stay under $1,200.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Rachel (IT Consultant)",
+      "text": "I could do $1,250 a month, including one on-site visit each month.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Victor (Clinic Manager)",
+      "text": "$1,250 with one monthly visit works for us.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Rachel (IT Consultant)",
+      "text": "Great. I'd want a 12-month contract.",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Victor (Clinic Manager)",
+      "text": "We'd prefer to start with six months and see how it goes.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Rachel (IT Consultant)",
+      "text": "Six months is fine for the first term.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Victor (Clinic Manager)",
+      "text": "Thank you. How soon could you start?",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Rachel (IT Consultant)",
+      "text": "I can start on February 2.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Victor (Clinic Manager)",
+      "text": "February 2 works.",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Victor (Clinic Manager)",
+      "text": "One more thing. We still need to decide how fast you'd respond to emergencies, like the records system going down.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    },
+    {
+      "id": "u13",
+      "speaker": "Rachel (IT Consultant)",
+      "text": "For emergencies, I'd guarantee a response within 4 hours.",
+      "start_ms": 12000,
+      "end_ms": 12900,
+      "audio_file": null
+    },
+    {
+      "id": "u14",
+      "speaker": "Victor (Clinic Manager)",
+      "text": "During clinic hours we'd need it within 1 hour. We can't see patients without the system.",
+      "start_ms": 13000,
+      "end_ms": 13900,
+      "audio_file": null
+    },
+    {
+      "id": "u15",
+      "speaker": "Rachel (IT Consultant)",
+      "text": "I can do 2 hours during clinic hours. Anything faster would need a higher monthly fee.",
+      "start_ms": 14000,
+      "end_ms": 14900,
+      "audio_file": null
+    },
+    {
+      "id": "u16",
+      "speaker": "Victor (Clinic Manager)",
+      "text": "Let me think about 2 hours and talk it over with the dentists.",
+      "start_ms": 15000,
+      "end_ms": 15900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Ongoing IT support for 12 computers",
+      "speaker": "Victor (Clinic Manager)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u4"
+      ],
+      "contests": [],
+      "issue_id": "it_support_scope",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Support for patient records system",
+      "speaker": "Victor (Clinic Manager)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u4"
+      ],
+      "contests": [],
+      "issue_id": "patient_records_support",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Managed support at $1,400 a month",
+      "speaker": "Rachel (IT Consultant)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3",
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "it_support_price",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Managed support at $1,250 a month",
+      "speaker": "Rachel (IT Consultant)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "it_support_price",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p5",
+      "description": "One on-site visit each month",
+      "speaker": "Rachel (IT Consultant)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "on_site_visit",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p6",
+      "description": "12-month contract",
+      "speaker": "Rachel (IT Consultant)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u6"
+      ],
+      "response_ids": [
+        "u7"
+      ],
+      "contests": [],
+      "issue_id": "contract_length",
+      "outcome": "superseded",
+      "needs_review": false
+    },
+    {
+      "id": "p7",
+      "description": "6-month contract",
+      "speaker": "Victor (Clinic Manager)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [
+        "u8"
+      ],
+      "contests": [
+        "p6"
+      ],
+      "issue_id": "contract_length",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p8",
+      "description": "Start on February 2",
+      "speaker": "Rachel (IT Consultant)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u10"
+      ],
+      "response_ids": [
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "start_date",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p9",
+      "description": "Emergency response time",
+      "speaker": "Victor (Clinic Manager)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u12"
+      ],
+      "response_ids": [
+        "u13"
+      ],
+      "contests": [],
+      "issue_id": "emergency_response_time",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p10",
+      "description": "Response within 4 hours for emergencies",
+      "speaker": "Rachel (IT Consultant)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u13"
+      ],
+      "response_ids": [
+        "u14"
+      ],
+      "contests": [
+        "p9"
+      ],
+      "issue_id": "emergency_response_time",
+      "outcome": "rejected",
+      "needs_review": false
+    },
+    {
+      "id": "p11",
+      "description": "Response within 1 hour during clinic hours",
+      "speaker": "Victor (Clinic Manager)",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u14"
+      ],
+      "response_ids": [
+        "u15"
+      ],
+      "contests": [
+        "p10"
+      ],
+      "issue_id": "emergency_response_time",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p12",
+      "description": "Response within 2 hours during clinic hours",
+      "speaker": "Rachel (IT Consultant)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u15"
+      ],
+      "response_ids": [],
+      "contests": [
+        "p11"
+      ],
+      "issue_id": "emergency_response_time",
+      "outcome": "pending",
+      "needs_review": true
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Managed IT support for 12 computers and patient records system at $1,250 a month, including one on-site visit each month",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "6-month contract",
+      "evidence_ids": [
+        "u7",
+        "u8"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p6",
+        "p7"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a3",
+      "terms": "Start on February 2",
+      "evidence_ids": [
+        "u10",
+        "u11"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p8"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u16",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

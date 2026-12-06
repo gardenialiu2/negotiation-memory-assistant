@@ -1,0 +1,239 @@
+{
+  "id": "3adc25c8f99942b7a73f686ed6506bf5",
+  "participants": [
+    "Alex (Agency)",
+    "Nadia (Client)"
+  ],
+  "context": "Website build for a bakery chain before an April 1 menu launch",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:10:10.457447+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Nadia (Client)",
+      "text": "Hi Alex. We need a new website for our bakery chain, live by our spring menu launch on April 1.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Alex (Agency)",
+      "text": "We can do that. For a 10-page site with online ordering, our quote is $14,000.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Nadia (Client)",
+      "text": "That's within our range, but I'd like to understand the payment schedule first.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Alex (Agency)",
+      "text": "We normally ask for 50% upfront and the remaining 50% at launch.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Alex (Agency)",
+      "text": "Honestly, I think that works well for both of us. It's what most of our clients do.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Nadia (Client)",
+      "text": "And how soon would we see a first design draft?",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Alex (Agency)",
+      "text": "Within two weeks of signing.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Nadia (Client)",
+      "text": "Good to know. Can we also get two rounds of design revisions included?",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    },
+    {
+      "id": "u9",
+      "speaker": "Alex (Agency)",
+      "text": "Yes, two rounds of revisions are included in the $14,000.",
+      "start_ms": 8000,
+      "end_ms": 8900,
+      "audio_file": null
+    },
+    {
+      "id": "u10",
+      "speaker": "Nadia (Client)",
+      "text": "Great, thank you.",
+      "start_ms": 9000,
+      "end_ms": 9900,
+      "audio_file": null
+    },
+    {
+      "id": "u11",
+      "speaker": "Alex (Agency)",
+      "text": "So we're looking at $14,000, with launch on April 1.",
+      "start_ms": 10000,
+      "end_ms": 10900,
+      "audio_file": null
+    },
+    {
+      "id": "u12",
+      "speaker": "Nadia (Client)",
+      "text": "I'm fine with the $14,000.",
+      "start_ms": 11000,
+      "end_ms": 11900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "Website live by Apr 1",
+      "speaker": "Nadia (Client)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2",
+        "u11"
+      ],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "10-page site with online ordering for $14,000",
+      "speaker": "Alex (Agency)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2",
+        "u11"
+      ],
+      "response_ids": [
+        "u3",
+        "u12"
+      ],
+      "contests": [],
+      "issue_id": "scope_price",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "50% upfront and 50% at launch",
+      "speaker": "Alex (Agency)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "payment_schedule",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p4",
+      "description": "First design draft within 2 weeks of signing",
+      "speaker": "Alex (Agency)",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u7"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "draft_timing",
+      "outcome": "pending",
+      "needs_review": true
+    },
+    {
+      "id": "p5",
+      "description": "Two rounds of design revisions included",
+      "speaker": "Nadia (Client)",
+      "status": "addressed",
+      "evidence_ids": [
+        "u8"
+      ],
+      "response_ids": [
+        "u9"
+      ],
+      "contests": [],
+      "issue_id": "revisions",
+      "outcome": "accepted",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "Website live by Apr 1",
+      "evidence_ids": [
+        "u1",
+        "u2"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "Two rounds of design revisions included in the $14,000",
+      "evidence_ids": [
+        "u8",
+        "u9"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p5"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a3",
+      "terms": "10-page site with online ordering for $14,000",
+      "evidence_ids": [
+        "u2",
+        "u12"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p2"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u12",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

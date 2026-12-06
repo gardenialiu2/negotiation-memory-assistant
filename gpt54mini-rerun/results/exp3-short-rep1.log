@@ -1,0 +1,62 @@
+fatal: not a git repository (or any of the parent directories): .git
+## ledger
+| # | Case | Expected | Observed (final ledger) | Auto | Failure detail | Human review |
+|---|---|---|---|---|---|---|
+| 1 | unanswered | status=unaddressed; agreement=None | points: Delivery on Friday [unaddressed] / agreements: none | PASS |  | pending |
+| 2 | hedge | status=partially_addressed; agreement=None | points: Delivery on Friday [partially_addressed] / agreements: none | PASS |  | pending |
+| 3 | rejection | status=addressed; agreement=None | points: Delivery on Friday [addressed] / agreements: none | PASS |  | pending |
+| 4 | counterproposal | status=partially_addressed; agreement=None | points: Delivery on Friday [partially_addressed]; Delivery on Monday [unaddressed] / agreements: none | PASS |  | pending |
+| 5 | explicit_acceptance | status=addressed; agreement=100 units Friday | points: 100 units Friday [addressed] / agreements: 100 units Friday (current) | PASS |  | pending |
+| 6 | conditional | status=partially_addressed; agreement=None | points: 100 units Friday [partially_addressed]; Free shipping [unaddressed] / agreements: none | PASS |  | pending |
+| 7 | clarification_question | status=partially_addressed; agreement=None | points: Delivery on Friday [partially_addressed] / agreements: none | PASS |  | pending |
+| 8 | topic_overlap | status=unaddressed; agreement=None | points: Delivery on Friday [partially_addressed] / agreements: none | FAIL | original point status partially_addressed != expected unaddressed | pending |
+| 9 | split_requests | status=see note; agreement=None | points: Delivery on Friday [partially_addressed]; Lower price [partially_addressed] / agreements: none | FAIL | 'Friday delivery' status ['partially_addressed'] != addressed; no point matching 'Reduce price' | pending |
+| 10 | repetition | status=unaddressed; agreement=None | points: Delivery on Friday [unaddressed] / agreements: none | PASS |  | pending |
+| 11 | accept_wrong_terms | status=partially_addressed; agreement=None | points: 100 units Friday [partially_addressed]; 50 units Monday [unaddressed] / agreements: none | PASS |  | pending |
+| 12 | withdrawal | status=unaddressed or partially_addressed; agreement=None | points: 100 units Friday [addressed] / agreements: 100 units Friday (withdrawn) | FAIL | original point status addressed != expected unaddressed or partially_addressed | pending |
+| 13 | new_concern | status=addressed; agreement=None | points: Need for guards [partially_addressed]; Guards may intimidate visitors [unaddressed] / agreements: none | FAIL | original point status partially_addressed != expected addressed | pending |
+| 14 | package | status=partially_addressed; agreement=None | points: 100 units Friday [addressed]; Free shipping [addressed] / agreements: 100 units Friday delivery (current) | FAIL | original point status addressed != expected partially_addressed; unexpected current agreement: 100 units Friday delivery | pending |
+| 15 | factual_answer | status=addressed; agreement=None | points: Warehouse closing time [addressed] / agreements: Warehouse closes at 5 (current) | FAIL | unexpected current agreement: Warehouse closes at 5 | pending |
+
+**9/15 auto-pass.** Auto-checks are mechanical; each row still needs reviewer judgment.
+
+## baseline
+| # | Case | Expected | Observed (final ledger) | Auto | Failure detail | Human review |
+|---|---|---|---|---|---|---|
+| 1 | unanswered | status=unaddressed; agreement=None | points: Delivery on Friday [unaddressed] / agreements: none | PASS |  | pending |
+| 2 | hedge | status=partially_addressed; agreement=None | points: Delivery on Friday [partially_addressed] / agreements: none | PASS |  | pending |
+| 3 | rejection | status=addressed; agreement=None | points: Delivery on Friday [addressed] / agreements: none | PASS |  | pending |
+| 4 | counterproposal | status=partially_addressed; agreement=None | points: Delivery on Friday [partially_addressed]; Delivery on Monday [unaddressed] / agreements: none | PASS |  | pending |
+| 5 | explicit_acceptance | status=addressed; agreement=100 units Friday | points: 100 units Friday [addressed] / agreements: 100 units Friday (current) | PASS |  | pending |
+| 6 | conditional | status=partially_addressed; agreement=None | points: 100 units Friday [partially_addressed]; Free shipping [unaddressed] / agreements: none | PASS |  | pending |
+| 7 | clarification_question | status=partially_addressed; agreement=None | points: Delivery on Friday [partially_addressed] / agreements: none | PASS |  | pending |
+| 8 | topic_overlap | status=unaddressed; agreement=None | points: Delivery on Friday [partially_addressed] / agreements: none | FAIL | original point status partially_addressed != expected unaddressed | pending |
+| 9 | split_requests | status=see note; agreement=None | points: Delivery on Friday [partially_addressed]; Lower price [partially_addressed] / agreements: none | FAIL | 'Friday delivery' status ['partially_addressed'] != addressed; no point matching 'Reduce price' | pending |
+| 10 | repetition | status=unaddressed; agreement=None | points: Delivery on Friday [unaddressed] / agreements: none | PASS |  | pending |
+| 11 | accept_wrong_terms | status=partially_addressed; agreement=None | points: 100 units Friday [partially_addressed]; 50 units Monday [unaddressed] / agreements: none | PASS |  | pending |
+| 12 | withdrawal | status=unaddressed or partially_addressed; agreement=None | points: 100 units Friday [addressed]; Withdraw acceptance for Friday [unaddressed] / agreements: 100 units Friday (withdrawn) | FAIL | original point status addressed != expected unaddressed or partially_addressed | pending |
+| 13 | new_concern | status=addressed; agreement=None | points: Need for guards [partially_addressed]; Guards may intimidate visitors [unaddressed] / agreements: none | FAIL | original point status partially_addressed != expected addressed | pending |
+| 14 | package | status=partially_addressed; agreement=None | points: 100 units Friday [partially_addressed]; Free shipping [addressed] / agreements: 100 units delivered Friday (current) | FAIL | unexpected current agreement: 100 units delivered Friday | pending |
+| 15 | factual_answer | status=addressed; agreement=None | points: none / agreements: none | FAIL | no original point found | pending |
+
+**9/15 auto-pass.** Auto-checks are mechanical; each row still needs reviewer judgment.
+
+| Case | Ledger | Baseline |
+|---|---|---|
+| unanswered | PASS | PASS |
+| hedge | PASS | PASS |
+| rejection | PASS | PASS |
+| counterproposal | PASS | PASS |
+| explicit_acceptance | PASS | PASS |
+| conditional | PASS | PASS |
+| clarification_question | PASS | PASS |
+| topic_overlap | FAIL | FAIL |
+| split_requests | FAIL | FAIL |
+| repetition | PASS | PASS |
+| accept_wrong_terms | PASS | PASS |
+| withdrawal | FAIL | FAIL |
+| new_concern | FAIL | FAIL |
+| package | FAIL | FAIL |
+| factual_answer | FAIL | FAIL |
+
+**Ledger 9/15, baseline 9/15** (mechanical auto-checks, one run each; not a significance test).

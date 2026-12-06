@@ -1,0 +1,2 @@
+{"time": "2026-11-26T21:24:36.428166+00:00", "id": "u1", "speaker": "Alex", "text": "Can you deliver Friday?", "start_ms": 0, "end_ms": 900, "audio_file": null}
+{"time": "2026-11-26T21:24:38.100056+00:00", "id": "u2", "speaker": "Jordan", "text": "No, we cannot deliver Friday.", "start_ms": 1000, "end_ms": 1900, "audio_file": null}

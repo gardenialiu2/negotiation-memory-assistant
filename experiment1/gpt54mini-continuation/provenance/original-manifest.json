@@ -1,0 +1,91 @@
+{
+  "model": "gpt-5.4-mini",
+  "prompt_version": "ledger-v8",
+  "app_source_commit": "dbd31548604fad0217b57f2518f6cf4662f027b3",
+  "comparison_adapter_source_sha256": "39f2dcb688374669081fafafe0314ab65e4778a46aca146a80ab3080d69e7021",
+  "comparison_adapter_change": "metadata-helper import only",
+  "conversations": [
+    {
+      "id": "casino-350",
+      "turns": 14,
+      "checkpoints": [
+        5,
+        10,
+        14
+      ],
+      "annotation_source_revision": "sha256:b6e32f5fb11320b2e5499b0bdcc0a87c312ef0766ffcfa37c4c632f6fb4d0762"
+    },
+    {
+      "id": "casino-878",
+      "turns": 16,
+      "checkpoints": [
+        6,
+        11,
+        16
+      ],
+      "annotation_source_revision": "sha256:694002e0a7ee525915c21c8c1b9969553e64c082cd608eda0f36ddbbe2fa157d"
+    },
+    {
+      "id": "casino-580",
+      "turns": 16,
+      "checkpoints": [
+        6,
+        11,
+        16
+      ],
+      "annotation_source_revision": "sha256:1c41cc390b6f44e7aacce0ca9bc022823a664bba64a64eb2cf10284e7fc79ae1"
+    },
+    {
+      "id": "casino-599",
+      "turns": 14,
+      "checkpoints": [
+        5,
+        10,
+        14
+      ],
+      "annotation_source_revision": "sha256:d8efeb7cc2ec265d67df51fb13b4ff08127f057e2be43bfedb71d0b9bbee1361"
+    },
+    {
+      "id": "casino-814",
+      "turns": 14,
+      "checkpoints": [
+        5,
+        10,
+        14
+      ],
+      "annotation_source_revision": "sha256:ac4eda59509644d818071e862de19c7802b5b5f7cf277e2f97dd107ad1850254"
+    }
+  ],
+  "sha256": {
+    "frozen_runtime/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frozen_runtime/app/access.py": "51fa4fc606216c4746317a159ccfd7dfa3ca37661456a324a13f9b175cdc9c87",
+    "frozen_runtime/app/audio_pipeline.py": "8140c01f4f590037ee0df4789c9557f427f75c762859b5295c1117d351def828",
+    "frozen_runtime/app/evaluation.py": "7a89dfb28a4087e134747e59ec2d95a910860c08c451239ef47649f5ffc4d169",
+    "frozen_runtime/app/exports.py": "338714f9b954382f83641136ed45838afdfc6af829ad54d96e704634e909376d",
+    "frozen_runtime/app/live_queue.py": "3527a7e07e8a5c0ad8ed6cdd13a49fdf266ade095cc0fdd09b05ff269aff65ee",
+    "frozen_runtime/app/main.py": "8055042332ceefef778d93c45b4149cefe8189bc491f94abaa52c8a3e71ff6a5",
+    "frozen_runtime/app/manual_controls.py": "7f8bf31a8d12d581814f0c922726cc0dd72e31cc2a8f64bc53367b97379cdaca",
+    "frozen_runtime/app/provider.py": "2c80afb07b4caf38f0acb6c67ac4bd4dc79acdfcd6b02d3e4a4b81231616d208",
+    "frozen_runtime/app/speaker_fallback.py": "a7afb64464c25b00c077afbf29955b35b5c6eee6ff2dc71099aa317d9ef716bb",
+    "frozen_runtime/app/store.py": "b8d4249bb4760b1a8a835cf85303ed123155c7230b2dacecfc9c55fbc694abf3",
+    "frozen_runtime/app/transcript_import.py": "2fa016637bb656e0f34bc744041e0f656b7ef08321adf0f452d6d97bb8ae185a",
+    "frozen_runtime/e1_metadata.py": "93f9d946bee588503cd57188fdbdc86862f5cc93c631b0e5b57a69e4579c3796",
+    "frozen_runtime/requirements-lock.txt": "2e56d351618da25a619181f28dd7a38032bd7c949e3e9c72e8219b871590489e",
+    "frozen_runtime/run_comparison.py": "741d636369ffbd3d4aabb01a71e0d43ffda998b0a5f11b916eb48fb8fbff14d7",
+    "frozen_runtime/static/app.js": "1d01496ebb092df9ba63dffbc6bf29c347698a1d9c5c1cdd7859a5059e62fbf3",
+    "frozen_runtime/static/apple-touch-icon.png": "d58186a181ba238c4f966e325503a448652fa5812139968e669dd729e5fba295",
+    "frozen_runtime/static/favicon-32.png": "3e2f36c30e7c5125b1937dd3ec51beb7b02c4b396a70d9c12b534e2c0e15a93f",
+    "frozen_runtime/static/favicon.svg": "7656d1f70099ab304d0e714f6f1bd0b491c0ea2f55cc4024c1c5c2d201c1d7a2",
+    "frozen_runtime/static/index.html": "f4ddf9dc52ab5e8c5d400d07468ddc67af57976689210245a524bb8a8609457d",
+    "frozen_runtime/static/og.png": "9487e14fcfd849beb3c1dc8f3aa4a5b811d48ba7d483f0cb8501374550dfcfba",
+    "frozen_runtime/static/recorder-worklet.js": "a96e27d2c1faed1680b55fb9f0bc135ffabed50edc00b04ab05d01310969dc07",
+    "frozen_runtime/static/style.css": "cec3d878da9f32780e85f2cc57dea0138381d4ea2c47fd2844ebd4d44b16354d",
+    "inputs/casino-350.json": "b6f27c19d3c41184c67e63994df7d5f9441242d3dac1797b00cbb0e9376fe11a",
+    "inputs/casino-580.json": "1586790d379a40222f529bc3d6363826754080c0ecec0ecd900187596e68482d",
+    "inputs/casino-599.json": "1f3c5d04fd24a912b8b71a8245d1e1e203d8f22063180d7ab3063560a6a0d819",
+    "inputs/casino-814.json": "930813464fd4248f6d01f96a23cdda2806d320121967853b47d6fe6ba808722f",
+    "inputs/casino-878.json": "d71ee689c224b645891c0a4dc8eea678383aa272cc3f0663d2c91238cec55f1c",
+    "run.command": "9c0a0a155a153fa60ab77e1fae7561ed6eb1038b89b1b67b00454b6f61372e6e",
+    "run_e1.py": "706d951331dfed2956d1ff5ebca8dd3566054c5a349ee1bb4e01a129b300ea06"
+  }
+}

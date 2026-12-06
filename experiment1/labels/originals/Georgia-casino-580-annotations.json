@@ -1,0 +1,599 @@
+{
+  "kind": "common-ground-annotations",
+  "schema_version": 1,
+  "exported_at": "2026-11-27T22:35:55.177Z",
+  "conversation_id": "casino-580",
+  "annotator": "Georgia",
+  "title": "CaSiNo 580",
+  "source_metadata": {
+    "title": "CaSiNo 580",
+    "transcript_id": "casino-580",
+    "source_revision": "sha256:1c41cc390b6f44e7aacce0ca9bc022823a664bba64a64eb2cf10284e7fc79ae1",
+    "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "annotation_purpose": "heldout"
+  },
+  "participants": [
+    "Participant 1",
+    "Participant 2"
+  ],
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "Hello 🙂"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "Hello to you!"
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "Food is the most important item for me because the food I brought has spoiled! Which item do you need the most?"
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "I need water above all else."
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "Oh, that works for me. I don't need much extra water. 🙂"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "Exccellent."
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "So I take all 3 packages of food and you take all 3 packages of water?"
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "How about I take 2 packs of water, you take 1 pack. I take 1 pack of food and you take 2 packs of food"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "Well, I would rather not. I might starve if I don't have all 3 packages of food ☹️"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "how much firewood do you need"
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "I would like 2"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "I will be happy to let you have 3 packs of food , but I need 2 packs of firewood"
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "I am also letting you have all 3 packs of water. I think we need to consider how to split the firewood in a fair manner."
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "What do you think is a fair deal with the firewood"
+    },
+    {
+      "id": "u15",
+      "speaker": "Participant 1",
+      "text": "The person who needs it the most should get 2. I think I need it more because I didn't bring a warm sleeping bag."
+    },
+    {
+      "id": "u16",
+      "speaker": "Participant 2",
+      "text": "I have a very warm sleeping bag. and I have other firestarting materilas with me. I will agree to you getting 2 firewoods, 3 foods, and 0 water"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-6",
+      "through_utterance_id": "u6",
+      "points": [
+        {
+          "id": "p-9e05594e",
+          "speaker": "Participant 1",
+          "description": "Food most important",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-a8b59965",
+          "description": "Water most important",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "through_utterance_id": "u11",
+      "points": [
+        {
+          "id": "p-9e05594e",
+          "speaker": "Participant 1",
+          "description": "Food most important",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-a8b59965",
+          "description": "Water most important",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-28b66d62",
+          "speaker": "Participant 1",
+          "description": "Take all 3 food and gives all 3 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-9283cb02",
+          "description": "Might starve if doesn't have all 3 packages of food",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-6b93bc32",
+          "description": "Would like 2 firewood",
+          "speaker": "Participant 1",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u11"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "through_utterance_id": "u16",
+      "points": [
+        {
+          "id": "p-9e05594e",
+          "speaker": "Participant 1",
+          "description": "Food most important",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u3"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-a8b59965",
+          "description": "Water most important",
+          "speaker": "Participant 2",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u4"
+          ],
+          "response_evidence_ids": [
+            "u5"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-28b66d62",
+          "speaker": "Participant 1",
+          "description": "Take all 3 food and gives all 3 water",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u7"
+          ],
+          "response_evidence_ids": [
+            "u8"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-9283cb02",
+          "description": "Might starve if doesn't have all 3 packages of food",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u12"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-6b93bc32",
+          "description": "Would like 2 firewood",
+          "speaker": "Participant 1",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u11",
+            "u15"
+          ],
+          "response_evidence_ids": [
+            "u12",
+            "u16"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-bc323ee2",
+          "terms": "P2 gives 2 firewood, 3 food, 0 water",
+          "status": "current",
+          "evidence_ids": [
+            "u15",
+            "u13",
+            "u16"
+          ],
+          "proposal_ids": [
+            "u15",
+            "u13"
+          ],
+          "acceptance_ids": [
+            "u16"
+          ],
+          "change_ids": [],
+          "annotation_note": ""
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "workspace": {
+    "id": "f0cf1484-4205-446f-8c20-a903e211cf56",
+    "title": "CaSiNo 580",
+    "annotator": "Georgia",
+    "transcript": [
+      {
+        "id": "u1",
+        "speaker": "Participant 1",
+        "text": "Hello 🙂"
+      },
+      {
+        "id": "u2",
+        "speaker": "Participant 2",
+        "text": "Hello to you!"
+      },
+      {
+        "id": "u3",
+        "speaker": "Participant 1",
+        "text": "Food is the most important item for me because the food I brought has spoiled! Which item do you need the most?"
+      },
+      {
+        "id": "u4",
+        "speaker": "Participant 2",
+        "text": "I need water above all else."
+      },
+      {
+        "id": "u5",
+        "speaker": "Participant 1",
+        "text": "Oh, that works for me. I don't need much extra water. 🙂"
+      },
+      {
+        "id": "u6",
+        "speaker": "Participant 2",
+        "text": "Exccellent."
+      },
+      {
+        "id": "u7",
+        "speaker": "Participant 1",
+        "text": "So I take all 3 packages of food and you take all 3 packages of water?"
+      },
+      {
+        "id": "u8",
+        "speaker": "Participant 2",
+        "text": "How about I take 2 packs of water, you take 1 pack. I take 1 pack of food and you take 2 packs of food"
+      },
+      {
+        "id": "u9",
+        "speaker": "Participant 1",
+        "text": "Well, I would rather not. I might starve if I don't have all 3 packages of food ☹️"
+      },
+      {
+        "id": "u10",
+        "speaker": "Participant 2",
+        "text": "how much firewood do you need"
+      },
+      {
+        "id": "u11",
+        "speaker": "Participant 1",
+        "text": "I would like 2"
+      },
+      {
+        "id": "u12",
+        "speaker": "Participant 2",
+        "text": "I will be happy to let you have 3 packs of food , but I need 2 packs of firewood"
+      },
+      {
+        "id": "u13",
+        "speaker": "Participant 1",
+        "text": "I am also letting you have all 3 packs of water. I think we need to consider how to split the firewood in a fair manner."
+      },
+      {
+        "id": "u14",
+        "speaker": "Participant 2",
+        "text": "What do you think is a fair deal with the firewood"
+      },
+      {
+        "id": "u15",
+        "speaker": "Participant 1",
+        "text": "The person who needs it the most should get 2. I think I need it more because I didn't bring a warm sleeping bag."
+      },
+      {
+        "id": "u16",
+        "speaker": "Participant 2",
+        "text": "I have a very warm sleeping bag. and I have other firestarting materilas with me. I will agree to you getting 2 firewoods, 3 foods, and 0 water"
+      }
+    ],
+    "participants": [
+      "Participant 1",
+      "Participant 2"
+    ],
+    "source_metadata": {
+      "title": "CaSiNo 580",
+      "transcript_id": "casino-580",
+      "source_revision": "sha256:1c41cc390b6f44e7aacce0ca9bc022823a664bba64a64eb2cf10284e7fc79ae1",
+      "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+      "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+      "annotation_purpose": "heldout"
+    },
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "checkpoints": [
+      6,
+      11,
+      16
+    ],
+    "snapshots": [
+      {
+        "points": [
+          {
+            "id": "p-9e05594e",
+            "speaker": "Participant 1",
+            "description": "Food most important",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-a8b59965",
+            "description": "Water most important",
+            "speaker": "Participant 2",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-6",
+        "through_utterance_id": "u6",
+        "submitted_at": "2026-11-27T21:24:37.397Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-9e05594e",
+            "speaker": "Participant 1",
+            "description": "Food most important",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-a8b59965",
+            "description": "Water most important",
+            "speaker": "Participant 2",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-28b66d62",
+            "speaker": "Participant 1",
+            "description": "Take all 3 food and gives all 3 water",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_evidence_ids": [
+              "u8"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-9283cb02",
+            "description": "Might starve if doesn't have all 3 packages of food",
+            "speaker": "Participant 1",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-6b93bc32",
+            "description": "Would like 2 firewood",
+            "speaker": "Participant 1",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u11"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-11",
+        "through_utterance_id": "u11",
+        "submitted_at": "2026-11-27T21:26:25.362Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-9e05594e",
+            "speaker": "Participant 1",
+            "description": "Food most important",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u3"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-a8b59965",
+            "description": "Water most important",
+            "speaker": "Participant 2",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u4"
+            ],
+            "response_evidence_ids": [
+              "u5"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-28b66d62",
+            "speaker": "Participant 1",
+            "description": "Take all 3 food and gives all 3 water",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u7"
+            ],
+            "response_evidence_ids": [
+              "u8"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-9283cb02",
+            "description": "Might starve if doesn't have all 3 packages of food",
+            "speaker": "Participant 1",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_evidence_ids": [
+              "u12"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-6b93bc32",
+            "description": "Would like 2 firewood",
+            "speaker": "Participant 1",
+            "status": "partially_addressed",
+            "evidence_ids": [
+              "u11",
+              "u15"
+            ],
+            "response_evidence_ids": [
+              "u12",
+              "u16"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a-bc323ee2",
+            "terms": "P2 gives 2 firewood, 3 food, 0 water",
+            "status": "current",
+            "evidence_ids": [
+              "u15",
+              "u13",
+              "u16"
+            ],
+            "proposal_ids": [
+              "u15",
+              "u13"
+            ],
+            "acceptance_ids": [
+              "u16"
+            ],
+            "change_ids": [],
+            "annotation_note": ""
+          }
+        ],
+        "checkpoint_id": "turn-16",
+        "through_utterance_id": "u16",
+        "submitted_at": "2026-11-27T22:35:53.628Z"
+      }
+    ],
+    "draft": null,
+    "revision": 23,
+    "created_at": "2026-11-27T21:22:48.719Z",
+    "updated_at": "2026-11-27T22:35:53.628Z"
+  },
+  "assignment_id": "cs2822-experiment-1-casino-2026-11-24",
+  "annotation_role": "heldout"
+}

@@ -1,0 +1,414 @@
+[
+  {
+    "checkpoint_id": "turn-6",
+    "through_utterance_id": "u6",
+    "points": [
+      {
+        "id": "p1",
+        "description": "3 water",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u1",
+          "u3"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "water",
+        "outcome": "rejected",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u2"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "No 3 water",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "water",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "1 water, 2 remaining items",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u3"
+        ],
+        "contests": [
+          "p4"
+        ],
+        "issue_id": "water",
+        "outcome": "rejected",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u4",
+          "u6"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "1 water for all food and 2 firewood",
+        "speaker": "Participant 2",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "trade",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-11",
+    "through_utterance_id": "u11",
+    "points": [
+      {
+        "id": "p1",
+        "description": "All 3 water",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "water_from_participant_1",
+        "outcome": "rejected",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u2"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "Keep water for own use",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u2"
+        ],
+        "contests": [
+          "p1"
+        ],
+        "issue_id": "water_from_participant_1",
+        "outcome": "rejected",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u3"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "Give 1 water, get 2 items",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u3"
+        ],
+        "contests": [
+          "p4"
+        ],
+        "issue_id": "water_trade_package",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "Take all food and 2 firewood",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [
+          "p3",
+          "p5"
+        ],
+        "issue_id": "food_firewood_take",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "Walk away if terms unacceptable",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u5"
+        ],
+        "contests": [
+          "p4"
+        ],
+        "issue_id": "walk_away",
+        "outcome": "rejected",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u6"
+        ]
+      },
+      {
+        "id": "p6",
+        "description": "Need fairer split",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u6"
+        ],
+        "contests": [
+          "p7"
+        ],
+        "issue_id": "fairness_balance",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": [
+          "u7"
+        ]
+      },
+      {
+        "id": "p7",
+        "description": "Offer 1 water, 2 food, 1 firewood",
+        "speaker": "Participant 1",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u7"
+        ],
+        "contests": [
+          "p6",
+          "p8"
+        ],
+        "issue_id": "fairness_balance",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u8"
+        ]
+      },
+      {
+        "id": "p8",
+        "description": "Take 3 food, 1 water, 1 firewood",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u8"
+        ],
+        "contests": [
+          "p7"
+        ],
+        "issue_id": "counteroffer_food_water_firewood",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u9"
+        ]
+      },
+      {
+        "id": "p9",
+        "description": "Need food too",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u9"
+        ],
+        "contests": [],
+        "issue_id": "food_need",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u10"
+        ]
+      },
+      {
+        "id": "p10",
+        "description": "Need more water for condition",
+        "speaker": "Participant 2",
+        "status": "partially_addressed",
+        "evidence_ids": [
+          "u10"
+        ],
+        "contests": [
+          "p11"
+        ],
+        "issue_id": "water_condition",
+        "outcome": "pending",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u11"
+        ]
+      },
+      {
+        "id": "p11",
+        "description": "Need at least 2 water",
+        "speaker": "Participant 1",
+        "status": "unaddressed",
+        "evidence_ids": [
+          "u11"
+        ],
+        "contests": [
+          "p10"
+        ],
+        "issue_id": "water_minimum",
+        "outcome": "pending",
+        "needs_review": true,
+        "response_evidence_ids": []
+      }
+    ],
+    "agreements": []
+  },
+  {
+    "checkpoint_id": "turn-16",
+    "through_utterance_id": "u16",
+    "points": [
+      {
+        "id": "p1",
+        "description": "3 water",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u1"
+        ],
+        "contests": [],
+        "issue_id": "water1",
+        "outcome": "rejected",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u2"
+        ]
+      },
+      {
+        "id": "p2",
+        "description": "1 water, 2 food, 1 firewood",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u3",
+          "u7"
+        ],
+        "contests": [
+          "p3"
+        ],
+        "issue_id": "water2",
+        "outcome": "superseded",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u4",
+          "u8"
+        ]
+      },
+      {
+        "id": "p3",
+        "description": "all food and 2 firewood for 1 water",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u4"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "water2",
+        "outcome": "rejected",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u5"
+        ]
+      },
+      {
+        "id": "p4",
+        "description": "3 food, 1 water, 1 firewood",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u8"
+        ],
+        "contests": [
+          "p2"
+        ],
+        "issue_id": "food1",
+        "outcome": "rejected",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u9"
+        ]
+      },
+      {
+        "id": "p5",
+        "description": "1 food for 1 more water",
+        "speaker": "Participant 2",
+        "status": "addressed",
+        "evidence_ids": [
+          "u10"
+        ],
+        "contests": [
+          "p6"
+        ],
+        "issue_id": "water3",
+        "outcome": "superseded",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u11"
+        ]
+      },
+      {
+        "id": "p6",
+        "description": "2 water, 2 food, 2 firewood",
+        "speaker": "Participant 1",
+        "status": "addressed",
+        "evidence_ids": [
+          "u11"
+        ],
+        "contests": [
+          "p5"
+        ],
+        "issue_id": "water3",
+        "outcome": "accepted",
+        "needs_review": false,
+        "response_evidence_ids": [
+          "u12"
+        ]
+      }
+    ],
+    "agreements": [
+      {
+        "id": "a1",
+        "terms": "Participant 1 gives 2 water, 2 food, and 2 firewood",
+        "evidence_ids": [
+          "u11",
+          "u12"
+        ],
+        "status": "current",
+        "point_ids": [
+          "p5",
+          "p6"
+        ],
+        "needs_review": false
+      }
+    ]
+  }
+]

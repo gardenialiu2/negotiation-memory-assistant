@@ -1,0 +1,12 @@
+{"time": "2026-11-26T21:48:51.484650+00:00", "id": "u1", "speaker": "Sofia (Landlord)", "text": "Thanks for coming to see the apartment, Ravi. The rent is $2,400 a month on a 12-month lease.", "start_ms": 0, "end_ms": 900, "audio_file": null}
+{"time": "2026-11-26T21:48:53.097854+00:00", "id": "u2", "speaker": "Ravi (Tenant)", "text": "I like the place, but $2,400 is a stretch. Would you take $2,250?", "start_ms": 1000, "end_ms": 1900, "audio_file": null}
+{"time": "2026-11-26T21:48:55.145249+00:00", "id": "u3", "speaker": "Sofia (Landlord)", "text": "I can't go that low, but I could meet you at $2,300 a month.", "start_ms": 2000, "end_ms": 2900, "audio_file": null}
+{"time": "2026-11-26T21:49:06.433563+00:00", "id": "u4", "speaker": "Ravi (Tenant)", "text": "$2,300 works for me.", "start_ms": 3000, "end_ms": 3900, "audio_file": null}
+{"time": "2026-11-26T21:49:11.370119+00:00", "id": "u5", "speaker": "Sofia (Landlord)", "text": "Good. Move-in would be June 1, and I need a security deposit of one month's rent.", "start_ms": 4000, "end_ms": 4900, "audio_file": null}
+{"time": "2026-11-26T21:49:14.317842+00:00", "id": "u6", "speaker": "Ravi (Tenant)", "text": "Could I move in on May 25 instead? My current lease ends then.", "start_ms": 5000, "end_ms": 5900, "audio_file": null}
+{"time": "2026-11-26T21:49:20.315933+00:00", "id": "u7", "speaker": "Sofia (Landlord)", "text": "The painters are in until May 28, so the earliest I can do is May 29.", "start_ms": 6000, "end_ms": 6900, "audio_file": null}
+{"time": "2026-11-26T21:49:54.183653+00:00", "id": "u8", "speaker": "Ravi (Tenant)", "text": "May 29 is okay.", "start_ms": 7000, "end_ms": 7900, "audio_file": null}
+{"time": "2026-11-26T21:50:13.292218+00:00", "id": "u9", "speaker": "Sofia (Landlord)", "text": "Great. Utilities aren't included, except water.", "start_ms": 8000, "end_ms": 8900, "audio_file": null}
+{"time": "2026-11-26T21:50:16.584700+00:00", "id": "u10", "speaker": "Ravi (Tenant)", "text": "What about parking? Is there a spot included?", "start_ms": 9000, "end_ms": 9900, "audio_file": null}
+{"time": "2026-11-26T21:50:20.314821+00:00", "id": "u11", "speaker": "Sofia (Landlord)", "text": "A parking spot is an extra $150 a month.", "start_ms": 10000, "end_ms": 10900, "audio_file": null}
+{"time": "2026-11-26T21:50:24.012062+00:00", "id": "u12", "speaker": "Ravi (Tenant)", "text": "I'll have to think about the parking. I might just use street parking.", "start_ms": 11000, "end_ms": 11900, "audio_file": null}

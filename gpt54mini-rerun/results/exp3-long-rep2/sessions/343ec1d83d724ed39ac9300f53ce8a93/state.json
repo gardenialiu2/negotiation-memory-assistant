@@ -1,0 +1,150 @@
+{
+  "id": "343ec1d83d724ed39ac9300f53ce8a93",
+  "participants": [
+    "Alex",
+    "Jordan"
+  ],
+  "context": "",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T22:09:33.022490+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Alex",
+      "text": "I propose 100 units Friday.",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Jordan",
+      "text": "What about the shipping cost?",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Alex",
+      "text": "We can discuss shipping later.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Jordan",
+      "text": "And what about payment terms?",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Alex",
+      "text": "Net 30 would work for me.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Jordan",
+      "text": "Let me think about it.",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    },
+    {
+      "id": "u7",
+      "speaker": "Alex",
+      "text": "Take your time.",
+      "start_ms": 6000,
+      "end_ms": 6900,
+      "audio_file": null
+    },
+    {
+      "id": "u8",
+      "speaker": "Jordan",
+      "text": "Okay, I accept your first offer.",
+      "start_ms": 7000,
+      "end_ms": 7900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "100 units Friday",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u8"
+      ],
+      "contests": [],
+      "issue_id": "delivery_quantity",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Shipping cost",
+      "speaker": "Jordan",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3"
+      ],
+      "contests": [],
+      "issue_id": "shipping_cost",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Net 30 payment terms",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "response_ids": [
+        "u6"
+      ],
+      "contests": [],
+      "issue_id": "payment_terms",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "100 units Friday",
+      "evidence_ids": [
+        "u1",
+        "u8"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u8",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

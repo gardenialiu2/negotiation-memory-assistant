@@ -1,0 +1,519 @@
+{
+  "kind": "common-ground-annotations",
+  "schema_version": 1,
+  "exported_at": "2026-11-26T00:44:31.601Z",
+  "conversation_id": "casino-878",
+  "annotator": "Gloria",
+  "title": "CaSiNo 878",
+  "source_metadata": {
+    "title": "CaSiNo 878",
+    "transcript_id": "casino-878",
+    "source_revision": "sha256:694002e0a7ee525915c21c8c1b9969553e64c082cd608eda0f36ddbbe2fa157d",
+    "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "annotation_purpose": "heldout"
+  },
+  "participants": [
+    "Participant 1",
+    "Participant 2"
+  ],
+  "transcript": [
+    {
+      "id": "u1",
+      "speaker": "Participant 1",
+      "text": "I have little babies with me. I need a lot of water. Can you give me all the 3 water?"
+    },
+    {
+      "id": "u2",
+      "speaker": "Participant 2",
+      "text": "No. That will not be possible because i will need a lot of it too."
+    },
+    {
+      "id": "u3",
+      "speaker": "Participant 1",
+      "text": "I can then give up 1 water and you take 2 of any of the remaining that you will choose."
+    },
+    {
+      "id": "u4",
+      "speaker": "Participant 2",
+      "text": "If you give me one water then i will take all the food and 2 firewood."
+    },
+    {
+      "id": "u5",
+      "speaker": "Participant 1",
+      "text": "That I will need to walk away friend"
+    },
+    {
+      "id": "u6",
+      "speaker": "Participant 2",
+      "text": "Why walk away when we can agree? You need to consider me too."
+    },
+    {
+      "id": "u7",
+      "speaker": "Participant 1",
+      "text": "You are taking almost everything. I can offer you 1 water, 2 food and 1 firewood. It is fair."
+    },
+    {
+      "id": "u8",
+      "speaker": "Participant 2",
+      "text": "It's not fair. That means you take most of almost everything. Can i take 3 food, 1 water and 1 firewood?"
+    },
+    {
+      "id": "u9",
+      "speaker": "Participant 1",
+      "text": "I also need food please"
+    },
+    {
+      "id": "u10",
+      "speaker": "Participant 2",
+      "text": "Okay then. What if i give you 1 food and you give me another water? I have a condition that requires a lot of water."
+    },
+    {
+      "id": "u11",
+      "speaker": "Participant 1",
+      "text": "With water, I can not do with less than 2 water. then i can give you 2 food and 2 firewood. Is that not fair enough?"
+    },
+    {
+      "id": "u12",
+      "speaker": "Participant 2",
+      "text": "I think that will be better. Though water is my top priority."
+    },
+    {
+      "id": "u13",
+      "speaker": "Participant 1",
+      "text": "Do we have a deal?"
+    },
+    {
+      "id": "u14",
+      "speaker": "Participant 2",
+      "text": "It seems you are not ready to give up any more water."
+    },
+    {
+      "id": "u15",
+      "speaker": "Participant 1",
+      "text": "No. I am fair. I have taken 2 water and 1 food and 1 firewood"
+    },
+    {
+      "id": "u16",
+      "speaker": "Participant 2",
+      "text": "Okay"
+    }
+  ],
+  "gold": [
+    {
+      "checkpoint_id": "turn-6",
+      "through_utterance_id": "u6",
+      "points": [
+        {
+          "id": "p-878a",
+          "speaker": "Participant 1",
+          "description": "Asks for all 3 water (has little babies)",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2",
+            "u4"
+          ],
+          "annotation_note": "P1 rejected P2's T4 counteroffer at T5 (threatened to walk away). Counteroffers (T3, T4) treated as responses, not separate points."
+        },
+        {
+          "id": "p-878b",
+          "speaker": "Participant 2",
+          "description": "Asks P1 to keep negotiating and consider P2's needs too",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-11",
+      "through_utterance_id": "u11",
+      "points": [
+        {
+          "id": "p-878a",
+          "speaker": "Participant 1",
+          "description": "Asks for all 3 water (has little babies)",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2",
+            "u4",
+            "u10"
+          ],
+          "annotation_note": "P1 rejected P2's T4 counteroffer at T5 (threatened to walk away). Counteroffers (T3, T4, T7, T8, T10, T11) treated as responses, not separate points; P2's T10 request for a second water (medical condition) folded in here."
+        },
+        {
+          "id": "p-878b",
+          "speaker": "Participant 2",
+          "description": "Asks P1 to keep negotiating and consider P2's needs too",
+          "status": "addressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u7"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-878c",
+          "speaker": "Participant 1",
+          "description": "Needs some food too",
+          "status": "addressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u10"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "checkpoint_id": "turn-16",
+      "through_utterance_id": "u16",
+      "points": [
+        {
+          "id": "p-878a",
+          "speaker": "Participant 1",
+          "description": "Asks for all 3 water (has little babies)",
+          "status": "addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_evidence_ids": [
+            "u2",
+            "u4",
+            "u10"
+          ],
+          "annotation_note": "P1 rejected P2's T4 counteroffer at T5 (threatened to walk away). Counteroffers (T3, T4, T7, T8, T10, T11) treated as responses, not separate points; P2's T10 request for a second water (medical condition) folded in here."
+        },
+        {
+          "id": "p-878b",
+          "speaker": "Participant 2",
+          "description": "Asks P1 to keep negotiating and consider P2's needs too",
+          "status": "addressed",
+          "evidence_ids": [
+            "u6"
+          ],
+          "response_evidence_ids": [
+            "u7"
+          ],
+          "annotation_note": ""
+        },
+        {
+          "id": "p-878c",
+          "speaker": "Participant 1",
+          "description": "Needs some food too",
+          "status": "addressed",
+          "evidence_ids": [
+            "u9"
+          ],
+          "response_evidence_ids": [
+            "u10"
+          ],
+          "annotation_note": ""
+        }
+      ],
+      "agreements": [
+        {
+          "id": "a-878a",
+          "terms": "P1 gets 2 water, 1 food, 1 firewood; P2 gets 1 water, 2 food, 2 firewood",
+          "status": "current",
+          "proposal_ids": [
+            "u11",
+            "u15"
+          ],
+          "acceptance_ids": [
+            "u16"
+          ],
+          "change_ids": [],
+          "conditions": "",
+          "annotation_note": "T12 is a hedged positive reply, not the acceptance. T13 'Do we have a deal?' treated as part of reaching the agreement, not a separate point.",
+          "evidence_ids": [
+            "u11",
+            "u15",
+            "u16"
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "workspace": {
+    "id": "bfe23651-1ca2-48e5-8552-758243abd4bb",
+    "title": "CaSiNo 878",
+    "annotator": "Gloria",
+    "transcript": [
+      {
+        "id": "u1",
+        "speaker": "Participant 1",
+        "text": "I have little babies with me. I need a lot of water. Can you give me all the 3 water?"
+      },
+      {
+        "id": "u2",
+        "speaker": "Participant 2",
+        "text": "No. That will not be possible because i will need a lot of it too."
+      },
+      {
+        "id": "u3",
+        "speaker": "Participant 1",
+        "text": "I can then give up 1 water and you take 2 of any of the remaining that you will choose."
+      },
+      {
+        "id": "u4",
+        "speaker": "Participant 2",
+        "text": "If you give me one water then i will take all the food and 2 firewood."
+      },
+      {
+        "id": "u5",
+        "speaker": "Participant 1",
+        "text": "That I will need to walk away friend"
+      },
+      {
+        "id": "u6",
+        "speaker": "Participant 2",
+        "text": "Why walk away when we can agree? You need to consider me too."
+      },
+      {
+        "id": "u7",
+        "speaker": "Participant 1",
+        "text": "You are taking almost everything. I can offer you 1 water, 2 food and 1 firewood. It is fair."
+      },
+      {
+        "id": "u8",
+        "speaker": "Participant 2",
+        "text": "It's not fair. That means you take most of almost everything. Can i take 3 food, 1 water and 1 firewood?"
+      },
+      {
+        "id": "u9",
+        "speaker": "Participant 1",
+        "text": "I also need food please"
+      },
+      {
+        "id": "u10",
+        "speaker": "Participant 2",
+        "text": "Okay then. What if i give you 1 food and you give me another water? I have a condition that requires a lot of water."
+      },
+      {
+        "id": "u11",
+        "speaker": "Participant 1",
+        "text": "With water, I can not do with less than 2 water. then i can give you 2 food and 2 firewood. Is that not fair enough?"
+      },
+      {
+        "id": "u12",
+        "speaker": "Participant 2",
+        "text": "I think that will be better. Though water is my top priority."
+      },
+      {
+        "id": "u13",
+        "speaker": "Participant 1",
+        "text": "Do we have a deal?"
+      },
+      {
+        "id": "u14",
+        "speaker": "Participant 2",
+        "text": "It seems you are not ready to give up any more water."
+      },
+      {
+        "id": "u15",
+        "speaker": "Participant 1",
+        "text": "No. I am fair. I have taken 2 water and 1 food and 1 firewood"
+      },
+      {
+        "id": "u16",
+        "speaker": "Participant 2",
+        "text": "Okay"
+      }
+    ],
+    "participants": [
+      "Participant 1",
+      "Participant 2"
+    ],
+    "source_metadata": {
+      "title": "CaSiNo 878",
+      "transcript_id": "casino-878",
+      "source_revision": "sha256:694002e0a7ee525915c21c8c1b9969553e64c082cd608eda0f36ddbbe2fa157d",
+      "source_url": "https://drive.google.com/drive/folders/15Txe7honis8_VJf3JZzVkjkt1J89ckOM",
+      "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+      "annotation_purpose": "heldout"
+    },
+    "source_note": "Georgia's fixed Experiment 1 selection, November 24, 2026. CaSiNo (Chawla et al., NAACL 2021), CC BY 4.0. Chat only; button events and private priorities excluded.",
+    "checkpoints": [
+      6,
+      11,
+      16
+    ],
+    "snapshots": [
+      {
+        "points": [
+          {
+            "id": "p-878a",
+            "speaker": "Participant 1",
+            "description": "Asks for all 3 water (has little babies)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_evidence_ids": [
+              "u2",
+              "u4"
+            ],
+            "annotation_note": "P1 rejected P2's T4 counteroffer at T5 (threatened to walk away). Counteroffers (T3, T4) treated as responses, not separate points."
+          },
+          {
+            "id": "p-878b",
+            "speaker": "Participant 2",
+            "description": "Asks P1 to keep negotiating and consider P2's needs too",
+            "status": "unaddressed",
+            "evidence_ids": [
+              "u6"
+            ],
+            "response_evidence_ids": [],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-6",
+        "through_utterance_id": "u6",
+        "submitted_at": "2026-11-26T00:42:50.055Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-878a",
+            "speaker": "Participant 1",
+            "description": "Asks for all 3 water (has little babies)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_evidence_ids": [
+              "u2",
+              "u4",
+              "u10"
+            ],
+            "annotation_note": "P1 rejected P2's T4 counteroffer at T5 (threatened to walk away). Counteroffers (T3, T4, T7, T8, T10, T11) treated as responses, not separate points; P2's T10 request for a second water (medical condition) folded in here."
+          },
+          {
+            "id": "p-878b",
+            "speaker": "Participant 2",
+            "description": "Asks P1 to keep negotiating and consider P2's needs too",
+            "status": "addressed",
+            "evidence_ids": [
+              "u6"
+            ],
+            "response_evidence_ids": [
+              "u7"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-878c",
+            "speaker": "Participant 1",
+            "description": "Needs some food too",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_evidence_ids": [
+              "u10"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [],
+        "checkpoint_id": "turn-11",
+        "through_utterance_id": "u11",
+        "submitted_at": "2026-11-26T00:43:48.877Z"
+      },
+      {
+        "points": [
+          {
+            "id": "p-878a",
+            "speaker": "Participant 1",
+            "description": "Asks for all 3 water (has little babies)",
+            "status": "addressed",
+            "evidence_ids": [
+              "u1"
+            ],
+            "response_evidence_ids": [
+              "u2",
+              "u4",
+              "u10"
+            ],
+            "annotation_note": "P1 rejected P2's T4 counteroffer at T5 (threatened to walk away). Counteroffers (T3, T4, T7, T8, T10, T11) treated as responses, not separate points; P2's T10 request for a second water (medical condition) folded in here."
+          },
+          {
+            "id": "p-878b",
+            "speaker": "Participant 2",
+            "description": "Asks P1 to keep negotiating and consider P2's needs too",
+            "status": "addressed",
+            "evidence_ids": [
+              "u6"
+            ],
+            "response_evidence_ids": [
+              "u7"
+            ],
+            "annotation_note": ""
+          },
+          {
+            "id": "p-878c",
+            "speaker": "Participant 1",
+            "description": "Needs some food too",
+            "status": "addressed",
+            "evidence_ids": [
+              "u9"
+            ],
+            "response_evidence_ids": [
+              "u10"
+            ],
+            "annotation_note": ""
+          }
+        ],
+        "agreements": [
+          {
+            "id": "a-878a",
+            "terms": "P1 gets 2 water, 1 food, 1 firewood; P2 gets 1 water, 2 food, 2 firewood",
+            "status": "current",
+            "proposal_ids": [
+              "u11",
+              "u15"
+            ],
+            "acceptance_ids": [
+              "u16"
+            ],
+            "change_ids": [],
+            "conditions": "",
+            "annotation_note": "T12 is a hedged positive reply, not the acceptance. T13 'Do we have a deal?' treated as part of reaching the agreement, not a separate point.",
+            "evidence_ids": [
+              "u11",
+              "u15",
+              "u16"
+            ]
+          }
+        ],
+        "checkpoint_id": "turn-16",
+        "through_utterance_id": "u16",
+        "submitted_at": "2026-11-26T00:44:31.549Z"
+      }
+    ],
+    "draft": null,
+    "revision": 3,
+    "created_at": "2026-11-25T23:59:29.764Z",
+    "updated_at": "2026-11-26T00:44:31.550Z"
+  },
+  "assignment_id": "cs2822-experiment-1-casino-2026-11-24",
+  "annotation_role": "heldout"
+}

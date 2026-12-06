@@ -1,0 +1,158 @@
+{
+  "id": "520f90abec454f448cc3d2a2ea79db2a",
+  "participants": [
+    "Alex",
+    "Jordan"
+  ],
+  "context": "",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T21:26:32.426380+00:00",
+  "utterances": [
+    {
+      "id": "u1",
+      "speaker": "Alex",
+      "text": "Can you offer a one year warranty?",
+      "start_ms": 0,
+      "end_ms": 900,
+      "audio_file": null
+    },
+    {
+      "id": "u2",
+      "speaker": "Alex",
+      "text": "I propose $11 per unit.",
+      "start_ms": 1000,
+      "end_ms": 1900,
+      "audio_file": null
+    },
+    {
+      "id": "u3",
+      "speaker": "Jordan",
+      "text": "I accept $11 per unit.",
+      "start_ms": 2000,
+      "end_ms": 2900,
+      "audio_file": null
+    },
+    {
+      "id": "u4",
+      "speaker": "Alex",
+      "text": "I propose delivery on Monday.",
+      "start_ms": 3000,
+      "end_ms": 3900,
+      "audio_file": null
+    },
+    {
+      "id": "u5",
+      "speaker": "Jordan",
+      "text": "I accept delivery on Monday.",
+      "start_ms": 4000,
+      "end_ms": 4900,
+      "audio_file": null
+    },
+    {
+      "id": "u6",
+      "speaker": "Jordan",
+      "text": "I would also like payment within 30 days.",
+      "start_ms": 5000,
+      "end_ms": 5900,
+      "audio_file": null
+    }
+  ],
+  "points": [
+    {
+      "id": "p1",
+      "description": "1 year warranty",
+      "speaker": "Alex",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "warranty",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "$11 per unit",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3"
+      ],
+      "contests": [],
+      "issue_id": "price",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Delivery on Monday",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Payment within 30 days",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u6"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "payment_terms",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "agreements": [
+    {
+      "id": "a1",
+      "terms": "$11 per unit",
+      "evidence_ids": [
+        "u2",
+        "u3"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p2"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "Delivery on Monday",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p3"
+      ],
+      "needs_review": false
+    }
+  ],
+  "status": "idle",
+  "last_error": null,
+  "processed_through": "u6",
+  "overrides": {},
+  "audio_segments": [],
+  "audio_pipeline": "manual",
+  "voices_ready": false
+}

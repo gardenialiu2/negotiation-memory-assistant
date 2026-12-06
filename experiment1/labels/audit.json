@@ -1,0 +1,474 @@
+{
+  "checked_at": "2026-11-28T03:44:39.379Z",
+  "validatorSHA256": "5ffcddf7f95f016f49f029246e0b685f1e8a8444569b9640b9470ab93fc53b09",
+  "transcriptsIdentical": true,
+  "rows": [
+    {
+      "file": "Georgia-casino-350-annotations.json",
+      "sha256": "88eb414ccc3c5b3b00db8a69661cf7f2db68e2cf41bcc7e08b1e90b3ce251db9",
+      "bytes": 20115,
+      "annotator": "Georgia",
+      "conversation": "casino-350",
+      "exported_at": "2026-11-27T20:00:30.245Z",
+      "complete": true,
+      "submitted": 3,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-5",
+          "points": 2,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-10",
+          "points": 6,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-14",
+          "points": 7,
+          "agreements": 1
+        }
+      ],
+      "pointEntries": 15,
+      "agreementEntries": 1,
+      "statuses": [
+        "unaddressed",
+        "unaddressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "unaddressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "unaddressed",
+        "addressed"
+      ],
+      "draft": null,
+      "errors": []
+    },
+    {
+      "file": "Georgia-casino-580-annotations.json",
+      "sha256": "4552f8176b232f4d4af8282abc42c992cf61c0601eef78a2320a3dd79ef38d37",
+      "bytes": 17173,
+      "annotator": "Georgia",
+      "conversation": "casino-580",
+      "exported_at": "2026-11-27T22:35:55.177Z",
+      "complete": true,
+      "submitted": 3,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-6",
+          "points": 2,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-11",
+          "points": 5,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-16",
+          "points": 5,
+          "agreements": 1
+        }
+      ],
+      "pointEntries": 12,
+      "agreementEntries": 1,
+      "statuses": [
+        "unaddressed",
+        "partially_addressed",
+        "unaddressed",
+        "partially_addressed",
+        "partially_addressed",
+        "unaddressed",
+        "unaddressed",
+        "unaddressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed"
+      ],
+      "draft": null,
+      "errors": []
+    },
+    {
+      "file": "Georgia-casino-599-annotations.json",
+      "sha256": "054f2a01808cdad2bda70de498355b7d4660dc16276d379a048c47146c0a996a",
+      "bytes": 14794,
+      "annotator": "Georgia",
+      "conversation": "casino-599",
+      "exported_at": "2026-11-27T22:43:27.481Z",
+      "complete": false,
+      "submitted": 2,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-5",
+          "points": 3,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-10",
+          "points": 5,
+          "agreements": 0
+        }
+      ],
+      "pointEntries": 8,
+      "agreementEntries": 0,
+      "statuses": [
+        "partially_addressed",
+        "partially_addressed",
+        "unaddressed",
+        "partially_addressed",
+        "partially_addressed",
+        "unaddressed",
+        "unaddressed",
+        "partially_addressed"
+      ],
+      "draft": {
+        "points": 5,
+        "agreements": 1,
+        "validUnderFixedValidator": true
+      },
+      "errors": []
+    },
+    {
+      "file": "Georgia-casino-814-annotations.json",
+      "sha256": "01cb87efb0a371c70e8afa71e99776963a634bf21778cb1934d0dd1f6e7bb60d",
+      "bytes": 11038,
+      "annotator": "Georgia",
+      "conversation": "casino-814",
+      "exported_at": "2026-11-27T22:53:07.504Z",
+      "complete": false,
+      "submitted": 2,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-5",
+          "points": 1,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-10",
+          "points": 3,
+          "agreements": 0
+        }
+      ],
+      "pointEntries": 4,
+      "agreementEntries": 0,
+      "statuses": [
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "unaddressed"
+      ],
+      "draft": {
+        "points": 3,
+        "agreements": 1,
+        "validUnderFixedValidator": true
+      },
+      "errors": []
+    },
+    {
+      "file": "Georgia-casino-878-annotations.json",
+      "sha256": "9a235f4fc970d500e1b42c8c003236268cc4db5e12dbe975c0707c1b4ee749b9",
+      "bytes": 17515,
+      "annotator": "Georgia",
+      "conversation": "casino-878",
+      "exported_at": "2026-11-27T21:22:38.951Z",
+      "complete": true,
+      "submitted": 3,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-6",
+          "points": 2,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-11",
+          "points": 5,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-16",
+          "points": 6,
+          "agreements": 0
+        }
+      ],
+      "pointEntries": 13,
+      "agreementEntries": 0,
+      "statuses": [
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "unaddressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed",
+        "partially_addressed"
+      ],
+      "draft": null,
+      "errors": []
+    },
+    {
+      "file": "Gloria-casino-350-annotations.json",
+      "sha256": "d5fc9cb2609902c5a681c50f9c841c5c412205fab3c9420e965eefd6c4205049",
+      "bytes": 15272,
+      "annotator": "Gloria",
+      "conversation": "casino-350",
+      "exported_at": "2026-11-25T23:59:29.731Z",
+      "complete": true,
+      "submitted": 3,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-5",
+          "points": 1,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-10",
+          "points": 2,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-14",
+          "points": 3,
+          "agreements": 2
+        }
+      ],
+      "pointEntries": 6,
+      "agreementEntries": 2,
+      "statuses": [
+        "partially_addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed"
+      ],
+      "draft": null,
+      "errors": []
+    },
+    {
+      "file": "Gloria-casino-580-annotations.json",
+      "sha256": "0b054a3f40a4df406da1ab730373a40c9910bfb4d85f9d9b0c89baa679820abd",
+      "bytes": 22762,
+      "annotator": "Gloria",
+      "conversation": "casino-580",
+      "exported_at": "2026-11-26T00:52:01.659Z",
+      "complete": true,
+      "submitted": 3,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-6",
+          "points": 3,
+          "agreements": 1
+        },
+        {
+          "checkpoint": "turn-11",
+          "points": 4,
+          "agreements": 1
+        },
+        {
+          "checkpoint": "turn-16",
+          "points": 6,
+          "agreements": 2
+        }
+      ],
+      "pointEntries": 13,
+      "agreementEntries": 4,
+      "statuses": [
+        "unaddressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed"
+      ],
+      "draft": null,
+      "errors": []
+    },
+    {
+      "file": "Gloria-casino-599-annotations.json",
+      "sha256": "8688e77d515f6d9b495470b75acfba9b7273a0e3a2ed48cd90278fbb8234f0bc",
+      "bytes": 17858,
+      "annotator": "Gloria",
+      "conversation": "casino-599",
+      "exported_at": "2026-11-26T00:53:58.209Z",
+      "complete": true,
+      "submitted": 3,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-5",
+          "points": 2,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-10",
+          "points": 4,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-14",
+          "points": 5,
+          "agreements": 1
+        }
+      ],
+      "pointEntries": 11,
+      "agreementEntries": 1,
+      "statuses": [
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed"
+      ],
+      "draft": null,
+      "errors": []
+    },
+    {
+      "file": "Gloria-casino-814-annotations.json",
+      "sha256": "695426eb1144a772ee3fcb0b45932f5ce5dc07cf94619cf573bbfb0f75b3112f",
+      "bytes": 16162,
+      "annotator": "Gloria",
+      "conversation": "casino-814",
+      "exported_at": "2026-11-26T00:56:45.868Z",
+      "complete": true,
+      "submitted": 3,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-5",
+          "points": 2,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-10",
+          "points": 4,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-14",
+          "points": 4,
+          "agreements": 1
+        }
+      ],
+      "pointEntries": 10,
+      "agreementEntries": 1,
+      "statuses": [
+        "addressed",
+        "partially_addressed",
+        "addressed",
+        "partially_addressed",
+        "addressed",
+        "unaddressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed"
+      ],
+      "draft": null,
+      "errors": []
+    },
+    {
+      "file": "Gloria-casino-878-annotations.json",
+      "sha256": "0137b3375463fadfc59d4c4bcd3161dffb9e67bdf8082f5a6d2ff160f62774e4",
+      "bytes": 16290,
+      "annotator": "Gloria",
+      "conversation": "casino-878",
+      "exported_at": "2026-11-26T00:44:31.601Z",
+      "complete": true,
+      "submitted": 3,
+      "expected": 3,
+      "snapshotCounts": [
+        {
+          "checkpoint": "turn-6",
+          "points": 2,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-11",
+          "points": 3,
+          "agreements": 0
+        },
+        {
+          "checkpoint": "turn-16",
+          "points": 3,
+          "agreements": 1
+        }
+      ],
+      "pointEntries": 8,
+      "agreementEntries": 1,
+      "statuses": [
+        "addressed",
+        "unaddressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed",
+        "addressed"
+      ],
+      "draft": null,
+      "errors": []
+    }
+  ],
+  "totals": {
+    "Georgia": {
+      "files": 5,
+      "submitted": 13,
+      "expected": 15,
+      "points": 52,
+      "agreements": 2,
+      "statusCounts": {
+        "unaddressed": 14,
+        "partially_addressed": 37,
+        "addressed": 1
+      },
+      "drafts": 2
+    },
+    "Gloria": {
+      "files": 5,
+      "submitted": 15,
+      "expected": 15,
+      "points": 48,
+      "agreements": 9,
+      "statusCounts": {
+        "partially_addressed": 3,
+        "addressed": 42,
+        "unaddressed": 3
+      },
+      "drafts": 0
+    }
+  },
+  "note": "Descriptive audit only. Repeated point/agreement entries across checkpoints are not unique items. Drafts remain unsubmitted; no originals or labels changed. Structural validity does not imply semantic correctness."
+}

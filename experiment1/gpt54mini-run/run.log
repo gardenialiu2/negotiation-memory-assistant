@@ -1,0 +1,29 @@
+casino-350: offline prefix/checkpoint checks passed (no model calls).
+casino-878: offline prefix/checkpoint checks passed (no model calls).
+casino-580: offline prefix/checkpoint checks passed (no model calls).
+casino-599: offline prefix/checkpoint checks passed (no model calls).
+casino-814: offline prefix/checkpoint checks passed (no model calls).
+Model forced to gpt-5.4-mini; frozen prompt and input hashes verified. No live model requests made.
+Not started.
+E1 model: gpt-5.4-mini; prompt: ledger-v8; five held-out transcripts.
+casino-350: 14 turns; reusing 0 applied calls.
+  New model call 1: prefix 1
+  New model call 2: prefix 2
+  New model call 3: prefix 3
+  New model call 4: prefix 4
+  New model call 5: prefix 5
+  New model call 6: prefix 5
+  New model call 7: prefix 6
+  New model call 8: prefix 7
+  New model call 9: prefix 8
+  New model call 10: prefix 8 (bounded repair)
+BLOCKED at casino-350: ValueError. Saved partial results; same command resumes.
+E1 model: gpt-5.4-mini; prompt: ledger-v8; five held-out transcripts.
+casino-350: 14 turns; reusing 8 applied calls.
+  New model call 1: prefix 8
+BLOCKED at casino-350: ConnectError. Saved partial results; same command resumes.
+E1 model: gpt-5.4-mini; prompt: ledger-v8; five held-out transcripts.
+casino-350: 14 turns; reusing 8 applied calls.
+  New model call 1: prefix 8
+  New model call 2: prefix 8 (bounded repair)
+BLOCKED at casino-350: ValueError. Saved partial results; same command resumes.

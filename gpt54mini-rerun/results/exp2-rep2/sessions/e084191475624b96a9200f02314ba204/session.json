@@ -1,0 +1,11 @@
+{
+  "id": "e084191475624b96a9200f02314ba204",
+  "participants": [
+    "Dev (Moving Company)",
+    "Claire (Customer)"
+  ],
+  "context": "Moving a three-bedroom house from Boston to Philadelphia",
+  "mode": "live",
+  "model": "gpt-5.4-mini",
+  "created_at": "2026-11-26T22:05:18.039507+00:00"
+}

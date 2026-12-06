@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-11-29T02:56:26.479870+00:00",
+  "settings": {
+    "model": "gpt-5.4-mini",
+    "mode": "live",
+    "prompt_version": "ledger-v8",
+    "prompt_sha256": "4d077b7537fe87359c02a7f947968bcc43891398accb84c45fbfc5e312c3e58a",
+    "generation_settings": {
+      "response_format": "json_object",
+      "max_output_tokens": 7000,
+      "temperature": "provider_default"
+    }
+  },
+  "freeze_sha256": "c418386eb3f0641c9ae441ed50a740a14d4165e72f5e069e9201bf4f7bd71f59",
+  "runner_revision": "e1-continue-on-validation-failure-v1",
+  "conversations": [
+    {
+      "id": "casino-350",
+      "turns": 14,
+      "checkpoints": [
+        5,
+        10,
+        14
+      ],
+      "annotation_source_revision": "sha256:b6e32f5fb11320b2e5499b0bdcc0a87c312ef0766ffcfa37c4c632f6fb4d0762"
+    },
+    {
+      "id": "casino-878",
+      "turns": 16,
+      "checkpoints": [
+        6,
+        11,
+        16
+      ],
+      "annotation_source_revision": "sha256:694002e0a7ee525915c21c8c1b9969553e64c082cd608eda0f36ddbbe2fa157d"
+    },
+    {
+      "id": "casino-580",
+      "turns": 16,
+      "checkpoints": [
+        6,
+        11,
+        16
+      ],
+      "annotation_source_revision": "sha256:1c41cc390b6f44e7aacce0ca9bc022823a664bba64a64eb2cf10284e7fc79ae1"
+    },
+    {
+      "id": "casino-599",
+      "turns": 14,
+      "checkpoints": [
+        5,
+        10,
+        14
+      ],
+      "annotation_source_revision": "sha256:d8efeb7cc2ec265d67df51fb13b4ff08127f057e2be43bfedb71d0b9bbee1361"
+    },
+    {
+      "id": "casino-814",
+      "turns": 14,
+      "checkpoints": [
+        5,
+        10,
+        14
+      ],
+      "annotation_source_revision": "sha256:ac4eda59509644d818071e862de19c7802b5b5f7cf277e2f97dd107ad1850254"
+    }
+  ],
+  "primary_calls_planned": 89,
+  "max_model_repair_calls": 74,
+  "tool_protocol": "Sequential per-turn ledger, one bounded model repair, deterministic cleanup and settlement closure. Invalid updates logged, last valid state retained, then next turn.",
+  "baseline_protocol": "One independent call per checkpoint, empty prior ledger, no model repair; failed checkpoints recorded explicitly.",
+  "source_attempts": "provenance/casino-350-original-attempts",
+  "human_labels_read": false,
+  "final_review": false,
+  "calibration_428_excluded": true
+}
