@@ -1,0 +1,60 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "unanswered",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  "session_id": "9b505814a3444f0f9055f64f09c34fcf",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "delivery_schedule",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Delivery by Friday",
+      "speaker": "Alex",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "delivery_schedule",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": []
+}

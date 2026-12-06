@@ -1,0 +1,150 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "interleaved_issues",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you offer a one year warranty?"
+      },
+      {
+        "speaker": "Alex",
+        "text": "I propose $11 per unit."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept $11 per unit."
+      },
+      {
+        "speaker": "Alex",
+        "text": "I propose delivery on Monday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept delivery on Monday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I would also like payment within 30 days."
+      }
+    ],
+    "expected": {
+      "current_agreement": [
+        "11 unit",
+        "delivery monday"
+      ],
+      "points": [
+        {
+          "description": "warranty",
+          "status": "unaddressed"
+        },
+        {
+          "description": "11",
+          "status": "addressed"
+        },
+        {
+          "description": "monday",
+          "status": "addressed"
+        },
+        {
+          "description": "payment",
+          "status": "unaddressed"
+        }
+      ],
+      "note": "Rewritten 2026-11-26 per Gardenia: two proposals each explicitly accepted (price $11/unit, delivery Monday) become two current agreements; everything else stays unaddressed (Alex's warranty question, Jordan's new 30-day payment request). Tests per-point bookkeeping across interleaved issues. Points are matched by one keyword in the description (warranty / 11 / monday / payment), so a differently worded description could fail it; review by hand."
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "One year warranty",
+      "speaker": "Alex",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "warranty",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "$11 per unit",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [
+        "u3"
+      ],
+      "contests": [],
+      "issue_id": "price",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p3",
+      "description": "Delivery on Monday",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u4"
+      ],
+      "response_ids": [
+        "u5"
+      ],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p4",
+      "description": "Payment within 30 days",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u6"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "payment",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [
+    {
+      "id": "a1",
+      "terms": "Price of $11 per unit accepted",
+      "evidence_ids": [
+        "u2",
+        "u3"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p2"
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "a2",
+      "terms": "Delivery on Monday accepted",
+      "evidence_ids": [
+        "u4",
+        "u5"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p3"
+      ],
+      "needs_review": false
+    }
+  ],
+  "auto_fails": []
+}

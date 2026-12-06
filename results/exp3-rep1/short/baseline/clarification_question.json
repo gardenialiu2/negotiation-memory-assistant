@@ -1,0 +1,59 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "clarification_question",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Do you mean this Friday or next Friday?"
+      }
+    ],
+    "expected": {
+      "original_point_status": "partially_addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Delivery by Friday",
+      "speaker": "Alex",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [],
+      "contests": [],
+      "issue_id": "delivery_date",
+      "outcome": "pending",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Clarification on Friday delivery",
+      "speaker": "Jordan",
+      "status": "unaddressed",
+      "evidence_ids": [
+        "u2"
+      ],
+      "response_ids": [],
+      "contests": [
+        "p1"
+      ],
+      "issue_id": "delivery_date",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": [
+    "original point status unaddressed != expected partially_addressed"
+  ]
+}

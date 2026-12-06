@@ -1,0 +1,11 @@
+{
+  "prompt_version": "ledger-v8",
+  "mode": "live",
+  "model": "gpt-4o-mini",
+  "human_corrections_used": false,
+  "warning": null,
+  "code_commit": "dd190391440adab041c4d6722877d0adfafd0037",
+  "cases_file": "/tmp/claude-0/-home-user-negotiation-memory-assistant/b96bf69b-7e45-5680-a71e-2124e4c51157/scratchpad/one.json",
+  "system": "both",
+  "final_review": false
+}

@@ -1,0 +1,91 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "conditional_met_later",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I can accept that if shipping is free."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Let me check with my manager."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Sure, no rush."
+      },
+      {
+        "speaker": "Alex",
+        "text": "Okay, shipping will be free."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "Great, then we have a deal."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": "100 units Friday free shipping",
+      "note": "Drafted 2026-11-26. Jordan's turn-2 acceptance is conditional (a new proposal). Alex later meets the condition and Jordan confirms, so the agreement includes the free-shipping term. Tests carrying a condition across turns. Expected status addressed (settled by agreement)."
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "100 units Friday",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u6"
+      ],
+      "contests": [],
+      "issue_id": "delivery_terms",
+      "outcome": "accepted",
+      "needs_review": false
+    },
+    {
+      "id": "p2",
+      "description": "Shipping is free",
+      "speaker": "Alex",
+      "status": "addressed",
+      "evidence_ids": [
+        "u5"
+      ],
+      "response_ids": [
+        "u6"
+      ],
+      "contests": [],
+      "issue_id": "shipping_terms",
+      "outcome": "accepted",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [
+    {
+      "id": "a1",
+      "terms": "100 units on Friday with free shipping",
+      "evidence_ids": [
+        "u1",
+        "u5",
+        "u6"
+      ],
+      "status": "current",
+      "point_ids": [
+        "p1",
+        "p2"
+      ],
+      "needs_review": false
+    }
+  ],
+  "auto_fails": []
+}

@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dotenv import load_dotenv
 load_dotenv()
 from fastapi.testclient import TestClient
-from app.main import create_app
+from app.main import create_app, validate_prediction, recover_response_citations, drop_invalid_links
 from app.provider import Provider, PROMPT_VERSION
 
 
@@ -108,3 +108,22 @@ def run_metadata(provider):
     return {'prompt_version': PROMPT_VERSION, 'mode': provider.mode, 'model': provider.model,
             'human_corrections_used': False,
             'warning': 'DEMO/FAKE PROVIDER: pipeline check only, not evidence' if provider.mode == 'demo' else None}
+
+
+async def analyze_with_repair(provider, state, drop_links=True):
+    """One model update for a ledger `state`, with the same single validation-repair retry as
+    app.main.analyze(). Returns the validated {points, agreements}. Used by the offline comparison
+    and the baseline so both systems face the same plumbing as the live app."""
+    request = dict(copy.deepcopy(state), context_utterances=copy.deepcopy(state['utterances']), final_review=False)
+    raw = await provider.analyze(copy.deepcopy(request))
+    try:
+        return validate_prediction(raw, state)
+    except ValueError as invalid:
+        repair = dict(copy.deepcopy(request), validation_feedback={
+            'error': str(invalid), 'rejected_output': raw,
+            'instruction': 'Return a complete corrected ledger. Use only actual supporting utterances; keep unsupported points unaddressed.'})
+        raw = await provider.analyze(repair)
+        conservative = recover_response_citations(raw, state)
+        if drop_links:  # live-app behavior; strict callers (run_comparison) let a bad link stop the run
+            drop_invalid_links(conservative)
+        return validate_prediction(conservative, state)

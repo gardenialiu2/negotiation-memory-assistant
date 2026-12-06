@@ -1,0 +1,92 @@
+{
+  "system": "ledger",
+  "case": {
+    "id": "rejection",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "Can you deliver Friday?"
+      },
+      {
+        "speaker": "Jordan",
+        "text": "No, we cannot deliver Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "addressed",
+      "current_agreement": null,
+      "note": ""
+    }
+  },
+  "session_id": "c91b7b6db13a434790a264d77d5bed2f",
+  "updates": [
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u1",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "unaddressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    },
+    {
+      "status": "idle",
+      "last_error": null,
+      "utterance_id": "u2",
+      "points": [
+        {
+          "id": "p1",
+          "description": "Delivery by Friday",
+          "speaker": "Alex",
+          "status": "partially_addressed",
+          "evidence_ids": [
+            "u1"
+          ],
+          "response_ids": [
+            "u2"
+          ],
+          "contests": [],
+          "issue_id": "delivery",
+          "outcome": "pending",
+          "needs_review": false
+        }
+      ],
+      "agreements": []
+    }
+  ],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "Delivery by Friday",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2"
+      ],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": [
+    "original point status partially_addressed != expected addressed"
+  ]
+}

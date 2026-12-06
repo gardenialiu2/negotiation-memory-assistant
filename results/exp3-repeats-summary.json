@@ -1,0 +1,212 @@
+{
+ "short:unanswered:ledger": [
+  true,
+  true,
+  true
+ ],
+ "short:unanswered:baseline": [
+  true,
+  true,
+  true
+ ],
+ "short:hedge:ledger": [
+  true,
+  true,
+  true
+ ],
+ "short:hedge:baseline": [
+  true,
+  true,
+  true
+ ],
+ "short:rejection:ledger": [
+  false,
+  true,
+  true
+ ],
+ "short:rejection:baseline": [
+  false,
+  true,
+  true
+ ],
+ "short:counterproposal:ledger": [
+  true,
+  true,
+  false
+ ],
+ "short:counterproposal:baseline": [
+  false,
+  true,
+  false
+ ],
+ "short:explicit_acceptance:ledger": [
+  true,
+  true,
+  true
+ ],
+ "short:explicit_acceptance:baseline": [
+  true,
+  true,
+  true
+ ],
+ "short:conditional:ledger": [
+  true,
+  true,
+  true
+ ],
+ "short:conditional:baseline": [
+  true,
+  true,
+  true
+ ],
+ "short:clarification_question:ledger": [
+  true,
+  true,
+  true
+ ],
+ "short:clarification_question:baseline": [
+  false,
+  false,
+  false
+ ],
+ "short:topic_overlap:ledger": [
+  false,
+  false,
+  false
+ ],
+ "short:topic_overlap:baseline": [
+  true,
+  true,
+  true
+ ],
+ "short:split_requests:ledger": [
+  false,
+  false,
+  false
+ ],
+ "short:split_requests:baseline": [
+  false,
+  false,
+  false
+ ],
+ "short:repetition:ledger": [
+  true,
+  true,
+  true
+ ],
+ "short:repetition:baseline": [
+  true,
+  true,
+  true
+ ],
+ "short:accept_wrong_terms:ledger": [
+  true,
+  true,
+  true
+ ],
+ "short:accept_wrong_terms:baseline": [
+  true,
+  false,
+  false
+ ],
+ "short:withdrawal:ledger": [
+  true,
+  true,
+  true
+ ],
+ "short:withdrawal:baseline": [
+  true,
+  true,
+  false
+ ],
+ "short:new_concern:ledger": [
+  false,
+  false,
+  false
+ ],
+ "short:new_concern:baseline": [
+  false,
+  false,
+  false
+ ],
+ "short:package:ledger": [
+  true,
+  false,
+  false
+ ],
+ "short:package:baseline": [
+  false,
+  false,
+  false
+ ],
+ "short:factual_answer:ledger": [
+  true,
+  true,
+  true
+ ],
+ "short:factual_answer:baseline": [
+  true,
+  true,
+  true
+ ],
+ "long:late_answer_to_early_point:ledger": [
+  true,
+  true,
+  true
+ ],
+ "long:late_answer_to_early_point:baseline": [
+  true,
+  true,
+  false
+ ],
+ "long:acceptance_by_reference:ledger": [
+  true,
+  true,
+  true
+ ],
+ "long:acceptance_by_reference:baseline": [
+  true,
+  false,
+  false
+ ],
+ "long:conditional_met_later:ledger": [
+  true,
+  true,
+  true
+ ],
+ "long:conditional_met_later:baseline": [
+  true,
+  true,
+  true
+ ],
+ "long:interleaved_issues:ledger": [
+  true,
+  true,
+  true
+ ],
+ "long:interleaved_issues:baseline": [
+  true,
+  true,
+  true
+ ],
+ "long:repeated_ask_unrelated_replies:ledger": [
+  false,
+  false,
+  false
+ ],
+ "long:repeated_ask_unrelated_replies:baseline": [
+  false,
+  true,
+  false
+ ],
+ "long:position_revised_over_turns:ledger": [
+  true,
+  true,
+  false
+ ],
+ "long:position_revised_over_turns:baseline": [
+  false,
+  false,
+  false
+ ]
+}

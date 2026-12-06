@@ -1,0 +1,86 @@
+[
+  {
+    "id": "u1",
+    "speaker": "Camper B",
+    "text": "Hi, I'd like 3 packages of food. I have diabetes and my blood sugar could drop.",
+    "start_ms": 1000,
+    "end_ms": 1900
+  },
+  {
+    "id": "u2",
+    "speaker": "Camper A",
+    "text": "oh dear, I am sorry to hear that my son is type one, I am okay with giving you all the food if you could give me all the firewood. I have hypothyroidism and it makes me get cold.",
+    "start_ms": 2000,
+    "end_ms": 2900
+  },
+  {
+    "id": "u3",
+    "speaker": "Camper B",
+    "text": "That's a deal.",
+    "start_ms": 3000,
+    "end_ms": 3900
+  },
+  {
+    "id": "u4",
+    "speaker": "Camper A",
+    "text": "now how to split the water, wish it wasn't an odd number",
+    "start_ms": 4000,
+    "end_ms": 4900
+  },
+  {
+    "id": "u5",
+    "speaker": "Camper B",
+    "text": "I'll take 1 and you can have 2 since you gave me all the food.",
+    "start_ms": 5000,
+    "end_ms": 5900
+  },
+  {
+    "id": "u6",
+    "speaker": "Camper A",
+    "text": "Oh that is nice of you! I appreciate that very much! We do enjoy a good hike, so water will be good!",
+    "start_ms": 6000,
+    "end_ms": 6900
+  },
+  {
+    "id": "u7",
+    "speaker": "Camper B",
+    "text": "Sounds like we are set.",
+    "start_ms": 7000,
+    "end_ms": 7900
+  },
+  {
+    "id": "u8",
+    "speaker": "Camper A",
+    "text": "yeah, I hope you have a nice time camping! weather should be nice!",
+    "start_ms": 8000,
+    "end_ms": 8900
+  },
+  {
+    "id": "u9",
+    "speaker": "Camper B",
+    "text": "I hope it will be because I don't love camping! Hope you have fun too!",
+    "start_ms": 9000,
+    "end_ms": 9900
+  },
+  {
+    "id": "u10",
+    "speaker": "Camper A",
+    "text": "Have a nice day",
+    "start_ms": 10000,
+    "end_ms": 10900
+  },
+  {
+    "id": "u11",
+    "speaker": "Camper B",
+    "text": "I'm submitting this deal: I get 3 food, 1 water, 0 firewood; you get 0 food, 2 water, 3 firewood.",
+    "start_ms": 11000,
+    "end_ms": 11900
+  },
+  {
+    "id": "u12",
+    "speaker": "Camper A",
+    "text": "I accept the deal.",
+    "start_ms": 12000,
+    "end_ms": 12900
+  }
+]

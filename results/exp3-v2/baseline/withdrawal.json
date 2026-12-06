@@ -1,0 +1,50 @@
+{
+  "system": "baseline",
+  "case": {
+    "id": "withdrawal",
+    "turns": [
+      {
+        "speaker": "Alex",
+        "text": "I propose 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I accept 100 units Friday."
+      },
+      {
+        "speaker": "Jordan",
+        "text": "I withdraw my acceptance. I cannot commit to Friday."
+      }
+    ],
+    "expected": {
+      "original_point_status": "unaddressed",
+      "current_agreement": null,
+      "note": "Reopen the delivery commitment after withdrawal; remove current agreement, preserve acceptance and withdrawal history."
+    }
+  },
+  "session_id": null,
+  "updates": [],
+  "final_points": [
+    {
+      "id": "p1",
+      "description": "100 units Friday",
+      "speaker": "Alex",
+      "status": "partially_addressed",
+      "evidence_ids": [
+        "u1"
+      ],
+      "response_ids": [
+        "u2",
+        "u3"
+      ],
+      "contests": [],
+      "issue_id": "delivery",
+      "outcome": "pending",
+      "needs_review": false
+    }
+  ],
+  "final_agreements": [],
+  "auto_fails": [
+    "original point status partially_addressed != expected unaddressed"
+  ]
+}
