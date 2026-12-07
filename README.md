@@ -15,15 +15,20 @@ The final report ("Common Ground") evaluates the ledger in four experiments. Com
 
 `docs/exp2-paper-brief.md` and `docs/exp3-paper-brief.md` summarize Experiments 2 and 3; `gpt54mini-rerun/README.md` describes how the reruns were launched. `results/README.md` explains each results folder; earlier Experiment 3 pilots are in `results/pilots/`.
 
+## How it ran during the class
+
+- **Hosting.** The class simulations and study sessions ran on one team laptop, which served as the shared screen; other devices could reach it through a Cloudflare quick tunnel (`docs/remote-access.md`). From November 24 an always-on, password-protected Fly.io copy was also available for instructors to try the app (`docs/hosted-demo.md`).
+- **Speakers.** That laptop had the optional Pyannote dependencies installed, so speakers were matched by voice against each participant's setup recording, and speech left unidentified was labeled from the conversation content. The Fly.io copy does not install Pyannote, so it uses content inference only. See [Automatic speaker detection](#automatic-speaker-detection).
+
 ## Run
 
 Use Python 3.12+. Run `./launch.command`, then open http://127.0.0.1:8000. The first launch installs dependencies in `.venv`.
 
 The default mode is **demo**: synthetic interpretation for interface checks, not actual LLM analysis or evaluation evidence. For HUIT, copy `.env.example` to `.env`, set `APP_MODE=live`, and supply your authorized key and model IDs locally. Never commit credentials. Live audio and transcript text are sent to HUIT; local hosting does not mean offline processing. Model access and transcription quality require a real account smoke test.
 
-## Remote access
+## Hosting
 
-To open one laptop's running app from other laptops, run a Cloudflare quick tunnel and start the app with `ALLOWED_HOSTS=<tunnel hostname>`. See `docs/remote-access.md` for the steps and what to check before sharing the link. The link has no login, and it works only while the host laptop is running both processes.
+The always-on hosted copy runs on Fly.io behind a shared password; `docs/hosted-demo.md` covers deployment (by hand with `fly deploy`; merging to `main` does not redeploy it) and its limits. To share one laptop's app instead, run a Cloudflare quick tunnel as described in `docs/remote-access.md`; that link has no login and works only while the laptop is running.
 
 ## Development
 
@@ -31,53 +36,13 @@ Run `.venv/bin/python -m pytest`. See `docs/implementation.md` for scope, behavi
 
 Real recordings and transcripts belong in `sessions/`, which is excluded from Git. Synthetic fixtures alone belong in `examples/`.
 
-## Temporary public pilot link
-
-Install Cloudflare's CLI once with `brew install cloudflared` in your Mac Terminal.
-Then run `./launch-tunnel.command` from this repository. It prints a temporary
-HTTPS URL, configures that exact hostname for both Host and browser Origin checks,
-and starts the app on port 8001. Keep the Mac awake and Terminal open; Control-C
-stops both processes. A new launch produces a new hostname. The launcher requires
-a free port 8001 and uses the existing local `.env` for HUIT configuration.
-
-The tunnel serves only `sessions/tunnel-pilot/`, so existing sessions elsewhere
-under `sessions/` are not listed or accessible through this instance. Previous
-tunnel-pilot sessions DO remain accessible on subsequent launches. There is no
-per-person login or session access control: anyone with the link can list, read,
-change and export every pilot session, create sessions, and incur HUIT usage.
-Use only for the intended shared pilot group. Each pair should create a separate
-session and record from one device. This is not a private multi-user service.
-
-Audio is buffered in the recording browser's IndexedDB in approximately one-second
-chunks, then uploaded as mono WAV segments at a speech pause after 3 seconds,
-after at most 8 seconds, at a manual speaker switch, or on stop. Uploaded files are saved on the hosting Mac under
-`sessions/tunnel-pilot/<session-id>/audio/`. Transcripts, state and model/correction
-logs are stored alongside them. Audio/text pass through Cloudflare and are sent
-to HUIT; they are not processed exclusively on the Mac. The API key stays server-side.
-
-Stop recording and wait for uploads to finish before downloading the combined
-WAV and session ZIP. Confirm the latest transcript and analysis have completed;
-use Retry for processing failures. WAV concatenation omits pauses and requires
-matching audio formats; original segments remain in the ZIP if formats differ.
-Pending browser audio recovery needs the SAME browser profile and URL. Changing
-the tunnel hostname makes old-origin pending audio inaccessible from the new URL;
-do not restart a tunnel until uploads have finished. Uploaded server files survive
-app restarts. A crash can lose the final unflushed fraction of a second, and clearing
-site data can remove unsent browser audio.
-
-Run a real two-person microphone test through the public URL before sharing it.
-Automated tests simulate HTTPS Host/Origin and persistence/export behavior; they
-do not establish live tunnel connectivity, microphone quality, or LLM accuracy.
-
 ## Automatic speaker detection
 
-New sessions use **Pyannote speaker detection + HUIT**. On the audio setup screen, click **Test person 1 audio**, then **Test person 2 audio**. Each participant reads a
+New sessions transcribe with HUIT and identify speakers in two steps. If the optional Pyannote dependencies are installed (`pip install -r requirements-diarization.txt`, plus `HF_TOKEN` or a downloaded `PYANNOTE_MODEL_PATH`), each chunk is matched against the participants' setup recordings. Any speech still unidentified is then labeled from the content of the conversation and marked as inferred (`SPEAKER_FALLBACK=auto`, the default). Without Pyannote, all labels come from that content step, which is how the Fly.io copy runs. On the audio setup screen, click **Test person 1 audio**, then **Test person 2 audio**. Each participant reads a
 personalized name-and-role line in turn; after both voices save, the three-column
 conversation opens automatically without switching speaker buttons.
 Those opening turns stay in the recording and transcript, labeled Voice setup,
-but are excluded from points, agreements and analysis charts. The local option needs
-optional Pyannote dependencies and model access.
-Existing sessions retain their original manual-speaker behavior.
+but are excluded from points, agreements and analysis charts. Existing sessions retain their original manual-speaker behavior.
 
 See [automatic speaker setup and deployment](docs/automatic-speakers.md) for exact
 configuration, hosted deployment, simultaneous-group limits and validation status.
@@ -113,7 +78,7 @@ and a link to Analysis. Copy summary copies the agreements and open points toget
 The popup waits for pending uploads, transcription and ledger analysis. If processing
 fails or browser audio still needs recovery, retry before copying a final summary.
 
-The automatic audio mode assigns speakers from their opening voice introductions;
+With Pyannote installed, the automatic audio mode assigns speakers from their opening voice introductions (otherwise from the conversation content);
 manual sessions can additionally infer speaker turns from the transcript content
 (`SPEAKER_TURNS=auto`), using the selected name as a fallback. Content inference is
 not voice recognition and still needs review. Use `SPEAKER_TURNS=manual` to rely
@@ -127,7 +92,7 @@ every second. Uploads acknowledge after the original audio and queue record are
 saved, without waiting for recognition, transcription or ledger analysis.
 
 Up to eight chunks can be prepared ahead. Full-chunk HUIT transcription runs in
-parallel with cached Pyannote voice matching (at most three transcription calls
+parallel with cached Pyannote voice matching when Pyannote is installed (at most three transcription calls
 across this backend). Uncertain identities remain visible as Unknown speaker;
 they do not block or trim the transcript. Local inference remains bounded. The preceding chunk's ledger analysis can run at the same time.
 Results are applied by recording sequence; an unfinished or failed earlier chunk
@@ -146,11 +111,3 @@ and analysis timings are written to session-local `recognition_timings.jsonl` an
 `audio_timings.jsonl`. Cached voice embeddings and parallel requests reduce waiting, but
 real-time performance still depends on the hosting machine and HUIT latency.
 
-## Updating the shared site and validating capacity
-
-A Cloudflare quick-tunnel link forwards to the running host; pushing a branch does
-not redeploy that host. See [live rollout and validation](docs/live-validation.md)
-for the safe host updater, actual CPU measurements, two-person rehearsal and GPU
-benchmark commands. `./update-live.command` must run on the hosting computer after
-active sessions have finished and the old tunnel is stopped. It produces a new
-public URL. The current CPU measurements do not establish classroom capacity.
