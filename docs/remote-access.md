@@ -38,3 +38,50 @@ A new tunnel means a new hostname, so restart the app with the updated `ALLOWED_
 - **Browser audio recovery is per address.** Unsent audio chunks live in browser storage for the exact address in use (see `docs/implementation.md`). Audio left from a recording at an old tunnel hostname, or at `127.0.0.1`, cannot be recovered from a new hostname. Let uploads finish ("Saved audio uploaded") before closing a tab or restarting the tunnel.
 - **Microphone access works** because the tunnel address is HTTPS. A plain-HTTP network address would not allow microphone capture.
 - Cloudflare intends quick tunnels for testing, with no uptime guarantee. A two-browser recording session over the tunnel has not been rehearsed; run the readiness checks in `docs/implementation.md` through the tunnel before relying on it in class.
+
+## One-command launcher (`launch-tunnel.command`)
+
+Install Cloudflare's CLI once with `brew install cloudflared` in your Mac Terminal.
+Then run `./launch-tunnel.command` from this repository. It prints a temporary
+HTTPS URL, configures that exact hostname for both Host and browser Origin checks,
+and starts the app on port 8001. Keep the Mac awake and Terminal open; Control-C
+stops both processes. A new launch produces a new hostname. The launcher requires
+a free port 8001 and uses the existing local `.env` for HUIT configuration.
+
+The tunnel serves only `sessions/tunnel-pilot/`, so existing sessions elsewhere
+under `sessions/` are not listed or accessible through this instance. Previous
+tunnel-pilot sessions DO remain accessible on subsequent launches. There is no
+per-person login or session access control: anyone with the link can list, read,
+change and export every pilot session, create sessions, and incur HUIT usage.
+Use only for the intended shared pilot group. Each pair should create a separate
+session and record from one device. This is not a private multi-user service.
+
+Audio is buffered in the recording browser's IndexedDB in approximately one-second
+chunks, then uploaded as mono WAV segments at a speech pause after 3 seconds,
+after at most 8 seconds, at a manual speaker switch, or on stop. Uploaded files are saved on the hosting Mac under
+`sessions/tunnel-pilot/<session-id>/audio/`. Transcripts, state and model/correction
+logs are stored alongside them. Audio/text pass through Cloudflare and are sent
+to HUIT; they are not processed exclusively on the Mac. The API key stays server-side.
+
+Stop recording and wait for uploads to finish before downloading the combined
+WAV and session ZIP. Confirm the latest transcript and analysis have completed;
+use Retry for processing failures. WAV concatenation omits pauses and requires
+matching audio formats; original segments remain in the ZIP if formats differ.
+Pending browser audio recovery needs the SAME browser profile and URL. Changing
+the tunnel hostname makes old-origin pending audio inaccessible from the new URL;
+do not restart a tunnel until uploads have finished. Uploaded server files survive
+app restarts. A crash can lose the final unflushed fraction of a second, and clearing
+site data can remove unsent browser audio.
+
+Run a real two-person microphone test through the public URL before sharing it.
+Automated tests simulate HTTPS Host/Origin and persistence/export behavior; they
+do not establish live tunnel connectivity, microphone quality, or LLM accuracy.
+
+## Updating a tunnel host
+
+A Cloudflare quick-tunnel link forwards to the running host; pushing a branch does
+not redeploy that host. See [live rollout and validation](live-validation.md)
+for the safe host updater, actual CPU measurements, two-person rehearsal and GPU
+benchmark commands. `./update-live.command` must run on the hosting computer after
+active sessions have finished and the old tunnel is stopped. It produces a new
+public URL. The current CPU measurements do not establish classroom capacity.
