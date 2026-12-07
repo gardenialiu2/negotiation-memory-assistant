@@ -10,8 +10,8 @@ from run_error_recovery import score_planted, PLANT_KEYS, RESTORE_KEYS, TRACK_KE
 spec = json.loads(Path(sys.argv[1]).read_text())
 cases = {c['id']: c for c in spec['cases']}
 runs = []
-for pat in ('results/exp2-20261126-0307-P*/results_repeat*.json', 'results/exp2-rep[23]/results_repeat*.json',
-            'results/exp2-rerun-E2-04-rep1/results_repeat*.json', 'results/exp2-rerun-E2-03-ascii/results_repeat*.json'):
+for pat in ('experiments/results/exp2-20261126-0307-P*/results_repeat*.json', 'experiments/results/exp2-rep[23]/results_repeat*.json',
+            'experiments/results/exp2-rerun-E2-04-rep1/results_repeat*.json', 'experiments/results/exp2-rerun-E2-03-ascii/results_repeat*.json'):
     for f in sorted(glob.glob(pat)):
         for r in json.loads(Path(f).read_text()):
             r['_src'] = f.split('/')[1]

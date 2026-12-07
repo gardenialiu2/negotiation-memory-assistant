@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 if ! command -v cloudflared >/dev/null 2>&1; then
   echo 'Install cloudflared in Terminal first: brew install cloudflared'
   exit 1

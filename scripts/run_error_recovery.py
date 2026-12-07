@@ -1,6 +1,6 @@
 """Experiment 2: error recovery from one planted false agreement.
 
-Usage: python scripts/run_error_recovery.py examples/experiment2/cases.json --output results/exp2-X [--repeat 1] [--only E2-01,E2-09]
+Usage: python scripts/run_error_recovery.py examples/experiment2/cases.json --output experiments/results/exp2-X [--repeat 1] [--only E2-01,E2-09]
 
 Follows the fork_procedure in cases.json: play the opening turn by turn through the app's
 /utterances endpoint, save the insertion-point state, fork into clean and corrupted copies, check

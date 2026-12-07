@@ -36,7 +36,7 @@ microphone or private conversation was captured. Detailed measured results are i
    git fetch origin
    git switch main
    git merge --ff-only origin/main
-   ./update-live.command
+   scripts/update-live.command
    ```
 
 The updater checks for local changes and a running app before making changes,
