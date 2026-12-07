@@ -17,8 +17,8 @@ The final report ("Common Ground") evaluates the ledger in four experiments. Com
 
 ## How it ran during the class
 
-- **Hosting.** Earlier class simulations ran the app on a team member's laptop behind a Cloudflare quick tunnel (`docs/remote-access.md`). From November 24 it ran on an always-on, password-protected Fly.io instance (`docs/hosted-demo.md`).
-- **Speakers.** Neither the laptops nor the Fly instance had the optional Pyannote dependencies installed, so speaker labels in those sessions came from content-based inference (the report says the same). The current version adds Pyannote voice detection when it is installed; see [Automatic speaker detection](#automatic-speaker-detection).
+- **Hosting.** The class simulations and study sessions ran on one team laptop, which served as the shared screen; other devices could reach it through a Cloudflare quick tunnel (`docs/remote-access.md`). From November 24 an always-on, password-protected Fly.io copy was also available for instructors to try the app (`docs/hosted-demo.md`).
+- **Speakers.** That laptop had the optional Pyannote dependencies installed, so speakers were matched by voice against each participant's setup recording, and speech left unidentified was labeled from the conversation content. The Fly.io copy does not install Pyannote, so it uses content inference only. See [Automatic speaker detection](#automatic-speaker-detection).
 
 ## Run
 
@@ -38,7 +38,7 @@ Real recordings and transcripts belong in `sessions/`, which is excluded from Gi
 
 ## Automatic speaker detection
 
-New sessions transcribe with HUIT and identify speakers in two steps. If the optional Pyannote dependencies are installed (`pip install -r requirements-diarization.txt`, plus `HF_TOKEN` or a downloaded `PYANNOTE_MODEL_PATH`), each chunk is matched against the participants' setup recordings. Any speech still unidentified is then labeled from the content of the conversation and marked as inferred (`SPEAKER_FALLBACK=auto`, the default). Without Pyannote, all labels come from that content step, which is how the class sessions ran. On the audio setup screen, click **Test person 1 audio**, then **Test person 2 audio**. Each participant reads a
+New sessions transcribe with HUIT and identify speakers in two steps. If the optional Pyannote dependencies are installed (`pip install -r requirements-diarization.txt`, plus `HF_TOKEN` or a downloaded `PYANNOTE_MODEL_PATH`), each chunk is matched against the participants' setup recordings. Any speech still unidentified is then labeled from the content of the conversation and marked as inferred (`SPEAKER_FALLBACK=auto`, the default). Without Pyannote, all labels come from that content step, which is how the Fly.io copy runs. On the audio setup screen, click **Test person 1 audio**, then **Test person 2 audio**. Each participant reads a
 personalized name-and-role line in turn; after both voices save, the three-column
 conversation opens automatically without switching speaker buttons.
 Those opening turns stay in the recording and transcript, labeled Voice setup,
