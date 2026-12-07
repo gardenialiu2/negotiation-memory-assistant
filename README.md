@@ -8,12 +8,12 @@ The final report ("Common Ground") evaluates the ledger in four experiments. Com
 
 | Experiment | Code | Fixtures | Results |
 | --- | --- | --- | --- |
-| 1. Running ledger vs. direct analysis (CaSiNo) | `scripts/run_comparison.py`, `experiment1/gpt54mini-run/`, `experiment1/gpt54mini-continuation/` | five held-out CaSiNo dialogues (`experiment1/*/inputs/`) | `experiment1/scoring/` (two-model scores, match decisions), `experiment1/labels/` (original annotation exports) |
-| 2. Recovery from a planted false agreement | `scripts/run_error_recovery.py`, `scripts/final_exp2.py` | `examples/experiment2/` | gpt-4o-mini: `results/exp2-final/`; gpt-5.4-mini: `gpt54mini-rerun/results/exp2-rep{1,2,3}/` |
-| 3. Scripted behavior cases | `scripts/run_behavior_cases.py` | `examples/behavior_cases.json`, `examples/behavior_cases_long.json` | gpt-4o-mini: `results/exp3-rep{1,2,3}/`, `results/exp3-repeats-summary.json`; gpt-5.4-mini: `gpt54mini-rerun/results/exp3-{short,long}-rep{1,2,3}/` |
+| 1. Running ledger vs. direct analysis (CaSiNo) | `scripts/run_comparison.py`, `experiments/experiment1/gpt54mini-run/`, `experiments/experiment1/gpt54mini-continuation/` | five held-out CaSiNo dialogues (`experiments/experiment1/*/inputs/`) | `experiments/experiment1/scoring/` (two-model scores, match decisions), `experiments/experiment1/labels/` (original annotation exports) |
+| 2. Recovery from a planted false agreement | `scripts/run_error_recovery.py`, `scripts/final_exp2.py` | `examples/experiment2/` | gpt-4o-mini: `experiments/results/exp2-final/`; gpt-5.4-mini: `experiments/gpt54mini-rerun/results/exp2-rep{1,2,3}/` |
+| 3. Scripted behavior cases | `scripts/run_behavior_cases.py` | `examples/behavior_cases.json`, `examples/behavior_cases_long.json` | gpt-4o-mini: `experiments/results/exp3-rep{1,2,3}/`, `experiments/results/exp3-repeats-summary.json`; gpt-5.4-mini: `experiments/gpt54mini-rerun/results/exp3-{short,long}-rep{1,2,3}/` |
 | 4. Class simulations and within-pair recall | the app itself | scenario sheets and answer keys are in the shared Experiment 4 materials document linked from the report | recall scores are reported in the paper; recordings are not published |
 
-`docs/exp2-paper-brief.md` and `docs/exp3-paper-brief.md` summarize Experiments 2 and 3; `gpt54mini-rerun/README.md` describes how the reruns were launched. `results/README.md` explains each results folder; earlier Experiment 3 pilots are in `results/pilots/`.
+`docs/exp2-paper-brief.md` and `docs/exp3-paper-brief.md` summarize Experiments 2 and 3; `experiments/gpt54mini-rerun/README.md` describes how the reruns were launched. `experiments/results/README.md` explains each results folder; earlier Experiment 3 pilots are in `experiments/results/pilots/`.
 
 ## How it ran during the class
 

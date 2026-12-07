@@ -210,7 +210,7 @@ files in this environment, so labeled public speech was used instead.
 
 ## One-command setup on the Mac
 
-Run `./setup-speakers.command` from the repository in your normal Terminal (or
+Run `scripts/setup-speakers.command` from the repository in your normal Terminal (or
 double-click it in Finder). It installs dependencies, verifies/downloads the model
 using the explicit token in the ignored `.env`, runs unit/integration
 tests, generates synthetic speech (or falls back to labeled public tutorial speech if

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run in the Mac's regular Terminal when the development sandbox cannot download packages.
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 if [ ! -x .venv/bin/python ]; then
   python3 -m venv .venv
 fi

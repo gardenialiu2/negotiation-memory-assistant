@@ -83,8 +83,8 @@ Earlier single-run conclusions that did NOT hold up under repeats: the withdrawa
 so do not call it a real bug.
 
 Earlier, smaller runs (single run each, kept in the repo; use only for the points in section 5):
-`results/pilots/exp3-v2/ledger` (ledger 10/15), `results/pilots/exp3-v2-baseline` (baseline 10/15),
-`results/pilots/exp3-long-pilot` (3/6 each). `results/pilots/exp3-20261126-0149/` is the original pre-revision run: do not cite.
+`experiments/results/pilots/exp3-v2/ledger` (ledger 10/15), `experiments/results/pilots/exp3-v2-baseline` (baseline 10/15),
+`experiments/results/pilots/exp3-long-pilot` (3/6 each). `experiments/results/pilots/exp3-20261126-0149/` is the original pre-revision run: do not cite.
 
 ## 5. Principles and mechanisms to write up (each tied to a concrete case)
 
@@ -93,7 +93,7 @@ Earlier, smaller runs (single run each, kept in the repo; use only for the point
    My first baseline had no repair step and scored 6/15; with the same single retry it scored 10/15.
    Three of the first baseline's failures were plumbing rejections, not wrong judgments. The offline comparison
    script also crashed on all three CaSiNo dialogues before it got the retry. Evidence: commit `de5e64f`,
-   `results/pilots/exp3-v2/baseline` (unfair pass) vs `results/pilots/exp3-v2-baseline`.
+   `experiments/results/pilots/exp3-v2/baseline` (unfair pass) vs `experiments/results/pilots/exp3-v2-baseline`.
 2. Persistent state helps. Case `acceptance_by_reference` (8 turns): Alex proposes 100 units Friday (t1); later
    Jordan says "Okay, I accept your first offer" (t8). The ledger's stored t1 point lets it create the agreement
    (3/3); the one-shot baseline created it 1/3. Per-turn trace (ledger, rep 1): the "100 units Friday" point is
@@ -116,12 +116,12 @@ Earlier, smaller runs (single run each, kept in the repo; use only for the point
    not clearly a tool error. `split_requests`: both systems merge or mis-status the two requests.
 
 Per-turn ledger snapshots are in the `updates` field of every case file under
-`results/exp3-rep{1,2,3}/{short,long}/ledger/`.
+`experiments/results/exp3-rep{1,2,3}/{short,long}/ledger/`.
 
 ## 6. Unscored CaSiNo pilot (separate from Experiment 3; do not present as accuracy)
 
 Ledger vs one-shot baseline on CaSiNo dialogues 2, 3 and 4 (12 turns each), no gold labels, one run,
-gpt-4o-mini (`results/casino-unscored`, runner `scripts/run_casino_comparison.py`). Final ledgers: dialogue 2
+gpt-4o-mini (`experiments/results/casino-unscored`, runner `scripts/run_casino_comparison.py`). Final ledgers: dialogue 2
 ledger 4 points / 1 agreement vs baseline 2 / 1; dialogue 3: 4 / 2 vs 2 / 1; dialogue 4: 5 / 2 vs 4 / 1. The
 ledger tracked more points and marked more addressed. In dialogue 3 the baseline left both points unaddressed
 although a full deal was accepted. The ledger sometimes listed vague agreements ("More firewood for less food").
@@ -149,8 +149,8 @@ model calls than the baseline; cost is part of any comparison. No gold labels in
 
 - Cases: `examples/behavior_cases.json` (15), `examples/behavior_cases_long.json` (6).
 - Runner and scoring: `scripts/run_behavior_cases.py`, shared helpers `scripts/ledger_runner.py`.
-- Repeated-run results: `results/exp3-rep{1,2,3}/`, summary `results/exp3-repeats-summary.json`.
+- Repeated-run results: `experiments/results/exp3-rep{1,2,3}/`, summary `experiments/results/exp3-repeats-summary.json`.
 - Review sheet with per-case transcripts and outputs: `docs/exp3-review.md` (generated before the final
   revisions; the case files are authoritative).
-- Reproduce one repeat: `python scripts/run_behavior_cases.py --cases examples/behavior_cases.json --output results/<new-dir>/short --system both`
+- Reproduce one repeat: `python scripts/run_behavior_cases.py --cases examples/behavior_cases.json --output experiments/results/<new-dir>/short --system both`
   (needs a live HUIT key in the environment: APP_MODE=live, HUIT_API_KEY, HUIT_MODEL=gpt-4o-mini).

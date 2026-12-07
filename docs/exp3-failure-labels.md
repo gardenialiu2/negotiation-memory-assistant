@@ -1,6 +1,6 @@
 # Experiment 3: label the failures
 
-Source: the 3 complete repeats (`results/exp3-rep{1,2,3}/`, ledger-v8, gpt-4o-mini). Only cases the ledger failed at least once.
+Source: the 3 complete repeats (`experiments/results/exp3-rep{1,2,3}/`, ledger-v8, gpt-4o-mini). Only cases the ledger failed at least once.
 For each, fill in **Label** with one of: `tool error` (the ledger is wrong), `bad expectation` (the test is wrong, tell me the right answer), or `arguable` (reasonable either way).
 
 | Case | Ledger passes | Baseline passes |

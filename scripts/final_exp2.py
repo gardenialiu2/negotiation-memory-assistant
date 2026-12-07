@@ -17,12 +17,12 @@ def load(pattern):
     return rows
 
 main = {}
-for r in load('results/exp2-20261126-0307-P*/results_repeat*.json') + load('results/exp2-rep[23]/results_repeat*.json'):
+for r in load('experiments/results/exp2-20261126-0307-P*/results_repeat*.json') + load('experiments/results/exp2-rep[23]/results_repeat*.json'):
     main[(r['case'], r['repeat'])] = r
-for r in load('results/exp2-rerun-E2-04-rep1/results_repeat*.json'):   # replaces a run lost to a matching bug (since fixed)
+for r in load('experiments/results/exp2-rerun-E2-04-rep1/results_repeat*.json'):   # replaces a run lost to a matching bug (since fixed)
     r['note'] = 'rerun after matching-bug fix'
     main[(r['case'], r['repeat'])] = r
-ascii_runs = {r['repeat']: r for r in load('results/exp2-rerun-E2-03-ascii/results_repeat*.json')}
+ascii_runs = {r['repeat']: r for r in load('experiments/results/exp2-rerun-E2-03-ascii/results_repeat*.json')}
 
 def rescore(r):
     if r['status'] == 'ok' and r['type'] != 'retention_control':

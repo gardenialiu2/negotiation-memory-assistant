@@ -1,6 +1,6 @@
 """Experiment 3: run the 16 frozen behavior cases and export outputs plus a pass/fail table.
 
-Usage: python scripts/run_behavior_cases.py --output results/exp3 [--system ledger|baseline|both] [--cases examples/behavior_cases.json]
+Usage: python scripts/run_behavior_cases.py --output experiments/results/exp3 [--system ledger|baseline|both] [--cases examples/behavior_cases.json]
 
 Each case starts a fresh session. Auto-checks are mechanical (status match, agreement presence);
 the verdict column is "auto", and the review column is for the human reviewer (Gloria).

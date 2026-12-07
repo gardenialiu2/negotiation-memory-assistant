@@ -1,7 +1,7 @@
 # Experiment 2: brief for the paper (error recovery: can the ledger withdraw a false agreement?)
 
 Written for whoever edits the LaTeX. Source: branch `exp2-exp3-runners`, commit `e5aee85`
-(`results/exp2-final/final_table.md`, `examples/experiment2/README.txt`, `cases.json`, `run.json`).
+(`experiments/results/exp2-final/final_table.md`, `examples/experiment2/README.txt`, `cases.json`, `run.json`).
 Another agent ran this experiment; the brief was written by reading those files. The runner code and the
 matching rules were NOT independently audited. Scores are auto-scores at the agreement level and are
 unreviewed. Do not add numbers or claims that are not in here.
@@ -122,6 +122,6 @@ agreed to it." Right after that turn (u15) the false deal was still current; by 
 
 - Design and cases: `examples/experiment2/README.txt`, `cases.json`, `build_cases.py`, `transcripts/`.
 - Runner: `scripts/run_error_recovery.py`, `scripts/merge_exp2.py`.
-- Final results: `results/exp2-final/final_table.md`, `final_runs.json`.
-- Per-run logs and per-update snapshots: `results/exp2-*/logs/rep*/E2-*/`.
-- The E2-03 accent-stripped rerun: `results/exp2-rerun-E2-03-ascii/`.
+- Final results: `experiments/results/exp2-final/final_table.md`, `final_runs.json`.
+- Per-run logs and per-update snapshots: `experiments/results/exp2-*/logs/rep*/E2-*/`.
+- The E2-03 accent-stripped rerun: `experiments/results/exp2-rerun-E2-03-ascii/`.

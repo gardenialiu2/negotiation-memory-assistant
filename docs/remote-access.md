@@ -39,10 +39,10 @@ A new tunnel means a new hostname, so restart the app with the updated `ALLOWED_
 - **Microphone access works** because the tunnel address is HTTPS. A plain-HTTP network address would not allow microphone capture.
 - Cloudflare intends quick tunnels for testing, with no uptime guarantee. A two-browser recording session over the tunnel has not been rehearsed; run the readiness checks in `docs/implementation.md` through the tunnel before relying on it in class.
 
-## One-command launcher (`launch-tunnel.command`)
+## One-command launcher (`scripts/launch-tunnel.command`)
 
 Install Cloudflare's CLI once with `brew install cloudflared` in your Mac Terminal.
-Then run `./launch-tunnel.command` from this repository. It prints a temporary
+Then run `scripts/launch-tunnel.command` from this repository. It prints a temporary
 HTTPS URL, configures that exact hostname for both Host and browser Origin checks,
 and starts the app on port 8001. Keep the Mac awake and Terminal open; Control-C
 stops both processes. A new launch produces a new hostname. The launcher requires
@@ -82,6 +82,6 @@ do not establish live tunnel connectivity, microphone quality, or LLM accuracy.
 A Cloudflare quick-tunnel link forwards to the running host; pushing a branch does
 not redeploy that host. See [live rollout and validation](live-validation.md)
 for the safe host updater, actual CPU measurements, two-person rehearsal and GPU
-benchmark commands. `./update-live.command` must run on the hosting computer after
+benchmark commands. `scripts/update-live.command` must run on the hosting computer after
 active sessions have finished and the old tunnel is stopped. It produces a new
 public URL. The current CPU measurements do not establish classroom capacity.
